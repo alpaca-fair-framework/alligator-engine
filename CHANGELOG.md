@@ -6,7 +6,7 @@ patch version a correction or polish. `v1.0.0` is kept for the release with a
 Zenodo DOI (S7, open). Each heading names the step of `PRIMER.md`, the date and
 the commit; the tags are listed in [Tags](#tags).
 
-## v0.14.0 — S9c, Patch 18 — 2026-12-07 — this patch
+## v0.14.0 — S9c, Patch 18 — 2026-12-07 — `19c5f0c`
 
 ### Added
 - **The Triceratops Edition stays available.** `docs/vocab/triceratops/` is a page of its own
@@ -356,4 +356,4 @@ Annotated tags, one per version, on the commit that completes it. The step ids a
 | `v0.11.1` | `837825d` | S4k: chain joins equal midpoints, button at the right |
 | `v0.12.0` | `da724ae` | S9a: vocabulary and data-model pages, Allen roles leave `rgzm:` |
 | `v0.13.0` | `a5863d8` | S9a: Allen and Freksa page; phase `site` logs once |
-| `v0.14.0` | the commit of this patch | S9c: Allosaurus Edition, Triceratops page, figures with PNG, menu in rows by category |
+| `v0.14.0` | `19c5f0c` | S9c: Allosaurus Edition, Triceratops page, figures with PNG, menu in rows by category |
