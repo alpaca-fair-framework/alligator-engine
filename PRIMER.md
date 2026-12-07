@@ -432,7 +432,7 @@ ist — im Zweifel gehört er in den Kern.
 | S6b | Korrektur des Allen-Axiomblocks | S6 | **erledigt** 2026-08-28 |
 | S6c | Nachziehen auf AMT.engine 0.3 | S6b | **erledigt** 2026-12-07 |
 | S7a | Politur, erster Teil: Engine-Pin 0.7.0, Lizenzfeld, Lint, Zeilenenden, Lücken im Allen-Block | — | **erledigt** 2026-12-07 |
-| S7 | Politur, Rest: Umbenennung in `alligator-engine`, `CITATION.cff` erledigt (2026-12-07); Release und Zenodo-DOI offen, nicht von Claude erledigbar | alle | teilweise |
+| S7 | Politur, Rest: Umbenennung in `alligator-engine`, `CITATION.cff` erledigt (2026-12-07); Release `v0.16.0` (erstes Zenodo-Archiv, 2026-12-07) durch den Autor; `v1.0.0` bleibt dem Stand nach S9 vorbehalten | alle | teilweise |
 | S8a | Freksas Semi-Intervalle als AMT-Vokabular | — | **erledigt** 2026-12-07 |
 | S8b | Halbintervall-Relationen im Alligator | S8a, S1 | **erledigt** 2026-12-07 |
 | S8c | Ausgaben und Vokabular für die Semi-Intervalle | S8b | **erledigt** 2026-12-07 |
@@ -1290,8 +1290,7 @@ Code liegen (siehe A9): welche Datei Kern wird, wohin `semi_intervals.ttl` und
   Dateiliste, Leseanleitung, Statuszeile). Ein Fehler der AMT.engine steht in Schritt 3 selbst
   (`#amt-error`).
 - `CHANGELOG.md` listet alle Schritte mit Commit und Version. Versionierung nach SemVer vor
-  1.0: Minor = Meilenstein, Patch = Korrektur; `v1.0.0` bleibt dem Release mit Zenodo-DOI (S7)
-  vorbehalten. Annotierte Tags `v0.0.1` … `v0.10.2` mit den Schritt-IDs in der Meldung; die Tags
+  1.0: Minor = Meilenstein, Patch = Korrektur; `v1.0.0` bleibt dem Stand nach S9 vorbehalten; das erste Release mit Zenodo-DOI ist `v0.16.0`. Annotierte Tags `v0.0.1` … `v0.10.2` mit den Schritt-IDs in der Meldung; die Tags
   setzt der Mensch. Paketversion (`pyproject.toml`, `CITATION.cff`, `alligator.__version__`)
   steht auf `0.10.2` und wird mit jedem Tag mitgezogen.
 

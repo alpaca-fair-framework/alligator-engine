@@ -2,11 +2,11 @@
 
 All notable changes to alligator-engine, newest first. Versions follow Semantic
 Versioning before 1.0: a minor version is a milestone one can use or cite, a
-patch version a correction or polish. `v1.0.0` is kept for the release with a
-Zenodo DOI (S7, open). Each heading names the step of `PRIMER.md`, the date and
+patch version a correction or polish. `v1.0.0` is kept for the state after S9
+(LADO consolidation, open); the first release with a Zenodo DOI is `v0.16.0`. Each heading names the step of `PRIMER.md`, the date and
 the commit; the tags are listed in [Tags](#tags).
 
-## Unreleased — C3: the calculation of step 1 comes from alligator-ca
+## v0.16.0 — C2, C3: the calculation of step 1 comes from alligator-ca — 2026-12-07
 
 ### Changed
 - **One calculation for step 1.** `py/alligator_ca/` is a byte copy of the Python version of
@@ -21,6 +21,9 @@ the commit; the tags are listed in [Tags](#tags).
   the bytes of alligator-ca for romanempire and potterlimes, the page package carries the calculation.
 
 ### Added
+- **First release with a Zenodo DOI.** Version 0.16.0 is the first archived version; the DOI is added to `CITATION.cff` and
+  the README after Zenodo has minted it. `v1.0.0` stays reserved for the state after S9 (LADO consolidation), because S9
+  changes names in the vocabulary.
 - **alligator-ca as the spin-off for step 1.** The README (section *Spin-off for step 1*)
   and the start page (English and German) link to
   [alligator-ca](https://github.com/alpaca-fair-framework/alligator-ca), which holds the correspondence analysis in R, Python and
@@ -416,3 +419,4 @@ Annotated tags, one per version, on the commit that completes it. The step ids a
 | `v0.13.0` | `a5863d8` | S9a: Allen and Freksa page; phase `site` logs once |
 | `v0.14.0` | `19c5f0c` | S9c: Allosaurus Edition, Triceratops page, figures with PNG, menu in rows by category |
 | `v0.15.0` | `7706a1d` | S9d: German pages, language link, SVG button, one content width (Patches 21 and 22 follow the tag) |
+| `v0.16.0` | release commit (`git rev-parse v0.16.0`) | C2, C3: alligator-ca as the source of step 1; first release with a Zenodo DOI |
