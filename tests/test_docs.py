@@ -401,3 +401,11 @@ def test_step_one_can_apply_the_settings_before_it_calculates():
     assert "caPreview" in script("upload.js") and 'settings.sign !== "lapack"' in script("upload.js")
     assert "dotRadius" in script("charts.js") and "drawPreviewPlot" in app
     assert "max-height: 24.5rem" in script("app.css")
+
+
+def test_the_3d_plot_zooms_and_the_footer_has_no_primer_link():
+    charts = script("charts.js")
+    assert '"wheel"' in charts and "view.zoom" in charts and '"dblclick"' in charts
+    for name in ("index.html", "method-test.html", "format.html"):
+        assert "PRIMER.md" not in (DOCS / name).read_text(encoding="utf-8"), name
+    assert 'document.getElementById("ca-preview").hidden = true' in script("app.js")

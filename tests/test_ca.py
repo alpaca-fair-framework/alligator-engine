@@ -296,3 +296,9 @@ def test_the_browser_entry_applies_the_settings():
     assert answer["entries"] == 21 and answer["lines"]
     assert "error" in json.loads(web.ca_preview_json("x\n", {"layout": "banana"}))
     assert {point["name"] for point in answer["plot"]["units"]} and len(answer["plot"]["percent"]) == 3
+
+
+def test_dates_that_are_all_floating_are_refused_with_a_clear_message():
+    form = ca.dates_template(["AlbLimes", "HadriansWall", "Neckarlimes"])
+    with pytest.raises(ca.AlligatorError, match="every line is floating"):
+        ca.counts_to_agt(data("potterlimes", "counts"), form, ca.Options(min_types=4, min_units=2, coords="col"), name="x")

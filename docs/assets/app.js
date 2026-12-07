@@ -997,6 +997,9 @@
         els.progress.hidden = true;
         button.disabled = false;
         var result = document.getElementById("ca-result");
+        // the table of the settings and its preview are done with once the analysis is run
+        document.getElementById("ca-preview").hidden = true;
+        state.ca.preview = null;
         // what the analysis calculated is shown with or without dates: the plots and the printed calculations
         state.ca.report = answer.report || "";
         document.getElementById("ca-report").textContent = state.ca.report;

@@ -439,7 +439,7 @@
       var y1 = (cp * (y / reach) - sp * z1);
       var z2 = (sp * (y / reach) + cp * z1);
       // The cube of side 2 turns inside a sphere of radius sqrt(3); this unit keeps every corner on the plot.
-      var unit = (size / 2 - 12) / 1.73;
+      var unit = (size / 2 - 12) / 1.73 * (view.zoom || 1);
       return { x: size / 2 + x1 * unit, y: size / 2 - y1 * unit, depth: z2 };
     }
 
@@ -499,6 +499,14 @@
       last = { x: event.clientX, y: event.clientY };
       draw();
     });
+    // the wheel zooms (the plot is clipped to its frame), a double click puts it back
+    node.addEventListener("wheel", function (event) {
+      event.preventDefault();
+      var zoom = (view.zoom || 1) * Math.exp(-event.deltaY * 0.0015);
+      view.zoom = Math.max(0.5, Math.min(8, zoom));
+      draw();
+    }, { passive: false });
+    node.addEventListener("dblclick", function () { view.zoom = 1; draw(); });
     function release() { last = null; }
     node.addEventListener("pointerup", release);
     node.addEventListener("pointercancel", release);

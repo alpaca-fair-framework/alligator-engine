@@ -716,6 +716,11 @@ def build_agt(
             "no name of the dates table matches a point of the analysis; "
             "check that names are spelled alike and that type and unit are not swapped"
         )
+    if not any(_flag(item, options.floating_value) == "fixed" for item in chosen):
+        raise AlligatorError(
+            "no point of the dates table has a date: every line is floating, so the transformation has nothing to take "
+            "a date from; fill in from and to for at least some lines (the table you get without dates is only a form to fill in)"
+        )
     left_out = len(points) - len(chosen)
 
     eig = analysis.eigenvalues
