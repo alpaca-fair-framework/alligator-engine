@@ -632,15 +632,16 @@
     var list = events.slice().sort(function (a, b) {
       return (a.start + a.end) - (b.start + b.end) || (a.name < b.name ? -1 : 1);
     });
-    var middle = function (e) { return (e.start + e.end) / 2; };
     var kept = {};
+    // the list is in the order of the midpoints (then by name), so the nearest earlier neighbour is the
+    // closest one before it in the list; events with the same midpoint are neighbours too
     list.forEach(function (e, i) {
       var before = null;
       var after = null;
       list.forEach(function (o, j) {
         if (i === j || !relation(e, o)) { return; }
-        if (middle(o) < middle(e) && (before === null || middle(o) > middle(list[before]))) { before = j; }
-        if (middle(o) > middle(e) && (after === null || middle(o) < middle(list[after]))) { after = j; }
+        if (j < i && (before === null || j > before)) { before = j; }
+        if (j > i && (after === null || j < after)) { after = j; }
       });
       [before, after].forEach(function (j) { if (j !== null) { kept[i + ">" + j] = [i, j]; } });
     });

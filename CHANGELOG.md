@@ -6,7 +6,18 @@ patch version a correction or polish. `v1.0.0` is kept for the release with a
 Zenodo DOI (S7, open). Each heading names the step of `PRIMER.md`, the date and
 the commit; the tags are listed in [Tags](#tags).
 
-## v0.11.0 — S4k, Patch 13 — 2026-12-07 — this patch
+## v0.11.1 — S4k, Patch 14 — 2026-12-07 — this patch
+
+### Fixed
+- Allen chain: events with the same midpoint (Galba, Otho, Vitellius and
+  Usurpator in romanempire) are neighbours too and are joined, with `=` on the
+  line; before they stood without lines.
+
+### Changed
+- The button *Continue with step 3* under the output of step 2 sits at the
+  right edge.
+
+## v0.11.0 — S4k, Patch 13 — 2026-12-07 — `ade4098`
 
 ### Added
 - Allen chain, a view of its own after CAA2026-alligator (`plot_allen_chain`):
@@ -251,4 +262,5 @@ Annotated tags, one per version, on the commit that completes it. The step ids a
 | `v0.10.0` | `51963f0` | S4i: step 2 to 3, AMT Explorer |
 | `v0.10.1` | `c590dda` | S4j: buttons like step 1, changelog |
 | `v0.10.2` | `d14af13` | S4j: versions and tags |
-| `v0.11.0` | the commit of this patch | S4k: Allen chain, reasoned graph fed by step 3 |
+| `v0.11.0` | `ade4098` | S4k: Allen chain, reasoned graph fed by step 3 |
+| `v0.11.1` | the commit of this patch | S4k: chain joins equal midpoints, button at the right |

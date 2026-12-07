@@ -478,3 +478,6 @@ def test_the_allen_chain_and_the_reasoned_graph_are_views_that_a_run_of_step_thr
     assert "function registerAmt" in app and "function showAmtResult" in app
     assert 'id="amt-show" class="btn-s on"' in page
     assert "chain-chip" in script("app.css")
+    # events with the same midpoint are neighbours of the chain too; the way on to step 3 is at the right edge
+    assert "j < i && (before === null || j > before)" in charts
+    assert "#to-amt { text-align: right; }" in script("app.css")
