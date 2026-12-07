@@ -144,7 +144,9 @@ python py/main.py amt        --dataset romanempire
 `docs` copies what the page shows from `output/` to `docs/data/`; view the site
 locally with `python -m http.server -d docs` (opening `index.html` directly is
 blocked by the browser's `fetch` rules). The page shows the timeline (two
-variants), the Allen graph, both matrices as heat maps and the CA plot; every
+variants), the Allen graph and the Allen chain (each event with its nearest
+neighbours), both matrices as heat maps, the CA plot and, after AMT.engine, the
+reasoned graph; every
 figure can be downloaded as SVG and as high-resolution PNG, or shown full screen.
 A `*.agt` file dropped on the page is transformed in the browser: the package
 `docs/data/alligator-engine.zip` runs under [Pyodide](https://pyodide.org)

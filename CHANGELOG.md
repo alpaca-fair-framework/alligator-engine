@@ -6,7 +6,26 @@ patch version a correction or polish. `v1.0.0` is kept for the release with a
 Zenodo DOI (S7, open). Each heading names the step of `PRIMER.md`, the date and
 the commit; the tags are listed in [Tags](#tags).
 
-## v0.10.2 — S4j, versions — 2026-12-07 — this patch
+## v0.11.0 — S4k, Patch 13 — 2026-12-07 — this patch
+
+### Added
+- Allen chain, a view of its own after CAA2026-alligator (`plot_allen_chain`):
+  each event keeps only the relation to its nearest earlier and its nearest
+  later neighbour by midpoint, drawn in that order with the relation as a chip
+  on the line; thick = meets, dashed = overlaps, dotted = borders and inside,
+  thin = before.
+- A run of step 3 now feeds the viewer: the button *Show the result in the
+  viewer* opens the reasoned graph of the dataset, and the reasoned Turtle,
+  Cypher and CSV tables join its downloads.
+
+### Changed
+- The reasoned graph draws one line per ordered pair with the asserted roles
+  plain and the inferred roles in brackets; it has a focus (click a node), a
+  filter by weight and the three layouts of the Allen graph; loops are not
+  drawn.
+- The Allen graph and the reasoned graph share one layout helper.
+
+## v0.10.2 — S4j, versions — 2026-12-07 — `d14af13`
 
 ### Changed
 - Headings carry versions instead of step ids; the git tags are `v0.0.1` …
@@ -231,4 +250,5 @@ Annotated tags, one per version, on the commit that completes it. The step ids a
 | `v0.9.0` | `7b2e0fb` | S4h: step 3, AMT.engine in the browser |
 | `v0.10.0` | `51963f0` | S4i: step 2 to 3, AMT Explorer |
 | `v0.10.1` | `c590dda` | S4j: buttons like step 1, changelog |
-| `v0.10.2` | the commit of this patch | S4j: versions and tags |
+| `v0.10.2` | `d14af13` | S4j: versions and tags |
+| `v0.11.0` | the commit of this patch | S4k: Allen chain, reasoned graph fed by step 3 |

@@ -464,3 +464,17 @@ def test_step_three_buttons_look_like_those_of_step_one_and_hide_the_output_of_s
     app = script("app.js")
     css = script("app.css")
     assert 'classList.toggle("on-step3"' in app and "body.on-step3 #outputs" in css and "body.on-step3 #stage" in css
+
+
+def test_the_allen_chain_and_the_reasoned_graph_are_views_that_a_run_of_step_three_feeds():
+    page = (DOCS / "index.html").read_text(encoding="utf-8")
+    app = script("app.js")
+    charts = script("charts.js")
+    assert '{ id: "chain", needs: ["events", "matrix_allen"] }' in app and "function showChain" in app
+    assert "chain: chain" in charts and "plot_allen_chain" in charts
+    # one layout helper for both networks, a focus and a weight filter for the reasoned graph
+    assert "function arrange" in app and "state.minWeight" in app and "reasoned.hint" in app
+    # a run of step 3 registers its files as views of the dataset and offers to show them
+    assert "function registerAmt" in app and "function showAmtResult" in app
+    assert 'id="amt-show" class="btn-s on"' in page
+    assert "chain-chip" in script("app.css")

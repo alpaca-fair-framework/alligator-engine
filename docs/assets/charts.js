@@ -609,6 +609,133 @@
     });
   }
 
+
+  // ----------------------------------------------------------- Allen chain
+  // After CAA2026-alligator (plot_allen_chain): not every pair, only the relation
+  // of each event to its nearest earlier and its nearest later neighbour, by
+  // midpoint. The nodes run in the order of the midpoints; the line style says
+  // how the pair relates (solid and thick: meets, dashed:
+  // overlaps, dotted: borders and inside, thin: before), the chip names the relation.
+  var CHAIN_PRIORITY = { m: 0, mi: 0, o: 1, oi: 1, s: 2, si: 2, f: 2, fi: 2, d: 3, di: 3, "=": 3 };
+  var CHAIN_DASH = [null, "7 3", "2 3", "1 3", null];
+
+  function chain(container, events, rows, options) {
+    options = options || {};
+    var names = rows[0].slice(1);
+    var rowOf = {};
+    rows.slice(1).forEach(function (row, n) { rowOf[row[0]] = n + 1; });
+    function relation(a, b) {
+      var row = rows[rowOf[a.name]];
+      var column = names.indexOf(b.name) + 1;
+      return row && column > 0 ? row[column] : "";
+    }
+    var list = events.slice().sort(function (a, b) {
+      return (a.start + a.end) - (b.start + b.end) || (a.name < b.name ? -1 : 1);
+    });
+    var middle = function (e) { return (e.start + e.end) / 2; };
+    var kept = {};
+    list.forEach(function (e, i) {
+      var before = null;
+      var after = null;
+      list.forEach(function (o, j) {
+        if (i === j || !relation(e, o)) { return; }
+        if (middle(o) < middle(e) && (before === null || middle(o) > middle(list[before]))) { before = j; }
+        if (middle(o) > middle(e) && (after === null || middle(o) < middle(list[after]))) { after = j; }
+      });
+      [before, after].forEach(function (j) { if (j !== null) { kept[i + ">" + j] = [i, j]; } });
+    });
+
+    // the nearest neighbours of an event are the next ones in the order of the midpoints, so the chain
+    // runs in that order, evenly spaced and in two lanes so that the names have room; the dates stand under the names
+    var width = Math.max(900, list.length * 96 + 120);
+    var left = 70;
+    var right = width - 70;
+    var top = 40;
+    var laneHeight = 96;
+    var height = top + 46 + laneHeight + 54;
+    var spot = list.map(function (e, n) {
+      return {
+        x: list.length > 1 ? left + (n / (list.length - 1)) * (right - left) : width / 2,
+        y: top + 46 + (n % 2) * laneHeight
+      };
+    });
+
+    var node = svg("svg", {
+      "class": "chart chain", viewBox: "0 0 " + width + " " + height, role: "img", "aria-label": t("aria.chain")
+    });
+    svg("text", { x: left - 40, y: 18, "class": "muted" }, node, t("chain.order"));
+
+    var radius = 8;
+    var links = svg("g", {}, node);
+    var chips = svg("g", {}, node);
+    Object.keys(kept).forEach(function (key) {
+      var a = spot[kept[key][0]];
+      var b = spot[kept[key][1]];
+      var ea = list[kept[key][0]];
+      var eb = list[kept[key][1]];
+      var label = relation(ea, eb);
+      var rank = CHAIN_PRIORITY[label] === undefined ? 4 : CHAIN_PRIORITY[label];
+      var dx = b.x - a.x;
+      var dy = b.y - a.y;
+      var length = Math.sqrt(dx * dx + dy * dy) || 1;
+      var bend = Math.min(70, 16 + length * 0.18);
+      var cx = (a.x + b.x) / 2 - (dy / length) * bend;
+      var cy = (a.y + b.y) / 2 + (dx / length) * bend;
+      var tx = b.x - cx;
+      var ty = b.y - cy;
+      var tl = Math.sqrt(tx * tx + ty * ty) || 1;
+      var ex = b.x - (tx / tl) * (radius + 2);
+      var ey = b.y - (ty / tl) * (radius + 2);
+      var group = Charts.allenGroup(label);
+      var style = "stroke: var(--g-" + group + "); stroke-width: " + (rank === 0 ? 2.6 : rank === 4 ? 1.2 : 1.9) + ";" +
+        (CHAIN_DASH[rank] ? " stroke-dasharray: " + CHAIN_DASH[rank] + ";" : "");
+      var sx = a.x + ((cx - a.x) / (Math.sqrt((cx - a.x) * (cx - a.x) + (cy - a.y) * (cy - a.y)) || 1)) * (radius + 1);
+      var sy = a.y + ((cy - a.y) / (Math.sqrt((cx - a.x) * (cx - a.x) + (cy - a.y) * (cy - a.y)) || 1)) * (radius + 1);
+      var g = svg("g", { "class": "chain-edge" }, links);
+      svg("title", {}, g, ea.name + "  " + label + "  " + eb.name);
+      svg("path", { d: "M " + number(sx) + " " + number(sy) + " Q " + number(cx) + " " + number(cy) + " " + number(ex) + " " + number(ey), fill: "none", style: style }, g);
+      var ux = tx / tl;
+      var uy = ty / tl;
+      svg("polygon", {
+        points: [number(ex), number(ey), number(ex - ux * 9 + uy * 4.5), number(ey - uy * 9 - ux * 4.5),
+                 number(ex - ux * 9 - uy * 4.5), number(ey - uy * 9 + ux * 4.5)].join(" "),
+        style: "fill: var(--g-" + group + "); stroke: none"
+      }, g);
+      // the chip sits on the middle of the curve
+      var mx = 0.25 * sx + 0.5 * cx + 0.25 * ex;
+      var my = 0.25 * sy + 0.5 * cy + 0.25 * ey;
+      var chipWidth = 10 + label.length * 7;
+      var chip = svg("g", { "class": "chain-chip" }, chips);
+      svg("rect", { x: number(mx - chipWidth / 2), y: number(my - 9), width: chipWidth, height: 18, rx: 4 }, chip);
+      svg("text", { x: number(mx), y: number(my + 4), "text-anchor": "middle" }, chip, label);
+    });
+
+    var byId = {};
+    list.forEach(function (event, n) {
+      var kind = kindOf(event);
+      var g = svg("g", { "class": "row chain-node", "data-id": event.id }, node);
+      svg("title", {}, g, describe(event));
+      svg("circle", { "class": "hit", cx: spot[n].x, cy: spot[n].y, r: radius + 8 }, g);
+      svg("circle", { "class": "pt " + kind, cx: spot[n].x, cy: spot[n].y, r: radius }, g);
+      // the upper lane keeps its names above the nodes, the lower lane below, out of the way of the lines between them
+      var up = n % 2 === 0;
+      svg("text", { x: spot[n].x, y: spot[n].y + (up ? -radius - 22 : radius + 15), "text-anchor": "middle" }, g, short(event.name, 22));
+      svg("text", { x: spot[n].x, y: spot[n].y + (up ? -radius - 8 : radius + 29), "text-anchor": "middle", "class": "muted" }, g,
+        event.point ? year(event.start) : year(event.start) + " – " + year(event.end));
+      byId[event.id] = g;
+      g.addEventListener("pointerenter", function () { hub.emit(event.id); });
+      g.addEventListener("pointerleave", function () { hub.emit(null); });
+    });
+    hub.on(function (id) {
+      Object.keys(byId).forEach(function (key) {
+        byId[key].classList.toggle("on", key === id);
+        byId[key].classList.toggle("dim", id !== null && key !== id);
+      });
+    });
+    container.innerHTML = "";
+    container.appendChild(node);
+  }
+
   var Charts = {
     hub: hub,
     text: null,
@@ -616,6 +743,7 @@
     caPlot: caPlot,
     ca3d: ca3d,
     heatmap: heatmap,
+    chain: chain,
     groups: ["before", "meets", "overlaps", "borders", "inside", "equals", "any"],
     allenGroup: function (relation) { return ALLEN_GROUP[relation] || "any"; }
   };

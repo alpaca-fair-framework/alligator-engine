@@ -16,7 +16,7 @@
   // ------------------------------------------------------------------ text
   var TEXT = {
     en: {
-      "view.timeline": "Timeline", "view.ca": "Correspondence analysis", "view.graph": "Allen graph", "view.matrix_allen": "Allen matrix",
+      "view.timeline": "Timeline", "view.ca": "Correspondence analysis", "view.graph": "Allen graph", "view.chain": "Allen chain", "view.matrix_allen": "Allen matrix",
       "view.matrix_semi": "Semi-interval matrix", "view.matrix_dist": "Distance matrix",
       "view.ttl": "Turtle", "view.amt_ttl": "AMT Turtle", "view.cypher": "Cypher",
       "view.reasoned": "Reasoned graph", "view.reasoned_ttl": "Reasoned Turtle",
@@ -48,7 +48,7 @@
       "fig.svg": "SVG", "fig.png": "PNG (high resolution)", "fig.full": "Full screen",
       "sort.label": "Sort by", "sort.start": "start", "sort.name": "name", "sort.x": "CA x", "sort.y": "CA y", "sort.z": "CA z",
       "graph.hint": "Click a node to show only its relations (with their labels); click the background to show all.", "msort.label": "Order", "msort.start": "by start", "msort.name": "by name", "layout.label": "Layout", "layout.force": "force", "layout.circle": "circle", "layout.time": "by time",
-      "filter.label": "Show", "filter.semi": "semi-interval", "filter.inferred": "inferred edges",
+      "chain.hint": "Each event keeps only the relation to its nearest earlier and its nearest later neighbour (by midpoint); the line style tells how close the relation is: thick = meets, dashed = overlaps, dotted = borders and inside, thin = before.", "reasoned.hint": "Roles in brackets are inferred; loops are not drawn. Click a node to show only its relations; click the background to show all.", "filter.weight": "weight", "weight.all": "all", "weight.high": "at least 0.99", "weight.one": "1 only", "filter.label": "Show", "filter.semi": "semi-interval", "filter.inferred": "inferred edges",
       "group.before": "before / after", "group.meets": "meets", "group.overlaps": "overlaps",
       "group.borders": "starts / finishes", "group.inside": "during / contains", "group.equals": "equals", "group.any": "other",
       "legend.fixed": "both ends dated by the file",
@@ -61,7 +61,7 @@
       "tip.start": "start estimated from {name} (CA distance {d})",
       "tip.end": "end estimated from {name} (CA distance {d})",
       "tip.reversed": "the end lies before the start",
-      "aria.timeline": "Timeline of the events", "aria.ca": "Events in CA space, axes {axes}",
+      "aria.timeline": "Timeline of the events", "aria.chain": "Allen chain: each event with its nearest earlier and later neighbour", "chain.order": "ordered by the midpoint of the dates", "aria.ca": "Events in CA space, axes {axes}",
       "back.fixed": "← the committed emperors",
       "choose": "Choose a dataset above, or make your own: pick an example or open files in the two steps below.",
       "choose.option": "— choose a dataset —", "example.option": "— load an example —",
@@ -85,7 +85,7 @@
       "dl.fig_matrix_allen": "figure: Allen matrix (SVG)", "dl.fig_matrix_dist": "figure: distance matrix (SVG)"
     },
     de: {
-      "view.timeline": "Zeitleiste", "view.ca": "Korrespondenzanalyse", "view.graph": "Allen-Graph", "view.matrix_allen": "Allen-Matrix",
+      "view.timeline": "Zeitleiste", "view.ca": "Korrespondenzanalyse", "view.graph": "Allen-Graph", "view.chain": "Allen-Kette", "view.matrix_allen": "Allen-Matrix",
       "view.matrix_semi": "Halbintervall-Matrix", "view.matrix_dist": "Distanzmatrix",
       "view.ttl": "Turtle", "view.amt_ttl": "AMT-Turtle", "view.cypher": "Cypher",
       "view.reasoned": "Graph mit Schlussfolgerung", "view.reasoned_ttl": "Turtle mit Schlussfolgerung",
@@ -117,7 +117,7 @@
       "fig.svg": "SVG", "fig.png": "PNG (hochauflösend)", "fig.full": "Vollbild",
       "sort.label": "Sortieren nach", "sort.start": "Beginn", "sort.name": "Name", "sort.x": "CA x", "sort.y": "CA y", "sort.z": "CA z",
       "graph.hint": "Auf einen Knoten klicken: nur seine Relationen (mit Beschriftung) bleiben sichtbar; Klick auf den Hintergrund zeigt wieder alle.", "msort.label": "Reihenfolge", "msort.start": "nach Beginn", "msort.name": "nach Name", "layout.label": "Anordnung", "layout.force": "Kräfte", "layout.circle": "Kreis", "layout.time": "nach Zeit",
-      "filter.label": "Zeigen", "filter.semi": "Halbintervall", "filter.inferred": "abgeleitete Kanten",
+      "chain.hint": "Jedes Ereignis behält nur die Relation zu seinem nächsten früheren und nächsten späteren Nachbarn (nach Mittelpunkt); die Linie zeigt, wie eng die Relation ist: dick = trifft, gestrichelt = überlappt, gepunktet = Rand und innen, dünn = davor.", "reasoned.hint": "Rollen in Klammern sind abgeleitet; Schleifen werden nicht gezeichnet. Auf einen Knoten klicken: nur seine Relationen bleiben sichtbar; Klick auf den Hintergrund zeigt wieder alle.", "filter.weight": "Gewicht", "weight.all": "alle", "weight.high": "mindestens 0,99", "weight.one": "nur 1", "filter.label": "Zeigen", "filter.semi": "Halbintervall", "filter.inferred": "abgeleitete Kanten",
       "group.before": "vor / nach", "group.meets": "trifft", "group.overlaps": "überlappt",
       "group.borders": "beginnt / endet", "group.inside": "während / enthält", "group.equals": "gleich", "group.any": "sonstige",
       "legend.fixed": "beide Enden von der Datei datiert",
@@ -130,7 +130,7 @@
       "tip.start": "Beginn geschätzt nach {name} (CA-Distanz {d})",
       "tip.end": "Ende geschätzt nach {name} (CA-Distanz {d})",
       "tip.reversed": "das Ende liegt vor dem Beginn",
-      "aria.timeline": "Zeitleiste der Ereignisse", "aria.ca": "Ereignisse im CA-Raum, Achsen {axes}",
+      "aria.timeline": "Zeitleiste der Ereignisse", "aria.chain": "Allen-Kette: jedes Ereignis mit seinem nächsten früheren und späteren Nachbarn", "chain.order": "geordnet nach dem Mittelpunkt der Datierung", "aria.ca": "Ereignisse im CA-Raum, Achsen {axes}",
       "back.fixed": "← die eingecheckten Kaiser",
       "choose": "Wähle oben einen Datensatz, oder mache einen eigenen: nimm ein Beispiel oder öffne in den zwei Schritten unten Dateien.",
       "choose.option": "— Datensatz wählen —", "example.option": "— Beispiel laden —",
@@ -174,6 +174,7 @@
     { id: "timeline", needs: ["timeline", "events"] },
     { id: "ca", needs: ["events"] },
     { id: "graph", needs: ["graph"] },
+    { id: "chain", needs: ["events", "matrix_allen"] },
     { id: "matrix_allen", needs: ["matrix_allen"] },
     { id: "matrix_semi", needs: ["matrix_semi"] },
     { id: "matrix_dist", needs: ["matrix_dist"] },
@@ -226,7 +227,7 @@
     index: null, datasets: [], dataset: null, view: null, live: null,
     mode: "bars", sort: "start", msort: "start", layout: "force", proj: "xy", dim: "2d", turn: { yaw: 0.6, pitch: 0.35 },
     ca: null,
-    hidden: {}, inferred: true
+    hidden: {}, inferred: true, minWeight: "0", amtLast: null
   };
   var memory = {};
   var blobs = {};
@@ -527,6 +528,21 @@
     return edge.kind === "semi" ? "semi" : Charts.allenGroup(edge.label);
   }
 
+  // the Allen chain: each event with its nearest earlier and later neighbour only (after CAA2026-alligator)
+  function showChain(dataset) {
+    return Promise.all([loadEvents(dataset), load(dataset.files.matrix_allen, "json")]).then(function (loaded) {
+      var hint = document.createElement("span");
+      hint.className = "note";
+      hint.textContent = t("chain.hint");
+      toolbar([hint]);
+      legend(["before", "meets", "overlaps", "borders", "inside", "equals"].map(function (group) {
+        return chip(t("group." + group), "background: color-mix(in srgb, var(--g-" + group + ") 55%, var(--card))", "");
+      }));
+      Charts.chain(els.canvas, loaded[0], loaded[1]);
+      figure(function () { return Figure.fromChart(els.canvas.querySelector("svg.chart")); });
+    });
+  }
+
   function showGraph(dataset) {
     return Promise.all([load(dataset.files.graph, "json"), dataset.files.events ? loadEvents(dataset) : Promise.resolve([])])
       .then(function (loaded) {
@@ -624,31 +640,10 @@
         });
 
         function place() {
-          if (state.layout === "force") {
-            network.setOptions({ physics: { enabled: true } });
-            return;
-          }
-          network.setOptions({ physics: { enabled: false } });
-          var updates = [];
-          if (state.layout === "circle") {
-            var radius = Math.max(220, nodes.length * 34);
-            nodes.forEach(function (id, n) {
-              var angle = (2 * Math.PI * n) / nodes.length - Math.PI / 2;
-              updates.push({ id: id, x: radius * Math.cos(angle), y: radius * Math.sin(angle) });
-            });
-          } else {
-            var timed = nodes.map(function (id) {
-              var e = byId[id];
-              return { id: id, at: e ? (e.start + e.end) / 2 : 0, start: e ? e.start : 0 };
-            }).sort(function (a, b) { return a.at - b.at || a.start - b.start; });
-            var low = timed[0].at;
-            var span = (timed[timed.length - 1].at - low) || 1;
-            timed.forEach(function (item, n) {
-              updates.push({ id: item.id, x: ((item.at - low) / span) * 1400 - 700, y: ((n % 5) - 2) * 110 });
-            });
-          }
-          nodeSet.update(updates);
-          network.fit();
+          arrange(network, nodeSet, nodes, function (id) {
+            var e = byId[id];
+            return { at: e ? (e.start + e.end) / 2 : 0, start: e ? e.start : 0 };
+          });
         }
         network.once("stabilizationIterationsDone", function () { if (state.layout === "force") { network.fit(); } });
         if (state.layout !== "force") {
@@ -665,6 +660,35 @@
         network.on("hoverNode", function (params) { Charts.hub.emit(params.node); });
         network.on("blurNode", function () { Charts.hub.emit(null); });
       });
+  }
+
+  // the three layouts of the two networks; `timeOf(id)` gives the midpoint and the start of the event of a node
+  function arrange(network, nodeSet, ids, timeOf) {
+    if (state.layout === "force") {
+      network.setOptions({ physics: { enabled: true } });
+      return;
+    }
+    network.setOptions({ physics: { enabled: false } });
+    var updates = [];
+    if (state.layout === "circle") {
+      var radius = Math.max(220, ids.length * 34);
+      ids.forEach(function (id, n) {
+        var angle = (2 * Math.PI * n) / ids.length - Math.PI / 2;
+        updates.push({ id: id, x: radius * Math.cos(angle), y: radius * Math.sin(angle) });
+      });
+    } else {
+      var timed = ids.map(function (id) {
+        var when = timeOf(id);
+        return { id: id, at: when.at, start: when.start };
+      }).sort(function (a, b) { return a.at - b.at || a.start - b.start; });
+      var low = timed[0].at;
+      var span = (timed[timed.length - 1].at - low) || 1;
+      timed.forEach(function (item, n) {
+        updates.push({ id: item.id, x: ((item.at - low) / span) * 1400 - 700, y: ((n % 5) - 2) * 110 });
+      });
+    }
+    nodeSet.update(updates);
+    network.fit();
   }
 
   // vis.js 4.21 takes plain colours; this blends two resolved colours 35:65
@@ -771,58 +795,117 @@
     return iri.slice(iri.lastIndexOf("#") + 1);
   }
 
+  // The graph after AMT.engine: one line per ordered pair, with the roles asserted by the file and the roles inferred
+  // (in brackets). With a node chosen only its lines stay, with their roles; without one every line is faint and bare.
   function showReasoned(dataset) {
     return Promise.all([
       load(dataset.files.reasoned_nodes, "text"),
-      load(dataset.files.reasoned_edges, "text")
-    ]).then(function (texts) {
-      var nodes = parseCsv(texts[0]);
-      var edges = parseCsv(texts[1]);
-      var asserted = edges.filter(function (e) { return e.inferred === "false"; }).length;
+      load(dataset.files.reasoned_edges, "text"),
+      dataset.files.events ? loadEvents(dataset) : Promise.resolve([])
+    ]).then(function (loaded) {
+      var nodes = parseCsv(loaded[0]);
+      var edges = parseCsv(loaded[1]);
+      var byId = {};
+      loaded[2].forEach(function (e) { byId[e.id] = e; });
+      function eventOf(iri) { return byId[iri.slice(iri.lastIndexOf("/") + 1)]; }
+
+      var pairs = {};
+      var keys = [];
+      var asserted = 0;
+      edges = edges.filter(function (e) { return e.source_iri !== e.target_iri; });
+      edges.forEach(function (e) {
+        var key = e.source_iri + " " + e.target_iri;
+        if (!pairs[key]) {
+          pairs[key] = { from: e.source_iri, to: e.target_iri, asserted: [], inferred: [] };
+          keys.push(key);
+        }
+        var inferred = e.inferred === "true";
+        if (!inferred) { asserted += 1; }
+        pairs[key][inferred ? "inferred" : "asserted"].push({ role: roleName(e.role_iri), weight: parseFloat(e.weight) });
+      });
       legend([
         chip(t("legend.asserted") + " (" + asserted + ")", "background: var(--fg)"),
         chip(t("legend.inferred") + " (" + (edges.length - asserted) + ")", "color: var(--floating)", "dash")
       ]);
+
       var box = document.createElement("label");
       var input = document.createElement("input");
       input.type = "checkbox";
       input.checked = state.inferred;
       box.appendChild(input);
       box.appendChild(document.createTextNode(" " + t("filter.inferred")));
-      toolbar([box]);
+      var weight = document.createElement("select");
+      [["0", t("weight.all")], ["0.99", t("weight.high")], ["1", t("weight.one")]].forEach(function (pair) {
+        var option = document.createElement("option");
+        option.value = pair[0];
+        option.textContent = pair[1];
+        option.selected = pair[0] === state.minWeight;
+        weight.appendChild(option);
+      });
+      var layout = segmented(
+        [["force", t("layout.force")], ["circle", t("layout.circle")], ["time", t("layout.time")]],
+        state.layout, function (value) { state.layout = value; render(); }
+      );
+      var hint = document.createElement("span");
+      hint.className = "note";
+      hint.textContent = t("reasoned.hint");
+      toolbar([box, labelled(t("filter.weight"), weight), labelled(t("layout.label"), layout), hint]);
       els.canvas.className = "network";
 
+      var kept = [];
       var nodeSet = new vis.DataSet(
         nodes.map(function (n) {
+          var e = eventOf(n.iri);
+          var kind = color(e ? (e.reversed ? "--error" : e.start_fixed && e.end_fixed ? "--fixed" : "--floating") : "--fixed");
+          kept.push(n.iri);
           return {
             id: n.iri, label: n.label, shape: "box",
-            color: { background: mix(color("--card"), color("--fixed")), border: color("--fixed") },
+            color: { background: mix(color("--card"), kind), border: kind, highlight: { background: color("--accent"), border: color("--fg") } },
             font: { color: color("--fg"), face: "Roboto" }
           };
         })
       );
-      var edgeSet = new vis.DataSet(
-        edges.map(function (e, n) {
-          var inferred = e.inferred === "true";
-          return {
-            id: n, from: e.source_iri, to: e.target_iri, label: roleName(e.role_iri),
-            title: roleName(e.role_iri) + ", weight " + e.weight + (inferred ? ", inferred" : ", asserted"),
-            arrows: "to", dashes: inferred, hidden: inferred && !state.inferred, inferred: inferred,
-            color: { color: inferred ? color("--floating") : color("--fg") },
-            font: { color: color("--fg"), strokeWidth: 3, strokeColor: color("--card"), size: 11, face: "Roboto" },
-            smooth: { type: "curvedCW", roundness: 0.2 }
-          };
-        })
-      );
+      var focused = null;
+      // what of a pair is on show: the roles that pass the filters, asserted ones plain and inferred ones in brackets
+      function shown(pair) {
+        var low = parseFloat(state.minWeight);
+        var plain = pair.asserted.filter(function (r) { return r.weight >= low; }).map(function (r) { return r.role; });
+        var derived = state.inferred ? pair.inferred.filter(function (r) { return r.weight >= low; }).map(function (r) { return "(" + r.role + ")"; }) : [];
+        return plain.concat(derived);
+      }
+      function item(key, n) {
+        var pair = pairs[key];
+        var roles = shown(pair);
+        var mine = focused !== null && (pair.from === focused || pair.to === focused);
+        var solid = pair.asserted.length > 0;
+        return {
+          id: n, from: pair.from, to: pair.to, arrows: "to", dashes: !solid, key: key,
+          hidden: !roles.length || (focused !== null && !mine),
+          label: mine ? roles.join(" ") : "", title: roles.join(" "), width: mine ? 2 : 1,
+          color: { color: solid ? color("--fg") : color("--floating"), highlight: color("--fg"), hover: color("--fg"), opacity: focused === null ? 0.4 : 1 },
+          font: { color: color("--fg"), strokeWidth: 3, strokeColor: color("--card"), size: 12, face: "Roboto" },
+          smooth: { type: "curvedCW", roundness: 0.18 }
+        };
+      }
+      var edgeSet = new vis.DataSet(keys.map(item));
+      function refresh() { edgeSet.update(keys.map(item)); }
       var net = new vis.Network(els.canvas, { nodes: nodeSet, edges: edgeSet }, networkOptions());
       state.live = net;
-      figure(function () { return Figure.fromNetwork(net, nodeSet, edgeSet); });
-      input.addEventListener("change", function () {
-        state.inferred = input.checked;
-        edgeSet.update(edgeSet.get().map(function (edge) {
-          return { id: edge.id, hidden: edge.inferred && !state.inferred };
-        }));
+      figure(function () { return Figure.fromNetwork(net, nodeSet, edgeSet); }, state.layout);
+      net.on("click", function (params) {
+        focused = params.nodes.length ? params.nodes[0] : null;
+        refresh();
       });
+      input.addEventListener("change", function () { state.inferred = input.checked; refresh(); });
+      weight.addEventListener("change", function () { state.minWeight = weight.value; refresh(); });
+      function place() {
+        arrange(net, nodeSet, kept, function (id) {
+          var e = eventOf(id);
+          return { at: e ? (e.start + e.end) / 2 : 0, start: e ? e.start : 0 };
+        });
+      }
+      net.once("stabilizationIterationsDone", function () { if (state.layout === "force") { net.fit(); } });
+      if (state.layout !== "force") { place(); }
     });
   }
 
@@ -842,6 +925,7 @@
     if (view.id === "timeline") job = showTimeline(dataset);
     else if (view.id === "ca") job = showCa(dataset);
     else if (view.id === "graph") job = showGraph(dataset);
+    else if (view.id === "chain") job = showChain(dataset);
     else if (view.id.indexOf("matrix_") === 0) job = showMatrix(dataset, view.id);
     else if (view.id === "reasoned") job = showReasoned(dataset);
     else job = showText(dataset, view.text);
@@ -1360,6 +1444,31 @@
     }
   }
 
+  // the files of a run become views of the dataset: the reasoned graph, the reasoned Turtle and the downloads
+  function registerAmt(dataset, answer) {
+    var suffix = { reasoned_nodes: ".nodes.csv", reasoned_edges: ".edges.csv", reasoned_ttl: ".reasoned.ttl", reasoned_cypher: ".cypher" };
+    Object.keys(suffix).forEach(function (key) {
+      var name = answer.name + suffix[key];
+      if (answer.files[name] !== undefined) {
+        memory["amt/" + name] = answer.files[name];
+        delete blobs["amt/" + name];
+        dataset.files[key] = "amt/" + name;
+      }
+    });
+    state.amtLast = dataset.id;
+    if (state.dataset && state.dataset.id === dataset.id) {
+      renderTabs();
+      renderDownloads();
+    }
+  }
+
+  function showAmtResult() {
+    if (!state.amtLast) { return; }
+    showStep(2);
+    select(state.amtLast, "reasoned");
+    if (els.outputs) { els.outputs.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  }
+
   function runAmt() {
     var box = document.getElementById("amt-source");
     var chosen = amtDatasets().filter(function (d) { return d.id === box.value; })[0];
@@ -1409,6 +1518,7 @@
       });
       var report = Object.keys(answer.files).filter(function (f) { return /\.report\.md$/.test(f); })[0];
       document.getElementById("amt-report").textContent = report ? answer.files[report] : answer.log;
+      registerAmt(chosen, answer);
       document.getElementById("amt-result").hidden = false;
       say(note, answer.notes.length ? "warn" : undefined);
     }).catch(function (error) {
@@ -1445,6 +1555,8 @@
     });
     var run = document.getElementById("amt-run");
     if (run) { run.addEventListener("click", runAmt); }
+    var show = document.getElementById("amt-show");
+    if (show) { show.addEventListener("click", showAmtResult); }
     var explorer = document.getElementById("amt-explorer-link");
     if (explorer) {
       explorer.addEventListener("click", function () {

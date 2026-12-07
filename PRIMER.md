@@ -1293,6 +1293,21 @@ Code liegen (siehe A9): welche Datei Kern wird, wohin `semi_intervals.ttl` und
   setzt der Mensch. Paketversion (`pyproject.toml`, `CITATION.cff`, `alligator.__version__`)
   steht auf `0.10.2` und wird mit jedem Tag mitgezogen.
 
+### S4k — Patch 13: Allen-Kette und Graph mit Schlussfolgerung — erledigt 2026-12-07
+
+- **Allen-Kette** (`Charts.chain`, Ansicht `chain`): nach `plot_allen_chain` aus CAA2026-alligator.
+  Jedes Ereignis behält nur die Relation zum nächsten früheren und späteren Nachbarn (nach
+  Mittelpunkt); weil das die jeweils folgenden Ereignisse sind, läuft die Kette in dieser Reihenfolge,
+  gleichmäßig verteilt in zwei Bahnen, mit der Datierung unter dem Namen. Linienstil nach Enge der
+  Relation, Beschriftung als amberfarbener Chip auf der Linie.
+- **Graph mit Schlussfolgerung** (`showReasoned`): eine Linie je geordnetem Paar, behauptete Rollen
+  schlicht, abgeleitete in Klammern; Fokus per Klick, Filter nach Gewicht (alle / ≥ 0,99 / nur 1),
+  Anordnung wie im Allen-Graph (`arrange`); Schleifen werden nicht gezeichnet.
+- **Schritt 3 → Viewer:** `registerAmt` legt Knoten, Kanten, Turtle und Cypher eines Laufs unter
+  `memory["amt/…"]` ab und trägt sie als `reasoned_*` in die Dateien des Datensatzes ein; die Schaltfläche
+  „Ergebnis im Viewer zeigen" öffnet die Ansicht. Damit gibt es die Ansicht auch für eigene Datensätze.
+- Nicht übernommen aus CAA2026: die Cluster-Timeline.
+
 ## S6 — AMT-Anbindung
 
 **Ziel:** die erzeugte AMT-Datei tatsächlich durch AMT.engine schicken und die
