@@ -93,6 +93,7 @@ alligator-engine/
 │   └── alligator-java/      the Java sources, vendored for reference only
 ├── CITATION.cff
 ├── LICENSE
+├── CHANGELOG.md             what changed in each step, with commit and tag
 ├── PRIMER.md                design decisions and work plan
 ├── README.md
 ├── pyproject.toml

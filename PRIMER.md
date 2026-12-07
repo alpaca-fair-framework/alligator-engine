@@ -1279,6 +1279,17 @@ Code liegen (siehe A9): welche Datei Kern wird, wohin `semi_intervals.ttl` und
   bricht in Zeile 19 ab) und bleibt ein Download. Lizenzen: `docs/vendor/LICENSES.md`.
 - **Offen:** Pyodide-Strecke von Schritt 3 weiter ungeprüft.
 
+### S4j — Patch 11: Schaltflächen und Changelog — erledigt 2026-12-07
+
+- Die Schaltflächen von Schritt 3 („AMT.engine ausführen", „AMT Explorer in einem neuen Tab
+  öffnen") und unter Schritt 2 („Weiter mit Schritt 3") haben den Stil von Schritt 1 (`btn-s`,
+  Hauptaktion mit `on`). Der Explorer-Link ist eine Schaltfläche.
+- In Schritt 3 ist die Ausgabe von Schritt 2 ausgeblendet (`body.on-step3`: Ausgabe, Abbildung,
+  Dateiliste, Leseanleitung, Statuszeile). Ein Fehler der AMT.engine steht in Schritt 3 selbst
+  (`#amt-error`).
+- `CHANGELOG.md` listet alle Schritte mit Commit und Tag (`s0` … `s4j`); die Tags setzt der
+  Mensch (Befehle im Patch-README).
+
 ## S6 — AMT-Anbindung
 
 **Ziel:** die erzeugte AMT-Datei tatsächlich durch AMT.engine schicken und die

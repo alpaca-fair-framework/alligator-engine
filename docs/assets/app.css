@@ -241,4 +241,8 @@ ul.amt-files { columns: 2; }
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 3s; } }
 iframe.amt-explorer { width: 100%; height: 42rem; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
-.busy[hidden], iframe.amt-explorer[hidden], #to-amt[hidden] { display: none; }
+.busy[hidden], iframe.amt-explorer[hidden], #to-amt[hidden], #amt-explorer-link[hidden], #amt-error[hidden] { display: none; }
+/* step 3 shows its own result only: nothing of the output of step 2 */
+body.on-step3 #outputs, body.on-step3 #stage, body.on-step3 #to-amt, body.on-step3 #downloads,
+body.on-step3 #legend-allen, body.on-step3 #upload-status { display: none; }
+#amt-error.error { color: var(--error); }

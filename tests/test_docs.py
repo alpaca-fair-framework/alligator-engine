@@ -454,3 +454,13 @@ def test_step_two_offers_step_three_and_step_three_starts_by_itself():
     app = script("app.js")
     assert "function goToStep3" in app and "runAmt();" in app and "offerStep3()" in app and "alligator.amt.handoff" in app
     assert ".busy[hidden]" in script("app.css")
+
+
+def test_step_three_buttons_look_like_those_of_step_one_and_hide_the_output_of_step_two():
+    page = (DOCS / "index.html").read_text(encoding="utf-8")
+    for button in ("amt-run", "amt-explorer-link", "to-amt-button"):
+        assert re.search(r'<button type="button" id="%s" class="btn-s' % button, page), button
+    assert "primary" not in page
+    app = script("app.js")
+    css = script("app.css")
+    assert 'classList.toggle("on-step3"' in app and "body.on-step3 #outputs" in css and "body.on-step3 #stage" in css

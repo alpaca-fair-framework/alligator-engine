@@ -1329,6 +1329,8 @@
       step.hidden = k !== n;
       tab.setAttribute("aria-selected", String(k === n));
     });
+    // step 3 shows only its own result: the output of step 2 is out of the way
+    document.body.classList.toggle("on-step3", n === 3);
     if (n === 3) { fillAmtSources(); }
   }
 
@@ -1367,6 +1369,7 @@
     button.disabled = true;
     busy.hidden = false;
     document.getElementById("amt-result").hidden = true;
+    document.getElementById("amt-error").hidden = true;
     say(t("amt.run"));
     var settings = {
       minimal: document.getElementById("amt-minimal").checked,
@@ -1412,7 +1415,10 @@
       els.progress.hidden = true;
       button.disabled = false;
       busy.hidden = true;
-      say(t("amt.failed", { message: error.message }), "error");
+      var failure = document.getElementById("amt-error");
+      failure.textContent = t("amt.failed", { message: error.message });
+      failure.hidden = false;
+      say(failure.textContent, "error");
     });
   }
 
@@ -1439,6 +1445,12 @@
     });
     var run = document.getElementById("amt-run");
     if (run) { run.addEventListener("click", runAmt); }
+    var explorer = document.getElementById("amt-explorer-link");
+    if (explorer) {
+      explorer.addEventListener("click", function () {
+        window.open("amt-explorer/index.html?run=" + Date.now(), "_blank", "noopener");
+      });
+    }
     var onward = document.getElementById("to-amt-button");
     if (onward) { onward.addEventListener("click", goToStep3); }
     if (els.file) {
