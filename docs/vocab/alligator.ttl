@@ -8,7 +8,7 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 alligator: a owl:Ontology ;
-    dc:created "2024-03-26" ;
+    dc:created "2026-12-07" ;
     dc:creator "Florian Thiery (Leibniz-Zentrum für Archäologie)" ;
     dc:description "The Alligator Vocabulary"@en ;
     dc:licence "http://creativecommons.org/licenses/by/4.0/" ;

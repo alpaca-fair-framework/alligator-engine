@@ -45,6 +45,8 @@ ONTOLOGY_IRI = URIRef(NS)
 EDITION = "Allosaurus Edition"
 PRIOR = "Triceratops Edition"
 PAGES = "https://alpaca-fair-framework.github.io/alligator-engine/"
+#: Day the Allosaurus Edition was first published (a constant, so that no page depends on a clock).
+PUBLISHED = "2026-12-07"
 DC = "http://purl.org/dc/elements/1.1/"
 
 #: Where each part of the merged vocabulary comes from.
@@ -89,9 +91,10 @@ def vocabulary() -> Graph:
     merged = Graph()
     for name in (CORE, SEMI, CA):
         merged += _parse(name)
-    for predicate in (OWL.versionInfo, RDFS.isDefinedBy):
+    for predicate in (OWL.versionInfo, RDFS.isDefinedBy, URIRef(DC + "created")):
         merged.remove((ONTOLOGY_IRI, predicate, None))
     merged.add((ONTOLOGY_IRI, OWL.versionInfo, Literal(EDITION, lang="en")))
+    merged.add((ONTOLOGY_IRI, URIRef(DC + "created"), Literal(PUBLISHED)))
     merged.add((ONTOLOGY_IRI, OWL.priorVersion, URIRef(PAGES + "vocab/triceratops/alligator.ttl")))
     merged.add((ONTOLOGY_IRI, RDFS.isDefinedBy, Literal(PAGES + "vocab/")))
     merged.add((
@@ -451,7 +454,7 @@ def vocab_page(graph: Graph, roles: Graph, where: dict[str, str], shell, lang: s
          f'<a href="{old}">{PRIOR}</a> (2024), ' + t("as published", "wie veröffentlicht")
          + ' &middot; <a href="triceratops/alligator.ttl">Turtle</a> &middot; <a href="triceratops/alligator.rdf">RDF/XML</a> '
            '&middot; <a href="triceratops/alligator.jsonld">JSON-LD</a>'),
-        (t("First published", "Erstmals veröffentlicht"), escape(created)),
+        (t("First published", "Erstmals veröffentlicht"), escape(created) + t(f" (the {PRIOR}: 2024-03-26)", f" (die {PRIOR}: 2024-03-26)")),
         (t("Author", "Autor"), escape(creator)),
         (t("Licence", "Lizenz"), f'<a href="{escape(licence)}">CC BY 4.0</a>' if licence else ""),
         (t("Allen roles", "Allen-Rollen"), f"<code>{escape(ALLEN)}</code>, " + t("prefix", "Präfix") + " <code>allen:</code>"),
