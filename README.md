@@ -5,7 +5,7 @@ Allen transformer — a Python port of the Java tool
 Tomcat web service into a command-line pipeline that writes files.
 
 Part of the **Alpaka** framework: alligator builds the graph of Allen interval
-relations, the [Academic Meta Tool](https://github.com/n4o-rse/amt-engine)
+relations, the [Academic Meta Tool](https://github.com/alpaca-fair-framework/amt-engine)
 reasons over it.
 
 > **Status: the `alligator` phase is complete.** Parsing, the CA distance
@@ -105,7 +105,7 @@ alligator-py/
 Tested with **Python 3.10+**.
 
 ```bash
-git clone https://github.com/n4o-rse/alligator-py.git
+git clone https://github.com/alpaca-fair-framework/alligator-py.git
 cd alligator-py
 
 python -m venv .venv
@@ -142,7 +142,13 @@ python py/main.py amt        --dataset romanempire
 
 `docs` copies what the page shows from `output/` to `docs/data/`; view the site
 locally with `python -m http.server -d docs` (opening `index.html` directly is
-blocked by the browser's `fetch` rules). Freksa's vocabulary is rebuilt with
+blocked by the browser's `fetch` rules). The page shows the timeline (two
+variants), the Allen graph, both matrices as heat maps and the CA plot; every
+figure can be downloaded as SVG and as high-resolution PNG, or shown full screen.
+A `*.agt` file dropped on the page is transformed in the browser: the package
+`docs/data/alligator-py.zip` runs under [Pyodide](https://pyodide.org)
+(fetched from jsDelivr, with rdflib from PyPI, only after a file was chosen;
+`?pyodide=<address>` names a mirror), and nothing leaves the machine. Freksa's vocabulary is rebuilt with
 `python py/alligator/vocab/build_freksa.py` (it writes `freksa_axioms.ttl` and
 `semi_intervals.ttl`).
 
@@ -157,6 +163,7 @@ takes `--with-amt`.
 |---|---|---|
 | Timeline | `<ds>_timeline.json` | vis.js items, one per event |
 | Graph | `<ds>_graph.json` | vis.js network of the Allen relations |
+| Events | `<ds>_events.json` | per event: CA coordinates, given and estimated dates, nearest neighbour; feeds the CA plot and the hatched bar ends of the page |
 | Matrices | `<ds>_matrix_allen.*`, `<ds>_matrix_dist.*` | JSON for the web page, CSV for everything else |
 | Cypher | `<ds>.cypher` | `CREATE` / `MERGE` / `RETURN`, for Neo4j |
 | Figures | `img/<ds>_*.svg`, `img/<ds>_*.jpg` | the same four views, drawn with matplotlib in the palette shared with [`CAA2026-alligator`](https://github.com/leiza-scit/CAA2026-alligator) |
@@ -164,13 +171,13 @@ takes `--with-amt`.
 | AMT | `<ds>_amt.ttl` | the same relations reified and weighted, for AMT.engine |
 
 `--formats` takes any comma-separated subset of `timeline,graph,matrix,cypher,`
-`img,ttl,amt`. The figures are an addition to the interactive page, not a
-replacement for it: the page of step S4 stays vis.js and reads the JSON.
+`img,ttl,amt,events`. The figures are an addition to the interactive page, not a
+replacement for it: the page of step S4 reads the JSON.
 
 ### The AMT phase
 
 `<ds>_amt.ttl` is written for the [Academic Meta
-Tool](https://github.com/n4o-rse/amt-engine), and the `amt` phase is what
+Tool](https://github.com/alpaca-fair-framework/amt-engine), and the `amt` phase is what
 actually sends it there. The engine is an optional dependency, so it is not
 installed by default:
 

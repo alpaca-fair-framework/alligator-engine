@@ -276,6 +276,7 @@ FORMATS: dict[str, str] = {
     "img": "S2",
     "ttl": "S3",
     "amt": "S3",
+    "events": "S4b",
 }
 
 
@@ -307,7 +308,7 @@ def write(
     Kept out of `run` so that a caller with a `Result` in hand -- a test, or the
     FastAPI layer A2 leaves room for -- can write without going near argparse.
     """
-    from alligator.outputs import amt, cypher, graph, matrix, rdf, render, timeline
+    from alligator.outputs import amt, cypher, events, graph, matrix, rdf, render, timeline
 
     written: list[Path] = []
     if "timeline" in formats:
@@ -329,6 +330,8 @@ def write(
         written += rdf.write(result, out_dir, dataset)
     if "amt" in formats:
         written += amt.write(result, out_dir, dataset)
+    if "events" in formats:
+        written += events.write(result, out_dir, dataset)
     return written
 
 

@@ -4,7 +4,7 @@ Arbeitsplan für die Portierung des Java-Werkzeugs `alligator` (Allen
 Transformer) nach Python, als Teil des Alpaka-Frameworks aus Alligator und
 Academic Meta Tool.
 
-**Ort.** <https://github.com/n4o-rse/alligator-py/blob/main/PRIMER.md>
+**Ort.** <https://github.com/alpaca-fair-framework/alligator-py/blob/main/PRIMER.md>
 
 **So wird es benutzt.** Es wird in jedem Chat vollständig hochgeladen (oder aus
 dem öffentlichen Repo gelesen, siehe A5). Danach
@@ -33,9 +33,10 @@ Es ist die Referenz, gegen die portiert wird, und die Quelle der Golden Files.
 Sein Quelltext liegt seit dem 2026-08-28 unter `reference/alligator-java/` im
 Repo; nachzuschlagen ist also nichts mehr hochzuladen.
 
-**Der Ort.** alligator-py liegt unter `n4o-rse`, also in derselben Organisation
-wie `amt-engine` und `amt-runner`. Die drei Alpaka-Bausteine sind damit
-benachbart; die Vorläufer `alligator`, `alligator-app` und `alligator-ca`
+**Der Ort.** alligator-py liegt unter `alpaca-fair-framework`, also in derselben
+Organisation wie `amt-engine`, `amt-runner` und die Landing Page
+`alpaca-fair-framework.github.io` (umgezogen von `n4o-rse`, GitHub leitet die
+alte Adresse um). Die Vorläufer `alligator`, `alligator-app` und `alligator-ca`
 bleiben unter `leiza-rse`.
 
 **Die AMT-Seite ist bereits Python.** Das ist die wichtigste Änderung der
@@ -43,8 +44,8 @@ Ausgangslage gegenüber der Zeit, in der der Java-Alligator entstand:
 
 | Repo | Rolle |
 |---|---|
-| [`n4o-rse/amt-engine`](https://github.com/n4o-rse/amt-engine) | reiner Python-Reasoner für die AMT-Ontologie: SHACL-Vorvalidierung, n-äre RoleChain-Inferenz, sechs Fuzzy-Operatoren, Rollensubsumption, Export nach TTL/Cypher/CSV/HTML, Markdown-Report |
-| [`n4o-rse/amt-runner`](https://github.com/n4o-rse/amt-runner) | schmales Wrapper-Skript `run_amt.py`, das die Engine holt und die Pipeline auf einer TTL-Datei laufen lässt |
+| [`alpaca-fair-framework/amt-engine`](https://github.com/alpaca-fair-framework/amt-engine) | reiner Python-Reasoner für die AMT-Ontologie: SHACL-Vorvalidierung, n-äre RoleChain-Inferenz, sechs Fuzzy-Operatoren, Rollensubsumption, Export nach TTL/Cypher/CSV/HTML, Markdown-Report |
+| [`alpaca-fair-framework/amt-runner`](https://github.com/alpaca-fair-framework/amt-runner) | schmales Wrapper-Skript `run_amt.py`, das die Engine holt und die Pipeline auf einer TTL-Datei laufen lässt |
 | [`leiza-scit/CAA2026-amt`](https://github.com/leiza-scit/CAA2026-amt) | die JS-Visualisierung, die dasselbe TTL-Format liest |
 | [`archaeolink/lado`](https://github.com/archaeolink/lado) | LADO, der gemeinsame Vokabularkern von Alpaka: `Location`, `DiscoverySite`, `Event` und die Terra-Sigillata-Begriffe. Alligator und TiGeR sind zwei Module darüber, siehe A9 |
 | [`leiza-rse/tiger`](https://github.com/leiza-rse/tiger) | TiGeR, *Time Geospatial RDF*: der **räumliche** Zweig derselben CA. Nimmt CA-Koordinaten, normiert den x-Wert zu einem Farbwert und schreibt Fundorte als GeoSPARQL-Punkte — plus `time:intervalBefore` zwischen ihnen. Teilt sich mit uns den LADO-Namensraum, siehe A9 |
@@ -175,8 +176,8 @@ darauf läuft.
 | `--random-ids` | stellt die *Eigenschaft* des Java-Verhaltens wieder her (IDs, die zwischen zwei Läufen wechseln), nicht dessen Hashid-Algorithmus. Für A/B-Vergleiche reicht das, byte-gleich wird ein Zufallslauf ohnehin nie | 2026-08-28 |
 | Engine-Ausgabe im Repo | die **vier Datendateien** je Datensatz (`reasoned.ttl`, `.cypher`, `.nodes.csv`, `.edges.csv`) werden versioniert, `*.report.md` (Zeitstempel, absoluter Eingabepfad) und `*.html` nicht. Seit AMT.engine 0.3.0 sind sie über Läufe und Hash-Seeds byte-gleich | 2026-12-07 |
 | Der reasonierte Graph auf Pages | **ja**, die Seite rendert ihn selbst aus `nodes.csv` und `edges.csv`; die fertige Engine-`*.html` ist damit überflüssig und bleibt ignoriert | 2026-12-07 |
-| Aufbau von `docs/` | `index.html`, `assets/`, `vendor/` und `.nojekyll` sind **geschrieben und committed**; `docs/data/` ist das Einzige, was `build_docs.py` anfasst, und spiegelt `output/<ds>/` Datei für Datei unter gleichen Namen (nur, was die Seite zeigt oder zum Download anbietet; keine JPEGs). Die Seite ist ein Betrachter: kein Upload, kein Client-Modus, keine API | 2026-12-07 |
-| Vendor-Dateien | nur, was die Seite benutzt: vis.js 4.21.0, CodeMirror 5.3.1, Cairo. jQuery, `jquery.csv`, Bootstrap und Font Awesome aus `alligator-app` entfallen, weil die Seite ohne sie geschrieben ist. Nichts kommt von einem CDN | 2026-12-07 |
+| Aufbau von `docs/` | `index.html`, `assets/`, `vendor/` und `.nojekyll` sind **geschrieben und committed**; `docs/data/` ist das Einzige, was `build_docs.py` anfasst, und spiegelt `output/<ds>/` Datei für Datei unter gleichen Namen (nur, was die Seite zeigt oder zum Download anbietet; keine JPEGs). Seit S4b rechnet die Seite hochgeladene AGT-Dateien per Pyodide im Browser; keine API | 2026-12-07 |
+| Vendor-Dateien | nur, was die Seite benutzt: vis.js 4.21.0, CodeMirror 5.3.1, Roboto (seit S4b). jQuery, `jquery.csv`, Bootstrap und Font Awesome aus `alligator-app` entfallen, weil die Seite ohne sie geschrieben ist. Beim Öffnen kommt nichts von einem CDN; Pyodide erst beim Upload (S4b) | 2026-12-07 |
 | Freksa-Vokabular | **eigene, erzeugte Datei** `vocab/freksa_axioms.ttl` aus `vocab/build_freksa.py`. Figure 7 wird abgetippt (beide Spalten) und gegeneinander geprüft, alles andere gerechnet. 31 Rollen, 31 Inverse, 24 `SelfDisjointAxiom`, 841 Ketten, 52 `SubsumptionAxiom` (46 Überdeckungspaare der 29 plus je drei für `pr` und `sd`). Seit S8b auch 149 `DisjointAxiom` | 2026-12-07 |
 | Neubau nach geänderten Axiomen | `python py/main.py alligator --dataset <ds> --formats ttl,amt`, damit die vier SVGs, die zwischen Maschinen schwanken (Teil D), nicht mitwandern | 2026-12-07 |
 | AMT.engine | **0.7.0**, festgenagelt auf den Commit, auf den `v0.7.0` zeigt (`dd076da`). Gegenüber 0.3.0 neu: Typ und Methode einer Aussage (Hextupel, `fw:hasType`, `fw:hasMethod`), dadurch die Spalten `type` und `method` in `edges.csv` und Properties im Cypher. Das Repository liegt jetzt bei `alpaca-fair-framework`, GitHub leitet die alte Adresse um | 2026-12-07 |
@@ -191,7 +192,7 @@ darauf läuft.
 Die Zeile **Uploads** bei jedem Schritt in Teil C nennt, was zusätzlich gebraucht
 wird. Für den Regelfall gilt: **gar nichts.**
 
-**Das Repo ist öffentlich.** <https://github.com/n4o-rse/alligator-py> lässt sich
+**Das Repo ist öffentlich.** <https://github.com/alpaca-fair-framework/alligator-py> lässt sich
 im Chat direkt klonen; ein Upload ist nur nötig, wenn ungepushte Arbeit im Spiel
 ist. Der Satz „Wir machen S1" genügt also, sofern der Stand auf `main` liegt.
 
@@ -208,7 +209,7 @@ cd /d C:\git & rmdir /s /q bundle 2>nul & robocopy alligator-py bundle\alligator
 ```
 
 Ergebnis: `C:\git\alligator-py_bundle.zip`, derzeit rund 700 KB. `/XD vendor`
-greift erst ab S4, wenn `docs/vendor/` mit vis.js und den Cairo-Fonts dazukommt.
+greift erst ab S4, wenn `docs/vendor/` mit vis.js und den Schriften dazukommt.
 
 **Rückweg.** Änderungen aus dem Chat kommen als Patch-ZIP zurück: nur neue und
 geänderte Dateien, in der Ordnerstruktur des Repos, mit einer `PATCH-README.md`
@@ -423,6 +424,7 @@ ist — im Zweifel gehört er in den Kern.
 | S2 | Ausgaben: Timeline, Graph, Matrizen, Cypher, Abbildungen | S1 | **erledigt** 2026-08-28 |
 | S3 | RDF-Ausgaben: Alligator-TTL und AMT-TTL | S1, S2 | **erledigt** 2026-08-28 |
 | S4 | GitHub Pages | S2 | **erledigt** 2026-12-07 |
+| S4b | Viewer im Stil der Organisation, Visualisierungen, Upload per Pyodide | S4, S8c | **erledigt** 2026-12-07 |
 | S5 | CA-Phase: Zähltabelle → AGT | S1 | offen |
 | S6 | AMT-Anbindung: `amt-engine` als optionale Phase | S3 | **erledigt** 2026-08-28 |
 | S6b | Korrektur des Allen-Axiomblocks | S6 | **erledigt** 2026-08-28 |
@@ -862,6 +864,37 @@ Abweichung vom Plan oben: jQuery, `jquery.csv`, Bootstrap und Font Awesome
 wandern **nicht** mit, weil die Seite ohne sie auskommt. Eine Datei, die niemand
 lädt, ist nur Pflegeaufwand.
 
+### S4b — Viewer im Stil der Organisation, Visualisierungen, Upload — erledigt 2026-12-07
+
+**Beschlossen (A4, ersetzt dort „kein Client-Modus"):** Die Seite übernimmt die
+Optik der Familie (`palette.css`, `site.css`, `site.js`, Roboto, hell/dunkel,
+EN/DE, Kopf wie bei `amt-engine`), und zwar als **Kopie**, nicht als Link. Ein
+hochgeladenes AGT wird im Browser gerechnet: Pyodide führt dasselbe Paket aus
+wie die Kommandozeile (`alligator.web.transform_json`), den Algorithmus gibt es
+nicht ein zweites Mal in JS. Ein Repo, die Namen bleiben; alle URLs zeigen auf
+`alpaca-fair-framework`.
+
+**Ansichten.** Timeline in zwei Varianten (Balken mit schraffiertem, aus dem
+Nachbarn datierten Ende; Zeilen mit den CA-Koordinaten daneben, per Umschalter),
+Allen-Graph mit Filter je Relationsgruppe und drei Layouts, beide Matrizen als
+Heatmaps, CA-Plot, mit Timeline und Graph über Hover verknüpft. **Jede Abbildung**
+lässt sich als SVG und als PNG (mindestens 3200 px) laden und im Vollbild zeigen.
+Die klassische vis-Timeline ist entfallen.
+
+**Neu.** `events` als achtes Ausgabeformat (`<ds>_events.json`), `alligator.web`,
+`docs/data/alligator-py.zip` (deterministisch: ZIP_STORED, festes Datum, sortierte
+Namen), `index.json` Format 2 mit `package` und `version`.
+
+**Grenzen.** Pyodide kommt von jsDelivr, rdflib über micropip von PyPI; offline
+läuft nur die Betrachtung. Die reasonierten AMT-Ansichten gibt es für Uploads
+nicht (sie brauchen AMT.engine). In PNGs fehlt Roboto (Canvas lädt keine
+Webfonts), es greift die Systemschrift. Der Pyodide-Pfad wurde in Headless-Chrome
+mit lokalem Pyodide und lokalen rdflib-Wheels geprüft, micropip selbst und die
+CDN-Adresse nicht (im Sandkasten gesperrt).
+
+**Weiter offen (Teil D):** D-26 (74 fine/fine-DisjointAxioms), die ungenutzten
+Hextupel-Felder `fw:hasType`/`fw:hasMethod`, S5, Rest von S7, S9.
+
 ## S5 — Korrespondenzanalyse
 
 **Ziel:** ein eigenständiges Python-Skript, das aus einer Zähltabelle und einer
@@ -1219,7 +1252,7 @@ liegt und ein Rebuild sie nicht anfasst.
 ### Was 0.3.0 gebracht hat
 
 `memo-amt-subsumption.md` ist in
-[`a50822c`](https://github.com/n4o-rse/amt-engine/commit/a50822cd758ca8b23dfdb373bcc987ba92e0e51d)
+[`a50822c`](https://github.com/alpaca-fair-framework/amt-engine/commit/a50822cd758ca8b23dfdb373bcc987ba92e0e51d)
 umgesetzt, und an zwei Stellen weiter, als das Memo gefragt hatte:
 
 - **`amt:SubsumptionAxiom`** mit `amt:subRole`/`amt:superRole`, in zwei

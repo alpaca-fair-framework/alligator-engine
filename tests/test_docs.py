@@ -39,7 +39,7 @@ def output(tmp_path) -> Path:
         for pattern in (
             "{ds}_timeline.json", "{ds}_graph.json", "{ds}_matrix_allen.json",
             "{ds}_matrix_dist.json", "{ds}_matrix_allen.csv", "{ds}_matrix_dist.csv",
-            "{ds}.ttl", "{ds}_amt.ttl", "{ds}.cypher", "img/{ds}_timeline.svg",
+            "{ds}_events.json", "{ds}.ttl", "{ds}_amt.ttl", "{ds}.cypher", "img/{ds}_timeline.svg",
         ):  # fmt: skip
             (base / pattern.format(ds=name)).write_text(f"{name} {pattern}\n", encoding="utf-8")
         (base / f"{name}_amt.jpg").write_bytes(b"\xff\xd8 not copied")
@@ -159,46 +159,118 @@ def test_the_committed_data_is_what_the_build_makes_from_output(tmp_path):
     assert tree(tmp_path / "data") == tree(DOCS / "data")
 
 
+ASSETS = DOCS / "assets"
+
+
+def script(name: str) -> str:
+    return (ASSETS / name).read_text(encoding="utf-8")
+
+
 def test_every_view_of_the_page_is_fed_by_a_file_the_build_writes():
-    script = (DOCS / "assets" / "app.js").read_text(encoding="utf-8")
+    text = script("app.js")
     needed = {
         key
-        for match in re.findall(r"needs: \[([^\]]*)\]", script)
+        for match in re.findall(r"needs: \[([^\]]*)\]", text)
         for key in re.findall(r'"(\w+)"', match)
     }
     assert needed and needed <= set(build_docs.FILES)
-    labelled = set(re.findall(r"^\s{4}(\w+): \"", script, flags=re.M))
-    assert labelled <= set(build_docs.FILES), labelled - set(build_docs.FILES)
+    downloads = re.search(r"var DOWNLOADS = \[(.*?)\];", text, flags=re.S).group(1)
+    offered = set(re.findall(r'"(\w+)"', downloads))
+    assert offered <= set(build_docs.FILES), offered - set(build_docs.FILES)
+    # a label in both languages for every download and every view
+    for language in ("en", "de"):
+        block = re.search(language + r": \{(.*?)\n    \}", text, flags=re.S).group(1)
+        for key in offered:
+            assert f'"dl.{key}"' in block, (language, key)
+        for view in re.findall(r'\{ id: "(\w+)", needs', text):
+            assert f'"view.{view}"' in block, (language, view)
 
 
-def test_the_page_stays_offline():
-    """No CDN, no web font, no analytics: every script and style is a local path."""
+def test_the_names_of_an_uploaded_dataset_are_the_names_the_build_copies():
+    """The page maps the files `alligator.web` returns onto the same keys as the index."""
+    suffixes = dict(re.findall(r'(\w+): "([^"]+)"', re.search(
+        r"var UPLOAD_SUFFIX = \{(.*?)\};", script("app.js"), flags=re.S).group(1)))
+    assert suffixes
+    for key, suffix in suffixes.items():
+        assert build_docs.FILES[key].format(ds="x") == "x" + suffix, key
+
+
+def test_the_page_opens_offline():
+    """No CDN, no web font, no analytics: what loads with the page is a local path.
+
+    The one outside address is Pyodide, fetched by `upload.js` after a file has
+    been chosen -- and nowhere else.
+    """
     html = (DOCS / "index.html").read_text(encoding="utf-8")
     for attribute in re.findall(r'<(?:script|link|img)\b[^>]*?\b(?:src|href)="([^"]+)"', html):
         assert not re.match(r"(https?:)?//", attribute), attribute
-    css = (DOCS / "assets" / "app.css").read_text(encoding="utf-8")
-    assert "url(http" not in css and "@import" not in css
-    script = (DOCS / "assets" / "app.js").read_text(encoding="utf-8")
-    assert not re.search(r"""fetch\(\s*["']https?:""", script)
-    assert "$.ajax" not in script and "API_URL" not in script
+    for name in ("app.css", "site.css", "palette.css"):
+        css = script(name)
+        assert "url(http" not in css and "@import" not in css, name
+    for name in ("app.js", "charts.js", "figure.js"):
+        text = script(name)
+        assert not re.search(r"""fetch\(\s*["']https?:""", text), name
+        assert "cdn." not in text and "$.ajax" not in text and "API_URL" not in text, name
+    upload = script("upload.js")
+    assert set(re.findall(r"https?://([\w.]+)", upload)) == {"cdn.jsdelivr.net"}
 
 
 def test_the_local_files_the_page_names_exist():
     html = (DOCS / "index.html").read_text(encoding="utf-8")
     for attribute in re.findall(r'(?:src|href)="([^"#:]+)"', html):
         assert (DOCS / attribute).exists(), attribute
-    css = (DOCS / "assets" / "app.css").read_text(encoding="utf-8")
-    for url in re.findall(r'url\("([^"]+)"\)', css):
-        assert (DOCS / "assets" / url).resolve().exists(), url
+    for name in ("app.css", "site.css"):
+        for url in re.findall(r'url\("([^"]+)"\)', script(name)):
+            assert (ASSETS / url).resolve().exists(), url
 
 
 def test_every_vendored_file_is_accounted_for_in_the_licence_table():
     table = (DOCS / "vendor" / "LICENSES.md").read_text(encoding="utf-8")
     for path in sorted((DOCS / "vendor").rglob("*")):
-        if path.is_file() and path.name not in ("LICENSES.md", "OFL.txt"):
+        if path.is_file() and path.name not in ("LICENSES.md", "LICENSE") and path.suffix != ".woff2":
             assert path.name in table, f"{path.name} has no row in vendor/LICENSES.md"
-    assert (DOCS / "vendor" / "fonts" / "OFL.txt").is_file()
+    assert "roboto" in table.lower() and (DOCS / "vendor" / "roboto" / "LICENSE").is_file()
     assert (DOCS / ".nojekyll").is_file()
+
+
+def test_every_figure_of_the_page_offers_svg_png_and_full_screen():
+    """The bar is created once, in figure.js; each view that draws hands it an SVG."""
+    figure = script("figure.js")
+    for word in ("toSvg", "toPng", "requestFullscreen", "3200"):
+        assert word in figure, word
+    app = script("app.js")
+    assert app.count("figure(function") >= 4, "timeline, matrix, graph and reasoned graph"
+    assert "Figure.bar(" in app and "fromChart" in app and "fromNetwork" in app and "fromTable" in app
+    for language in ("fig.svg", "fig.png", "fig.full"):
+        assert app.count(f'"{language}"') == 2
+
+
+def test_the_package_for_the_browser_is_reproducible_and_complete(tmp_path):
+    import zipfile
+
+    package = build_docs.package(ROOT / "py" / "alligator", tmp_path / "a.zip")
+    again = build_docs.package(ROOT / "py" / "alligator", tmp_path / "b.zip")
+    assert package.read_bytes() == again.read_bytes()
+    with zipfile.ZipFile(package) as archive:
+        infos = archive.infolist()
+        names = [info.filename for info in infos]
+    assert names == sorted(names)
+    assert {info.date_time for info in infos} == {build_docs.ZIP_DATE}
+    assert {info.compress_type for info in infos} == {zipfile.ZIP_STORED}
+    for needed in (
+        "alligator/web.py", "alligator/core.py", "alligator/vocab/alligator.ttl",
+        "alligator/vocab/amt_allen_axioms.ttl", "alligator/vocab/freksa_axioms.ttl",
+        "alligator/vocab/semi_intervals.ttl", "alligator/outputs/events.py",
+    ):
+        assert needed in names, needed
+    assert not [n for n in names if "__pycache__" in n or n.endswith((".md", ".pyc"))]
+
+
+def test_the_index_names_the_package(output, tmp_path):
+    build_docs.run(output, tmp_path / "docs", None)
+    index = json.loads((tmp_path / "docs" / "data" / "index.json").read_text(encoding="utf-8"))
+    assert index["package"] == build_docs.PACKAGE
+    assert (tmp_path / "docs" / "data" / build_docs.PACKAGE).is_file()
 
 
 def test_the_semi_interval_matrix_is_part_of_the_site_data():

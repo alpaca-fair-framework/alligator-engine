@@ -33,3 +33,4 @@ output/*/amt/*.html
 # PRIMER.md, part A3.
 PATCH-README.md
 *.zip
+!docs/data/alligator-py.zip

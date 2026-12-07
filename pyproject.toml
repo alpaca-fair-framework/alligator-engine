@@ -28,15 +28,15 @@ dependencies = [
 # one the release tag v0.7.0 points at. 0.7.0 adds the type and method of a
 # statement (columns `type` and `method` in edges.csv, properties in the Cypher
 # file) and `fw:Certainty`; its output is as byte-stable as 0.3.0's. The engine
-# brings rdflib, pyshacl and pyvis itself. The repository has moved to the
-# alpaca-fair-framework organisation; GitHub redirects the old address.
+# brings rdflib, pyshacl and pyvis itself. The repository lives in the
+# alpaca-fair-framework organisation (the pin was checked there, step S4b).
 amt = [
-    "amt @ git+https://github.com/n4o-rse/amt-engine.git@dd076da362f0a64154a49ac963057144fd3c6c9d",
+    "amt @ git+https://github.com/alpaca-fair-framework/amt-engine.git@dd076da362f0a64154a49ac963057144fd3c6c9d",
 ]
 dev = ["pytest>=8.0", "ruff>=0.6"]
 
 [project.urls]
-Repository = "https://github.com/n4o-rse/alligator-py"
+Repository = "https://github.com/alpaca-fair-framework/alligator-py"
 
 # Nothing here is importable as a library: the pipeline is run as
 # `python py/main.py`, and `py/` is put on the path at runtime. Without this,

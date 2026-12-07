@@ -1,88 +1,91 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Alligator, an Allen transformer: timeline, graph, matrices and RDF of archaeological correspondence analysis results." />
-    <meta name="author" content="LEIZA, Florian Thiery, Allard W. Mees" />
-    <title>alligator-py | An Allen Transformer</title>
-    <link rel="icon" href="data:," />
-    <link rel="stylesheet" href="vendor/vis/vis-timeline-graph2d.min.css" />
-    <link rel="stylesheet" href="vendor/codemirror/codemirror.css" />
-    <link rel="stylesheet" href="vendor/codemirror/darcula.css" />
-    <link rel="stylesheet" href="assets/app.css" />
-  </head>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alligator | An Allen Transformer</title>
+<meta name="description" content="Alligator, an Allen transformer: timeline, graph, matrices and RDF of archaeological correspondence analysis results.">
+<meta name="author" content="LEIZA, Florian Thiery, Allard W. Mees">
+<link rel="icon" type="image/png" href="assets/img/alligator-small.png">
+<link rel="stylesheet" href="assets/palette.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="vendor/vis/vis-timeline-graph2d.min.css">
+<link rel="stylesheet" href="vendor/codemirror/codemirror.css">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="site"><div class="in">
+<a class="brand" href="https://alpaca-fair-framework.github.io/"><img src="assets/img/alligator-small.png" alt="" width="38" height="44">Alligator</a>
+<nav>
+<a href="https://alpaca-fair-framework.github.io/">Alpaca FAIR Framework</a>
+<a href="https://alpaca-fair-framework.github.io/amt-engine/">AMT.engine</a>
+<a href="https://github.com/alpaca-fair-framework/amt-runner">AMT.runner</a>
+<a href="https://github.com/alpaca-fair-framework/alligator-py">GitHub</a>
+<a href="https://github.com/alpaca-fair-framework/alligator-py/blob/main/PRIMER.md">PRIMER</a>
+</nav>
+<button type="button" class="theme push" id="lang-toggle" aria-label="Switch language: English or German">Deutsch</button><button type="button" class="theme" id="theme-toggle" aria-label="Switch between light and dark mode">Dark mode</button>
+</div></header>
 
-  <body>
-    <header id="masthead">
-      <img src="assets/alligator_logo_white.png" alt="" width="64" height="36" />
-      <h1>alligator-py <span>An Allen Transformer</span></h1>
-      <nav>
-        <a href="https://github.com/n4o-rse/alligator-py">GitHub</a>
-        <a href="https://github.com/n4o-rse/alligator-py/blob/main/PRIMER.md">PRIMER</a>
-        <a href="https://github.com/n4o-rse/alligator-py/blob/main/LICENSE">MIT</a>
-      </nav>
-    </header>
+<main>
+<h1>alligator-py <span class="note">An Allen Transformer</span></h1>
+<p class="lead" data-l="en">The results of the Alligator pipeline, as the committed files of the repository show them: timeline, graph, matrices, RDF. Or drop your own <code>*.agt</code> file below and transform it right here.</p>
+<p class="lead" data-l="de">Die Ergebnisse der Alligator-Pipeline, so wie die eingecheckten Dateien des Repositorys sie zeigen: Zeitleiste, Graph, Matrizen, RDF. Oder ziehe unten eine eigene <code>*.agt</code>-Datei hinein und wandle sie gleich hier um.</p>
 
-    <main>
-      <section id="about" class="card">
-        <p>
-          A viewer for committed results. Every file shown here was written by
-          <code>python py/main.py alligator</code> (and, for the reasoned graph,
-          <code>python py/main.py amt</code>) and copied here by
-          <code>python py/main.py docs</code>. Nothing is calculated in your
-          browser and nothing is sent anywhere.
-        </p>
-      </section>
+<section id="controls" class="card">
+<label for="dataset"><span data-l="en">Dataset</span><span data-l="de">Datensatz</span></label>
+<select id="dataset" aria-label="Dataset"></select>
+<label class="btn-s" for="agt-file"><span data-l="en">Open an .agt file…</span><span data-l="de">.agt-Datei öffnen…</span></label>
+<input class="hidden-input" type="file" id="agt-file" accept=".agt,.txt,text/plain">
+<div id="views" role="tablist" aria-label="Views"></div>
+</section>
 
-      <section id="controls" class="card">
-        <label for="dataset">Dataset</label>
-        <select id="dataset" aria-label="Dataset"></select>
-        <div id="views" role="tablist" aria-label="Views"></div>
-      </section>
+<section id="upload" class="card" hidden>
+<h2 style="margin-top:.2rem"><span data-l="en">Your own file</span><span data-l="de">Deine eigene Datei</span></h2>
+<div class="drop" id="drop">
+<span data-l="en">Drop an <code>*.agt</code> file here, or use “Open an .agt file…”.</span>
+<span data-l="de">Ziehe eine <code>*.agt</code>-Datei hierher oder nutze „.agt-Datei öffnen…“.</span>
+</div>
+<progress id="upload-progress" max="100" hidden></progress>
+<p class="note" data-l="en">The transformation runs in your browser, with the same Python package as the command line. Your file is not sent anywhere. The first use loads Python (Pyodide, about 10 MB) from cdn.jsdelivr.net and the library rdflib from PyPI; nothing is loaded before you choose a file. The reasoned AMT views need AMT.engine and are only available for the committed datasets.</p>
+<p class="note" data-l="de">Die Umwandlung läuft in deinem Browser, mit demselben Python-Paket wie auf der Kommandozeile. Deine Datei wird nirgendwohin gesendet. Die erste Benutzung lädt Python (Pyodide, etwa 10 MB) von cdn.jsdelivr.net und die Bibliothek rdflib von PyPI; vor der Dateiwahl wird nichts geladen. Die AMT-Ansichten mit Schlussfolgerung brauchen die AMT.engine und gibt es nur für die eingecheckten Datensätze.</p>
+</section>
 
-      <section id="stage" class="card" aria-live="polite">
-        <p id="message">Loading…</p>
-        <div id="legend" hidden></div>
-        <div id="canvas"></div>
-        <div id="options" hidden></div>
-      </section>
+<section id="stage" class="card" aria-live="polite">
+<p id="message">Loading…</p>
+<div id="toolbar" class="sub" hidden></div>
+<div id="legend" class="legend" hidden></div>
+<div id="split" class="split single">
+<div id="main-pane"><div id="figbar" class="figbar-row" hidden></div><div id="canvas"></div></div>
+<aside id="side" class="side" hidden></aside>
+</div>
+</section>
 
-      <section id="downloads" class="card" hidden>
-        <h2>Files of this dataset</h2>
-        <ul id="downloads-list"></ul>
-      </section>
+<section id="downloads" class="card" hidden>
+<h2 style="margin-top:.2rem"><span data-l="en">Files of this dataset</span><span data-l="de">Dateien dieses Datensatzes</span></h2>
+<ul id="downloads-list"></ul>
+</section>
 
-      <section id="legend-allen" class="card">
-        <h2>Allen relations</h2>
-        <p>
-          Read as <em>row relation column</em>.
-          <b>&lt;</b> before, <b>&gt;</b> after, <b>m</b> meets, <b>mi</b> met-by,
-          <b>o</b> overlaps, <b>oi</b> overlapped-by, <b>s</b> starts,
-          <b>si</b> started-by, <b>f</b> finishes, <b>fi</b> finished-by,
-          <b>d</b> during, <b>di</b> contains, <b>=</b> equals. Alligator writes
-          no relation of an event to itself (PRIMER, D-13); the reasoned graph
-          may contain loops that AMT.engine derives, <b>q</b> being the
-          relation that stands for “any of them”.
-        </p>
-      </section>
-    </main>
+<section class="card" id="legend-allen">
+<h2 style="margin-top:.2rem"><span data-l="en">Reading the relations</span><span data-l="de">Die Relationen lesen</span></h2>
+<p data-l="en">Read as <em>row relation column</em>. <b>Allen:</b> <b>&lt;</b> before, <b>&gt;</b> after, <b>m</b> meets, <b>mi</b> met-by, <b>o</b> overlaps, <b>oi</b> overlapped-by, <b>s</b> starts, <b>si</b> started-by, <b>f</b> finishes, <b>fi</b> finished-by, <b>d</b> during, <b>di</b> contains, <b>=</b> equals. Alligator writes no relation of an event to itself; the reasoned graph may contain loops that AMT.engine derives, <b>q</b> being the relation that stands for “any of them”.</p>
+<p data-l="en"><b>Semi-intervals (Freksa 1992):</b> where the file leaves an end open, the dated end is only an estimate. The safe relation uses just the ends the file really gives, and is written next to the Allen relation when it is coarser, for example <b>oc</b> “older contemporary of”, <b>yc</b> “younger contemporary of”, <b>sb</b> “survived by”.</p>
+<p data-l="de">Zu lesen als <em>Zeile Relation Spalte</em>. <b>Allen:</b> <b>&lt;</b> vor, <b>&gt;</b> nach, <b>m</b> trifft, <b>mi</b> getroffen von, <b>o</b> überlappt, <b>oi</b> überlappt von, <b>s</b> beginnt, <b>si</b> begonnen von, <b>f</b> endet, <b>fi</b> beendet von, <b>d</b> während, <b>di</b> enthält, <b>=</b> gleich. Alligator schreibt keine Relation eines Ereignisses zu sich selbst; der Graph mit Schlussfolgerung kann Schleifen enthalten, die AMT.engine ableitet, <b>q</b> steht für „irgendeine davon“.</p>
+<p data-l="de"><b>Halbintervalle (Freksa 1992):</b> wo die Datei ein Ende offen lässt, ist das datierte Ende nur eine Schätzung. Die sichere Relation nutzt allein die Enden, die die Datei wirklich angibt, und steht neben der Allen-Relation, wenn sie gröber ist, etwa <b>oc</b> „älterer Zeitgenosse von“, <b>yc</b> „jüngerer Zeitgenosse von“, <b>sb</b> „überlebt von“.</p>
+</section>
+</main>
 
-    <footer>
-      <p>
-        MIT License · Leibniz-Zentrum für Archäologie (LEIZA) · Florian Thiery,
-        Allard W. Mees · front-end after
-        <a href="https://github.com/leiza-rse/alligator-app">leiza-rse/alligator-app</a>,
-        third-party files and their licences in
-        <a href="vendor/LICENSES.md">vendor/LICENSES.md</a>
-      </p>
-    </footer>
+<footer class="site">
+<p data-l="en">MIT License · Leibniz-Zentrum für Archäologie (LEIZA) · Florian Thiery, Allard W. Mees · part of the <a href="https://alpaca-fair-framework.github.io/">Alpaca FAIR Framework</a> · front end after <a href="https://github.com/leiza-rse/alligator-app">leiza-rse/alligator-app</a> · third-party files and their licences in <a href="vendor/LICENSES.md">vendor/LICENSES.md</a></p>
+<p data-l="de">MIT-Lizenz · Leibniz-Zentrum für Archäologie (LEIZA) · Florian Thiery, Allard W. Mees · Teil des <a href="https://alpaca-fair-framework.github.io/">Alpaca FAIR Framework</a> · Oberfläche nach <a href="https://github.com/leiza-rse/alligator-app">leiza-rse/alligator-app</a> · Fremddateien und ihre Lizenzen in <a href="vendor/LICENSES.md">vendor/LICENSES.md</a></p>
+</footer>
 
-    <script src="vendor/vis/vis.js"></script>
-    <script src="vendor/codemirror/codemirror.js"></script>
-    <script src="vendor/codemirror/turtle.js"></script>
-    <script src="assets/app.js"></script>
-  </body>
+<script src="vendor/vis/vis.js"></script>
+<script src="vendor/codemirror/codemirror.js"></script>
+<script src="vendor/codemirror/turtle.js"></script>
+<script src="assets/charts.js"></script>
+<script src="assets/figure.js"></script>
+<script src="assets/upload.js"></script>
+<script src="assets/app.js"></script>
+</body>
 </html>

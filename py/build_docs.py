@@ -14,7 +14,9 @@ What lives where
 * **Generated**, written here, and the *only* thing written here: `docs/data/`.
   It mirrors `output/<dataset>/` file for file, under the same names, limited
   to what the page shows or offers for download, plus `docs/data/index.json`,
-  which tells the page which datasets and which files exist.
+  which tells the page which datasets and which files exist, and
+  `docs/data/alligator-py.zip`, the package the page runs under Pyodide when
+  somebody uploads an `*.agt` file (step S4b).
 
 Decisions it carries out
 ------------------------
@@ -22,8 +24,12 @@ Decisions it carries out
   `*_amt.edges.csv`. The engine's own `*.html` (a finished pyvis page of a few
   hundred kilobytes) is therefore not needed and stays git-ignored; likewise
   its run report. PRIMER S6c left this open for S4.
-* *No client-side mode*: a `*.agt` uploaded in the browser would mean keeping
-  the algorithm a second time, in JavaScript. The page views stored results.
+* *The client-side mode is the same code*: an uploaded `*.agt` is transformed by
+  `alligator.web` under Pyodide, from the package shipped as
+  `alligator-py.zip`, not by a second implementation in JavaScript. The ZIP is
+  written uncompressed with fixed timestamps and sorted names, because
+  deflate output depends on the zlib that wrote it and the file has to be
+  byte-identical on every machine (PRIMER A3).
 * *The JPEGs stay in `output/`*. They are for paper, poster and Zenodo and cost
   three megabytes; the SVG figures are offered for download.
 
@@ -38,6 +44,7 @@ absent from the index, and the page leaves out the views that depend on it.
 from __future__ import annotations
 
 import shutil
+import zipfile
 from pathlib import Path
 
 from alligator.core import AlligatorError
@@ -54,6 +61,7 @@ FILES: dict[str, str] = {
     "matrix_allen_csv": "{ds}_matrix_allen.csv",
     "matrix_dist_csv": "{ds}_matrix_dist.csv",
     "matrix_semi_csv": "{ds}_matrix_semi.csv",
+    "events": "{ds}_events.json",
     "ttl": "{ds}.ttl",
     "amt_ttl": "{ds}_amt.ttl",
     "cypher": "{ds}.cypher",
@@ -68,7 +76,41 @@ FILES: dict[str, str] = {
 }
 
 #: Format version of `index.json`, for the day the page and the index disagree.
-INDEX_FORMAT = 1
+INDEX_FORMAT = 2
+
+#: The package the page unpacks under Pyodide, beside `index.json`.
+PACKAGE = "alligator-py.zip"
+
+#: What of `py/alligator/` goes into it: the code and the vocabularies the code
+#: reads at run time. Not the READMEs and not the bytecode.
+PACKAGE_SUFFIXES = (".py", ".ttl")
+
+#: Every ZIP entry carries this date, so the bytes do not depend on the clock.
+ZIP_DATE = (1980, 1, 1, 0, 0, 0)
+
+
+def package(source: Path, target: Path) -> Path:
+    """Write `py/alligator/` as an uncompressed, reproducible ZIP.
+
+    Entries are named `alligator/...`, so unpacking into a directory that is on
+    `sys.path` makes `import alligator` work.
+    """
+    source = Path(source)
+    names = sorted(
+        path
+        for path in source.rglob("*")
+        if path.is_file()
+        and path.suffix in PACKAGE_SUFFIXES
+        and "__pycache__" not in path.parts
+    )
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(target, "w", zipfile.ZIP_STORED) as archive:
+        for path in names:
+            info = zipfile.ZipInfo(f"alligator/{path.relative_to(source).as_posix()}", ZIP_DATE)
+            info.compress_type = zipfile.ZIP_STORED
+            info.external_attr = 0o644 << 16
+            archive.writestr(info, path.read_bytes())
+    return target
 
 
 def datasets(output_dir: Path) -> list[str]:
@@ -114,5 +156,19 @@ def run(output_dir: Path, docs_dir: Path, args) -> list[Path]:
             files[key] = f"{name}/{relative}"
         index.append({"id": name, "files": files})
 
-    written.append(write_json(data_dir / "index.json", {"format": INDEX_FORMAT, "datasets": index}))
+    from alligator import __version__
+
+    source = Path(__file__).resolve().parent / "alligator"
+    written.append(package(source, data_dir / PACKAGE))
+    written.append(
+        write_json(
+            data_dir / "index.json",
+            {
+                "format": INDEX_FORMAT,
+                "package": PACKAGE,
+                "version": __version__,
+                "datasets": index,
+            },
+        )
+    )
     return written

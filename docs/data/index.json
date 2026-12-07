@@ -1,5 +1,7 @@
 {
-  "format": 1,
+  "format": 2,
+  "package": "alligator-py.zip",
+  "version": "0.1.0",
   "datasets": [
     {
       "id": "potterlimes",
@@ -12,6 +14,7 @@
         "matrix_allen_csv": "potterlimes/potterlimes_matrix_allen.csv",
         "matrix_dist_csv": "potterlimes/potterlimes_matrix_dist.csv",
         "matrix_semi_csv": "potterlimes/potterlimes_matrix_semi.csv",
+        "events": "potterlimes/potterlimes_events.json",
         "ttl": "potterlimes/potterlimes.ttl",
         "amt_ttl": "potterlimes/potterlimes_amt.ttl",
         "cypher": "potterlimes/potterlimes.cypher",
@@ -36,6 +39,7 @@
         "matrix_allen_csv": "romanempire/romanempire_matrix_allen.csv",
         "matrix_dist_csv": "romanempire/romanempire_matrix_dist.csv",
         "matrix_semi_csv": "romanempire/romanempire_matrix_semi.csv",
+        "events": "romanempire/romanempire_events.json",
         "ttl": "romanempire/romanempire.ttl",
         "amt_ttl": "romanempire/romanempire_amt.ttl",
         "cypher": "romanempire/romanempire.cypher",
