@@ -37,6 +37,8 @@ the commit; the tags are listed in [Tags](#tags).
 - **The Allosaurus Edition is dated 2026-12-07** (`dc:created` in its ontology header, constant `PUBLISHED` in
   `py/site_vocab.py`), no longer with the date of the Triceratops Edition; the vocabulary page names the 2024
   date of the earlier edition next to it.
+- **The logo in the header has the same height (44 px) on the generated and the viewer pages**; it was 48 px on
+  the first and 44 px on the second.
 - Version 0.15.0.
 
 ## v0.14.0 — S9c, Patch 18 — 2026-12-07 — `19c5f0c`

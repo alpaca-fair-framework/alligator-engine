@@ -125,3 +125,10 @@ def test_german_name_helper():
         site_i18n.german_name("a/b.txt")
     with pytest.raises(ValueError):
         site_i18n.translator("fr")
+
+
+def test_the_logo_in_the_header_has_one_height_on_every_page():
+    height = r"header\.site \.brand img \{[^}]*height:\s*(\d+)px"
+    site = re.search(height, (DOCS / "assets" / "site.css").read_text(encoding="utf-8"))
+    app = re.search(height, (DOCS / "assets" / "app.css").read_text(encoding="utf-8"))
+    assert site and app and site.group(1) == app.group(1)

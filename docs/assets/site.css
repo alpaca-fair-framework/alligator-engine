@@ -33,7 +33,7 @@ header.site .brand { display: inline-flex; align-items: center; gap: .6rem; font
 header.site nav { display: flex; flex-wrap: wrap; gap: .2rem .8rem; }
 header.site nav a { color: var(--bar-fg); text-decoration: none; opacity: .8; }
 header.site nav a:hover, header.site nav a[aria-current="page"] { opacity: 1; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
-header.site .brand img { height: 48px; width: auto; margin: -.2rem 0; }
+header.site .brand img { height: 44px; width: auto; margin: -.2rem 0; }
 main { max-width: 62rem; margin: 0 auto; padding: 1.5rem 16px 3rem; }
 h1 { font-size: 2rem; line-height: 1.2; margin: .2rem 0 .8rem; }
 h2 { font-size: 1.4rem; margin: 2.4rem 0 .6rem; padding-bottom: .25rem; border-bottom: 2px solid var(--accent); }
