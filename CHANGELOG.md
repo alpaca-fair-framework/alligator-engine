@@ -1,14 +1,20 @@
 # Changelog
 
-All notable changes to alligator-engine, newest first. Each heading carries the
-step id of `PRIMER.md` and the git tag that marks it, so a step can be checked
-out with `git checkout <tag>`. The tags are listed with their commits in
-[Tags](#tags). Dates are the commit dates.
+All notable changes to alligator-engine, newest first. Versions follow Semantic
+Versioning before 1.0: a minor version is a milestone one can use or cite, a
+patch version a correction or polish. `v1.0.0` is kept for the release with a
+Zenodo DOI (S7, open). Each heading names the step of `PRIMER.md`, the date and
+the commit; the tags are listed in [Tags](#tags).
 
-Versions of the package are still `0.1.0` (`pyproject.toml`, `CITATION.cff`);
-a release with a Zenodo DOI is open (S7).
+## v0.10.2 — S4j, versions — 2026-12-07 — this patch
 
-## S4j — Patch 11 — unreleased
+### Changed
+- Headings carry versions instead of step ids; the git tags are `v0.0.1` …
+  `v0.10.2`, annotated, with the step ids in the tag message.
+- The package version (`pyproject.toml`, `CITATION.cff`, `alligator.__version__`)
+  is `0.10.2`; it was `0.1.0` until now.
+
+## v0.10.1 — S4j, Patch 11 — 2026-12-07 — `c590dda`
 
 ### Changed
 - Step 3: the buttons *Run AMT.engine* and *Open the AMT Explorer in a new tab*
@@ -25,7 +31,7 @@ a release with a Zenodo DOI is open (S7).
 ### Added
 - This changelog and the tag table.
 
-## S4i — Patch 10 — 2026-12-07 — `51963f0`
+## v0.10.0 — S4i, Patch 10 — 2026-12-07 — `51963f0`
 
 ### Added
 - Under the output of step 2, a button carries the dataset to step 3, which
@@ -35,7 +41,7 @@ a release with a Zenodo DOI is open (S7).
   leaves the Turtle for it in `localStorage` (`handoff.js`). Licences in
   `docs/vendor/LICENSES.md`.
 
-## S4h — Patch 9 — 2026-12-07 — `7b2e0fb`
+## v0.9.0 — S4h, Patch 9 — 2026-12-07 — `7b2e0fb`
 
 ### Added
 - Step 3 runs AMT.engine (`amt.runner.run_all`) in the browser under Pyodide:
@@ -52,23 +58,27 @@ a release with a Zenodo DOI is open (S7).
 ### Changed
 - 3D plots draw shaded spheres (per-plot gradient).
 
-## S4g — Patches 7 and 8 — 2026-12-07 — `cf94ebe`, `ec5a80a`
+## v0.8.2 — S4g, Patch 8 — 2026-12-07 — `ec5a80a`
 
 ### Added
-- Patch 7: the ADP page as reference. `<ds>_ca.txt` carries the same numbers
-  (checked on the ADP example: 37 types, 8 units); sign convention `lapack`
-  aligned to numpy's SVD. Step 1 shows the settings table (*Apply the
-  settings*) before anything is calculated, colour-coded as on the ADP page.
-- Patch 8: preview table of 15 visible lines with scrolling and a large 2D
+- Preview table of 15 visible lines with scrolling and a large 2D
   preview of the CA before the AGT is computed; zoom in the 3D plot (mouse
   wheel, double click resets).
 
 ### Changed
-- Patch 8: the preview disappears after the run; a table in which every line is
+- The preview disappears after the run; a table in which every line is
   floating stops with a clear error in step 1; the footer no longer links the
   PRIMER; smaller 3D balls.
 
-## S4f — Patch 6 — 2026-12-07 — `8a5310d`
+## v0.8.1 — S4g, Patch 7 — 2026-12-07 — `cf94ebe`
+
+### Added
+- The ADP page as reference. `<ds>_ca.txt` carries the same numbers
+  (checked on the ADP example: 37 types, 8 units); sign convention `lapack`
+  aligned to numpy's SVD. Step 1 shows the settings table (*Apply the
+  settings*) before anything is calculated, colour-coded as on the ADP page.
+
+## v0.8.0 — S4f, Patch 6 — 2026-12-07 — `8a5310d`
 
 ### Added
 - After step 1 the page draws types and units in 2D and 3D and prints the
@@ -76,7 +86,7 @@ a release with a Zenodo DOI is open (S7).
   coordinates), with a text download. The `ca` phase writes the same text as
   `<ds>_ca.txt`.
 
-## S4e — Patch 5 — 2026-12-07 — `f3b7ab6`
+## v0.7.1 — S4e, Patch 5 — 2026-12-07 — `f3b7ab6`
 
 ### Fixed
 - The Allen graph and the semi-interval matrix, broken by a lost chart
@@ -86,7 +96,7 @@ a release with a Zenodo DOI is open (S7).
 - Steps are tabs on the start and method pages; example files are written with
   LF endings.
 
-## S4d — Patch 4 — 2026-12-07 — `9d27714`
+## v0.7.0 — S4d, Patch 4 — 2026-12-07 — `9d27714`
 
 ### Added
 - Method test and AGT format pages (originals of alligator-mt-data and
@@ -94,7 +104,7 @@ a release with a Zenodo DOI is open (S7).
   browser.
 - The start page opens empty and offers examples for both steps.
 
-## S5, S4c — Patch 3 — 2026-12-07 — `810b6ad`
+## v0.6.0 — S4c and S5, Patch 3 — 2026-12-07 — `810b6ad`
 
 ### Added
 - S5: correspondence analysis in pure Python with the settings of the ADP page,
@@ -108,7 +118,7 @@ a release with a Zenodo DOI is open (S7).
 ### Changed
 - The repository is renamed to `alligator-engine`.
 
-## S4b — 2026-12-07 — `95ff41f`
+## v0.5.0 — S4b — 2026-12-07 — `95ff41f`
 
 ### Added
 - Browser viewer in the family look (palette, type, header of the other Alpaca
@@ -117,7 +127,7 @@ a release with a Zenodo DOI is open (S7).
 - Upload of an AGT file, transformed by the same Python package under Pyodide;
   a new events output feeds the CA plot.
 
-## S7a, S8b, S8c — 2026-12-07 — `1d9a237`
+## v0.4.0 — S7a, S8b, S8c — 2026-12-07 — `1d9a237`
 
 ### Added
 - Safe semi-interval relations after Freksa (1992), derived from the ends a
@@ -129,7 +139,7 @@ a release with a Zenodo DOI is open (S7).
   (`--entailment` for the closure); the Allen block gains `fi o o -> o` and
   three self-inverse roles; polish (licence field, lint, line endings).
 
-## S6c, S4, S8a — 2026-12-07 — `5392d8e`
+## v0.3.0 — S4, S6c, S8a — 2026-12-07 — `5392d8e`
 
 ### Added
 - S4: the `docs` phase copies `output/` to `docs/data/` for a static GitHub
@@ -153,7 +163,7 @@ a release with a Zenodo DOI is open (S7).
   namespace recorded, LADO described as the core of the two vocabularies (A9,
   S9 open).
 
-## S6b — 2026-08-28 — `f6c34b1`
+## v0.2.1 — S6b — 2026-08-28 — `f6c34b1`
 
 ### Fixed
 - Five triples of the Allen axiom block. Two defects carried over from the Java
@@ -161,35 +171,39 @@ a release with a Zenodo DOI is open (S7).
   across a shared end. The reasoned graph of potterlimes drops from 144 to 122
   edges; the consistency check passes for both datasets.
 
-## S6 — 2026-08-28 — `88891ca`
+## v0.2.0 — S6 — 2026-08-28 — `88891ca`
 
 ### Added
 - The `amt` phase runs the AMT Turtle through AMT.engine (optional, via the
   `[amt]` extra pinned to a commit).
 
-## S3 — 2026-08-28 — `e642dc0`
+## v0.1.0 — S1 to S3 — 2026-08-28 — `e642dc0`
 
-### Added
+The Alligator phase is complete: core, the four non-RDF outputs and both Turtle files.
+
+
+### S3 — Turtle (`e642dc0`)
+
 - Alligator Turtle and AMT Turtle, written by a writer of our own so that the
   files are byte-stable; typed literals, `Alligator_Event`, neighbour IRIs.
   The 921 triples of Allen roles and axioms are a static Turtle file.
 
-## S2 — 2026-08-28 — `151c976`
 
-### Added
+### S2 — outputs (`151c976`)
+
 - The four non-RDF outputs (timeline, graph, matrices, Cypher), checked against
   the golden files of the Java tool; the two deliberate disagreements are named
   exception tables in the tests.
 - Figures as SVG and 300 dpi JPEG in the relation palette of CAA2026-alligator.
 
-## S1 — 2026-08-28 — `092a2e3`
 
-### Added
+### S1 — core (`092a2e3`)
+
 - Core: AGT parser, weighted CA distances, dating of floating ends from the
   nearest fixed neighbour, Allen relation of every pair; checked against the
   reference outputs for romanempire and potterlimes.
 
-## S0 — 2026-08-28 — `a01eb9b`
+## v0.0.1 — S0 — 2026-08-28 — `a01eb9b`
 
 ### Added
 - Decisions, repository skeleton, the Java sources and golden files, dev
@@ -197,28 +211,24 @@ a release with a Zenodo DOI is open (S7).
 
 ## Tags
 
-One tag per step, on the commit that completes it. Steps that arrived in one
-commit share it.
+Annotated tags, one per version, on the commit that completes it. The step ids are in the tag message. `git checkout v0.9.0` shows the state of that step.
 
-| Tag | Commit | Date | Step |
-|---|---|---|---|
-| `s0` | `a01eb9b` | 2026-08-28 | S0 |
-| `s1` | `092a2e3` | 2026-08-28 | S1 |
-| `s2` | `151c976` | 2026-08-28 | S2 |
-| `s3` | `e642dc0` | 2026-08-28 | S3 |
-| `s6` | `88891ca` | 2026-08-28 | S6 |
-| `s6b` | `f6c34b1` | 2026-08-28 | S6b |
-| `s4`, `s6c`, `s8a` | `5392d8e` | 2026-12-07 | S4, S6c, S8a |
-| `s7a`, `s8b`, `s8c` | `1d9a237` | 2026-12-07 | S7a, S8b, S8c |
-| `s4b` | `95ff41f` | 2026-12-07 | S4b |
-| `s4c`, `s5` | `810b6ad` | 2026-12-07 | S4c, S5 |
-| `s4d` | `9d27714` | 2026-12-07 | S4d |
-| `s4e` | `f3b7ab6` | 2026-12-07 | S4e |
-| `s4f` | `8a5310d` | 2026-12-07 | S4f |
-| `s4g` | `ec5a80a` | 2026-12-07 | S4g (Patches 7 and 8) |
-| `s4h` | `7b2e0fb` | 2026-12-07 | S4h |
-| `s4i` | `51963f0` | 2026-12-07 | S4i |
-| `s4j` | the commit of this patch | 2026-12-07 | S4j |
-
-Set and publish them with `git tag s0 a01eb9b`, … (one line per row) and
-`git push --tags`.
+| Tag | Commit | Step |
+|---|---|---|
+| `v0.0.1` | `a01eb9b` | S0: decisions, skeleton, Java sources and golden files |
+| `v0.1.0` | `e642dc0` | S1-S3: core, four outputs and Turtle files, Alligator phase complete |
+| `v0.2.0` | `88891ca` | S6: AMT.engine connection |
+| `v0.2.1` | `f6c34b1` | S6b: correction of the Allen axiom block |
+| `v0.3.0` | `5392d8e` | S4, S6c, S8a: AMT.engine 0.3, Pages viewer, Freksa vocabulary |
+| `v0.4.0` | `1d9a237` | S7a, S8b, S8c: semi-intervals, AMT.engine 0.7.0 |
+| `v0.5.0` | `95ff41f` | S4b: browser viewer with Pyodide upload |
+| `v0.6.0` | `810b6ad` | S4c, S5: correspondence analysis, provenance, rename |
+| `v0.7.0` | `9d27714` | S4d: method test and AGT format pages |
+| `v0.7.1` | `f3b7ab6` | S4e: Allen graph fixed, steps as tabs |
+| `v0.8.0` | `8a5310d` | S4f: plots and calculations after the CA |
+| `v0.8.1` | `cf94ebe` | S4g: ADP as reference, settings table |
+| `v0.8.2` | `ec5a80a` | S4g: 3D zoom, preview hidden after the run |
+| `v0.9.0` | `7b2e0fb` | S4h: step 3, AMT.engine in the browser |
+| `v0.10.0` | `51963f0` | S4i: step 2 to 3, AMT Explorer |
+| `v0.10.1` | `c590dda` | S4j: buttons like step 1, changelog |
+| `v0.10.2` | the commit of this patch | S4j: versions and tags |

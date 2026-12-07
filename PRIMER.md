@@ -1287,8 +1287,11 @@ Code liegen (siehe A9): welche Datei Kern wird, wohin `semi_intervals.ttl` und
 - In Schritt 3 ist die Ausgabe von Schritt 2 ausgeblendet (`body.on-step3`: Ausgabe, Abbildung,
   Dateiliste, Leseanleitung, Statuszeile). Ein Fehler der AMT.engine steht in Schritt 3 selbst
   (`#amt-error`).
-- `CHANGELOG.md` listet alle Schritte mit Commit und Tag (`s0` … `s4j`); die Tags setzt der
-  Mensch (Befehle im Patch-README).
+- `CHANGELOG.md` listet alle Schritte mit Commit und Version. Versionierung nach SemVer vor
+  1.0: Minor = Meilenstein, Patch = Korrektur; `v1.0.0` bleibt dem Release mit Zenodo-DOI (S7)
+  vorbehalten. Annotierte Tags `v0.0.1` … `v0.10.2` mit den Schritt-IDs in der Meldung; die Tags
+  setzt der Mensch. Paketversion (`pyproject.toml`, `CITATION.cff`, `alligator.__version__`)
+  steht auf `0.10.2` und wird mit jedem Tag mitgezogen.
 
 ## S6 — AMT-Anbindung
 
