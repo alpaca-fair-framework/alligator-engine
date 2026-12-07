@@ -1265,6 +1265,20 @@ Code liegen (siehe A9): welche Datei Kern wird, wohin `semi_intervals.ttl` und
   die Ergebnisse von Schritt 3 erscheinen noch nicht als Ansichten, nur als Downloads
   und Bericht.
 
+### S4i — Patch 10: Schritt 2 → 3 und AMT Explorer — erledigt 2026-12-07
+
+- Unter der Ausgabe von Schritt 2 steht für eigene Datensätze die Schaltfläche „Weiter mit
+  Schritt 3"; sie öffnet Schritt 3 mit diesem Datensatz und startet die AMT.engine sofort. Während
+  des Laufs zeigt ein Hinweis mit Drehsymbol, dass gearbeitet wird.
+- **AMT Explorer** (`docs/amt-explorer/`): eine Kopie des Explorers der amt-engine (Commit
+  `dd076da`), unverändert bis auf `index.html` (Pfade, zwei Skriptzeilen) und `handoff.js`. Die
+  Seite legt das AMT-Turtle unter `localStorage["alligator.amt.handoff"]` ab; der Explorer liest
+  es statt seines Beispiels. Er erscheint in Schritt 3 eingebettet und lässt sich in einem neuen
+  Tab öffnen. Gezeigt wird das **eingegebene** Turtle (`<ds>_amt.ttl`); „Reasoning" im Explorer
+  schlussfolgert selbst. Das `reasoned.ttl` der Python-Engine liest der Explorer nicht (N3
+  bricht in Zeile 19 ab) und bleibt ein Download. Lizenzen: `docs/vendor/LICENSES.md`.
+- **Offen:** Pyodide-Strecke von Schritt 3 weiter ungeprüft.
+
 ## S6 — AMT-Anbindung
 
 **Ziel:** die erzeugte AMT-Datei tatsächlich durch AMT.engine schicken und die

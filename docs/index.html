@@ -155,8 +155,13 @@
 <label><input type="checkbox" id="amt-validate" checked> <span data-l="en">validate with SHACL first</span><span data-l="de">zuerst mit SHACL validieren</span></label>
 </div>
 <div class="sub"><button type="button" id="amt-run" class="primary"><span data-l="en">Run AMT.engine</span><span data-l="de">AMT.engine ausführen</span></button></div>
+<div id="amt-busy" class="busy" role="status" hidden><span class="spinner" aria-hidden="true"></span> <span data-l="en">AMT.engine is working: loading the engine, validating, reasoning … (the first run takes a little longer)</span><span data-l="de">AMT.engine arbeitet: Engine laden, validieren, schlussfolgern … (der erste Lauf dauert etwas länger)</span></div>
 <div id="amt-result" hidden>
 <p id="amt-summary" class="note"></p>
+<h3><span data-l="en">AMT Explorer</span><span data-l="de">AMT Explorer</span></h3>
+<p class="note"><a id="amt-explorer-link" href="amt-explorer/index.html" target="_blank" rel="noopener"><span data-l="en">Open the AMT Explorer in a new tab</span><span data-l="de">AMT Explorer in einem neuen Tab öffnen</span></a> · <span data-l="en">the Explorer reasons by itself too: switch “Reasoning” on to see the inferred relations in red.</span><span data-l="de">Der Explorer schlussfolgert auch selbst: „Reasoning“ einschalten zeigt die abgeleiteten Relationen in Rot.</span></p>
+<iframe id="amt-explorer" class="amt-explorer" title="AMT Explorer" loading="lazy"></iframe>
+<h3><span data-l="en">Files of the run</span><span data-l="de">Dateien des Laufs</span></h3>
 <ul id="amt-files" class="amt-files"></ul>
 <h3><span data-l="en">Run report</span><span data-l="de">Laufbericht</span></h3>
 <pre id="amt-report" class="report"></pre>
@@ -179,6 +184,10 @@
 <div id="main-pane"><div id="figbar" class="figbar-row" hidden></div><div id="canvas"></div></div>
 <aside id="side" class="side" hidden></aside>
 </div>
+</section>
+
+<section id="to-amt" class="card" hidden>
+<button type="button" id="to-amt-button" class="primary"><span data-l="en">Continue with step 3: reason over the AMT Turtle with AMT.engine →</span><span data-l="de">Weiter mit Schritt 3: mit der AMT.engine über das AMT-Turtle schlussfolgern →</span></button>
 </section>
 
 <section id="downloads" class="card" hidden>

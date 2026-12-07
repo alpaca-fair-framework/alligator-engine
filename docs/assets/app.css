@@ -235,3 +235,10 @@ svg.chart.ca3d text { user-select: none; -webkit-user-select: none; }
 table.matrix th.cross, table.matrix td.cross { outline: 2px solid var(--accent); outline-offset: -2px; }
 pre.report { max-height: 22rem; overflow: auto; font-size: .8rem; }
 ul.amt-files { columns: 2; }
+
+.busy { display: flex; align-items: center; gap: .6rem; padding: .6rem .8rem; margin: .6rem 0; border: 1px solid var(--line); border-radius: 6px; background: var(--card); }
+.spinner { width: 1.1rem; height: 1.1rem; border: 3px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.9s linear infinite; flex: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 3s; } }
+iframe.amt-explorer { width: 100%; height: 42rem; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.busy[hidden], iframe.amt-explorer[hidden], #to-amt[hidden] { display: none; }

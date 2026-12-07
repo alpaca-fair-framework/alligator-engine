@@ -920,6 +920,7 @@
     if (els.dataset) { els.dataset.value = state.dataset.id; }
     renderTabs();
     renderDownloads();
+    offerStep3();
     if (!state.view) {
       clear();
       say(t("none"));
@@ -1345,23 +1346,50 @@
     if (current) { box.value = current; }
   }
 
+  // the Explorer of AMT.engine (docs/amt-explorer/) reads the Turtle that is left for it in localStorage
+  var HANDOFF = "alligator.amt.handoff";
+
+  function handOver(name, ttl) {
+    try {
+      window.localStorage.setItem(HANDOFF, JSON.stringify({ name: name, text: ttl }));
+      return true;
+    } catch (error) {
+      return false;
+    }
+  }
+
   function runAmt() {
     var box = document.getElementById("amt-source");
     var chosen = amtDatasets().filter(function (d) { return d.id === box.value; })[0];
     if (!chosen) { say(t("amt.none"), "warn"); return; }
     var button = document.getElementById("amt-run");
+    var busy = document.getElementById("amt-busy");
     button.disabled = true;
+    busy.hidden = false;
+    document.getElementById("amt-result").hidden = true;
     say(t("amt.run"));
     var settings = {
       minimal: document.getElementById("amt-minimal").checked,
       validate: document.getElementById("amt-validate").checked
     };
+    var source = null;
     load(chosen.files.amt_ttl, "text").then(function (ttl) {
+      source = ttl;
       return Upload.amt(ttl, chosen.id, settings, DATA + (state.index.package || "alligator-engine.zip"),
         DATA + state.index.amt_package, progress);
     }).then(function (answer) {
       els.progress.hidden = true;
       button.disabled = false;
+      busy.hidden = true;
+      var frame = document.getElementById("amt-explorer");
+      if (handOver(answer.name, source)) {
+        frame.hidden = false;
+        frame.src = "amt-explorer/index.html?run=" + Date.now();
+        document.getElementById("amt-explorer-link").hidden = false;
+      } else {
+        frame.hidden = true;
+        document.getElementById("amt-explorer-link").hidden = true;
+      }
       var edges = (answer.files[answer.name + ".edges.csv"] || "").split("\n").filter(Boolean).length - 1;
       var note = t("amt.done", { name: answer.name, edges: Math.max(edges, 0), validated: answer.validated ? t("amt.validated") : "" });
       document.getElementById("amt-summary").textContent = note + (answer.notes.length ? " " + answer.notes.join(" ") : "");
@@ -1383,8 +1411,24 @@
     }).catch(function (error) {
       els.progress.hidden = true;
       button.disabled = false;
+      busy.hidden = true;
       say(t("amt.failed", { message: error.message }), "error");
     });
+  }
+
+  // under the output of step 2: carry the dataset over to step 3 and start AMT.engine at once
+  function offerStep3() {
+    var card = document.getElementById("to-amt");
+    if (!card) { return; }
+    card.hidden = !(state.index && state.index.amt_package && state.dataset && state.dataset.uploaded && state.dataset.files.amt_ttl);
+  }
+
+  function goToStep3() {
+    showStep(3);
+    var box = document.getElementById("amt-source");
+    box.value = state.dataset.id;
+    document.getElementById("upload").scrollIntoView({ behavior: "smooth", block: "start" });
+    runAmt();
   }
 
   function wireUpload() {
@@ -1395,6 +1439,8 @@
     });
     var run = document.getElementById("amt-run");
     if (run) { run.addEventListener("click", runAmt); }
+    var onward = document.getElementById("to-amt-button");
+    if (onward) { onward.addEventListener("click", goToStep3); }
     if (els.file) {
       els.file.addEventListener("change", function () {
         showStep(2);

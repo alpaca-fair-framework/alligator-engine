@@ -431,3 +431,26 @@ def test_step_three_runs_amt_engine_in_the_browser():
     assert "runAmt" in app and "Upload.amt" in app and "index.amt_package" in app
     upload = script("upload.js")
     assert "amt_json" in upload and "pyshacl" in upload
+
+
+def test_the_amt_explorer_is_vendored_with_its_licences_and_takes_the_handed_over_turtle():
+    explorer = DOCS / "amt-explorer"
+    for needed in ("index.html", "handoff.js", "js/amt.js", "js/LICENSE", "vendor/n3/LICENSE", "vendor/vis/LICENSE-MIT",
+                   "vendor/jquery/LICENSE.txt", "vendor/materialize/LICENSE", "vendor/material-icons/LICENSE"):
+        assert (explorer / needed).is_file(), needed
+    page = (explorer / "index.html").read_text(encoding="utf-8")
+    assert page.index("handoff.js") < page.index("js/amt.js") < page.index("alligatorHandoffInstall")
+    assert "alligator.amt.handoff" in (explorer / "handoff.js").read_text(encoding="utf-8")
+    for line in page.splitlines():
+        assert "src=\"http" not in line and "href=\"http" not in line.replace("https://alpaca-fair-framework.github.io/amt-engine/", "")
+    table = (DOCS / "vendor" / "LICENSES.md").read_text(encoding="utf-8")
+    assert "amt-explorer/vendor/n3" in table and "handoff.js" in table
+
+
+def test_step_two_offers_step_three_and_step_three_starts_by_itself():
+    page = (DOCS / "index.html").read_text(encoding="utf-8")
+    for needle in ('id="to-amt"', 'id="to-amt-button"', 'id="amt-busy"', 'id="amt-explorer"', 'id="amt-explorer-link"'):
+        assert needle in page, needle
+    app = script("app.js")
+    assert "function goToStep3" in app and "runAmt();" in app and "offerStep3()" in app and "alligator.amt.handoff" in app
+    assert ".busy[hidden]" in script("app.css")
