@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "datasets": [
+    {
+      "id": "potterlimes",
+      "files": {
+        "timeline": "potterlimes/potterlimes_timeline.json",
+        "graph": "potterlimes/potterlimes_graph.json",
+        "matrix_allen": "potterlimes/potterlimes_matrix_allen.json",
+        "matrix_dist": "potterlimes/potterlimes_matrix_dist.json",
+        "matrix_allen_csv": "potterlimes/potterlimes_matrix_allen.csv",
+        "matrix_dist_csv": "potterlimes/potterlimes_matrix_dist.csv",
+        "ttl": "potterlimes/potterlimes.ttl",
+        "amt_ttl": "potterlimes/potterlimes_amt.ttl",
+        "cypher": "potterlimes/potterlimes.cypher",
+        "reasoned_ttl": "potterlimes/amt/potterlimes_amt.reasoned.ttl",
+        "reasoned_cypher": "potterlimes/amt/potterlimes_amt.cypher",
+        "reasoned_nodes": "potterlimes/amt/potterlimes_amt.nodes.csv",
+        "reasoned_edges": "potterlimes/amt/potterlimes_amt.edges.csv",
+        "fig_timeline": "potterlimes/img/potterlimes_timeline.svg",
+        "fig_graph": "potterlimes/img/potterlimes_graph.svg",
+        "fig_matrix_allen": "potterlimes/img/potterlimes_matrix_allen.svg",
+        "fig_matrix_dist": "potterlimes/img/potterlimes_matrix_dist.svg"
+      }
+    },
+    {
+      "id": "romanempire",
+      "files": {
+        "timeline": "romanempire/romanempire_timeline.json",
+        "graph": "romanempire/romanempire_graph.json",
+        "matrix_allen": "romanempire/romanempire_matrix_allen.json",
+        "matrix_dist": "romanempire/romanempire_matrix_dist.json",
+        "matrix_allen_csv": "romanempire/romanempire_matrix_allen.csv",
+        "matrix_dist_csv": "romanempire/romanempire_matrix_dist.csv",
+        "ttl": "romanempire/romanempire.ttl",
+        "amt_ttl": "romanempire/romanempire_amt.ttl",
+        "cypher": "romanempire/romanempire.cypher",
+        "reasoned_ttl": "romanempire/amt/romanempire_amt.reasoned.ttl",
+        "reasoned_cypher": "romanempire/amt/romanempire_amt.cypher",
+        "reasoned_nodes": "romanempire/amt/romanempire_amt.nodes.csv",
+        "reasoned_edges": "romanempire/amt/romanempire_amt.edges.csv",
+        "fig_timeline": "romanempire/img/romanempire_timeline.svg",
+        "fig_graph": "romanempire/img/romanempire_graph.svg",
+        "fig_matrix_allen": "romanempire/img/romanempire_matrix_allen.svg",
+        "fig_matrix_dist": "romanempire/img/romanempire_matrix_dist.svg"
+      }
+    }
+  ]
+}

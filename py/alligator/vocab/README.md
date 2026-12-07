@@ -6,7 +6,8 @@ code, and are not edited by the pipeline.
 | File | Origin |
 |---|---|
 | `alligator.ttl` | `leiza-rse/alligator`, `ontology/alligator.ttl` — the Alligator vocabulary, Triceratops Edition, CC BY 4.0 |
-| `amt_allen_axioms.ttl` | extracted in step S3 from the Turtle hard-coded twice in `AMTEvents.java`: 921 triples, 1 `amt:Concept`, 31 `amt:Role`, 28 `amt:InverseAxiom`, 126 `amt:RoleChainAxiom`, 31 `amt:SelfDisjointAxiom`, 6 `amt:DisjointAxiom`. Both copies in the Java file are identical and both agree, triple for triple, with the block in the published reference outputs |
+| `amt_allen_axioms.ttl` | extracted in step S3 from the Turtle hard-coded twice in `AMTEvents.java`: 1 `amt:Concept`, 31 `amt:Role`, 28 `amt:InverseAxiom`, 126 `amt:RoleChainAxiom`, 24 `amt:SelfDisjointAxiom`, 6 `amt:DisjointAxiom`; 907 triples. Both copies in the Java file are identical and both agree with the block in the published reference outputs, save for the corrections of PRIMER D-19 to D-22 (the header of the file lists them) |
+| `freksa_axioms.ttl` | **generated** by `build_freksa.py` (step S8a), never edited: Freksa's 29 semi-interval relations plus `pr` and `sd` as 31 `amt:Role`s, 31 `amt:InverseAxiom`, 24 `amt:SelfDisjointAxiom`, 841 `amt:RoleChainAxiom` (the closed 29 × 29 composition) and 52 `amt:SubsumptionAxiom` (the covering relation only). Derived from Figure 7 of Freksa (1992), not copied; shares `rgzm:` and the role names with the Allen block |
 
 The general AMT vocabulary is deliberately absent: AMT.engine loads its own
 `ontology/amt.ttl`, so repeating it here would only invite the two copies to
@@ -19,3 +20,14 @@ comments, one triple per line, single-quoted labels. It is read and appended
 verbatim, never reformatted, so that a diff against an existing AMT file stays
 readable. The counts above are asserted in `tests/test_rdf.py`, which is what
 notices if an edit here loses a role.
+
+`freksa_axioms.ttl` is rebuilt, and checked against the committed copy, with
+
+```bash
+python py/alligator/vocab/build_freksa.py
+python py/alligator/vocab/build_freksa.py --check
+```
+
+The generator types the two text columns of Figure 7, checks them against each
+other, and computes everything else; `tests/test_freksa.py` states what is
+checked. The file needs AMT.engine 0.3 or later for `amt:SubsumptionAxiom`.

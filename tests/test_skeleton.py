@@ -41,6 +41,17 @@ def test_bare_call_lists_phases():
     assert run_main().returncode == 0
 
 
+def test_the_docs_phase_builds_the_site_data_from_a_run(tmp_path):
+    """`--docs-dir` keeps the run out of the versioned `docs/data/`."""
+    out, docs = tmp_path / "output", tmp_path / "docs"
+    built = run_main("alligator", "--dataset", "romanempire", "--out", str(out))
+    assert built.returncode == 0, built.stderr + built.stdout
+    result = run_main("docs", "--out", str(out), "--docs-dir", str(docs))
+    assert result.returncode == 0, result.stderr + result.stdout
+    assert (docs / "data" / "index.json").is_file()
+    assert (docs / "data" / "romanempire" / "romanempire_timeline.json").is_file()
+
+
 def test_the_alligator_phase_writes_every_format(tmp_path):
     """All seven formats are implemented, so a run warns about nothing.
 
@@ -56,22 +67,28 @@ def test_the_alligator_phase_writes_every_format(tmp_path):
     assert "WARNING" not in output
 
 
-def test_the_amt_phase_runs_when_the_engine_is_there():
-    """Reads `output/`, writes `output/romanempire/amt/`, which is ignored."""
+def test_the_amt_phase_runs_when_the_engine_is_there(tmp_path):
+    """Both phases into a temporary directory: since S6c `output/*/amt/` is
+    versioned, and a test must not rewrite what the repository archives."""
     if not ENGINE_INSTALLED:
         pytest.skip('AMT.engine is optional: pip install -e ".[amt]"')
-    result = run_main("amt", "--dataset", "romanempire")
+    first = run_main("alligator", "--dataset", "romanempire", "--out", str(tmp_path))
+    assert first.returncode == 0, first.stderr + first.stdout
+    result = run_main("amt", "--dataset", "romanempire", "--out", str(tmp_path))
     output = result.stderr + result.stdout
     assert result.returncode == 0
     assert "Validation passed" in output
+    assert (tmp_path / "romanempire" / "amt" / "romanempire_amt.nodes.csv").is_file()
 
 
-def test_the_consistency_check_passes_for_both_datasets():
+def test_the_consistency_check_passes_for_both_datasets(tmp_path):
     """Since S6b, once the two axiom defects of D-19 and D-20 were corrected."""
     if not ENGINE_INSTALLED:
         pytest.skip('AMT.engine is optional: pip install -e ".[amt]"')
     for dataset in ("romanempire", "potterlimes"):
-        result = run_main("amt", "--dataset", dataset, "--strict")
+        built = run_main("alligator", "--dataset", dataset, "--out", str(tmp_path))
+        assert built.returncode == 0, built.stderr + built.stdout
+        result = run_main("amt", "--dataset", dataset, "--out", str(tmp_path), "--strict")
         output = result.stderr + result.stdout
         assert result.returncode == 0, output
         assert "Consistency check passed" in output

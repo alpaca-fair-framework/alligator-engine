@@ -18,12 +18,14 @@ env/
 .DS_Store
 Thumbs.db
 
-# --- AMT.engine output (step S6) ---
-# Reproduced by `python py/main.py amt`, not archived. The engine loads its
-# axioms out of a set, so the order of its amt:provenance lists follows string
-# hashing; PYTHONHASHSEED=0 pins that per machine but not across Python
-# versions. See PRIMER D-18 -- once the engine sorts, this line can go.
-output/*/amt/
+# --- AMT.engine output (steps S6, S6c) ---
+# The four data files of the engine -- reasoned.ttl, .cypher, .nodes.csv and
+# .edges.csv -- are versioned: since AMT.engine 0.3.0 they are byte-identical
+# across runs and hash seeds (PRIMER D-18, closed). Not versioned:
+# the run report, whose timestamp and absolute input path depend on the machine,
+# and the finished pyvis page, which step S4 decides whether the site needs.
+output/*/amt/*.report.md
+output/*/amt/*.html
 
 # --- Note ---
 # data/ and output/ are part of the reproducible archive and are NOT ignored.

@@ -1,0 +1,2198 @@
+@prefix amt:  <http://academic-meta-tool.xyz/vocab#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex:   <http://rgzm.de/> .
+
+# Concepts
+ex:datingmechanism#Event
+    rdf:type        amt:Concept ;
+    rdfs:label      "Event" ;
+    amt:placeholder "name of event" .
+
+# Roles
+ex:datingmechanism#a
+    rdf:type      amt:Role ;
+    rdfs:label    "after" ;
+    rdfs:domain   ex:datingmechanism#Event ;
+    rdfs:range    ex:datingmechanism#Event .
+
+ex:datingmechanism#b
+    rdf:type      amt:Role ;
+    rdfs:label    "before" ;
+    rdfs:domain   ex:datingmechanism#Event ;
+    rdfs:range    ex:datingmechanism#Event .
+
+ex:datingmechanism#bd
+    rdf:type      amt:Role ;
+    rdfs:label    "born before death of" ;
+    rdfs:domain   ex:datingmechanism#Event ;
+    rdfs:range    ex:datingmechanism#Event .
+
+ex:datingmechanism#di
+    rdf:type      amt:Role ;
+    rdfs:label    "contains" ;
+    rdfs:domain   ex:datingmechanism#Event ;
+    rdfs:range    ex:datingmechanism#Event .
+
+ex:datingmechanism#ct
+    rdf:type      amt:Role ;
+    rdfs:label    "contemporary of" ;
+    rdfs:domain   ex:datingmechanism#Event ;
+    rdfs:range    ex:datingmechanism#Event .
+
+ex:datingmechanism#db
+    rdf:type      amt:Role ;
+    rdfs:label    "died after birth of" ;
+    rdfs:domain   ex:datingmechanism#Event ;
+    rdfs:range    ex:datingmechanism#Event .
+
+ex:datingmechanism#d
+    rdf:type      amt:Role ;
+    rdfs:label    "during" ;
+    rdfs:domain   ex:datingmechanism#Event ;
+    rdfs:range    ex:datingmechanism#Event .
+
+ex:datingmechanism#e
+    rdf:type      amt:Role ;
+    rdfs:label    "equals" ;
+    rdfs:domain   ex:datingmechanism#Event ;
+    rdfs:range    ex:datingmechanism#Event .
+
+ex:datingmechanism#fi
+    rdf:type      amt:Role ;
+    rdfs:label    "finished-by" ;
+    rdfs:domain   ex:datingmechanism#Event ;
+    rdfs:range    ex:datingmechanism#Event .
+
+ex:datingmechanism#f
+    rdf:type      amt:Role ;
+    rdfs:label    "finishes" ;
+    rdfs:domain   ex:datingmechanism#Event ;
+    rdfs:range    ex:datingmechanism#Event .
+
+ex:datingmechanism#hh
+    rdf:type      amt:Role ;
+    rdfs:label    "head to head with" ;
+    rdfs:domain   ex:datingmechanism#Event ;
+    rdfs:range    ex:datingmechanism#Event .
+
+ex:datingmechanism#m
+    rdf:type      amt:Role ;
+    rdfs:label    "meets" ;
+    rdfs:domain   ex:datingmechanism#Event ;
+    rdfs:range    ex:datingmechanism#Event .
+
+ex:datingmechanism#mi
+    rdf:type      amt:Role ;
+    rdfs:label    "met-by" ;
+    rdfs:domain   ex:datingmechanism#Event ;
+    rdfs:range    ex:datingmechanism#Event .
+
+ex:datingmechanism#ol
+    rdf:type      amt:Role ;
+    rdfs:label    "older" ;
+    rdfs:domain   ex:datingmechanism#Event ;
+    rdfs:range    ex:datingmechanism#Event .
+
+ex:datingmechanism#ob
+    rdf:type      amt:Role ;
+    rdfs:label    "older & survived by" ;
+    rdfs:domain   ex:datingmechanism#Event ;
+    rdfs:range    ex:datingmechanism#Event .
+
+ex:datingmechanism#oc
+    rdf:type      amt:Role ;
+    rdfs:label    "older contemporary of" ;
+    rdfs:domain   ex:datingmechanism#Event ;
+    rdfs:range    ex:datingmechanism#Event .
+
+ex:datingmechanism#oi
+    rdf:type      amt:Role ;
+    rdfs:label    "overlapped-by" ;
+    rdfs:domain   ex:datingmechanism#Event ;
+    rdfs:range    ex:datingmechanism#Event .
+
+ex:datingmechanism#o
+    rdf:type      amt:Role ;
+    rdfs:label    "overlaps" ;
+    rdfs:domain   ex:datingmechanism#Event ;
+    rdfs:range    ex:datingmechanism#Event .
+
+ex:datingmechanism#pr
+    rdf:type      amt:Role ;
+    rdfs:label    "precedes" ;
+    rdfs:domain   ex:datingmechanism#Event ;
+    rdfs:range    ex:datingmechanism#Event .
+
+ex:datingmechanism#q
+    rdf:type      amt:Role ;
+    rdfs:label    "questionmark" ;
+    rdfs:domain   ex:datingmechanism#Event ;
+    rdfs:range    ex:datingmechanism#Event .
+
+ex:datingmechanism#si
+    rdf:type      amt:Role ;
+    rdfs:label    "started-by" ;
+    rdfs:domain   ex:datingmechanism#Event ;
+    rdfs:range    ex:datingmechanism#Event .
+
+ex:datingmechanism#s
+    rdf:type      amt:Role ;
+    rdfs:label    "starts" ;
+    rdfs:domain   ex:datingmechanism#Event ;
+    rdfs:range    ex:datingmechanism#Event .
+
+ex:datingmechanism#sd
+    rdf:type      amt:Role ;
+    rdfs:label    "succeeds" ;
+    rdfs:domain   ex:datingmechanism#Event ;
+    rdfs:range    ex:datingmechanism#Event .
+
+ex:datingmechanism#sb
+    rdf:type      amt:Role ;
+    rdfs:label    "survived by" ;
+    rdfs:domain   ex:datingmechanism#Event ;
+    rdfs:range    ex:datingmechanism#Event .
+
+ex:datingmechanism#bc
+    rdf:type      amt:Role ;
+    rdfs:label    "survived by contemporary of" ;
+    rdfs:domain   ex:datingmechanism#Event ;
+    rdfs:range    ex:datingmechanism#Event .
+
+ex:datingmechanism#sv
+    rdf:type      amt:Role ;
+    rdfs:label    "survives" ;
+    rdfs:domain   ex:datingmechanism#Event ;
+    rdfs:range    ex:datingmechanism#Event .
+
+ex:datingmechanism#sc
+    rdf:type      amt:Role ;
+    rdfs:label    "surviving contemporary of" ;
+    rdfs:domain   ex:datingmechanism#Event ;
+    rdfs:range    ex:datingmechanism#Event .
+
+ex:datingmechanism#tt
+    rdf:type      amt:Role ;
+    rdfs:label    "tail to tail with" ;
+    rdfs:domain   ex:datingmechanism#Event ;
+    rdfs:range    ex:datingmechanism#Event .
+
+ex:datingmechanism#yo
+    rdf:type      amt:Role ;
+    rdfs:label    "younger" ;
+    rdfs:domain   ex:datingmechanism#Event ;
+    rdfs:range    ex:datingmechanism#Event .
+
+ex:datingmechanism#ys
+    rdf:type      amt:Role ;
+    rdfs:label    "younger & survives" ;
+    rdfs:domain   ex:datingmechanism#Event ;
+    rdfs:range    ex:datingmechanism#Event .
+
+ex:datingmechanism#yc
+    rdf:type      amt:Role ;
+    rdfs:label    "younger contemporary of" ;
+    rdfs:domain   ex:datingmechanism#Event ;
+    rdfs:range    ex:datingmechanism#Event .
+
+# Instances
+<http://data.archaeology.link/data/ae/eWCE2JZ2E>
+    amt:instanceOf  ex:datingmechanism#Event ;
+    rdfs:label      "fruehkaiserzeitlich" .
+
+<http://data.archaeology.link/data/ae/eQXCN5T3V>
+    amt:instanceOf  ex:datingmechanism#Event ;
+    rdfs:label      "2ndHalfFirstCentury" .
+
+<http://data.archaeology.link/data/ae/eVFHT5DGC>
+    amt:instanceOf  ex:datingmechanism#Event ;
+    rdfs:label      "Usurpator" .
+
+<http://data.archaeology.link/data/ae/eYY7OJJVV>
+    amt:instanceOf  ex:datingmechanism#Event ;
+    rdfs:label      "Galba" .
+
+<http://data.archaeology.link/data/ae/eQAF5F5GO>
+    amt:instanceOf  ex:datingmechanism#Event ;
+    rdfs:label      "Otho" .
+
+<http://data.archaeology.link/data/ae/eJ3OUJL6G>
+    amt:instanceOf  ex:datingmechanism#Event ;
+    rdfs:label      "Vespasian" .
+
+<http://data.archaeology.link/data/ae/eIR666UI7>
+    amt:instanceOf  ex:datingmechanism#Event ;
+    rdfs:label      "Titus" .
+
+<http://data.archaeology.link/data/ae/eVLZZQIF2>
+    amt:instanceOf  ex:datingmechanism#Event ;
+    rdfs:label      "Domitian" .
+
+<http://data.archaeology.link/data/ae/eF4XXMGPB>
+    amt:instanceOf  ex:datingmechanism#Event ;
+    rdfs:label      "Nerva" .
+
+<http://data.archaeology.link/data/ae/eZXF7TVC5>
+    amt:instanceOf  ex:datingmechanism#Event ;
+    rdfs:label      "Trajan" .
+
+<http://data.archaeology.link/data/ae/eG47XIJSX>
+    amt:instanceOf  ex:datingmechanism#Event ;
+    rdfs:label      "Vitellius" .
+
+<http://data.archaeology.link/data/ae/eEUVY3COO>
+    amt:instanceOf  ex:datingmechanism#Event ;
+    rdfs:label      "DomitianConsulate2" .
+
+# AMT vocabulary (needed for axiom recognition)
+amt:Axiom rdfs:subClassOf rdfs:Class .
+amt:InferenceAxiom rdfs:subClassOf amt:Axiom .
+amt:IntegrityAxiom rdfs:subClassOf amt:Axiom .
+amt:DisjointAxiom rdfs:subClassOf amt:IntegrityAxiom .
+amt:InverseAxiom rdfs:subClassOf amt:InferenceAxiom .
+amt:RoleChainAxiom rdfs:subClassOf amt:InferenceAxiom .
+amt:SelfDisjointAxiom rdfs:subClassOf amt:IntegrityAxiom .
+amt:Logic rdfs:subClassOf rdfs:Class .
+amt:GoedelLogic rdf:type amt:Logic .
+amt:ProductLogic rdf:type amt:Logic .
+amt:LukasiewiczLogic rdf:type amt:Logic .
+amt:EinsteinProduct rdf:type amt:Logic .
+amt:GeometricMean rdf:type amt:Logic .
+amt:HamacherProduct rdf:type amt:Logic .
+
+# Axioms
+ex:datingmechanism#DA001 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#DA001 amt:role1 ex:datingmechanism#a .
+ex:datingmechanism#DA001 amt:role2 ex:datingmechanism#b .
+
+ex:datingmechanism#DA002 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#DA002 amt:role1 ex:datingmechanism#b .
+ex:datingmechanism#DA002 amt:role2 ex:datingmechanism#a .
+
+ex:datingmechanism#DA003 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#DA003 amt:role1 ex:datingmechanism#mi .
+ex:datingmechanism#DA003 amt:role2 ex:datingmechanism#m .
+
+ex:datingmechanism#DA004 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#DA004 amt:role1 ex:datingmechanism#m .
+ex:datingmechanism#DA004 amt:role2 ex:datingmechanism#mi .
+
+ex:datingmechanism#DA005 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#DA005 amt:role1 ex:datingmechanism#sd .
+ex:datingmechanism#DA005 amt:role2 ex:datingmechanism#pr .
+
+ex:datingmechanism#DA006 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#DA006 amt:role1 ex:datingmechanism#pr .
+ex:datingmechanism#DA006 amt:role2 ex:datingmechanism#sd .
+
+ex:datingmechanism#IA001 rdf:type amt:InverseAxiom .
+ex:datingmechanism#IA001 amt:antecedent ex:datingmechanism#b .
+ex:datingmechanism#IA001 amt:inverse ex:datingmechanism#a .
+
+ex:datingmechanism#IA002 rdf:type amt:InverseAxiom .
+ex:datingmechanism#IA002 amt:antecedent ex:datingmechanism#a .
+ex:datingmechanism#IA002 amt:inverse ex:datingmechanism#b .
+
+ex:datingmechanism#IA003 rdf:type amt:InverseAxiom .
+ex:datingmechanism#IA003 amt:antecedent ex:datingmechanism#d .
+ex:datingmechanism#IA003 amt:inverse ex:datingmechanism#di .
+
+ex:datingmechanism#IA004 rdf:type amt:InverseAxiom .
+ex:datingmechanism#IA004 amt:antecedent ex:datingmechanism#di .
+ex:datingmechanism#IA004 amt:inverse ex:datingmechanism#d .
+
+ex:datingmechanism#IA005 rdf:type amt:InverseAxiom .
+ex:datingmechanism#IA005 amt:antecedent ex:datingmechanism#o .
+ex:datingmechanism#IA005 amt:inverse ex:datingmechanism#oi .
+
+ex:datingmechanism#IA006 rdf:type amt:InverseAxiom .
+ex:datingmechanism#IA006 amt:antecedent ex:datingmechanism#oi .
+ex:datingmechanism#IA006 amt:inverse ex:datingmechanism#o .
+
+ex:datingmechanism#IA007 rdf:type amt:InverseAxiom .
+ex:datingmechanism#IA007 amt:antecedent ex:datingmechanism#m .
+ex:datingmechanism#IA007 amt:inverse ex:datingmechanism#mi .
+
+ex:datingmechanism#IA008 rdf:type amt:InverseAxiom .
+ex:datingmechanism#IA008 amt:antecedent ex:datingmechanism#mi .
+ex:datingmechanism#IA008 amt:inverse ex:datingmechanism#m .
+
+ex:datingmechanism#IA009 rdf:type amt:InverseAxiom .
+ex:datingmechanism#IA009 amt:antecedent ex:datingmechanism#s .
+ex:datingmechanism#IA009 amt:inverse ex:datingmechanism#si .
+
+ex:datingmechanism#IA010 rdf:type amt:InverseAxiom .
+ex:datingmechanism#IA010 amt:antecedent ex:datingmechanism#si .
+ex:datingmechanism#IA010 amt:inverse ex:datingmechanism#s .
+
+ex:datingmechanism#IA011 rdf:type amt:InverseAxiom .
+ex:datingmechanism#IA011 amt:antecedent ex:datingmechanism#f .
+ex:datingmechanism#IA011 amt:inverse ex:datingmechanism#fi .
+
+ex:datingmechanism#IA012 rdf:type amt:InverseAxiom .
+ex:datingmechanism#IA012 amt:antecedent ex:datingmechanism#fi .
+ex:datingmechanism#IA012 amt:inverse ex:datingmechanism#f .
+
+ex:datingmechanism#IA013 rdf:type amt:InverseAxiom .
+ex:datingmechanism#IA013 amt:antecedent ex:datingmechanism#ol .
+ex:datingmechanism#IA013 amt:inverse ex:datingmechanism#yo .
+
+ex:datingmechanism#IA014 rdf:type amt:InverseAxiom .
+ex:datingmechanism#IA014 amt:antecedent ex:datingmechanism#yo .
+ex:datingmechanism#IA014 amt:inverse ex:datingmechanism#ol .
+
+ex:datingmechanism#IA015 rdf:type amt:InverseAxiom .
+ex:datingmechanism#IA015 amt:antecedent ex:datingmechanism#hh .
+ex:datingmechanism#IA015 amt:inverse ex:datingmechanism#hh .
+
+ex:datingmechanism#IA016 rdf:type amt:InverseAxiom .
+ex:datingmechanism#IA016 amt:antecedent ex:datingmechanism#tt .
+ex:datingmechanism#IA016 amt:inverse ex:datingmechanism#tt .
+
+ex:datingmechanism#IA017 rdf:type amt:InverseAxiom .
+ex:datingmechanism#IA017 amt:antecedent ex:datingmechanism#sv .
+ex:datingmechanism#IA017 amt:inverse ex:datingmechanism#sb .
+
+ex:datingmechanism#IA018 rdf:type amt:InverseAxiom .
+ex:datingmechanism#IA018 amt:antecedent ex:datingmechanism#sb .
+ex:datingmechanism#IA018 amt:inverse ex:datingmechanism#sv .
+
+ex:datingmechanism#IA019 rdf:type amt:InverseAxiom .
+ex:datingmechanism#IA019 amt:antecedent ex:datingmechanism#pr .
+ex:datingmechanism#IA019 amt:inverse ex:datingmechanism#sd .
+
+ex:datingmechanism#IA020 rdf:type amt:InverseAxiom .
+ex:datingmechanism#IA020 amt:antecedent ex:datingmechanism#sd .
+ex:datingmechanism#IA020 amt:inverse ex:datingmechanism#pr .
+
+ex:datingmechanism#IA021 rdf:type amt:InverseAxiom .
+ex:datingmechanism#IA021 amt:antecedent ex:datingmechanism#bd .
+ex:datingmechanism#IA021 amt:inverse ex:datingmechanism#db .
+
+ex:datingmechanism#IA022 rdf:type amt:InverseAxiom .
+ex:datingmechanism#IA022 amt:antecedent ex:datingmechanism#db .
+ex:datingmechanism#IA022 amt:inverse ex:datingmechanism#bd .
+
+ex:datingmechanism#IA023 rdf:type amt:InverseAxiom .
+ex:datingmechanism#IA023 amt:antecedent ex:datingmechanism#ob .
+ex:datingmechanism#IA023 amt:inverse ex:datingmechanism#ys .
+
+ex:datingmechanism#IA024 rdf:type amt:InverseAxiom .
+ex:datingmechanism#IA024 amt:antecedent ex:datingmechanism#ys .
+ex:datingmechanism#IA024 amt:inverse ex:datingmechanism#ob .
+
+ex:datingmechanism#IA025 rdf:type amt:InverseAxiom .
+ex:datingmechanism#IA025 amt:antecedent ex:datingmechanism#sc .
+ex:datingmechanism#IA025 amt:inverse ex:datingmechanism#bc .
+
+ex:datingmechanism#IA026 rdf:type amt:InverseAxiom .
+ex:datingmechanism#IA026 amt:antecedent ex:datingmechanism#bc .
+ex:datingmechanism#IA026 amt:inverse ex:datingmechanism#sc .
+
+ex:datingmechanism#IA027 rdf:type amt:InverseAxiom .
+ex:datingmechanism#IA027 amt:antecedent ex:datingmechanism#oc .
+ex:datingmechanism#IA027 amt:inverse ex:datingmechanism#yc .
+
+ex:datingmechanism#IA028 rdf:type amt:InverseAxiom .
+ex:datingmechanism#IA028 amt:antecedent ex:datingmechanism#yc .
+ex:datingmechanism#IA028 amt:inverse ex:datingmechanism#oc .
+
+ex:datingmechanism#RCA0001 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0001 amt:antecedent1 ex:datingmechanism#b .
+ex:datingmechanism#RCA0001 amt:antecedent2 ex:datingmechanism#b .
+ex:datingmechanism#RCA0001 amt:consequent ex:datingmechanism#b .
+ex:datingmechanism#RCA0001 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0002 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0002 amt:antecedent1 ex:datingmechanism#b .
+ex:datingmechanism#RCA0002 amt:antecedent2 ex:datingmechanism#m .
+ex:datingmechanism#RCA0002 amt:consequent ex:datingmechanism#b .
+ex:datingmechanism#RCA0002 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0003 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0003 amt:antecedent1 ex:datingmechanism#b .
+ex:datingmechanism#RCA0003 amt:antecedent2 ex:datingmechanism#o .
+ex:datingmechanism#RCA0003 amt:consequent ex:datingmechanism#b .
+ex:datingmechanism#RCA0003 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0004 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0004 amt:antecedent1 ex:datingmechanism#b .
+ex:datingmechanism#RCA0004 amt:antecedent2 ex:datingmechanism#fi .
+ex:datingmechanism#RCA0004 amt:consequent ex:datingmechanism#b .
+ex:datingmechanism#RCA0004 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0005 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0005 amt:antecedent1 ex:datingmechanism#b .
+ex:datingmechanism#RCA0005 amt:antecedent2 ex:datingmechanism#di .
+ex:datingmechanism#RCA0005 amt:consequent ex:datingmechanism#b .
+ex:datingmechanism#RCA0005 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0006 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0006 amt:antecedent1 ex:datingmechanism#b .
+ex:datingmechanism#RCA0006 amt:antecedent2 ex:datingmechanism#si .
+ex:datingmechanism#RCA0006 amt:consequent ex:datingmechanism#b .
+ex:datingmechanism#RCA0006 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0007 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0007 amt:antecedent1 ex:datingmechanism#b .
+ex:datingmechanism#RCA0007 amt:antecedent2 ex:datingmechanism#e .
+ex:datingmechanism#RCA0007 amt:consequent ex:datingmechanism#b .
+ex:datingmechanism#RCA0007 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0008 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0008 amt:antecedent1 ex:datingmechanism#b .
+ex:datingmechanism#RCA0008 amt:antecedent2 ex:datingmechanism#s .
+ex:datingmechanism#RCA0008 amt:consequent ex:datingmechanism#b .
+ex:datingmechanism#RCA0008 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0013 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0013 amt:antecedent1 ex:datingmechanism#b .
+ex:datingmechanism#RCA0013 amt:antecedent2 ex:datingmechanism#a .
+ex:datingmechanism#RCA0013 amt:consequent ex:datingmechanism#q .
+ex:datingmechanism#RCA0013 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0014 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0014 amt:antecedent1 ex:datingmechanism#b .
+ex:datingmechanism#RCA0014 amt:antecedent2 ex:datingmechanism#q .
+ex:datingmechanism#RCA0014 amt:consequent ex:datingmechanism#q .
+ex:datingmechanism#RCA0014 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0015 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0015 amt:antecedent1 ex:datingmechanism#m .
+ex:datingmechanism#RCA0015 amt:antecedent2 ex:datingmechanism#b .
+ex:datingmechanism#RCA0015 amt:consequent ex:datingmechanism#b .
+ex:datingmechanism#RCA0015 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0016 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0016 amt:antecedent1 ex:datingmechanism#m .
+ex:datingmechanism#RCA0016 amt:antecedent2 ex:datingmechanism#m .
+ex:datingmechanism#RCA0016 amt:consequent ex:datingmechanism#b .
+ex:datingmechanism#RCA0016 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0017 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0017 amt:antecedent1 ex:datingmechanism#m .
+ex:datingmechanism#RCA0017 amt:antecedent2 ex:datingmechanism#o .
+ex:datingmechanism#RCA0017 amt:consequent ex:datingmechanism#b .
+ex:datingmechanism#RCA0017 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0018 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0018 amt:antecedent1 ex:datingmechanism#m .
+ex:datingmechanism#RCA0018 amt:antecedent2 ex:datingmechanism#fi .
+ex:datingmechanism#RCA0018 amt:consequent ex:datingmechanism#b .
+ex:datingmechanism#RCA0018 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0019 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0019 amt:antecedent1 ex:datingmechanism#m .
+ex:datingmechanism#RCA0019 amt:antecedent2 ex:datingmechanism#di .
+ex:datingmechanism#RCA0019 amt:consequent ex:datingmechanism#b .
+ex:datingmechanism#RCA0019 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0020 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0020 amt:antecedent1 ex:datingmechanism#m .
+ex:datingmechanism#RCA0020 amt:antecedent2 ex:datingmechanism#si .
+ex:datingmechanism#RCA0020 amt:consequent ex:datingmechanism#m .
+ex:datingmechanism#RCA0020 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0021 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0021 amt:antecedent1 ex:datingmechanism#m .
+ex:datingmechanism#RCA0021 amt:antecedent2 ex:datingmechanism#e .
+ex:datingmechanism#RCA0021 amt:consequent ex:datingmechanism#m .
+ex:datingmechanism#RCA0021 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0022 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0022 amt:antecedent1 ex:datingmechanism#m .
+ex:datingmechanism#RCA0022 amt:antecedent2 ex:datingmechanism#s .
+ex:datingmechanism#RCA0022 amt:consequent ex:datingmechanism#m .
+ex:datingmechanism#RCA0022 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0028 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0028 amt:antecedent1 ex:datingmechanism#m .
+ex:datingmechanism#RCA0028 amt:antecedent2 ex:datingmechanism#q .
+ex:datingmechanism#RCA0028 amt:consequent ex:datingmechanism#q .
+ex:datingmechanism#RCA0028 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0029 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0029 amt:antecedent1 ex:datingmechanism#o .
+ex:datingmechanism#RCA0029 amt:antecedent2 ex:datingmechanism#b .
+ex:datingmechanism#RCA0029 amt:consequent ex:datingmechanism#b .
+ex:datingmechanism#RCA0029 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0030 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0030 amt:antecedent1 ex:datingmechanism#o .
+ex:datingmechanism#RCA0030 amt:antecedent2 ex:datingmechanism#m .
+ex:datingmechanism#RCA0030 amt:consequent ex:datingmechanism#b .
+ex:datingmechanism#RCA0030 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0035 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0035 amt:antecedent1 ex:datingmechanism#o .
+ex:datingmechanism#RCA0035 amt:antecedent2 ex:datingmechanism#e .
+ex:datingmechanism#RCA0035 amt:consequent ex:datingmechanism#o .
+ex:datingmechanism#RCA0035 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0036 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0036 amt:antecedent1 ex:datingmechanism#o .
+ex:datingmechanism#RCA0036 amt:antecedent2 ex:datingmechanism#s .
+ex:datingmechanism#RCA0036 amt:consequent ex:datingmechanism#o .
+ex:datingmechanism#RCA0036 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0042 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0042 amt:antecedent1 ex:datingmechanism#o .
+ex:datingmechanism#RCA0042 amt:antecedent2 ex:datingmechanism#q .
+ex:datingmechanism#RCA0042 amt:consequent ex:datingmechanism#q .
+ex:datingmechanism#RCA0042 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0043 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0043 amt:antecedent1 ex:datingmechanism#fi .
+ex:datingmechanism#RCA0043 amt:antecedent2 ex:datingmechanism#b .
+ex:datingmechanism#RCA0043 amt:consequent ex:datingmechanism#b .
+ex:datingmechanism#RCA0043 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0044 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0044 amt:antecedent1 ex:datingmechanism#fi .
+ex:datingmechanism#RCA0044 amt:antecedent2 ex:datingmechanism#m .
+ex:datingmechanism#RCA0044 amt:consequent ex:datingmechanism#m .
+ex:datingmechanism#RCA0044 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0046 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0046 amt:antecedent1 ex:datingmechanism#fi .
+ex:datingmechanism#RCA0046 amt:antecedent2 ex:datingmechanism#fi .
+ex:datingmechanism#RCA0046 amt:consequent ex:datingmechanism#fi .
+ex:datingmechanism#RCA0046 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0047 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0047 amt:antecedent1 ex:datingmechanism#fi .
+ex:datingmechanism#RCA0047 amt:antecedent2 ex:datingmechanism#di .
+ex:datingmechanism#RCA0047 amt:consequent ex:datingmechanism#di .
+ex:datingmechanism#RCA0047 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0048 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0048 amt:antecedent1 ex:datingmechanism#fi .
+ex:datingmechanism#RCA0048 amt:antecedent2 ex:datingmechanism#si .
+ex:datingmechanism#RCA0048 amt:consequent ex:datingmechanism#di .
+ex:datingmechanism#RCA0048 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0049 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0049 amt:antecedent1 ex:datingmechanism#fi .
+ex:datingmechanism#RCA0049 amt:antecedent2 ex:datingmechanism#e .
+ex:datingmechanism#RCA0049 amt:consequent ex:datingmechanism#fi .
+ex:datingmechanism#RCA0049 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0050 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0050 amt:antecedent1 ex:datingmechanism#fi .
+ex:datingmechanism#RCA0050 amt:antecedent2 ex:datingmechanism#s .
+ex:datingmechanism#RCA0050 amt:consequent ex:datingmechanism#o .
+ex:datingmechanism#RCA0050 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0056 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0056 amt:antecedent1 ex:datingmechanism#fi .
+ex:datingmechanism#RCA0056 amt:antecedent2 ex:datingmechanism#q .
+ex:datingmechanism#RCA0056 amt:consequent ex:datingmechanism#q .
+ex:datingmechanism#RCA0056 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0060 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0060 amt:antecedent1 ex:datingmechanism#di .
+ex:datingmechanism#RCA0060 amt:antecedent2 ex:datingmechanism#fi .
+ex:datingmechanism#RCA0060 amt:consequent ex:datingmechanism#di .
+ex:datingmechanism#RCA0060 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0061 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0061 amt:antecedent1 ex:datingmechanism#di .
+ex:datingmechanism#RCA0061 amt:antecedent2 ex:datingmechanism#di .
+ex:datingmechanism#RCA0061 amt:consequent ex:datingmechanism#di .
+ex:datingmechanism#RCA0061 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0062 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0062 amt:antecedent1 ex:datingmechanism#di .
+ex:datingmechanism#RCA0062 amt:antecedent2 ex:datingmechanism#si .
+ex:datingmechanism#RCA0062 amt:consequent ex:datingmechanism#di .
+ex:datingmechanism#RCA0062 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0063 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0063 amt:antecedent1 ex:datingmechanism#di .
+ex:datingmechanism#RCA0063 amt:antecedent2 ex:datingmechanism#e .
+ex:datingmechanism#RCA0063 amt:consequent ex:datingmechanism#di .
+ex:datingmechanism#RCA0063 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0070 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0070 amt:antecedent1 ex:datingmechanism#di .
+ex:datingmechanism#RCA0070 amt:antecedent2 ex:datingmechanism#q .
+ex:datingmechanism#RCA0070 amt:consequent ex:datingmechanism#q .
+ex:datingmechanism#RCA0070 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0074 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0074 amt:antecedent1 ex:datingmechanism#si .
+ex:datingmechanism#RCA0074 amt:antecedent2 ex:datingmechanism#fi .
+ex:datingmechanism#RCA0074 amt:consequent ex:datingmechanism#di .
+ex:datingmechanism#RCA0074 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0075 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0075 amt:antecedent1 ex:datingmechanism#si .
+ex:datingmechanism#RCA0075 amt:antecedent2 ex:datingmechanism#di .
+ex:datingmechanism#RCA0075 amt:consequent ex:datingmechanism#di .
+ex:datingmechanism#RCA0075 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0076 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0076 amt:antecedent1 ex:datingmechanism#si .
+ex:datingmechanism#RCA0076 amt:antecedent2 ex:datingmechanism#si .
+ex:datingmechanism#RCA0076 amt:consequent ex:datingmechanism#si .
+ex:datingmechanism#RCA0076 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0077 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0077 amt:antecedent1 ex:datingmechanism#si .
+ex:datingmechanism#RCA0077 amt:antecedent2 ex:datingmechanism#e .
+ex:datingmechanism#RCA0077 amt:consequent ex:datingmechanism#si .
+ex:datingmechanism#RCA0077 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0080 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0080 amt:antecedent1 ex:datingmechanism#si .
+ex:datingmechanism#RCA0080 amt:antecedent2 ex:datingmechanism#f .
+ex:datingmechanism#RCA0080 amt:consequent ex:datingmechanism#oi .
+ex:datingmechanism#RCA0080 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0081 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0081 amt:antecedent1 ex:datingmechanism#si .
+ex:datingmechanism#RCA0081 amt:antecedent2 ex:datingmechanism#oi .
+ex:datingmechanism#RCA0081 amt:consequent ex:datingmechanism#oi .
+ex:datingmechanism#RCA0081 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0082 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0082 amt:antecedent1 ex:datingmechanism#si .
+ex:datingmechanism#RCA0082 amt:antecedent2 ex:datingmechanism#mi .
+ex:datingmechanism#RCA0082 amt:consequent ex:datingmechanism#mi .
+ex:datingmechanism#RCA0082 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0083 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0083 amt:antecedent1 ex:datingmechanism#si .
+ex:datingmechanism#RCA0083 amt:antecedent2 ex:datingmechanism#a .
+ex:datingmechanism#RCA0083 amt:consequent ex:datingmechanism#a .
+ex:datingmechanism#RCA0083 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0084 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0084 amt:antecedent1 ex:datingmechanism#si .
+ex:datingmechanism#RCA0084 amt:antecedent2 ex:datingmechanism#q .
+ex:datingmechanism#RCA0084 amt:consequent ex:datingmechanism#q .
+ex:datingmechanism#RCA0084 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0085 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0085 amt:antecedent1 ex:datingmechanism#e .
+ex:datingmechanism#RCA0085 amt:antecedent2 ex:datingmechanism#b .
+ex:datingmechanism#RCA0085 amt:consequent ex:datingmechanism#b .
+ex:datingmechanism#RCA0085 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0086 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0086 amt:antecedent1 ex:datingmechanism#e .
+ex:datingmechanism#RCA0086 amt:antecedent2 ex:datingmechanism#m .
+ex:datingmechanism#RCA0086 amt:consequent ex:datingmechanism#m .
+ex:datingmechanism#RCA0086 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0087 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0087 amt:antecedent1 ex:datingmechanism#e .
+ex:datingmechanism#RCA0087 amt:antecedent2 ex:datingmechanism#o .
+ex:datingmechanism#RCA0087 amt:consequent ex:datingmechanism#o .
+ex:datingmechanism#RCA0087 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0088 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0088 amt:antecedent1 ex:datingmechanism#e .
+ex:datingmechanism#RCA0088 amt:antecedent2 ex:datingmechanism#fi .
+ex:datingmechanism#RCA0088 amt:consequent ex:datingmechanism#fi .
+ex:datingmechanism#RCA0088 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0089 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0089 amt:antecedent1 ex:datingmechanism#e .
+ex:datingmechanism#RCA0089 amt:antecedent2 ex:datingmechanism#di .
+ex:datingmechanism#RCA0089 amt:consequent ex:datingmechanism#di .
+ex:datingmechanism#RCA0089 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0090 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0090 amt:antecedent1 ex:datingmechanism#e .
+ex:datingmechanism#RCA0090 amt:antecedent2 ex:datingmechanism#si .
+ex:datingmechanism#RCA0090 amt:consequent ex:datingmechanism#si .
+ex:datingmechanism#RCA0090 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0091 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0091 amt:antecedent1 ex:datingmechanism#e .
+ex:datingmechanism#RCA0091 amt:antecedent2 ex:datingmechanism#e .
+ex:datingmechanism#RCA0091 amt:consequent ex:datingmechanism#e .
+ex:datingmechanism#RCA0091 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0092 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0092 amt:antecedent1 ex:datingmechanism#e .
+ex:datingmechanism#RCA0092 amt:antecedent2 ex:datingmechanism#s .
+ex:datingmechanism#RCA0092 amt:consequent ex:datingmechanism#s .
+ex:datingmechanism#RCA0092 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0093 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0093 amt:antecedent1 ex:datingmechanism#e .
+ex:datingmechanism#RCA0093 amt:antecedent2 ex:datingmechanism#d .
+ex:datingmechanism#RCA0093 amt:consequent ex:datingmechanism#d .
+ex:datingmechanism#RCA0093 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0094 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0094 amt:antecedent1 ex:datingmechanism#e .
+ex:datingmechanism#RCA0094 amt:antecedent2 ex:datingmechanism#f .
+ex:datingmechanism#RCA0094 amt:consequent ex:datingmechanism#f .
+ex:datingmechanism#RCA0094 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0095 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0095 amt:antecedent1 ex:datingmechanism#e .
+ex:datingmechanism#RCA0095 amt:antecedent2 ex:datingmechanism#oi .
+ex:datingmechanism#RCA0095 amt:consequent ex:datingmechanism#oi .
+ex:datingmechanism#RCA0095 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0096 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0096 amt:antecedent1 ex:datingmechanism#e .
+ex:datingmechanism#RCA0096 amt:antecedent2 ex:datingmechanism#mi .
+ex:datingmechanism#RCA0096 amt:consequent ex:datingmechanism#mi .
+ex:datingmechanism#RCA0096 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0097 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0097 amt:antecedent1 ex:datingmechanism#e .
+ex:datingmechanism#RCA0097 amt:antecedent2 ex:datingmechanism#a .
+ex:datingmechanism#RCA0097 amt:consequent ex:datingmechanism#a .
+ex:datingmechanism#RCA0097 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0098 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0098 amt:antecedent1 ex:datingmechanism#e .
+ex:datingmechanism#RCA0098 amt:antecedent2 ex:datingmechanism#q .
+ex:datingmechanism#RCA0098 amt:consequent ex:datingmechanism#q .
+ex:datingmechanism#RCA0098 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0099 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0099 amt:antecedent1 ex:datingmechanism#s .
+ex:datingmechanism#RCA0099 amt:antecedent2 ex:datingmechanism#b .
+ex:datingmechanism#RCA0099 amt:consequent ex:datingmechanism#b .
+ex:datingmechanism#RCA0099 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0100 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0100 amt:antecedent1 ex:datingmechanism#s .
+ex:datingmechanism#RCA0100 amt:antecedent2 ex:datingmechanism#m .
+ex:datingmechanism#RCA0100 amt:consequent ex:datingmechanism#b .
+ex:datingmechanism#RCA0100 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0105 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0105 amt:antecedent1 ex:datingmechanism#s .
+ex:datingmechanism#RCA0105 amt:antecedent2 ex:datingmechanism#e .
+ex:datingmechanism#RCA0105 amt:consequent ex:datingmechanism#s .
+ex:datingmechanism#RCA0105 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0106 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0106 amt:antecedent1 ex:datingmechanism#s .
+ex:datingmechanism#RCA0106 amt:antecedent2 ex:datingmechanism#s .
+ex:datingmechanism#RCA0106 amt:consequent ex:datingmechanism#s .
+ex:datingmechanism#RCA0106 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0107 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0107 amt:antecedent1 ex:datingmechanism#s .
+ex:datingmechanism#RCA0107 amt:antecedent2 ex:datingmechanism#d .
+ex:datingmechanism#RCA0107 amt:consequent ex:datingmechanism#d .
+ex:datingmechanism#RCA0107 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0108 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0108 amt:antecedent1 ex:datingmechanism#s .
+ex:datingmechanism#RCA0108 amt:antecedent2 ex:datingmechanism#f .
+ex:datingmechanism#RCA0108 amt:consequent ex:datingmechanism#d .
+ex:datingmechanism#RCA0108 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0110 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0110 amt:antecedent1 ex:datingmechanism#s .
+ex:datingmechanism#RCA0110 amt:antecedent2 ex:datingmechanism#mi .
+ex:datingmechanism#RCA0110 amt:consequent ex:datingmechanism#mi .
+ex:datingmechanism#RCA0110 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0111 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0111 amt:antecedent1 ex:datingmechanism#s .
+ex:datingmechanism#RCA0111 amt:antecedent2 ex:datingmechanism#a .
+ex:datingmechanism#RCA0111 amt:consequent ex:datingmechanism#a .
+ex:datingmechanism#RCA0111 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0112 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0112 amt:antecedent1 ex:datingmechanism#s .
+ex:datingmechanism#RCA0112 amt:antecedent2 ex:datingmechanism#q .
+ex:datingmechanism#RCA0112 amt:consequent ex:datingmechanism#q .
+ex:datingmechanism#RCA0112 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0113 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0113 amt:antecedent1 ex:datingmechanism#d .
+ex:datingmechanism#RCA0113 amt:antecedent2 ex:datingmechanism#b .
+ex:datingmechanism#RCA0113 amt:consequent ex:datingmechanism#b .
+ex:datingmechanism#RCA0113 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0114 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0114 amt:antecedent1 ex:datingmechanism#d .
+ex:datingmechanism#RCA0114 amt:antecedent2 ex:datingmechanism#m .
+ex:datingmechanism#RCA0114 amt:consequent ex:datingmechanism#b .
+ex:datingmechanism#RCA0114 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0117 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0117 amt:antecedent1 ex:datingmechanism#d .
+ex:datingmechanism#RCA0117 amt:antecedent2 ex:datingmechanism#di .
+ex:datingmechanism#RCA0117 amt:consequent ex:datingmechanism#q .
+ex:datingmechanism#RCA0117 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0119 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0119 amt:antecedent1 ex:datingmechanism#d .
+ex:datingmechanism#RCA0119 amt:antecedent2 ex:datingmechanism#e .
+ex:datingmechanism#RCA0119 amt:consequent ex:datingmechanism#d .
+ex:datingmechanism#RCA0119 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0120 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0120 amt:antecedent1 ex:datingmechanism#d .
+ex:datingmechanism#RCA0120 amt:antecedent2 ex:datingmechanism#s .
+ex:datingmechanism#RCA0120 amt:consequent ex:datingmechanism#d .
+ex:datingmechanism#RCA0120 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0121 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0121 amt:antecedent1 ex:datingmechanism#d .
+ex:datingmechanism#RCA0121 amt:antecedent2 ex:datingmechanism#d .
+ex:datingmechanism#RCA0121 amt:consequent ex:datingmechanism#d .
+ex:datingmechanism#RCA0121 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0122 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0122 amt:antecedent1 ex:datingmechanism#d .
+ex:datingmechanism#RCA0122 amt:antecedent2 ex:datingmechanism#f .
+ex:datingmechanism#RCA0122 amt:consequent ex:datingmechanism#d .
+ex:datingmechanism#RCA0122 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0124 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0124 amt:antecedent1 ex:datingmechanism#d .
+ex:datingmechanism#RCA0124 amt:antecedent2 ex:datingmechanism#mi .
+ex:datingmechanism#RCA0124 amt:consequent ex:datingmechanism#a .
+ex:datingmechanism#RCA0124 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0125 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0125 amt:antecedent1 ex:datingmechanism#d .
+ex:datingmechanism#RCA0125 amt:antecedent2 ex:datingmechanism#a .
+ex:datingmechanism#RCA0125 amt:consequent ex:datingmechanism#a .
+ex:datingmechanism#RCA0125 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0126 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0126 amt:antecedent1 ex:datingmechanism#d .
+ex:datingmechanism#RCA0126 amt:antecedent2 ex:datingmechanism#q .
+ex:datingmechanism#RCA0126 amt:consequent ex:datingmechanism#q .
+ex:datingmechanism#RCA0126 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0127 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0127 amt:antecedent1 ex:datingmechanism#f .
+ex:datingmechanism#RCA0127 amt:antecedent2 ex:datingmechanism#b .
+ex:datingmechanism#RCA0127 amt:consequent ex:datingmechanism#b .
+ex:datingmechanism#RCA0127 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0128 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0128 amt:antecedent1 ex:datingmechanism#f .
+ex:datingmechanism#RCA0128 amt:antecedent2 ex:datingmechanism#m .
+ex:datingmechanism#RCA0128 amt:consequent ex:datingmechanism#m .
+ex:datingmechanism#RCA0128 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0133 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0133 amt:antecedent1 ex:datingmechanism#f .
+ex:datingmechanism#RCA0133 amt:antecedent2 ex:datingmechanism#e .
+ex:datingmechanism#RCA0133 amt:consequent ex:datingmechanism#f .
+ex:datingmechanism#RCA0133 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0134 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0134 amt:antecedent1 ex:datingmechanism#f .
+ex:datingmechanism#RCA0134 amt:antecedent2 ex:datingmechanism#s .
+ex:datingmechanism#RCA0134 amt:consequent ex:datingmechanism#d .
+ex:datingmechanism#RCA0134 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0135 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0135 amt:antecedent1 ex:datingmechanism#f .
+ex:datingmechanism#RCA0135 amt:antecedent2 ex:datingmechanism#d .
+ex:datingmechanism#RCA0135 amt:consequent ex:datingmechanism#d .
+ex:datingmechanism#RCA0135 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0136 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0136 amt:antecedent1 ex:datingmechanism#f .
+ex:datingmechanism#RCA0136 amt:antecedent2 ex:datingmechanism#f .
+ex:datingmechanism#RCA0136 amt:consequent ex:datingmechanism#f .
+ex:datingmechanism#RCA0136 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0138 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0138 amt:antecedent1 ex:datingmechanism#f .
+ex:datingmechanism#RCA0138 amt:antecedent2 ex:datingmechanism#mi .
+ex:datingmechanism#RCA0138 amt:consequent ex:datingmechanism#a .
+ex:datingmechanism#RCA0138 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0139 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0139 amt:antecedent1 ex:datingmechanism#f .
+ex:datingmechanism#RCA0139 amt:antecedent2 ex:datingmechanism#a .
+ex:datingmechanism#RCA0139 amt:consequent ex:datingmechanism#a .
+ex:datingmechanism#RCA0139 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0140 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0140 amt:antecedent1 ex:datingmechanism#f .
+ex:datingmechanism#RCA0140 amt:antecedent2 ex:datingmechanism#q .
+ex:datingmechanism#RCA0140 amt:consequent ex:datingmechanism#q .
+ex:datingmechanism#RCA0140 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0147 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0147 amt:antecedent1 ex:datingmechanism#oi .
+ex:datingmechanism#RCA0147 amt:antecedent2 ex:datingmechanism#e .
+ex:datingmechanism#RCA0147 amt:consequent ex:datingmechanism#oi .
+ex:datingmechanism#RCA0147 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0150 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0150 amt:antecedent1 ex:datingmechanism#oi .
+ex:datingmechanism#RCA0150 amt:antecedent2 ex:datingmechanism#f .
+ex:datingmechanism#RCA0150 amt:consequent ex:datingmechanism#oi .
+ex:datingmechanism#RCA0150 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0152 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0152 amt:antecedent1 ex:datingmechanism#oi .
+ex:datingmechanism#RCA0152 amt:antecedent2 ex:datingmechanism#mi .
+ex:datingmechanism#RCA0152 amt:consequent ex:datingmechanism#a .
+ex:datingmechanism#RCA0152 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0153 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0153 amt:antecedent1 ex:datingmechanism#oi .
+ex:datingmechanism#RCA0153 amt:antecedent2 ex:datingmechanism#a .
+ex:datingmechanism#RCA0153 amt:consequent ex:datingmechanism#a .
+ex:datingmechanism#RCA0153 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0154 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0154 amt:antecedent1 ex:datingmechanism#oi .
+ex:datingmechanism#RCA0154 amt:antecedent2 ex:datingmechanism#q .
+ex:datingmechanism#RCA0154 amt:consequent ex:datingmechanism#q .
+ex:datingmechanism#RCA0154 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0158 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0158 amt:antecedent1 ex:datingmechanism#mi .
+ex:datingmechanism#RCA0158 amt:antecedent2 ex:datingmechanism#fi .
+ex:datingmechanism#RCA0158 amt:consequent ex:datingmechanism#mi .
+ex:datingmechanism#RCA0158 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0159 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0159 amt:antecedent1 ex:datingmechanism#mi .
+ex:datingmechanism#RCA0159 amt:antecedent2 ex:datingmechanism#di .
+ex:datingmechanism#RCA0159 amt:consequent ex:datingmechanism#a .
+ex:datingmechanism#RCA0159 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0160 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0160 amt:antecedent1 ex:datingmechanism#mi .
+ex:datingmechanism#RCA0160 amt:antecedent2 ex:datingmechanism#si .
+ex:datingmechanism#RCA0160 amt:consequent ex:datingmechanism#a .
+ex:datingmechanism#RCA0160 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0161 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0161 amt:antecedent1 ex:datingmechanism#mi .
+ex:datingmechanism#RCA0161 amt:antecedent2 ex:datingmechanism#e .
+ex:datingmechanism#RCA0161 amt:consequent ex:datingmechanism#mi .
+ex:datingmechanism#RCA0161 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0164 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0164 amt:antecedent1 ex:datingmechanism#mi .
+ex:datingmechanism#RCA0164 amt:antecedent2 ex:datingmechanism#f .
+ex:datingmechanism#RCA0164 amt:consequent ex:datingmechanism#mi .
+ex:datingmechanism#RCA0164 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0165 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0165 amt:antecedent1 ex:datingmechanism#mi .
+ex:datingmechanism#RCA0165 amt:antecedent2 ex:datingmechanism#oi .
+ex:datingmechanism#RCA0165 amt:consequent ex:datingmechanism#a .
+ex:datingmechanism#RCA0165 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0166 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0166 amt:antecedent1 ex:datingmechanism#mi .
+ex:datingmechanism#RCA0166 amt:antecedent2 ex:datingmechanism#mi .
+ex:datingmechanism#RCA0166 amt:consequent ex:datingmechanism#a .
+ex:datingmechanism#RCA0166 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0167 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0167 amt:antecedent1 ex:datingmechanism#mi .
+ex:datingmechanism#RCA0167 amt:antecedent2 ex:datingmechanism#a .
+ex:datingmechanism#RCA0167 amt:consequent ex:datingmechanism#a .
+ex:datingmechanism#RCA0167 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0168 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0168 amt:antecedent1 ex:datingmechanism#mi .
+ex:datingmechanism#RCA0168 amt:antecedent2 ex:datingmechanism#q .
+ex:datingmechanism#RCA0168 amt:consequent ex:datingmechanism#q .
+ex:datingmechanism#RCA0168 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0169 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0169 amt:antecedent1 ex:datingmechanism#a .
+ex:datingmechanism#RCA0169 amt:antecedent2 ex:datingmechanism#b .
+ex:datingmechanism#RCA0169 amt:consequent ex:datingmechanism#q .
+ex:datingmechanism#RCA0169 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0172 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0172 amt:antecedent1 ex:datingmechanism#a .
+ex:datingmechanism#RCA0172 amt:antecedent2 ex:datingmechanism#fi .
+ex:datingmechanism#RCA0172 amt:consequent ex:datingmechanism#a .
+ex:datingmechanism#RCA0172 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0173 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0173 amt:antecedent1 ex:datingmechanism#a .
+ex:datingmechanism#RCA0173 amt:antecedent2 ex:datingmechanism#di .
+ex:datingmechanism#RCA0173 amt:consequent ex:datingmechanism#a .
+ex:datingmechanism#RCA0173 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0174 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0174 amt:antecedent1 ex:datingmechanism#a .
+ex:datingmechanism#RCA0174 amt:antecedent2 ex:datingmechanism#si .
+ex:datingmechanism#RCA0174 amt:consequent ex:datingmechanism#a .
+ex:datingmechanism#RCA0174 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0175 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0175 amt:antecedent1 ex:datingmechanism#a .
+ex:datingmechanism#RCA0175 amt:antecedent2 ex:datingmechanism#e .
+ex:datingmechanism#RCA0175 amt:consequent ex:datingmechanism#a .
+ex:datingmechanism#RCA0175 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0178 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0178 amt:antecedent1 ex:datingmechanism#a .
+ex:datingmechanism#RCA0178 amt:antecedent2 ex:datingmechanism#f .
+ex:datingmechanism#RCA0178 amt:consequent ex:datingmechanism#a .
+ex:datingmechanism#RCA0178 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0179 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0179 amt:antecedent1 ex:datingmechanism#a .
+ex:datingmechanism#RCA0179 amt:antecedent2 ex:datingmechanism#oi .
+ex:datingmechanism#RCA0179 amt:consequent ex:datingmechanism#a .
+ex:datingmechanism#RCA0179 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0180 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0180 amt:antecedent1 ex:datingmechanism#a .
+ex:datingmechanism#RCA0180 amt:antecedent2 ex:datingmechanism#mi .
+ex:datingmechanism#RCA0180 amt:consequent ex:datingmechanism#a .
+ex:datingmechanism#RCA0180 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0181 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0181 amt:antecedent1 ex:datingmechanism#a .
+ex:datingmechanism#RCA0181 amt:antecedent2 ex:datingmechanism#a .
+ex:datingmechanism#RCA0181 amt:consequent ex:datingmechanism#a .
+ex:datingmechanism#RCA0181 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0182 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0182 amt:antecedent1 ex:datingmechanism#a .
+ex:datingmechanism#RCA0182 amt:antecedent2 ex:datingmechanism#q .
+ex:datingmechanism#RCA0182 amt:consequent ex:datingmechanism#q .
+ex:datingmechanism#RCA0182 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0183 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0183 amt:antecedent1 ex:datingmechanism#q .
+ex:datingmechanism#RCA0183 amt:antecedent2 ex:datingmechanism#b .
+ex:datingmechanism#RCA0183 amt:consequent ex:datingmechanism#q .
+ex:datingmechanism#RCA0183 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0184 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0184 amt:antecedent1 ex:datingmechanism#q .
+ex:datingmechanism#RCA0184 amt:antecedent2 ex:datingmechanism#m .
+ex:datingmechanism#RCA0184 amt:consequent ex:datingmechanism#q .
+ex:datingmechanism#RCA0184 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0185 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0185 amt:antecedent1 ex:datingmechanism#q .
+ex:datingmechanism#RCA0185 amt:antecedent2 ex:datingmechanism#o .
+ex:datingmechanism#RCA0185 amt:consequent ex:datingmechanism#q .
+ex:datingmechanism#RCA0185 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0186 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0186 amt:antecedent1 ex:datingmechanism#q .
+ex:datingmechanism#RCA0186 amt:antecedent2 ex:datingmechanism#fi .
+ex:datingmechanism#RCA0186 amt:consequent ex:datingmechanism#q .
+ex:datingmechanism#RCA0186 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0187 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0187 amt:antecedent1 ex:datingmechanism#q .
+ex:datingmechanism#RCA0187 amt:antecedent2 ex:datingmechanism#di .
+ex:datingmechanism#RCA0187 amt:consequent ex:datingmechanism#q .
+ex:datingmechanism#RCA0187 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0188 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0188 amt:antecedent1 ex:datingmechanism#q .
+ex:datingmechanism#RCA0188 amt:antecedent2 ex:datingmechanism#si .
+ex:datingmechanism#RCA0188 amt:consequent ex:datingmechanism#q .
+ex:datingmechanism#RCA0188 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0189 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0189 amt:antecedent1 ex:datingmechanism#q .
+ex:datingmechanism#RCA0189 amt:antecedent2 ex:datingmechanism#e .
+ex:datingmechanism#RCA0189 amt:consequent ex:datingmechanism#q .
+ex:datingmechanism#RCA0189 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0190 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0190 amt:antecedent1 ex:datingmechanism#q .
+ex:datingmechanism#RCA0190 amt:antecedent2 ex:datingmechanism#s .
+ex:datingmechanism#RCA0190 amt:consequent ex:datingmechanism#q .
+ex:datingmechanism#RCA0190 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0191 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0191 amt:antecedent1 ex:datingmechanism#q .
+ex:datingmechanism#RCA0191 amt:antecedent2 ex:datingmechanism#d .
+ex:datingmechanism#RCA0191 amt:consequent ex:datingmechanism#q .
+ex:datingmechanism#RCA0191 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0192 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0192 amt:antecedent1 ex:datingmechanism#q .
+ex:datingmechanism#RCA0192 amt:antecedent2 ex:datingmechanism#f .
+ex:datingmechanism#RCA0192 amt:consequent ex:datingmechanism#q .
+ex:datingmechanism#RCA0192 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0193 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0193 amt:antecedent1 ex:datingmechanism#q .
+ex:datingmechanism#RCA0193 amt:antecedent2 ex:datingmechanism#oi .
+ex:datingmechanism#RCA0193 amt:consequent ex:datingmechanism#q .
+ex:datingmechanism#RCA0193 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0194 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0194 amt:antecedent1 ex:datingmechanism#q .
+ex:datingmechanism#RCA0194 amt:antecedent2 ex:datingmechanism#mi .
+ex:datingmechanism#RCA0194 amt:consequent ex:datingmechanism#q .
+ex:datingmechanism#RCA0194 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0195 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0195 amt:antecedent1 ex:datingmechanism#q .
+ex:datingmechanism#RCA0195 amt:antecedent2 ex:datingmechanism#a .
+ex:datingmechanism#RCA0195 amt:consequent ex:datingmechanism#q .
+ex:datingmechanism#RCA0195 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#RCA0196 rdf:type amt:RoleChainAxiom .
+ex:datingmechanism#RCA0196 amt:antecedent1 ex:datingmechanism#q .
+ex:datingmechanism#RCA0196 amt:antecedent2 ex:datingmechanism#q .
+ex:datingmechanism#RCA0196 amt:consequent ex:datingmechanism#q .
+ex:datingmechanism#RCA0196 amt:logic amt:ProductLogic .
+
+ex:datingmechanism#SDA003 rdf:type amt:SelfDisjointAxiom .
+ex:datingmechanism#SDA003 amt:role ex:datingmechanism#b .
+
+ex:datingmechanism#SDA004 rdf:type amt:SelfDisjointAxiom .
+ex:datingmechanism#SDA004 amt:role ex:datingmechanism#a .
+
+ex:datingmechanism#SDA005 rdf:type amt:SelfDisjointAxiom .
+ex:datingmechanism#SDA005 amt:role ex:datingmechanism#d .
+
+ex:datingmechanism#SDA006 rdf:type amt:SelfDisjointAxiom .
+ex:datingmechanism#SDA006 amt:role ex:datingmechanism#di .
+
+ex:datingmechanism#SDA007 rdf:type amt:SelfDisjointAxiom .
+ex:datingmechanism#SDA007 amt:role ex:datingmechanism#o .
+
+ex:datingmechanism#SDA008 rdf:type amt:SelfDisjointAxiom .
+ex:datingmechanism#SDA008 amt:role ex:datingmechanism#oi .
+
+ex:datingmechanism#SDA009 rdf:type amt:SelfDisjointAxiom .
+ex:datingmechanism#SDA009 amt:role ex:datingmechanism#m .
+
+ex:datingmechanism#SDA010 rdf:type amt:SelfDisjointAxiom .
+ex:datingmechanism#SDA010 amt:role ex:datingmechanism#mi .
+
+ex:datingmechanism#SDA011 rdf:type amt:SelfDisjointAxiom .
+ex:datingmechanism#SDA011 amt:role ex:datingmechanism#s .
+
+ex:datingmechanism#SDA012 rdf:type amt:SelfDisjointAxiom .
+ex:datingmechanism#SDA012 amt:role ex:datingmechanism#si .
+
+ex:datingmechanism#SDA013 rdf:type amt:SelfDisjointAxiom .
+ex:datingmechanism#SDA013 amt:role ex:datingmechanism#f .
+
+ex:datingmechanism#SDA014 rdf:type amt:SelfDisjointAxiom .
+ex:datingmechanism#SDA014 amt:role ex:datingmechanism#fi .
+
+ex:datingmechanism#SDA015 rdf:type amt:SelfDisjointAxiom .
+ex:datingmechanism#SDA015 amt:role ex:datingmechanism#ol .
+
+ex:datingmechanism#SDA016 rdf:type amt:SelfDisjointAxiom .
+ex:datingmechanism#SDA016 amt:role ex:datingmechanism#yo .
+
+ex:datingmechanism#SDA019 rdf:type amt:SelfDisjointAxiom .
+ex:datingmechanism#SDA019 amt:role ex:datingmechanism#sv .
+
+ex:datingmechanism#SDA020 rdf:type amt:SelfDisjointAxiom .
+ex:datingmechanism#SDA020 amt:role ex:datingmechanism#sb .
+
+ex:datingmechanism#SDA021 rdf:type amt:SelfDisjointAxiom .
+ex:datingmechanism#SDA021 amt:role ex:datingmechanism#pr .
+
+ex:datingmechanism#SDA022 rdf:type amt:SelfDisjointAxiom .
+ex:datingmechanism#SDA022 amt:role ex:datingmechanism#sd .
+
+ex:datingmechanism#SDA025 rdf:type amt:SelfDisjointAxiom .
+ex:datingmechanism#SDA025 amt:role ex:datingmechanism#ob .
+
+ex:datingmechanism#SDA026 rdf:type amt:SelfDisjointAxiom .
+ex:datingmechanism#SDA026 amt:role ex:datingmechanism#ys .
+
+ex:datingmechanism#SDA027 rdf:type amt:SelfDisjointAxiom .
+ex:datingmechanism#SDA027 amt:role ex:datingmechanism#sc .
+
+ex:datingmechanism#SDA028 rdf:type amt:SelfDisjointAxiom .
+ex:datingmechanism#SDA028 amt:role ex:datingmechanism#bc .
+
+ex:datingmechanism#SDA029 rdf:type amt:SelfDisjointAxiom .
+ex:datingmechanism#SDA029 amt:role ex:datingmechanism#oc .
+
+ex:datingmechanism#SDA030 rdf:type amt:SelfDisjointAxiom .
+ex:datingmechanism#SDA030 amt:role ex:datingmechanism#yc .
+
+# Original Assertions
+_:a1
+    rdf:subject   <http://data.archaeology.link/data/ae/eWCE2JZ2E> ;
+    rdf:predicate ex:datingmechanism#di ;
+    rdf:object    <http://data.archaeology.link/data/ae/eQXCN5T3V> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a2
+    rdf:subject   <http://data.archaeology.link/data/ae/eWCE2JZ2E> ;
+    rdf:predicate ex:datingmechanism#di ;
+    rdf:object    <http://data.archaeology.link/data/ae/eJ3OUJL6G> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a3
+    rdf:subject   <http://data.archaeology.link/data/ae/eWCE2JZ2E> ;
+    rdf:predicate ex:datingmechanism#di ;
+    rdf:object    <http://data.archaeology.link/data/ae/eIR666UI7> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a4
+    rdf:subject   <http://data.archaeology.link/data/ae/eWCE2JZ2E> ;
+    rdf:predicate ex:datingmechanism#di ;
+    rdf:object    <http://data.archaeology.link/data/ae/eVLZZQIF2> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a5
+    rdf:subject   <http://data.archaeology.link/data/ae/eWCE2JZ2E> ;
+    rdf:predicate ex:datingmechanism#di ;
+    rdf:object    <http://data.archaeology.link/data/ae/eF4XXMGPB> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a6
+    rdf:subject   <http://data.archaeology.link/data/ae/eWCE2JZ2E> ;
+    rdf:predicate ex:datingmechanism#di ;
+    rdf:object    <http://data.archaeology.link/data/ae/eZXF7TVC5> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a7
+    rdf:subject   <http://data.archaeology.link/data/ae/eWCE2JZ2E> ;
+    rdf:predicate ex:datingmechanism#di ;
+    rdf:object    <http://data.archaeology.link/data/ae/eEUVY3COO> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a8
+    rdf:subject   <http://data.archaeology.link/data/ae/eQXCN5T3V> ;
+    rdf:predicate ex:datingmechanism#d ;
+    rdf:object    <http://data.archaeology.link/data/ae/eWCE2JZ2E> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a9
+    rdf:subject   <http://data.archaeology.link/data/ae/eQXCN5T3V> ;
+    rdf:predicate ex:datingmechanism#di ;
+    rdf:object    <http://data.archaeology.link/data/ae/eJ3OUJL6G> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a10
+    rdf:subject   <http://data.archaeology.link/data/ae/eQXCN5T3V> ;
+    rdf:predicate ex:datingmechanism#di ;
+    rdf:object    <http://data.archaeology.link/data/ae/eIR666UI7> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a11
+    rdf:subject   <http://data.archaeology.link/data/ae/eQXCN5T3V> ;
+    rdf:predicate ex:datingmechanism#di ;
+    rdf:object    <http://data.archaeology.link/data/ae/eVLZZQIF2> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a12
+    rdf:subject   <http://data.archaeology.link/data/ae/eQXCN5T3V> ;
+    rdf:predicate ex:datingmechanism#di ;
+    rdf:object    <http://data.archaeology.link/data/ae/eF4XXMGPB> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a13
+    rdf:subject   <http://data.archaeology.link/data/ae/eQXCN5T3V> ;
+    rdf:predicate ex:datingmechanism#o ;
+    rdf:object    <http://data.archaeology.link/data/ae/eZXF7TVC5> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a14
+    rdf:subject   <http://data.archaeology.link/data/ae/eQXCN5T3V> ;
+    rdf:predicate ex:datingmechanism#di ;
+    rdf:object    <http://data.archaeology.link/data/ae/eEUVY3COO> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a15
+    rdf:subject   <http://data.archaeology.link/data/ae/eVFHT5DGC> ;
+    rdf:predicate ex:datingmechanism#e ;
+    rdf:object    <http://data.archaeology.link/data/ae/eYY7OJJVV> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a16
+    rdf:subject   <http://data.archaeology.link/data/ae/eVFHT5DGC> ;
+    rdf:predicate ex:datingmechanism#e ;
+    rdf:object    <http://data.archaeology.link/data/ae/eQAF5F5GO> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a17
+    rdf:subject   <http://data.archaeology.link/data/ae/eVFHT5DGC> ;
+    rdf:predicate ex:datingmechanism#e ;
+    rdf:object    <http://data.archaeology.link/data/ae/eG47XIJSX> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a18
+    rdf:subject   <http://data.archaeology.link/data/ae/eYY7OJJVV> ;
+    rdf:predicate ex:datingmechanism#e ;
+    rdf:object    <http://data.archaeology.link/data/ae/eVFHT5DGC> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a19
+    rdf:subject   <http://data.archaeology.link/data/ae/eYY7OJJVV> ;
+    rdf:predicate ex:datingmechanism#e ;
+    rdf:object    <http://data.archaeology.link/data/ae/eQAF5F5GO> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a20
+    rdf:subject   <http://data.archaeology.link/data/ae/eYY7OJJVV> ;
+    rdf:predicate ex:datingmechanism#e ;
+    rdf:object    <http://data.archaeology.link/data/ae/eG47XIJSX> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a21
+    rdf:subject   <http://data.archaeology.link/data/ae/eQAF5F5GO> ;
+    rdf:predicate ex:datingmechanism#e ;
+    rdf:object    <http://data.archaeology.link/data/ae/eVFHT5DGC> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a22
+    rdf:subject   <http://data.archaeology.link/data/ae/eQAF5F5GO> ;
+    rdf:predicate ex:datingmechanism#e ;
+    rdf:object    <http://data.archaeology.link/data/ae/eYY7OJJVV> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a23
+    rdf:subject   <http://data.archaeology.link/data/ae/eQAF5F5GO> ;
+    rdf:predicate ex:datingmechanism#e ;
+    rdf:object    <http://data.archaeology.link/data/ae/eG47XIJSX> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a24
+    rdf:subject   <http://data.archaeology.link/data/ae/eJ3OUJL6G> ;
+    rdf:predicate ex:datingmechanism#d ;
+    rdf:object    <http://data.archaeology.link/data/ae/eWCE2JZ2E> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a25
+    rdf:subject   <http://data.archaeology.link/data/ae/eJ3OUJL6G> ;
+    rdf:predicate ex:datingmechanism#d ;
+    rdf:object    <http://data.archaeology.link/data/ae/eQXCN5T3V> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a26
+    rdf:subject   <http://data.archaeology.link/data/ae/eJ3OUJL6G> ;
+    rdf:predicate ex:datingmechanism#m ;
+    rdf:object    <http://data.archaeology.link/data/ae/eIR666UI7> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a27
+    rdf:subject   <http://data.archaeology.link/data/ae/eJ3OUJL6G> ;
+    rdf:predicate ex:datingmechanism#b ;
+    rdf:object    <http://data.archaeology.link/data/ae/eVLZZQIF2> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a28
+    rdf:subject   <http://data.archaeology.link/data/ae/eJ3OUJL6G> ;
+    rdf:predicate ex:datingmechanism#b ;
+    rdf:object    <http://data.archaeology.link/data/ae/eF4XXMGPB> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a29
+    rdf:subject   <http://data.archaeology.link/data/ae/eJ3OUJL6G> ;
+    rdf:predicate ex:datingmechanism#b ;
+    rdf:object    <http://data.archaeology.link/data/ae/eZXF7TVC5> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a30
+    rdf:subject   <http://data.archaeology.link/data/ae/eJ3OUJL6G> ;
+    rdf:predicate ex:datingmechanism#b ;
+    rdf:object    <http://data.archaeology.link/data/ae/eEUVY3COO> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a31
+    rdf:subject   <http://data.archaeology.link/data/ae/eIR666UI7> ;
+    rdf:predicate ex:datingmechanism#d ;
+    rdf:object    <http://data.archaeology.link/data/ae/eWCE2JZ2E> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a32
+    rdf:subject   <http://data.archaeology.link/data/ae/eIR666UI7> ;
+    rdf:predicate ex:datingmechanism#d ;
+    rdf:object    <http://data.archaeology.link/data/ae/eQXCN5T3V> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a33
+    rdf:subject   <http://data.archaeology.link/data/ae/eIR666UI7> ;
+    rdf:predicate ex:datingmechanism#mi ;
+    rdf:object    <http://data.archaeology.link/data/ae/eJ3OUJL6G> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a34
+    rdf:subject   <http://data.archaeology.link/data/ae/eIR666UI7> ;
+    rdf:predicate ex:datingmechanism#m ;
+    rdf:object    <http://data.archaeology.link/data/ae/eVLZZQIF2> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a35
+    rdf:subject   <http://data.archaeology.link/data/ae/eIR666UI7> ;
+    rdf:predicate ex:datingmechanism#b ;
+    rdf:object    <http://data.archaeology.link/data/ae/eF4XXMGPB> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a36
+    rdf:subject   <http://data.archaeology.link/data/ae/eIR666UI7> ;
+    rdf:predicate ex:datingmechanism#b ;
+    rdf:object    <http://data.archaeology.link/data/ae/eZXF7TVC5> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a37
+    rdf:subject   <http://data.archaeology.link/data/ae/eIR666UI7> ;
+    rdf:predicate ex:datingmechanism#m ;
+    rdf:object    <http://data.archaeology.link/data/ae/eEUVY3COO> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a38
+    rdf:subject   <http://data.archaeology.link/data/ae/eVLZZQIF2> ;
+    rdf:predicate ex:datingmechanism#d ;
+    rdf:object    <http://data.archaeology.link/data/ae/eWCE2JZ2E> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a39
+    rdf:subject   <http://data.archaeology.link/data/ae/eVLZZQIF2> ;
+    rdf:predicate ex:datingmechanism#d ;
+    rdf:object    <http://data.archaeology.link/data/ae/eQXCN5T3V> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a40
+    rdf:subject   <http://data.archaeology.link/data/ae/eVLZZQIF2> ;
+    rdf:predicate ex:datingmechanism#a ;
+    rdf:object    <http://data.archaeology.link/data/ae/eJ3OUJL6G> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a41
+    rdf:subject   <http://data.archaeology.link/data/ae/eVLZZQIF2> ;
+    rdf:predicate ex:datingmechanism#mi ;
+    rdf:object    <http://data.archaeology.link/data/ae/eIR666UI7> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a42
+    rdf:subject   <http://data.archaeology.link/data/ae/eVLZZQIF2> ;
+    rdf:predicate ex:datingmechanism#m ;
+    rdf:object    <http://data.archaeology.link/data/ae/eF4XXMGPB> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a43
+    rdf:subject   <http://data.archaeology.link/data/ae/eVLZZQIF2> ;
+    rdf:predicate ex:datingmechanism#b ;
+    rdf:object    <http://data.archaeology.link/data/ae/eZXF7TVC5> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a44
+    rdf:subject   <http://data.archaeology.link/data/ae/eVLZZQIF2> ;
+    rdf:predicate ex:datingmechanism#e ;
+    rdf:object    <http://data.archaeology.link/data/ae/eEUVY3COO> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a45
+    rdf:subject   <http://data.archaeology.link/data/ae/eF4XXMGPB> ;
+    rdf:predicate ex:datingmechanism#d ;
+    rdf:object    <http://data.archaeology.link/data/ae/eWCE2JZ2E> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a46
+    rdf:subject   <http://data.archaeology.link/data/ae/eF4XXMGPB> ;
+    rdf:predicate ex:datingmechanism#d ;
+    rdf:object    <http://data.archaeology.link/data/ae/eQXCN5T3V> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a47
+    rdf:subject   <http://data.archaeology.link/data/ae/eF4XXMGPB> ;
+    rdf:predicate ex:datingmechanism#a ;
+    rdf:object    <http://data.archaeology.link/data/ae/eJ3OUJL6G> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a48
+    rdf:subject   <http://data.archaeology.link/data/ae/eF4XXMGPB> ;
+    rdf:predicate ex:datingmechanism#a ;
+    rdf:object    <http://data.archaeology.link/data/ae/eIR666UI7> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a49
+    rdf:subject   <http://data.archaeology.link/data/ae/eF4XXMGPB> ;
+    rdf:predicate ex:datingmechanism#mi ;
+    rdf:object    <http://data.archaeology.link/data/ae/eVLZZQIF2> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a50
+    rdf:subject   <http://data.archaeology.link/data/ae/eF4XXMGPB> ;
+    rdf:predicate ex:datingmechanism#m ;
+    rdf:object    <http://data.archaeology.link/data/ae/eZXF7TVC5> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a51
+    rdf:subject   <http://data.archaeology.link/data/ae/eF4XXMGPB> ;
+    rdf:predicate ex:datingmechanism#mi ;
+    rdf:object    <http://data.archaeology.link/data/ae/eEUVY3COO> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a52
+    rdf:subject   <http://data.archaeology.link/data/ae/eZXF7TVC5> ;
+    rdf:predicate ex:datingmechanism#d ;
+    rdf:object    <http://data.archaeology.link/data/ae/eWCE2JZ2E> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a53
+    rdf:subject   <http://data.archaeology.link/data/ae/eZXF7TVC5> ;
+    rdf:predicate ex:datingmechanism#oi ;
+    rdf:object    <http://data.archaeology.link/data/ae/eQXCN5T3V> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a54
+    rdf:subject   <http://data.archaeology.link/data/ae/eZXF7TVC5> ;
+    rdf:predicate ex:datingmechanism#a ;
+    rdf:object    <http://data.archaeology.link/data/ae/eJ3OUJL6G> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a55
+    rdf:subject   <http://data.archaeology.link/data/ae/eZXF7TVC5> ;
+    rdf:predicate ex:datingmechanism#a ;
+    rdf:object    <http://data.archaeology.link/data/ae/eIR666UI7> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a56
+    rdf:subject   <http://data.archaeology.link/data/ae/eZXF7TVC5> ;
+    rdf:predicate ex:datingmechanism#a ;
+    rdf:object    <http://data.archaeology.link/data/ae/eVLZZQIF2> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a57
+    rdf:subject   <http://data.archaeology.link/data/ae/eZXF7TVC5> ;
+    rdf:predicate ex:datingmechanism#mi ;
+    rdf:object    <http://data.archaeology.link/data/ae/eF4XXMGPB> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a58
+    rdf:subject   <http://data.archaeology.link/data/ae/eZXF7TVC5> ;
+    rdf:predicate ex:datingmechanism#a ;
+    rdf:object    <http://data.archaeology.link/data/ae/eEUVY3COO> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a59
+    rdf:subject   <http://data.archaeology.link/data/ae/eG47XIJSX> ;
+    rdf:predicate ex:datingmechanism#e ;
+    rdf:object    <http://data.archaeology.link/data/ae/eVFHT5DGC> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a60
+    rdf:subject   <http://data.archaeology.link/data/ae/eG47XIJSX> ;
+    rdf:predicate ex:datingmechanism#e ;
+    rdf:object    <http://data.archaeology.link/data/ae/eYY7OJJVV> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a61
+    rdf:subject   <http://data.archaeology.link/data/ae/eG47XIJSX> ;
+    rdf:predicate ex:datingmechanism#e ;
+    rdf:object    <http://data.archaeology.link/data/ae/eQAF5F5GO> ;
+    amt:weight    "0.990000"^^xsd:double .
+
+_:a62
+    rdf:subject   <http://data.archaeology.link/data/ae/eEUVY3COO> ;
+    rdf:predicate ex:datingmechanism#d ;
+    rdf:object    <http://data.archaeology.link/data/ae/eWCE2JZ2E> ;
+    amt:weight    "0.950000"^^xsd:double .
+
+_:a63
+    rdf:subject   <http://data.archaeology.link/data/ae/eEUVY3COO> ;
+    rdf:predicate ex:datingmechanism#d ;
+    rdf:object    <http://data.archaeology.link/data/ae/eQXCN5T3V> ;
+    amt:weight    "0.950000"^^xsd:double .
+
+_:a64
+    rdf:subject   <http://data.archaeology.link/data/ae/eEUVY3COO> ;
+    rdf:predicate ex:datingmechanism#a ;
+    rdf:object    <http://data.archaeology.link/data/ae/eJ3OUJL6G> ;
+    amt:weight    "0.950000"^^xsd:double .
+
+_:a65
+    rdf:subject   <http://data.archaeology.link/data/ae/eEUVY3COO> ;
+    rdf:predicate ex:datingmechanism#mi ;
+    rdf:object    <http://data.archaeology.link/data/ae/eIR666UI7> ;
+    amt:weight    "0.950000"^^xsd:double .
+
+_:a66
+    rdf:subject   <http://data.archaeology.link/data/ae/eEUVY3COO> ;
+    rdf:predicate ex:datingmechanism#e ;
+    rdf:object    <http://data.archaeology.link/data/ae/eVLZZQIF2> ;
+    amt:weight    "0.950000"^^xsd:double .
+
+_:a67
+    rdf:subject   <http://data.archaeology.link/data/ae/eEUVY3COO> ;
+    rdf:predicate ex:datingmechanism#m ;
+    rdf:object    <http://data.archaeology.link/data/ae/eF4XXMGPB> ;
+    amt:weight    "0.950000"^^xsd:double .
+
+_:a68
+    rdf:subject   <http://data.archaeology.link/data/ae/eEUVY3COO> ;
+    rdf:predicate ex:datingmechanism#b ;
+    rdf:object    <http://data.archaeology.link/data/ae/eZXF7TVC5> ;
+    amt:weight    "0.950000"^^xsd:double .
+
+# Inferred Assertions
+_:i1
+    rdf:subject    <http://data.archaeology.link/data/ae/eJ3OUJL6G> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eJ3OUJL6G> ;
+    amt:weight     "0.980100"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0013, ex:datingmechanism#RCA0014, ex:datingmechanism#RCA0028, ex:datingmechanism#RCA0117, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0187, ex:datingmechanism#RCA0194, ex:datingmechanism#RCA0195, ex:datingmechanism#RCA0196 .
+
+_:i2
+    rdf:subject    <http://data.archaeology.link/data/ae/eJ3OUJL6G> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eIR666UI7> ;
+    amt:weight     "0.980100"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0013, ex:datingmechanism#RCA0014, ex:datingmechanism#RCA0028, ex:datingmechanism#RCA0117, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0184, ex:datingmechanism#RCA0187, ex:datingmechanism#RCA0194, ex:datingmechanism#RCA0195, ex:datingmechanism#RCA0196 .
+
+_:i3
+    rdf:subject    <http://data.archaeology.link/data/ae/eJ3OUJL6G> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eVLZZQIF2> ;
+    amt:weight     "0.980100"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0013, ex:datingmechanism#RCA0014, ex:datingmechanism#RCA0028, ex:datingmechanism#RCA0117, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0183, ex:datingmechanism#RCA0184, ex:datingmechanism#RCA0187, ex:datingmechanism#RCA0189, ex:datingmechanism#RCA0194, ex:datingmechanism#RCA0195, ex:datingmechanism#RCA0196 .
+
+_:i4
+    rdf:subject    <http://data.archaeology.link/data/ae/eJ3OUJL6G> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eEUVY3COO> ;
+    amt:weight     "0.980100"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0013, ex:datingmechanism#RCA0014, ex:datingmechanism#RCA0028, ex:datingmechanism#RCA0117, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0183, ex:datingmechanism#RCA0184, ex:datingmechanism#RCA0187, ex:datingmechanism#RCA0189, ex:datingmechanism#RCA0194, ex:datingmechanism#RCA0195, ex:datingmechanism#RCA0196 .
+
+_:i5
+    rdf:subject    <http://data.archaeology.link/data/ae/eIR666UI7> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eJ3OUJL6G> ;
+    amt:weight     "0.980100"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0013, ex:datingmechanism#RCA0028, ex:datingmechanism#RCA0117, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0168, ex:datingmechanism#RCA0187, ex:datingmechanism#RCA0194, ex:datingmechanism#RCA0195, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0014 .
+
+_:i6
+    rdf:subject    <http://data.archaeology.link/data/ae/eIR666UI7> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eIR666UI7> ;
+    amt:weight     "0.980100"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0013, ex:datingmechanism#RCA0028, ex:datingmechanism#RCA0117, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0168, ex:datingmechanism#RCA0184, ex:datingmechanism#RCA0187, ex:datingmechanism#RCA0194, ex:datingmechanism#RCA0195, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0014 .
+
+_:i7
+    rdf:subject    <http://data.archaeology.link/data/ae/eIR666UI7> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eVLZZQIF2> ;
+    amt:weight     "0.980100"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0013, ex:datingmechanism#RCA0028, ex:datingmechanism#RCA0117, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0168, ex:datingmechanism#RCA0183, ex:datingmechanism#RCA0184, ex:datingmechanism#RCA0187, ex:datingmechanism#RCA0189, ex:datingmechanism#RCA0194, ex:datingmechanism#RCA0195, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0014 .
+
+_:i8
+    rdf:subject    <http://data.archaeology.link/data/ae/eIR666UI7> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eEUVY3COO> ;
+    amt:weight     "0.980100"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0013, ex:datingmechanism#RCA0028, ex:datingmechanism#RCA0117, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0168, ex:datingmechanism#RCA0183, ex:datingmechanism#RCA0184, ex:datingmechanism#RCA0187, ex:datingmechanism#RCA0189, ex:datingmechanism#RCA0194, ex:datingmechanism#RCA0195, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0014 .
+
+_:i9
+    rdf:subject    <http://data.archaeology.link/data/ae/eVLZZQIF2> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eJ3OUJL6G> ;
+    amt:weight     "0.980100"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0013, ex:datingmechanism#RCA0098, ex:datingmechanism#RCA0117, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0168, ex:datingmechanism#RCA0182, ex:datingmechanism#RCA0187, ex:datingmechanism#RCA0194, ex:datingmechanism#RCA0195, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0014, ex:datingmechanism#RCA0028 .
+
+_:i10
+    rdf:subject    <http://data.archaeology.link/data/ae/eVLZZQIF2> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eIR666UI7> ;
+    amt:weight     "0.980100"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0013, ex:datingmechanism#RCA0098, ex:datingmechanism#RCA0117, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0168, ex:datingmechanism#RCA0182, ex:datingmechanism#RCA0184, ex:datingmechanism#RCA0187, ex:datingmechanism#RCA0194, ex:datingmechanism#RCA0195, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0014, ex:datingmechanism#RCA0028 .
+
+_:i11
+    rdf:subject    <http://data.archaeology.link/data/ae/eVLZZQIF2> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eVLZZQIF2> ;
+    amt:weight     "0.980100"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0013, ex:datingmechanism#RCA0098, ex:datingmechanism#RCA0117, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0168, ex:datingmechanism#RCA0169, ex:datingmechanism#RCA0182, ex:datingmechanism#RCA0183, ex:datingmechanism#RCA0184, ex:datingmechanism#RCA0187, ex:datingmechanism#RCA0189, ex:datingmechanism#RCA0194, ex:datingmechanism#RCA0195, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0014, ex:datingmechanism#RCA0028 .
+
+_:i12
+    rdf:subject    <http://data.archaeology.link/data/ae/eVLZZQIF2> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eEUVY3COO> ;
+    amt:weight     "0.980100"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0013, ex:datingmechanism#RCA0098, ex:datingmechanism#RCA0117, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0168, ex:datingmechanism#RCA0169, ex:datingmechanism#RCA0182, ex:datingmechanism#RCA0183, ex:datingmechanism#RCA0184, ex:datingmechanism#RCA0187, ex:datingmechanism#RCA0189, ex:datingmechanism#RCA0194, ex:datingmechanism#RCA0195, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0014, ex:datingmechanism#RCA0028 .
+
+_:i13
+    rdf:subject    <http://data.archaeology.link/data/ae/eEUVY3COO> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eJ3OUJL6G> ;
+    amt:weight     "0.940500"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0013, ex:datingmechanism#RCA0098, ex:datingmechanism#RCA0117, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0168, ex:datingmechanism#RCA0182, ex:datingmechanism#RCA0187, ex:datingmechanism#RCA0194, ex:datingmechanism#RCA0195, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0014, ex:datingmechanism#RCA0028 .
+
+_:i14
+    rdf:subject    <http://data.archaeology.link/data/ae/eEUVY3COO> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eIR666UI7> ;
+    amt:weight     "0.940500"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0013, ex:datingmechanism#RCA0098, ex:datingmechanism#RCA0117, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0168, ex:datingmechanism#RCA0182, ex:datingmechanism#RCA0184, ex:datingmechanism#RCA0187, ex:datingmechanism#RCA0194, ex:datingmechanism#RCA0195, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0014, ex:datingmechanism#RCA0028 .
+
+_:i15
+    rdf:subject    <http://data.archaeology.link/data/ae/eEUVY3COO> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eVLZZQIF2> ;
+    amt:weight     "0.940500"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0013, ex:datingmechanism#RCA0098, ex:datingmechanism#RCA0117, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0168, ex:datingmechanism#RCA0169, ex:datingmechanism#RCA0182, ex:datingmechanism#RCA0183, ex:datingmechanism#RCA0184, ex:datingmechanism#RCA0187, ex:datingmechanism#RCA0189, ex:datingmechanism#RCA0194, ex:datingmechanism#RCA0195, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0014, ex:datingmechanism#RCA0028 .
+
+_:i16
+    rdf:subject    <http://data.archaeology.link/data/ae/eEUVY3COO> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eEUVY3COO> ;
+    amt:weight     "0.940500"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0013, ex:datingmechanism#RCA0098, ex:datingmechanism#RCA0117, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0168, ex:datingmechanism#RCA0169, ex:datingmechanism#RCA0182, ex:datingmechanism#RCA0183, ex:datingmechanism#RCA0184, ex:datingmechanism#RCA0187, ex:datingmechanism#RCA0189, ex:datingmechanism#RCA0194, ex:datingmechanism#RCA0195, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0014, ex:datingmechanism#RCA0028 .
+
+_:i17
+    rdf:subject    <http://data.archaeology.link/data/ae/eWCE2JZ2E> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eJ3OUJL6G> ;
+    amt:weight     "0.970299"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0070, ex:datingmechanism#RCA0194, ex:datingmechanism#RCA0195, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0187 .
+
+_:i18
+    rdf:subject    <http://data.archaeology.link/data/ae/eWCE2JZ2E> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eIR666UI7> ;
+    amt:weight     "0.970299"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0070, ex:datingmechanism#RCA0184, ex:datingmechanism#RCA0194, ex:datingmechanism#RCA0195, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0187 .
+
+_:i19
+    rdf:subject    <http://data.archaeology.link/data/ae/eWCE2JZ2E> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eVLZZQIF2> ;
+    amt:weight     "0.970299"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0070, ex:datingmechanism#RCA0183, ex:datingmechanism#RCA0184, ex:datingmechanism#RCA0189, ex:datingmechanism#RCA0194, ex:datingmechanism#RCA0195, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0187 .
+
+_:i20
+    rdf:subject    <http://data.archaeology.link/data/ae/eWCE2JZ2E> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eEUVY3COO> ;
+    amt:weight     "0.970299"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0070, ex:datingmechanism#RCA0183, ex:datingmechanism#RCA0184, ex:datingmechanism#RCA0189, ex:datingmechanism#RCA0194, ex:datingmechanism#RCA0195, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0187 .
+
+_:i21
+    rdf:subject    <http://data.archaeology.link/data/ae/eQXCN5T3V> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eJ3OUJL6G> ;
+    amt:weight     "0.980100"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0070, ex:datingmechanism#RCA0117, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0187, ex:datingmechanism#RCA0194, ex:datingmechanism#RCA0195, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0042 .
+
+_:i22
+    rdf:subject    <http://data.archaeology.link/data/ae/eQXCN5T3V> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eIR666UI7> ;
+    amt:weight     "0.980100"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0070, ex:datingmechanism#RCA0117, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0184, ex:datingmechanism#RCA0187, ex:datingmechanism#RCA0194, ex:datingmechanism#RCA0195, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0042 .
+
+_:i23
+    rdf:subject    <http://data.archaeology.link/data/ae/eQXCN5T3V> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eVLZZQIF2> ;
+    amt:weight     "0.980100"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0070, ex:datingmechanism#RCA0117, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0183, ex:datingmechanism#RCA0184, ex:datingmechanism#RCA0187, ex:datingmechanism#RCA0189, ex:datingmechanism#RCA0194, ex:datingmechanism#RCA0195, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0042 .
+
+_:i24
+    rdf:subject    <http://data.archaeology.link/data/ae/eQXCN5T3V> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eEUVY3COO> ;
+    amt:weight     "0.980100"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0070, ex:datingmechanism#RCA0117, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0183, ex:datingmechanism#RCA0184, ex:datingmechanism#RCA0187, ex:datingmechanism#RCA0189, ex:datingmechanism#RCA0194, ex:datingmechanism#RCA0195, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0042 .
+
+_:i25
+    rdf:subject    <http://data.archaeology.link/data/ae/eVFHT5DGC> ;
+    rdf:predicate  ex:datingmechanism#e ;
+    rdf:object     <http://data.archaeology.link/data/ae/eVFHT5DGC> ;
+    amt:weight     "0.980100"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0091 .
+
+_:i26
+    rdf:subject    <http://data.archaeology.link/data/ae/eYY7OJJVV> ;
+    rdf:predicate  ex:datingmechanism#e ;
+    rdf:object     <http://data.archaeology.link/data/ae/eYY7OJJVV> ;
+    amt:weight     "0.980100"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0091 .
+
+_:i27
+    rdf:subject    <http://data.archaeology.link/data/ae/eQAF5F5GO> ;
+    rdf:predicate  ex:datingmechanism#e ;
+    rdf:object     <http://data.archaeology.link/data/ae/eQAF5F5GO> ;
+    amt:weight     "0.980100"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0091 .
+
+_:i28
+    rdf:subject    <http://data.archaeology.link/data/ae/eVLZZQIF2> ;
+    rdf:predicate  ex:datingmechanism#e ;
+    rdf:object     <http://data.archaeology.link/data/ae/eVLZZQIF2> ;
+    amt:weight     "0.940500"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0091 .
+
+_:i29
+    rdf:subject    <http://data.archaeology.link/data/ae/eG47XIJSX> ;
+    rdf:predicate  ex:datingmechanism#e ;
+    rdf:object     <http://data.archaeology.link/data/ae/eG47XIJSX> ;
+    amt:weight     "0.980100"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0091 .
+
+_:i30
+    rdf:subject    <http://data.archaeology.link/data/ae/eEUVY3COO> ;
+    rdf:predicate  ex:datingmechanism#e ;
+    rdf:object     <http://data.archaeology.link/data/ae/eEUVY3COO> ;
+    amt:weight     "0.940500"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0091 .
+
+_:i31
+    rdf:subject    <http://data.archaeology.link/data/ae/eQXCN5T3V> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eQXCN5T3V> ;
+    amt:weight     "0.980100"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0117, ex:datingmechanism#RCA0191, ex:datingmechanism#RCA0193, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0042, ex:datingmechanism#RCA0070, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0187 .
+
+_:i32
+    rdf:subject    <http://data.archaeology.link/data/ae/eQXCN5T3V> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eF4XXMGPB> ;
+    amt:weight     "0.980100"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0117, ex:datingmechanism#RCA0183, ex:datingmechanism#RCA0184, ex:datingmechanism#RCA0187, ex:datingmechanism#RCA0194, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0042, ex:datingmechanism#RCA0070, ex:datingmechanism#RCA0126 .
+
+_:i33
+    rdf:subject    <http://data.archaeology.link/data/ae/eQXCN5T3V> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eZXF7TVC5> ;
+    amt:weight     "0.980100"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0117, ex:datingmechanism#RCA0183, ex:datingmechanism#RCA0184, ex:datingmechanism#RCA0185, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0042, ex:datingmechanism#RCA0070, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0187 .
+
+_:i34
+    rdf:subject    <http://data.archaeology.link/data/ae/eJ3OUJL6G> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eQXCN5T3V> ;
+    amt:weight     "0.980100"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0117, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0191, ex:datingmechanism#RCA0193, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0014, ex:datingmechanism#RCA0028, ex:datingmechanism#RCA0187 .
+
+_:i35
+    rdf:subject    <http://data.archaeology.link/data/ae/eJ3OUJL6G> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eF4XXMGPB> ;
+    amt:weight     "0.980100"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0117, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0183, ex:datingmechanism#RCA0184, ex:datingmechanism#RCA0187, ex:datingmechanism#RCA0194, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0014, ex:datingmechanism#RCA0028 .
+
+_:i36
+    rdf:subject    <http://data.archaeology.link/data/ae/eJ3OUJL6G> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eZXF7TVC5> ;
+    amt:weight     "0.980100"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0117, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0183, ex:datingmechanism#RCA0184, ex:datingmechanism#RCA0185, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0014, ex:datingmechanism#RCA0028, ex:datingmechanism#RCA0187 .
+
+_:i37
+    rdf:subject    <http://data.archaeology.link/data/ae/eIR666UI7> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eQXCN5T3V> ;
+    amt:weight     "0.980100"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0117, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0168, ex:datingmechanism#RCA0191, ex:datingmechanism#RCA0193, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0014, ex:datingmechanism#RCA0028, ex:datingmechanism#RCA0187 .
+
+_:i38
+    rdf:subject    <http://data.archaeology.link/data/ae/eIR666UI7> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eF4XXMGPB> ;
+    amt:weight     "0.980100"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0117, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0168, ex:datingmechanism#RCA0183, ex:datingmechanism#RCA0184, ex:datingmechanism#RCA0187, ex:datingmechanism#RCA0194, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0014, ex:datingmechanism#RCA0028 .
+
+_:i39
+    rdf:subject    <http://data.archaeology.link/data/ae/eIR666UI7> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eZXF7TVC5> ;
+    amt:weight     "0.980100"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0117, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0168, ex:datingmechanism#RCA0183, ex:datingmechanism#RCA0184, ex:datingmechanism#RCA0185, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0014, ex:datingmechanism#RCA0028, ex:datingmechanism#RCA0187 .
+
+_:i40
+    rdf:subject    <http://data.archaeology.link/data/ae/eVLZZQIF2> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eQXCN5T3V> ;
+    amt:weight     "0.980100"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0117, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0168, ex:datingmechanism#RCA0182, ex:datingmechanism#RCA0191, ex:datingmechanism#RCA0193, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0014, ex:datingmechanism#RCA0028, ex:datingmechanism#RCA0098, ex:datingmechanism#RCA0187 .
+
+_:i41
+    rdf:subject    <http://data.archaeology.link/data/ae/eVLZZQIF2> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eF4XXMGPB> ;
+    amt:weight     "0.980100"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0117, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0168, ex:datingmechanism#RCA0169, ex:datingmechanism#RCA0182, ex:datingmechanism#RCA0183, ex:datingmechanism#RCA0184, ex:datingmechanism#RCA0187, ex:datingmechanism#RCA0194, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0014, ex:datingmechanism#RCA0028, ex:datingmechanism#RCA0098 .
+
+_:i42
+    rdf:subject    <http://data.archaeology.link/data/ae/eVLZZQIF2> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eZXF7TVC5> ;
+    amt:weight     "0.980100"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0117, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0168, ex:datingmechanism#RCA0169, ex:datingmechanism#RCA0182, ex:datingmechanism#RCA0183, ex:datingmechanism#RCA0184, ex:datingmechanism#RCA0185, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0014, ex:datingmechanism#RCA0028, ex:datingmechanism#RCA0098, ex:datingmechanism#RCA0187 .
+
+_:i43
+    rdf:subject    <http://data.archaeology.link/data/ae/eF4XXMGPB> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eQXCN5T3V> ;
+    amt:weight     "0.980100"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0117, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0168, ex:datingmechanism#RCA0182, ex:datingmechanism#RCA0191, ex:datingmechanism#RCA0193, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0028, ex:datingmechanism#RCA0187 .
+
+_:i44
+    rdf:subject    <http://data.archaeology.link/data/ae/eF4XXMGPB> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eJ3OUJL6G> ;
+    amt:weight     "0.980100"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0117, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0168, ex:datingmechanism#RCA0182, ex:datingmechanism#RCA0187, ex:datingmechanism#RCA0194, ex:datingmechanism#RCA0195, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0028 .
+
+_:i45
+    rdf:subject    <http://data.archaeology.link/data/ae/eF4XXMGPB> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eIR666UI7> ;
+    amt:weight     "0.980100"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0117, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0168, ex:datingmechanism#RCA0182, ex:datingmechanism#RCA0184, ex:datingmechanism#RCA0187, ex:datingmechanism#RCA0194, ex:datingmechanism#RCA0195, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0028 .
+
+_:i46
+    rdf:subject    <http://data.archaeology.link/data/ae/eF4XXMGPB> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eVLZZQIF2> ;
+    amt:weight     "0.980100"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0117, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0168, ex:datingmechanism#RCA0169, ex:datingmechanism#RCA0182, ex:datingmechanism#RCA0183, ex:datingmechanism#RCA0184, ex:datingmechanism#RCA0187, ex:datingmechanism#RCA0189, ex:datingmechanism#RCA0194, ex:datingmechanism#RCA0195, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0028 .
+
+_:i47
+    rdf:subject    <http://data.archaeology.link/data/ae/eF4XXMGPB> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eF4XXMGPB> ;
+    amt:weight     "0.980100"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0117, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0168, ex:datingmechanism#RCA0169, ex:datingmechanism#RCA0182, ex:datingmechanism#RCA0183, ex:datingmechanism#RCA0184, ex:datingmechanism#RCA0187, ex:datingmechanism#RCA0194, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0028 .
+
+_:i48
+    rdf:subject    <http://data.archaeology.link/data/ae/eF4XXMGPB> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eZXF7TVC5> ;
+    amt:weight     "0.980100"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0117, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0168, ex:datingmechanism#RCA0169, ex:datingmechanism#RCA0182, ex:datingmechanism#RCA0183, ex:datingmechanism#RCA0184, ex:datingmechanism#RCA0185, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0028, ex:datingmechanism#RCA0187 .
+
+_:i49
+    rdf:subject    <http://data.archaeology.link/data/ae/eF4XXMGPB> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eEUVY3COO> ;
+    amt:weight     "0.980100"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0117, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0168, ex:datingmechanism#RCA0169, ex:datingmechanism#RCA0182, ex:datingmechanism#RCA0183, ex:datingmechanism#RCA0184, ex:datingmechanism#RCA0187, ex:datingmechanism#RCA0189, ex:datingmechanism#RCA0194, ex:datingmechanism#RCA0195, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0028 .
+
+_:i50
+    rdf:subject    <http://data.archaeology.link/data/ae/eZXF7TVC5> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eQXCN5T3V> ;
+    amt:weight     "0.980100"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0117, ex:datingmechanism#RCA0154, ex:datingmechanism#RCA0168, ex:datingmechanism#RCA0182, ex:datingmechanism#RCA0191, ex:datingmechanism#RCA0193, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0187 .
+
+_:i51
+    rdf:subject    <http://data.archaeology.link/data/ae/eZXF7TVC5> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eJ3OUJL6G> ;
+    amt:weight     "0.980100"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0117, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0154, ex:datingmechanism#RCA0168, ex:datingmechanism#RCA0182, ex:datingmechanism#RCA0187, ex:datingmechanism#RCA0194, ex:datingmechanism#RCA0195, ex:datingmechanism#RCA0196 .
+
+_:i52
+    rdf:subject    <http://data.archaeology.link/data/ae/eZXF7TVC5> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eIR666UI7> ;
+    amt:weight     "0.980100"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0117, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0154, ex:datingmechanism#RCA0168, ex:datingmechanism#RCA0182, ex:datingmechanism#RCA0184, ex:datingmechanism#RCA0187, ex:datingmechanism#RCA0194, ex:datingmechanism#RCA0195, ex:datingmechanism#RCA0196 .
+
+_:i53
+    rdf:subject    <http://data.archaeology.link/data/ae/eZXF7TVC5> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eVLZZQIF2> ;
+    amt:weight     "0.980100"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0117, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0154, ex:datingmechanism#RCA0168, ex:datingmechanism#RCA0169, ex:datingmechanism#RCA0182, ex:datingmechanism#RCA0183, ex:datingmechanism#RCA0184, ex:datingmechanism#RCA0187, ex:datingmechanism#RCA0189, ex:datingmechanism#RCA0194, ex:datingmechanism#RCA0195, ex:datingmechanism#RCA0196 .
+
+_:i54
+    rdf:subject    <http://data.archaeology.link/data/ae/eZXF7TVC5> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eF4XXMGPB> ;
+    amt:weight     "0.980100"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0117, ex:datingmechanism#RCA0154, ex:datingmechanism#RCA0168, ex:datingmechanism#RCA0169, ex:datingmechanism#RCA0182, ex:datingmechanism#RCA0183, ex:datingmechanism#RCA0184, ex:datingmechanism#RCA0187, ex:datingmechanism#RCA0194, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0126 .
+
+_:i55
+    rdf:subject    <http://data.archaeology.link/data/ae/eZXF7TVC5> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eZXF7TVC5> ;
+    amt:weight     "0.980100"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0117, ex:datingmechanism#RCA0154, ex:datingmechanism#RCA0168, ex:datingmechanism#RCA0169, ex:datingmechanism#RCA0182, ex:datingmechanism#RCA0183, ex:datingmechanism#RCA0184, ex:datingmechanism#RCA0185, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0187 .
+
+_:i56
+    rdf:subject    <http://data.archaeology.link/data/ae/eZXF7TVC5> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eEUVY3COO> ;
+    amt:weight     "0.980100"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0117, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0154, ex:datingmechanism#RCA0168, ex:datingmechanism#RCA0169, ex:datingmechanism#RCA0182, ex:datingmechanism#RCA0183, ex:datingmechanism#RCA0184, ex:datingmechanism#RCA0187, ex:datingmechanism#RCA0189, ex:datingmechanism#RCA0194, ex:datingmechanism#RCA0195, ex:datingmechanism#RCA0196 .
+
+_:i57
+    rdf:subject    <http://data.archaeology.link/data/ae/eEUVY3COO> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eQXCN5T3V> ;
+    amt:weight     "0.940500"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0117, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0168, ex:datingmechanism#RCA0182, ex:datingmechanism#RCA0191, ex:datingmechanism#RCA0193, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0014, ex:datingmechanism#RCA0028, ex:datingmechanism#RCA0098, ex:datingmechanism#RCA0187 .
+
+_:i58
+    rdf:subject    <http://data.archaeology.link/data/ae/eEUVY3COO> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eF4XXMGPB> ;
+    amt:weight     "0.940500"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0117, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0168, ex:datingmechanism#RCA0169, ex:datingmechanism#RCA0182, ex:datingmechanism#RCA0183, ex:datingmechanism#RCA0184, ex:datingmechanism#RCA0187, ex:datingmechanism#RCA0194, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0014, ex:datingmechanism#RCA0028, ex:datingmechanism#RCA0098 .
+
+_:i59
+    rdf:subject    <http://data.archaeology.link/data/ae/eEUVY3COO> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eZXF7TVC5> ;
+    amt:weight     "0.940500"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0117, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0168, ex:datingmechanism#RCA0169, ex:datingmechanism#RCA0182, ex:datingmechanism#RCA0183, ex:datingmechanism#RCA0184, ex:datingmechanism#RCA0185, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0014, ex:datingmechanism#RCA0028, ex:datingmechanism#RCA0098, ex:datingmechanism#RCA0187 .
+
+_:i60
+    rdf:subject    <http://data.archaeology.link/data/ae/eWCE2JZ2E> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eF4XXMGPB> ;
+    amt:weight     "0.970299"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0183, ex:datingmechanism#RCA0184, ex:datingmechanism#RCA0194, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0070, ex:datingmechanism#RCA0187 .
+
+_:i61
+    rdf:subject    <http://data.archaeology.link/data/ae/eWCE2JZ2E> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eZXF7TVC5> ;
+    amt:weight     "0.970299"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0183, ex:datingmechanism#RCA0184, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0070, ex:datingmechanism#RCA0185, ex:datingmechanism#RCA0187 .
+
+_:i62
+    rdf:subject    <http://data.archaeology.link/data/ae/eJ3OUJL6G> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eWCE2JZ2E> ;
+    amt:weight     "0.970299"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0191, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0014, ex:datingmechanism#RCA0028, ex:datingmechanism#RCA0126 .
+
+_:i63
+    rdf:subject    <http://data.archaeology.link/data/ae/eIR666UI7> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eWCE2JZ2E> ;
+    amt:weight     "0.970299"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0191, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0014, ex:datingmechanism#RCA0028, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0168 .
+
+_:i64
+    rdf:subject    <http://data.archaeology.link/data/ae/eVLZZQIF2> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eWCE2JZ2E> ;
+    amt:weight     "0.970299"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0191, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0014, ex:datingmechanism#RCA0028, ex:datingmechanism#RCA0098, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0168, ex:datingmechanism#RCA0182 .
+
+_:i65
+    rdf:subject    <http://data.archaeology.link/data/ae/eEUVY3COO> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eWCE2JZ2E> ;
+    amt:weight     "0.931095"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0191, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0014, ex:datingmechanism#RCA0028, ex:datingmechanism#RCA0098, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0168, ex:datingmechanism#RCA0182 .
+
+_:i66
+    rdf:subject    <http://data.archaeology.link/data/ae/eWCE2JZ2E> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eWCE2JZ2E> ;
+    amt:weight     "0.960596"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0191, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0070 .
+
+_:i67
+    rdf:subject    <http://data.archaeology.link/data/ae/eWCE2JZ2E> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eQXCN5T3V> ;
+    amt:weight     "0.970299"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0191, ex:datingmechanism#RCA0193, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0070, ex:datingmechanism#RCA0187 .
+
+_:i68
+    rdf:subject    <http://data.archaeology.link/data/ae/eQXCN5T3V> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eWCE2JZ2E> ;
+    amt:weight     "0.970299"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0191, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0042, ex:datingmechanism#RCA0070, ex:datingmechanism#RCA0126 .
+
+_:i69
+    rdf:subject    <http://data.archaeology.link/data/ae/eF4XXMGPB> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eWCE2JZ2E> ;
+    amt:weight     "0.970299"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0191, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0028, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0168, ex:datingmechanism#RCA0182 .
+
+_:i70
+    rdf:subject    <http://data.archaeology.link/data/ae/eZXF7TVC5> ;
+    rdf:predicate  ex:datingmechanism#q ;
+    rdf:object     <http://data.archaeology.link/data/ae/eWCE2JZ2E> ;
+    amt:weight     "0.970299"^^xsd:double ;
+    amt:inferred   "true"^^xsd:boolean ;
+    amt:provenance ex:datingmechanism#RCA0191, ex:datingmechanism#RCA0196, ex:datingmechanism#RCA0126, ex:datingmechanism#RCA0154, ex:datingmechanism#RCA0168, ex:datingmechanism#RCA0182 .

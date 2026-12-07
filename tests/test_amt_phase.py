@@ -23,6 +23,9 @@ from alligator.core import AlligatorError
 
 ENGINE_INSTALLED = importlib.util.find_spec("amt") is not None
 
+#: The four engine outputs that are versioned (S6c); the report and the HTML page are not.
+DATA_SUFFIXES = (".reasoned.ttl", ".cypher", ".nodes.csv", ".edges.csv")
+
 #: Two lines as the engine prints them, one of each kind.
 KNOWN = "  - SelfDisjointAxiom violated: eVFHT5DGC has self-loop via e"
 ALSO_KNOWN = "  - SelfDisjointAxiom violated: eNICCMT3N has self-loop via fi"
@@ -142,9 +145,68 @@ def test_a_strict_run_succeeds_and_leaves_normalised_files(root, tmp_path):
 
 @needs_engine
 def test_a_second_run_is_byte_identical(engine_run, root, tmp_path_factory):
-    """Per machine, thanks to PYTHONHASHSEED=0. Not across versions -- D-18."""
     directory = tmp_path_factory.mktemp("amt-again")
     ttl = root / "output" / "romanempire" / "romanempire_amt.ttl"
     again = {p.name.removeprefix("romanempire_amt"): p for p in amt_phase.run(ttl, directory, options())}
-    for suffix in (".reasoned.ttl", ".cypher", ".nodes.csv", ".edges.csv"):
+    for suffix in DATA_SUFFIXES:
         assert again[suffix].read_bytes() == engine_run[suffix].read_bytes(), suffix
+
+
+@needs_engine
+@pytest.mark.parametrize("seed", ["1", "2"])
+def test_the_hash_seed_no_longer_matters(engine_run, root, tmp_path, monkeypatch, seed):
+    """PRIMER D-18, closed by AMT.engine 0.3.0.
+
+    Up to 0.2 the engine applied its axioms in set order, so the provenance
+    lists followed string hashing and the phase had to set PYTHONHASHSEED=0.
+    Two different seeds standing in for the change of the string hash between
+    Python 3.10 and 3.11: the four data files must not notice.
+    """
+    monkeypatch.setenv("PYTHONHASHSEED", seed)
+    ttl = root / "output" / "romanempire" / "romanempire_amt.ttl"
+    written = {p.name.removeprefix("romanempire_amt"): p for p in amt_phase.run(ttl, tmp_path, options())}
+    for suffix in DATA_SUFFIXES:
+        assert written[suffix].read_bytes() == engine_run[suffix].read_bytes(), suffix
+
+
+@needs_engine
+@pytest.mark.parametrize("dataset", ["romanempire", "potterlimes"])
+def test_the_versioned_engine_output_is_what_the_engine_writes(root, tmp_path, dataset):
+    """`output/<dataset>/amt/` is in the repository (S6c), so it must be current."""
+    ttl = root / "output" / dataset / f"{dataset}_amt.ttl"
+    written = {p.name: p for p in amt_phase.run(ttl, tmp_path, options(dataset=dataset))}
+    for suffix in DATA_SUFFIXES:
+        name = f"{dataset}_amt{suffix}"
+        committed = root / "output" / dataset / "amt" / name
+        assert committed.is_file(), f"{name} is missing from the repository"
+        assert committed.read_bytes() == written[name].read_bytes(), name
+
+
+# ---------------------------------------------------------------------------
+# What the phase asks of the subprocess -- no engine needed
+# ---------------------------------------------------------------------------
+@pytest.fixture
+def captured(monkeypatch):
+    """Replace `subprocess.run` and record how the engine would have been called."""
+    calls = []
+
+    def fake_run(command, **kwargs):
+        calls.append((command, kwargs))
+        return SimpleNamespace(returncode=0, stdout="OK   done\n", stderr="")
+
+    monkeypatch.setattr(amt_phase.subprocess, "run", fake_run)
+    return calls
+
+
+def test_the_phase_no_longer_pins_a_hash_seed(captured, tmp_path):
+    amt_phase.invoke(tmp_path / "x_amt.ttl", tmp_path, verbose=False)
+    _, kwargs = captured[0]
+    assert "env" not in kwargs, "the child inherits the environment unchanged"
+
+
+def test_minimal_is_passed_to_the_engine_only_when_asked(captured, tmp_path):
+    amt_phase.invoke(tmp_path / "x_amt.ttl", tmp_path, verbose=False)
+    amt_phase.invoke(tmp_path / "x_amt.ttl", tmp_path, verbose=False, minimal=True)
+    plain, minimal = captured[0][0], captured[1][0]
+    assert "--minimal" not in plain
+    assert minimal[-1] == "--minimal"

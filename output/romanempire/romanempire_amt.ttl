@@ -319,14 +319,25 @@ _:eEUVY3COO_b_eZXF7TVC5 amt:weight "0.95"^^xsd:decimal .
 # Extracted in step S3 from the Turtle block hard-coded twice in
 # de.rgzm.alligator.functions.AMTEvents (PRIMER A8, D-11). Both copies in that
 # file are identical and both agree, triple for triple, with the block in the
-# published reference outputs -- except for two corrections made in step S6b,
-# once running the file through AMT.engine had shown what they do:
+# published reference outputs -- except for four corrections, the first two made
+# in step S6b once running the file through AMT.engine had shown what they do,
+# the others in step S8a:
 #
 # 1. RCA0105, RCA0119 and RCA0133 carried the inverse role where composing
 #    with `equals` must yield the identity, so `s o e` now gives `s`, `d o e`
 #    gives `d` and `f o e` gives `f` (PRIMER D-20);
 # 2. SDA001 and SDA002 declared `q` and `e` self-disjoint, forbidding what the
-#    same file derives, and are gone (PRIMER D-19).
+#    same file derives, and are gone (PRIMER D-19);
+# 3. SDA017, SDA018, SDA023, SDA024 and SDA031 declared `hh`, `tt`, `bd`, `db`
+#    and `ct` self-disjoint, although the Allen set of each contains `=`
+#    (Freksa 1992, Figure 7), and are gone (PRIMER D-21);
+# 4. IA015 and IA016 declared `hh` and `tt` the inverse of each other. Both
+#    are their own inverse: `hh` = {si, =, s} and `tt` = {fi, =, f} are
+#    unchanged when X and Y are swapped (PRIMER D-22).
+#
+# Items 3 and 4 were found by deriving Freksa's relations from Figure 7 and
+# comparing (py/alligator/vocab/build_freksa.py, tests/test_freksa.py). The same
+# comparison finds all 126 role chains of this file in agreement.
 #
 # The general AMT vocabulary that precedes this block in the Java source is
 # deliberately not carried over: `amt:Concept rdfs:subClassOf rdfs:Class` and
@@ -517,10 +528,10 @@ rgzm:IA014 amt:antecedent rgzm:yo .
 rgzm:IA014 amt:inverse rgzm:ol .
 rgzm:IA015 rdf:type amt:InverseAxiom .
 rgzm:IA015 amt:antecedent rgzm:hh .
-rgzm:IA015 amt:inverse rgzm:tt .
+rgzm:IA015 amt:inverse rgzm:hh .
 rgzm:IA016 rdf:type amt:InverseAxiom .
 rgzm:IA016 amt:antecedent rgzm:tt .
-rgzm:IA016 amt:inverse rgzm:hh .
+rgzm:IA016 amt:inverse rgzm:tt .
 rgzm:IA017 rdf:type amt:InverseAxiom .
 rgzm:IA017 amt:antecedent rgzm:sv .
 rgzm:IA017 amt:inverse rgzm:sb .
@@ -587,10 +598,6 @@ rgzm:SDA015 rdf:type amt:SelfDisjointAxiom .
 rgzm:SDA015 amt:role rgzm:ol .
 rgzm:SDA016 rdf:type amt:SelfDisjointAxiom .
 rgzm:SDA016 amt:role rgzm:yo .
-rgzm:SDA017 rdf:type amt:SelfDisjointAxiom .
-rgzm:SDA017 amt:role rgzm:hh .
-rgzm:SDA018 rdf:type amt:SelfDisjointAxiom .
-rgzm:SDA018 amt:role rgzm:tt .
 rgzm:SDA019 rdf:type amt:SelfDisjointAxiom .
 rgzm:SDA019 amt:role rgzm:sv .
 rgzm:SDA020 rdf:type amt:SelfDisjointAxiom .
@@ -599,10 +606,6 @@ rgzm:SDA021 rdf:type amt:SelfDisjointAxiom .
 rgzm:SDA021 amt:role rgzm:pr .
 rgzm:SDA022 rdf:type amt:SelfDisjointAxiom .
 rgzm:SDA022 amt:role rgzm:sd .
-rgzm:SDA023 rdf:type amt:SelfDisjointAxiom .
-rgzm:SDA023 amt:role rgzm:bd .
-rgzm:SDA024 rdf:type amt:SelfDisjointAxiom .
-rgzm:SDA024 amt:role rgzm:db .
 rgzm:SDA025 rdf:type amt:SelfDisjointAxiom .
 rgzm:SDA025 amt:role rgzm:ob .
 rgzm:SDA026 rdf:type amt:SelfDisjointAxiom .
@@ -615,8 +618,6 @@ rgzm:SDA029 rdf:type amt:SelfDisjointAxiom .
 rgzm:SDA029 amt:role rgzm:oc .
 rgzm:SDA030 rdf:type amt:SelfDisjointAxiom .
 rgzm:SDA030 amt:role rgzm:yc .
-rgzm:SDA031 rdf:type amt:SelfDisjointAxiom .
-rgzm:SDA031 amt:role rgzm:ct .
 
 # DisjointAxioms
 rgzm:DA001 rdf:type amt:DisjointAxiom .

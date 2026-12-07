@@ -81,6 +81,24 @@ D_20_FLIPPED_CONSEQUENTS = {
 #: reflexive, so that the file forbids what it derives. This port omits them.
 D_19_DROPPED_SELF_DISJOINT = {"SDA001": "q", "SDA002": "e"}
 
+#: D-21: five more, found in step S8a by deriving Freksa's relations. `hh`, `tt`,
+#: `bd`, `db` and `ct` each contain `=` in their Allen set, so each is reflexive.
+D_21_DROPPED_SELF_DISJOINT = {
+    "SDA017": "hh",
+    "SDA018": "tt",
+    "SDA023": "bd",
+    "SDA024": "db",
+    "SDA031": "ct",
+}
+
+#: D-22: the reference declares `hh` and `tt` the inverse of each other. Both are
+#: their own inverse. Keyed by axiom, valued (what the reference says, what this
+#: port writes) for the `amt:inverse` triple; the antecedent is unchanged.
+D_22_SELF_INVERSE = {
+    "IA015": ("tt", "hh"),
+    "IA016": ("hh", "tt"),
+}
+
 
 # --------------------------------------------------------------------------
 # helpers
@@ -303,11 +321,11 @@ def axioms_of(graph: Graph) -> set[tuple]:
 
 
 def test_the_axioms_are_the_ones_the_reference_carries(golden, written_amt):
-    """Triple for triple, save the five in D-19 and D-20.
+    """Triple for triple, save the registered ones: D-19 to D-22.
 
-    Those five are named here rather than tolerated: a comparison loosened
-    until it passes proves nothing, and the point of this test is that no
-    sixth difference can appear unnoticed.
+    They are named here rather than tolerated: a comparison loosened until it
+    passes proves nothing, and the point of this test is that no unregistered
+    difference can appear unnoticed.
     """
     ours = axioms_of(parse(written_amt))
     theirs = axioms_of(parse(golden["amt"]))
@@ -319,7 +337,14 @@ def test_the_axioms_are_the_ones_the_reference_carries(golden, written_amt):
         ours.discard(
             (amt_module.RGZM[axiom], amt_module.AMT.consequent, amt_module.RGZM[ported])
         )
-    for axiom, role in D_19_DROPPED_SELF_DISJOINT.items():
+    for axiom, (reference, ported) in D_22_SELF_INVERSE.items():
+        theirs.discard(
+            (amt_module.RGZM[axiom], amt_module.AMT.inverse, amt_module.RGZM[reference])
+        )
+        ours.discard(
+            (amt_module.RGZM[axiom], amt_module.AMT.inverse, amt_module.RGZM[ported])
+        )
+    for axiom, role in {**D_19_DROPPED_SELF_DISJOINT, **D_21_DROPPED_SELF_DISJOINT}.items():
         theirs.discard((amt_module.RGZM[axiom], RDF.type, amt_module.AMT.SelfDisjointAxiom))
         theirs.discard((amt_module.RGZM[axiom], amt_module.AMT.role, amt_module.RGZM[role]))
 
@@ -330,16 +355,19 @@ def test_the_axioms_are_the_ones_the_reference_carries(golden, written_amt):
 
 
 def test_every_deviation_from_the_reference_block_is_a_registered_one(golden, written_amt):
-    """The other half: the exceptions above hide seven triples and add three.
+    """The other half: the exceptions above hide nineteen triples and add five.
 
-    Seven because dropping a SelfDisjointAxiom removes both of its triples,
-    the `rdf:type` and the `amt:role`; three because a flipped consequent is
-    one triple replaced by another.
+    Nineteen: each of the seven dropped SelfDisjointAxioms takes both of its
+    triples, the `rdf:type` and the `amt:role` (fourteen), and a replaced
+    object loses one triple for each of the three flipped consequents and the
+    two inverses. Five, because those replacements are one triple each.
     """
     ours = axioms_of(parse(written_amt))
     theirs = axioms_of(parse(golden["amt"]))
-    assert len(theirs - ours) == 3 + 2 * 2
-    assert len(ours - theirs) == 3
+    dropped = len(D_19_DROPPED_SELF_DISJOINT) + len(D_21_DROPPED_SELF_DISJOINT)
+    replaced = len(D_20_FLIPPED_CONSEQUENTS) + len(D_22_SELF_INVERSE)
+    assert len(theirs - ours) == 2 * dropped + replaced == 19
+    assert len(ours - theirs) == replaced == 5
 
 
 def test_the_axiom_file_holds_what_the_engine_expects():
@@ -354,11 +382,11 @@ def test_the_axiom_file_holds_what_the_engine_expects():
         "Concept": 1,
         "Role": 31,
         "InverseAxiom": 28,
-        "SelfDisjointAxiom": 29,
+        "SelfDisjointAxiom": 24,
         "DisjointAxiom": 6,
         "RoleChainAxiom": 126,
     }
-    assert len(graph) == 917
+    assert len(graph) == 907
 
 
 # --------------------------------------------------------------------------

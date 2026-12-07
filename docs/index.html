@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Alligator, an Allen transformer: timeline, graph, matrices and RDF of archaeological correspondence analysis results." />
+    <meta name="author" content="LEIZA, Florian Thiery, Allard W. Mees" />
+    <title>alligator-py | An Allen Transformer</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="vendor/vis/vis-timeline-graph2d.min.css" />
+    <link rel="stylesheet" href="vendor/codemirror/codemirror.css" />
+    <link rel="stylesheet" href="vendor/codemirror/darcula.css" />
+    <link rel="stylesheet" href="assets/app.css" />
+  </head>
+
+  <body>
+    <header id="masthead">
+      <img src="assets/alligator_logo_white.png" alt="" width="64" height="36" />
+      <h1>alligator-py <span>An Allen Transformer</span></h1>
+      <nav>
+        <a href="https://github.com/n4o-rse/alligator-py">GitHub</a>
+        <a href="https://github.com/n4o-rse/alligator-py/blob/main/PRIMER.md">PRIMER</a>
+        <a href="https://github.com/n4o-rse/alligator-py/blob/main/LICENSE">MIT</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="about" class="card">
+        <p>
+          A viewer for committed results. Every file shown here was written by
+          <code>python py/main.py alligator</code> (and, for the reasoned graph,
+          <code>python py/main.py amt</code>) and copied here by
+          <code>python py/main.py docs</code>. Nothing is calculated in your
+          browser and nothing is sent anywhere.
+        </p>
+      </section>
+
+      <section id="controls" class="card">
+        <label for="dataset">Dataset</label>
+        <select id="dataset" aria-label="Dataset"></select>
+        <div id="views" role="tablist" aria-label="Views"></div>
+      </section>
+
+      <section id="stage" class="card" aria-live="polite">
+        <p id="message">Loading…</p>
+        <div id="legend" hidden></div>
+        <div id="canvas"></div>
+        <div id="options" hidden></div>
+      </section>
+
+      <section id="downloads" class="card" hidden>
+        <h2>Files of this dataset</h2>
+        <ul id="downloads-list"></ul>
+      </section>
+
+      <section id="legend-allen" class="card">
+        <h2>Allen relations</h2>
+        <p>
+          Read as <em>row relation column</em>.
+          <b>&lt;</b> before, <b>&gt;</b> after, <b>m</b> meets, <b>mi</b> met-by,
+          <b>o</b> overlaps, <b>oi</b> overlapped-by, <b>s</b> starts,
+          <b>si</b> started-by, <b>f</b> finishes, <b>fi</b> finished-by,
+          <b>d</b> during, <b>di</b> contains, <b>=</b> equals. Alligator writes
+          no relation of an event to itself (PRIMER, D-13); the reasoned graph
+          may contain loops that AMT.engine derives, <b>q</b> being the
+          relation that stands for “any of them”.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        MIT License · Leibniz-Zentrum für Archäologie (LEIZA) · Florian Thiery,
+        Allard W. Mees · front-end after
+        <a href="https://github.com/leiza-rse/alligator-app">leiza-rse/alligator-app</a>,
+        third-party files and their licences in
+        <a href="vendor/LICENSES.md">vendor/LICENSES.md</a>
+      </p>
+    </footer>
+
+    <script src="vendor/vis/vis.js"></script>
+    <script src="vendor/codemirror/codemirror.js"></script>
+    <script src="vendor/codemirror/turtle.js"></script>
+    <script src="assets/app.js"></script>
+  </body>
+</html>

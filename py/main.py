@@ -68,7 +68,11 @@ def phase_docs(args: argparse.Namespace) -> list[Path]:
     """Assemble the static GitHub Pages site from output/."""
     from build_docs import run
 
-    return run(output_dir=OUTPUT_DIR, docs_dir=DOCS_DIR, args=args)
+    return run(
+        output_dir=OUTPUT_DIR,
+        docs_dir=args.docs_dir if args.docs_dir is not None else DOCS_DIR,
+        args=args,
+    )
 
 
 def phase_amt(args: argparse.Namespace) -> list[Path]:
@@ -124,6 +128,24 @@ def build_parser() -> argparse.ArgumentParser:
         "--with-amt",
         action="store_true",
         help="let 'all' run the amt phase too; needs the optional [amt] extra",
+    )
+
+    docs_group = parser.add_argument_group("docs phase")
+    docs_group.add_argument(
+        "--docs-dir",
+        type=Path,
+        default=None,
+        help="write the site data here instead of docs/ (the tests use this)",
+    )
+
+    amt_group = parser.add_argument_group("amt phase")
+    amt_group.add_argument(
+        "--minimal",
+        action="store_true",
+        help=(
+            "pass --minimal to AMT.engine: suppress inferred edges that a finer "
+            "role already implies; no effect without amt:SubsumptionAxiom"
+        ),
     )
 
     group = parser.add_argument_group("alligator phase")

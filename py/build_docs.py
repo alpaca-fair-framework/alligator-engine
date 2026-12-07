@@ -1,14 +1,116 @@
 """Assemble the static GitHub Pages site from the generated output.
 
-The site is a viewer for committed results: it reads docs/data/<dataset>/*.json
+The site is a viewer for committed results: it reads `docs/data/<dataset>/`
 and never calls an API. See PRIMER.md, part C, step S4.
+
+What lives where
+----------------
+`docs/` holds two kinds of file, and this module touches only one of them.
+
+* **Authored**, committed, never written here: `index.html`, `assets/`,
+  `vendor/`, `.nojekyll`. The page is `alligator-app` with its origin changed --
+  a `fetch` of a committed file instead of a POST of an upload -- plus a dataset
+  switcher and the reasoned AMT graph.
+* **Generated**, written here, and the *only* thing written here: `docs/data/`.
+  It mirrors `output/<dataset>/` file for file, under the same names, limited
+  to what the page shows or offers for download, plus `docs/data/index.json`,
+  which tells the page which datasets and which files exist.
+
+Decisions it carries out
+------------------------
+* *The page shows the reasoned AMT graph itself*, from `*_amt.nodes.csv` and
+  `*_amt.edges.csv`. The engine's own `*.html` (a finished pyvis page of a few
+  hundred kilobytes) is therefore not needed and stays git-ignored; likewise
+  its run report. PRIMER S6c left this open for S4.
+* *No client-side mode*: a `*.agt` uploaded in the browser would mean keeping
+  the algorithm a second time, in JavaScript. The page views stored results.
+* *The JPEGs stay in `output/`*. They are for paper, poster and Zenodo and cost
+  three megabytes; the SVG figures are offered for download.
+
+Everything is a byte-for-byte copy, so two runs give the same bytes and the
+site is exactly as reproducible as `output/` is (PRIMER A3). `index.json` is
+written with sorted keys and carries no timestamp.
+
+An optional file that is missing -- the AMT phase needs an extra -- is simply
+absent from the index, and the page leaves out the views that depend on it.
 """
 
+from __future__ import annotations
+
+import shutil
 from pathlib import Path
+
+from alligator.core import AlligatorError
+from alligator.outputs.files import write_json
+
+#: key of the index -> path inside `output/<dataset>/`, with `{ds}` filled in.
+#: The keys are the ones `docs/assets/app.js` looks for.
+FILES: dict[str, str] = {
+    "timeline": "{ds}_timeline.json",
+    "graph": "{ds}_graph.json",
+    "matrix_allen": "{ds}_matrix_allen.json",
+    "matrix_dist": "{ds}_matrix_dist.json",
+    "matrix_allen_csv": "{ds}_matrix_allen.csv",
+    "matrix_dist_csv": "{ds}_matrix_dist.csv",
+    "ttl": "{ds}.ttl",
+    "amt_ttl": "{ds}_amt.ttl",
+    "cypher": "{ds}.cypher",
+    "reasoned_ttl": "amt/{ds}_amt.reasoned.ttl",
+    "reasoned_cypher": "amt/{ds}_amt.cypher",
+    "reasoned_nodes": "amt/{ds}_amt.nodes.csv",
+    "reasoned_edges": "amt/{ds}_amt.edges.csv",
+    "fig_timeline": "img/{ds}_timeline.svg",
+    "fig_graph": "img/{ds}_graph.svg",
+    "fig_matrix_allen": "img/{ds}_matrix_allen.svg",
+    "fig_matrix_dist": "img/{ds}_matrix_dist.svg",
+}
+
+#: Format version of `index.json`, for the day the page and the index disagree.
+INDEX_FORMAT = 1
+
+
+def datasets(output_dir: Path) -> list[str]:
+    """The datasets with results under `output/`, sorted by name."""
+    found = []
+    for directory in sorted(p for p in Path(output_dir).iterdir() if p.is_dir()):
+        name = directory.name
+        if any((directory / pattern.format(ds=name)).is_file() for pattern in FILES.values()):
+            found.append(name)
+    return found
 
 
 def run(output_dir: Path, docs_dir: Path, args) -> list[Path]:
-    """Copy the JSON views into docs/ and refresh the dataset index."""
-    raise NotImplementedError(
-        "The docs phase is step S4 of the work plan. See PRIMER.md, part C."
-    )
+    """Copy the views into docs/data/ and write the index. Returns what was written."""
+    output_dir = Path(output_dir)
+    data_dir = Path(docs_dir) / "data"
+
+    names = datasets(output_dir) if output_dir.is_dir() else []
+    if not names:
+        raise AlligatorError(
+            f"no results under {output_dir}. Run the alligator phase first: "
+            f"python py/main.py alligator --dataset romanempire"
+        )
+
+    # What the site shows is exactly what `output/` holds now: a dataset that
+    # was removed or a file the pipeline no longer writes must not linger.
+    if data_dir.is_dir():
+        shutil.rmtree(data_dir)
+
+    written: list[Path] = []
+    index = []
+    for name in names:
+        files: dict[str, str] = {}
+        for key, pattern in FILES.items():
+            relative = pattern.format(ds=name)
+            source = output_dir / name / relative
+            if not source.is_file():
+                continue
+            target = data_dir / name / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, target)
+            written.append(target)
+            files[key] = f"{name}/{relative}"
+        index.append({"id": name, "files": files})
+
+    written.append(write_json(data_dir / "index.json", {"format": INDEX_FORMAT, "datasets": index}))
+    return written

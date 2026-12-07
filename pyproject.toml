@@ -25,9 +25,10 @@ dependencies = [
 [project.optional-dependencies]
 # AMT.engine, for the optional `amt` phase (step S6). Pinned to a commit
 # rather than a tag because the repository has none; re-pin when it releases.
+# a50822c is 0.3.0: sorted iteration (D-18 closed) and amt:SubsumptionAxiom.
 # The engine brings rdflib, pyshacl and pyvis itself.
 amt = [
-    "amt @ git+https://github.com/n4o-rse/amt-engine.git@968e80ea1e66a110276f4255625edec10dace49c",
+    "amt @ git+https://github.com/n4o-rse/amt-engine.git@a50822cd758ca8b23dfdb373bcc987ba92e0e51d",
 ]
 dev = ["pytest>=8.0", "ruff>=0.6"]
 

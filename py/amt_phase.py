@@ -19,20 +19,34 @@ output where the rest of the pipeline puts output, and read its exit report.
 
 `python -m amt.runner`, not the library API
 -------------------------------------------
-The engine loads its axioms through `for atype in axiom_types:` over a `set`
-of URIRefs (`amt/core.py`), so the order in which RoleChain and Inverse axioms
-are applied follows string hashing. The reasoned graph is the same either way,
-but the order of the `amt:provenance` lists is not, and three of the six output
-files carry provenance. `PYTHONHASHSEED=0` pins it -- and an environment
-variable has to be set before the interpreter starts, which is why this phase
-spends a subprocess instead of importing the engine.
+The engine's own entry point does the whole chain -- validate, load, check,
+reason, export -- in one run, so a new export format upstream arrives here
+without a change. The alternative is to import the library and wire the six
+exports ourselves; that would be a second copy of what `amt.runner` already
+does. The phase therefore spends one subprocess.
 
-That makes a run repeatable on one machine, not across Python versions: the
-seeded string hash changed algorithm in 3.11. So the engine's output stays
-git-ignored for now (`.gitignore`, PRIMER D-18). The fix belongs upstream and
-is one word -- `sorted(axiom_types, key=str)` -- after which this phase can
-drop the environment variable and the output can be versioned like everything
-else.
+That used to be forced by something else. Up to AMT.engine 0.2 the engine
+loaded its axioms through a `set`, so the order of the `amt:provenance` lists
+followed string hashing, and `PYTHONHASHSEED=0` -- which has to be set before
+the interpreter starts -- was the only way to pin it (PRIMER D-18). Since 0.3.0
+the engine iterates axiom types and subjects in sorted order, and the variable
+is gone. The check that replaced it is a test: two runs under different hash
+seeds give byte-identical files (`tests/test_amt_phase.py`), which is also the
+stand-in for switching between Python 3.10 and 3.11, where the seeded hash
+changed algorithm.
+
+Consequence: the four data files of the engine are versioned like everything
+else (`output/<dataset>/amt/`). `*.report.md` (timestamp, absolute input path)
+and `*.html` (a finished pyvis page of a few hundred kilobytes) are not; see
+`.gitignore`.
+
+`--minimal`
+-----------
+Passed through to the engine. Without an `amt:SubsumptionAxiom` in the input it
+changes nothing, which is the case for the Allen axioms; it is there for the
+Freksa vocabulary of step S8a, where both semantics -- entailment (default) and
+suppression of what a finer role already implies -- can then be compared on the
+same data.
 
 Consistency violations
 ----------------------
@@ -50,14 +64,13 @@ axiom block arguing with itself; if one reappears, it is a warning and
 regardless, because it says two contradicting relations hold between two
 *different* events, which no axiom explains and which would be about our data.
 
-Implemented in step S6 of the work plan.
+Implemented in step S6 of the work plan; brought up to AMT.engine 0.3 in S6c.
 """
 
 from __future__ import annotations
 
 import importlib.util
 import logging
-import os
 import re
 import subprocess
 import sys
@@ -107,6 +120,7 @@ def run(ttl: Path, out_dir: Path, args) -> list[Path]:
     out_dir = Path(out_dir)
     strict = getattr(args, "strict", False)
     verbose = getattr(args, "verbose", False)
+    minimal = getattr(args, "minimal", False)
 
     if not ttl.is_file():
         raise AlligatorError(
@@ -116,7 +130,7 @@ def run(ttl: Path, out_dir: Path, args) -> list[Path]:
     require_engine()
 
     out_dir.mkdir(parents=True, exist_ok=True)
-    lines = invoke(ttl, out_dir, verbose=verbose)
+    lines = invoke(ttl, out_dir, verbose=verbose, minimal=minimal)
 
     written = [
         path for path in (out_dir / (ttl.stem + s) for s in OUTPUT_SUFFIXES) if path.is_file()
@@ -149,7 +163,9 @@ def engine_version() -> str | None:
         return None
 
 
-def invoke(ttl: Path, out_dir: Path, *, verbose: bool) -> list[str]:
+def invoke(
+    ttl: Path, out_dir: Path, *, verbose: bool, minimal: bool = False
+) -> list[str]:
     """Run the engine in a subprocess and return its output, line by line.
 
     The engine empties its output directory before writing, so every run
@@ -157,12 +173,12 @@ def invoke(ttl: Path, out_dir: Path, *, verbose: bool) -> list[str]:
     a previous dataset.
     """
     command = [sys.executable, "-m", ENGINE_ENTRY, str(ttl), "-o", str(out_dir)]
-    environment = {**os.environ, "PYTHONHASHSEED": "0"}
-    LOG.debug("      $ PYTHONHASHSEED=0 %s", " ".join(command))
+    if minimal:
+        command.append("--minimal")
+    LOG.debug("      $ %s", " ".join(command))
 
     completed = subprocess.run(
         command,
-        env=environment,
         capture_output=True,
         text=True,
         encoding="utf-8",

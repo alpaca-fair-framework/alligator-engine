@@ -173,6 +173,12 @@ darauf läuft.
 | Spalte 7 gegen den Floating-Wert | Widerspruch ist eine Warnung; unter `--strict` bricht der Lauf ab. Entschieden wird in jedem Fall nach dem Floating-Wert (A7) | 2026-08-28 |
 | Umgedrehte Intervalle | `b < a` nach der Datierung wird **nicht** in den Zustand geschrieben. `a` und `b` bleiben stehen, `start`, `end` und `reversed` sind abgeleitete Eigenschaften — siehe A8/D-05 | 2026-08-28 |
 | `--random-ids` | stellt die *Eigenschaft* des Java-Verhaltens wieder her (IDs, die zwischen zwei Läufen wechseln), nicht dessen Hashid-Algorithmus. Für A/B-Vergleiche reicht das, byte-gleich wird ein Zufallslauf ohnehin nie | 2026-08-28 |
+| Engine-Ausgabe im Repo | die **vier Datendateien** je Datensatz (`reasoned.ttl`, `.cypher`, `.nodes.csv`, `.edges.csv`) werden versioniert, `*.report.md` (Zeitstempel, absoluter Eingabepfad) und `*.html` nicht. Seit AMT.engine 0.3.0 sind sie über Läufe und Hash-Seeds byte-gleich | 2026-12-07 |
+| Der reasonierte Graph auf Pages | **ja**, die Seite rendert ihn selbst aus `nodes.csv` und `edges.csv`; die fertige Engine-`*.html` ist damit überflüssig und bleibt ignoriert | 2026-12-07 |
+| Aufbau von `docs/` | `index.html`, `assets/`, `vendor/` und `.nojekyll` sind **geschrieben und committed**; `docs/data/` ist das Einzige, was `build_docs.py` anfasst, und spiegelt `output/<ds>/` Datei für Datei unter gleichen Namen (nur, was die Seite zeigt oder zum Download anbietet; keine JPEGs). Die Seite ist ein Betrachter: kein Upload, kein Client-Modus, keine API | 2026-12-07 |
+| Vendor-Dateien | nur, was die Seite benutzt: vis.js 4.21.0, CodeMirror 5.3.1, Cairo. jQuery, `jquery.csv`, Bootstrap und Font Awesome aus `alligator-app` entfallen, weil die Seite ohne sie geschrieben ist. Nichts kommt von einem CDN | 2026-12-07 |
+| Freksa-Vokabular | **eigene, erzeugte Datei** `vocab/freksa_axioms.ttl` aus `vocab/build_freksa.py`. Figure 7 wird abgetippt (beide Spalten) und gegeneinander geprüft, alles andere gerechnet. 31 Rollen, 31 Inverse, 24 `SelfDisjointAxiom`, 841 Ketten, 52 `SubsumptionAxiom` (46 Überdeckungspaare der 29 plus je drei für `pr` und `sd`). Kein `DisjointAxiom` — Teil D | 2026-12-07 |
+| Neubau nach geänderten Axiomen | `python py/main.py alligator --dataset <ds> --formats ttl,amt`, damit die vier SVGs, die zwischen Maschinen schwanken (Teil D), nicht mitwandern | 2026-12-07 |
 
 ## A5. Wie der Stand in den Chat kommt
 
@@ -301,8 +307,10 @@ Jede beabsichtigte Abweichung steht hier. Alle Befunde sind an
 | D-17 | die AMT-Datei legt Ereignisknoten (`rgzm:jNEOv3`) neben Rollen und Axiome (`rgzm:di`) in einen Namensraum | Ereignisse unter `ae:`, `rgzm:` nur noch Vokabular | Siehe A6. Nebenwirkung und eigentlicher Gewinn: Alligator-TTL und AMT-TTL eines Laufs benennen dieselben Ereignisse und lassen sich zu einem Graphen vereinigen. In Java war das ausgeschlossen, weil schon die IDs je Datei andere waren (D-01) |
 | D-14 | `Cypher` verkettet den Ereignisnamen ohne Maskierung in das Statement | einfache Anführungszeichen und Backslashes werden maskiert | Ein Name mit Apostroph erzeugt in Java eine Datei, die Neo4j nicht liest. Für jeden Namen, der vorher funktioniert hat, ändert sich nichts — eine Abweichung ist es trotzdem |
 | D-18 | — (in Java gab es keine Engine-Anbindung) | die Ausgabe von AMT.engine wurde bis S6c **nicht** versioniert, als einzige Ausgabe dieses Repos | `amt/core.py` iterierte die Axiomklassen über ein `set`, also entschied die String-Hashung die Anwendungsreihenfolge und damit die Reihenfolge der `amt:provenance`-Listen in `reasoned.ttl`, `.cypher` und `.edges.csv`. `PYTHONHASHSEED=0` legte sie fest, aber der gesetzte String-Hash hat zwischen Python 3.10 und 3.11 den Algorithmus gewechselt. **Aufgehoben mit AMT.engine 0.3.0**, die Axiomtypen und -subjekte sortiert ausliefert: zwei Läufe mit `PYTHONHASHSEED=1` und `=2` liefern fünf byte-gleiche Dateien. Die Abweichung endet mit S6c |
-| D-19 | der Axiomblock erklärt `q` und `e` für selbstdisjunkt (`SDA001`, `SDA002`) und leitet zugleich `x q x` und `x e x` ab | beide Axiome entfernt | Gefunden über S6: der Konsistenzcheck der Engine meldete auf `romanempire` 14 Verletzungen und auf `potterlimes` 18, alle abgeleitet, keine in unserer Datei. `RCA0091` (`e ∘ e → e`) schließt sich über eine Relation, die die Datei symmetrisch trägt — wo `A e B` steht, steht auch `B e A` —, und `RCA0117` (`d ∘ di → q`) über ein `di`, das schon per `InverseAxiom` aus jedem `d` folgt. Die Folgerungen sind richtig, die Verbote nicht: `e` ist per Definition reflexiv, `q` ist die volle Disjunktion und schließt Gleichheit ein. Drei weitere Rollen sind nach ihren Labels ebenfalls reflexiv — `hh` *head to head with*, `tt` *tail to tail with*, `ct` *contemporary of* — und behalten ihre Axiome: keine Kette und keine Inverse dieses Blocks erzeugt eine Freksa-Rolle, sie sind also wirkungslos, und ob sie strikt gemeint sind, ist nicht aus der Datei zu lesen |
+| D-19 | der Axiomblock erklärt `q` und `e` für selbstdisjunkt (`SDA001`, `SDA002`) und leitet zugleich `x q x` und `x e x` ab | beide Axiome entfernt | Gefunden über S6: der Konsistenzcheck der Engine meldete auf `romanempire` 14 Verletzungen und auf `potterlimes` 18, alle abgeleitet, keine in unserer Datei. `RCA0091` (`e ∘ e → e`) schließt sich über eine Relation, die die Datei symmetrisch trägt — wo `A e B` steht, steht auch `B e A` —, und `RCA0117` (`d ∘ di → q`) über ein `di`, das schon per `InverseAxiom` aus jedem `d` folgt. Die Folgerungen sind richtig, die Verbote nicht: `e` ist per Definition reflexiv, `q` ist die volle Disjunktion und schließt Gleichheit ein. Drei weitere Rollen sind nach ihren Labels ebenfalls reflexiv — `hh` *head to head with*, `tt` *tail to tail with*, `ct` *contemporary of* — und behalten ihre Axiome: keine Kette und keine Inverse dieses Blocks erzeugt eine Freksa-Rolle, sie sind also wirkungslos, und ob sie strikt gemeint sind, ist nicht aus der Datei zu lesen. **Entschieden in S8a: alle drei sind reflexiv, die Axiome sind weg — D-21** |
 | D-20 | drei Zeilen der Kompositionstafel liefern die Inverse statt der Identität: `RCA0105` (`s ∘ e → si`), `RCA0119` (`d ∘ e → di`), `RCA0133` (`f ∘ e → fi`) | auf `s`, `d` und `f` korrigiert | Die Verknüpfung mit `e` muss die Identität sein, und in elf der vierzehn Zeilen ist sie es auch. Betroffen sind genau die drei Rollen, die ohne `i` geschrieben werden und deren Inverse sich nur durch das angehängte `i` unterscheidet — ein systematischer Tippfehler. Nachgewiesen gegen eine ausgerechnete Allen-Kompositionstafel: von den 169 Einträgen sind 97 eindeutig, davon stehen 96 richtig im Block und drei falsch; die beiden Einträge mit voller Disjunktion stehen als `q`, die übrigen 70 mehrdeutigen fehlen, was in einem Formalismus ohne Disjunktion die einzige ehrliche Möglichkeit ist. Wirkung: auf `potterlimes` fallen 22 falsch abgeleitete Kanten weg (144 → 122), auf `romanempire` keine, weil dort kein Ereignispaar ein Ende teilt |
+| D-21 | der Axiomblock erklärt `hh`, `tt`, `bd`, `db` und `ct` für selbstdisjunkt (`SDA017`, `SDA018`, `SDA023`, `SDA024`, `SDA031`) | alle fünf entfernt | Gefunden in S8a. Nach Freksas Figure 7 ist eine Rolle genau dann reflexiv, wenn `=` zu ihrer Allen-Menge gehört, und nur eine nicht reflexive darf selbstdisjunkt sein. `hh` = `si = s`, `tt` = `fi = f`, `ct` = `o fi di si = s d f oi` — die drei, die D-19 stehen ließ — und zusätzlich `bd` (`α < Ω`) und `db` (`ω > Α`), deren Labels es nicht verraten und die D-19 übersehen hatte. Die 22 Rollen unter den 29, die selbstdisjunkt sein dürfen, stehen in `freksa_axioms.ttl`, dazu `pr` und `sd`. Wirkung: keine, `output/*/amt/` bleibt Zeile für Zeile gleich (138 und 122 Kanten), weil keiner der Datensätze eine dieser Rollen ableitet |
+| D-22 | `IA015` und `IA016` erklären `hh` und `tt` zueinander invers | beide sind ihr eigenes Inverses: `IA015` → `hh`, `IA016` → `tt` | `hh` = `si = s` und `tt` = `fi = f` ändern sich nicht, wenn X und Y vertauscht werden (Freksa, Figure 2 führt die Inverse von `hh` als `hh` und die von `tt` als `tt`). Wirkung: keine, aus demselben Grund wie bei D-21 |
 
 **Folgen von D-13, gemessen an `romanempire`:** die Allen-Matrix behält ihre
 12×12-Form, aber die Hauptdiagonale wird leer statt `=`. Der Graph verliert 12
@@ -405,24 +413,24 @@ ist — im Zweifel gehört er in den Kern.
 | S1 | Kern: AGT-Parser, Modell, Allen-Algebra, IDs | S0 | **erledigt** 2026-08-28 |
 | S2 | Ausgaben: Timeline, Graph, Matrizen, Cypher, Abbildungen | S1 | **erledigt** 2026-08-28 |
 | S3 | RDF-Ausgaben: Alligator-TTL und AMT-TTL | S1, S2 | **erledigt** 2026-08-28 |
-| S4 | GitHub Pages | S2 | offen |
+| S4 | GitHub Pages | S2 | **erledigt** 2026-12-07 |
 | S5 | CA-Phase: Zähltabelle → AGT | S1 | offen |
 | S6 | AMT-Anbindung: `amt-engine` als optionale Phase | S3 | **erledigt** 2026-08-28 |
 | S6b | Korrektur des Allen-Axiomblocks | S6 | **erledigt** 2026-08-28 |
-| S6c | Nachziehen auf AMT.engine 0.3 | S6b | offen |
+| S6c | Nachziehen auf AMT.engine 0.3 | S6b | **erledigt** 2026-12-07 |
 | S7 | Politur: README, CITATION.cff, Pins, Zenodo | alle | offen |
-| S8a | Freksas Semi-Intervalle als AMT-Vokabular | — | offen |
+| S8a | Freksas Semi-Intervalle als AMT-Vokabular | — | **erledigt** 2026-12-07 |
 | S8b | Halbintervall-Relationen im Alligator | S8a, S1 | offen |
 | S8c | Ausgaben und Vokabular für die Semi-Intervalle | S8b | offen |
 | S9 | LADO-Konsolidierung: Kern und zwei Module | A9 | offen |
 
 Die Spalte *Abhängigkeit* nennt, was zwingend vorher fertig sein muss, nicht
-was zuerst drankommen sollte. Vorgeschlagene Reihenfolge des Restes:
-**S6c, S4, S8a** — S6c ist klein und macht S8a kleiner; S4 hat keine
-Fremdabhängigkeit und liefert das erste Vorzeigbare; S8a ist danach so genau
-beschrieben, wie ein Schritt sein kann. S5 ist der größte Brocken, hat mit
-dem fehlenden Abnahmefall ein echtes Hindernis, und nichts wartet darauf —
-einzusammeln ist davon aber der ADP-Lauf, sobald sich Gelegenheit bietet.
+was zuerst drankommen sollte. **S6c, S4 und S8a sind am 2026-12-07 in einem Zug
+erledigt worden**, als ein Patch. Vorgeschlagene Reihenfolge des Rests: S8b und
+S8c bauen jetzt auf der fertigen Freksa-Datei auf und sind der natürliche
+nächste Schritt; S5 ist der größte Brocken, hat mit dem fehlenden Abnahmefall
+ein echtes Hindernis, und nichts wartet darauf — einzusammeln ist davon aber
+der ADP-Lauf, sobald sich Gelegenheit bietet. S7 und S9 zuletzt.
 
 S4 hängt nur an S2, nicht an S3 — die Seite liest JSON, kein RDF. S5 hängt an
 S1, weil die CA-Phase gegen den AGT-Schreiber prüft, nicht gegen den
@@ -825,6 +833,23 @@ sie bleibt ignoriert; tut sie es nicht, ist sie die einzige Ansicht des
 Reasoning-Ergebnisses und gehört ins Repo. Die vier Datendateien der Engine
 liegen ab S6c ohnehin unter `output/<ds>/amt/` bereit, `reasoned.ttl` und
 `.edges.csv` sind beide lesbar genug für eine vis.js-Ansicht.
+
+### Stand — erledigt 2026-12-07
+
+`py/build_docs.py` kopiert je Datensatz die Dateien, die die Seite zeigt oder
+zum Download anbietet, nach `docs/data/<ds>/` (gleiche Namen wie in
+`output/<ds>/`) und schreibt `docs/data/index.json`. `index.html`, `assets/`
+und `vendor/` sind geschrieben, nicht erzeugt. Die Seite lädt per `fetch`, hat
+einen Datensatz-Umschalter und neun Ansichten (Timeline, Graph, beide Matrizen,
+Alligator-Turtle, AMT-Turtle, reasonierter AMT-Graph, Cypher, Downloads).
+Geprüft in Headless-Chrome für beide Datensätze und alle Ansichten, ohne
+Konsolenfehler und ohne Netzzugriff. Beide ausstehenden Entscheidungen sind
+gefallen (A4): kein Client-Modus, und der reasonierte Graph wird von der Seite
+selbst gerendert; die Engine-`*.html` bleibt ignoriert.
+
+Abweichung vom Plan oben: jQuery, `jquery.csv`, Bootstrap und Font Awesome
+wandern **nicht** mit, weil die Seite ohne sie auskommt. Eine Datei, die niemand
+lädt, ist nur Pflegeaufwand.
 
 ## S5 — Korrespondenzanalyse
 
@@ -1244,6 +1269,15 @@ für den Wechsel zwischen Python 3.10 und 3.11, an dem D-18 hing.
   ohne S6c müsste der Generator die 137 Paare schreiben und die Phase weiter
   mit dem Hash-Seed arbeiten.
 
+### Stand — erledigt 2026-12-07
+
+Umgesetzt wie oben beschrieben, gegen AMT.engine 0.3.0 (Commit `a50822c`, in
+`pyproject.toml` festgenagelt). `amt_phase.invoke` setzt keinen Hash-Seed mehr
+und reicht `--minimal` durch (`python py/main.py amt --minimal`). Die vier
+Datendateien je Datensatz sind versioniert, `*.report.md` und `*.html` stehen
+in der `.gitignore`. Beim Wiederholen mit anderem `PYTHONHASHSEED` kommen sie
+byte-gleich heraus. Neu: `main.py` kennt `--docs-dir` (Ziel der `docs`-Phase).
+
 ## S7 — Politur
 
 **Ziel:** aus dem lauffähigen Werkzeug ein zitierbares Repositorium.
@@ -1366,6 +1400,32 @@ Punkt, sondern kein Informationsverlust mehr.
 - **Laufzeit.** 841 Kettenaxiome statt 126, im Fixpunkt. Auf zwölf Ereignissen
   ist das gleichgültig, auf einer CA über fünfhundert Töpfer nicht. Messen,
   nicht schätzen — und zwar in S8a, bevor S8b darauf aufbaut.
+
+### Stand — erledigt 2026-12-07
+
+`vocab/build_freksa.py` erzeugt `vocab/freksa_axioms.ttl`; `--check` vergleicht
+die Datei mit dem, was der Generator schreiben würde. Figure 7 steht zweimal im
+Quelltext (beide Textspalten, getrennt abgetippt) und wird gegeneinander
+geprüft; Kompositionen, Inverse und Teilmengenordnung werden gerechnet.
+Nachgerechnet und bestätigt: 97 Kettenergebnisse mit eindeutiger Relation, 841
+Kettenaxiome, 137 Teilmengenpaare, 46 Überdeckungen, 22 selbstdisjunkte unter
+den 29, dazu `pr` und `sd`. Der Generator reproduziert alle 126 Ketten des
+Allen-Blocks.
+
+Inhalt der Datei: 31 Rollen, 31 Inverse, 24 `SelfDisjointAxiom`, 841
+`RoleChainAxiom`, 52 `SubsumptionAxiom` (46 Überdeckungen plus je drei für `pr`
+und `sd`, die Freksa als Vereinigungen führt). **Kein `DisjointAxiom`** — Teil D.
+
+Nebenbefunde, die in demselben Patch korrigiert sind: D-21 (fünf zu Unrecht
+selbstdisjunkte Rollen im Allen-Block) und D-22 (`hh`, `tt` sind selbstinvers).
+Beide ändern keine Ausgabe, weil keiner der beiden Datensätze die Rollen ableitet;
+sie sind in `amt_allen_axioms.ttl` zeilenweise rückholbar.
+
+**Laufzeit (gemessen, nicht geschätzt).** Reasoning mit der Freksa-Datei ist auf
+acht bis zwölf Ereignissen rund vier- bis fünfmal langsamer: `romanempire`
+1,8 → 9,3 s, `potterlimes` 1,9 → 7,4 s. Mit `--minimal` schrumpft die Kantenzahl
+von 602 auf 99 beziehungsweise von 474 auf 85. Für eine CA über hundert und mehr
+Ereignisse ist das der Punkt, an dem S5 hinschauen muss (Teil D).
 
 ## S8b — Halbintervalle im Alligator
 
@@ -1593,13 +1653,35 @@ Nicht einem Schritt zugeordnet, aber nicht zu vergessen:
   findet genau diese fünf Stellen und keine sechste — `test_rdf.py` prüft das.
   Offen bleibt, ob der Java-Alligator und die Dateien in grapHNR23 nachgezogen
   werden.
-- **Die drei stehengelassenen `SelfDisjointAxiom` sind entschieden** (S6b, S8a).
-  `hh`, `tt` und `ct` behielten ihre Axiome, weil ihre Labels dagegen sprachen,
-  ihre gemeinte Lesart aber nicht aus der Datei zu lesen war. Freksas Figure 7
-  liest sie: `hh` = `si = s`, `tt` = `fi = f`, `ct` = `o fi di si = s d f oi` —
-  alle drei enthalten `=`, alle drei sind reflexiv, alle drei dürfen nicht
-  selbstdisjunkt sein. Die Streichung gehört zu S8a, weil sie dort ohnehin
-  gerechnet wird.
+- **Die drei stehengelassenen `SelfDisjointAxiom` sind entschieden und
+  gestrichen** (S6b, S8a). `hh`, `tt` und `ct` behielten ihre Axiome, weil ihre
+  Labels dagegen sprachen, ihre gemeinte Lesart aber nicht aus der Datei zu
+  lesen war. Freksas Figure 7 liest sie: `hh` = `si = s`, `tt` = `fi = f`,
+  `ct` = `o fi di si = s d f oi` — alle drei enthalten `=`, alle drei sind
+  reflexiv, alle drei dürfen nicht selbstdisjunkt sein. Die Rechnung in S8a hat
+  zwei weitere gefunden, `bd` und `db`; zusammen D-21. Dazu D-22 (`hh`, `tt`
+  selbstinvers).
+- **Kein `DisjointAxiom` im Freksa-Vokabular — offen.** Der Allen-Block schreibt
+  paarweise Disjunktheit der dreizehn Basisrelationen. Bei Freksa überlappen die
+  29 per Konstruktion, paarweise Disjunktheit gilt nur für die 13 Allen-Rollen
+  untereinander und für die feinsten Halbintervall-Zellen. Ob und welche Paare
+  zu axiomatisieren sind, hängt davon ab, was S8b ableiten soll; bis dahin
+  bleibt es bei den Selbstdisjunktheiten.
+- **Lücken im Allen-Block, in S8a gefunden, nicht verändert.** (1) Von den 97
+  eindeutigen Kompositionen fehlt eine: `fi ∘ o → o`. Die Entscheidung, ob sie
+  nachgetragen wird, steht aus; `test_freksa.py` pinnt den jetzigen Stand
+  (99 Ketten über den 13 Basisrelationen, davon die drei `q`-Folgerungen
+  `a∘b`, `b∘a`, `d∘di`, die genau den drei Einträgen der Tafel mit voller
+  Menge entsprechen), eine Änderung ist also bewusst. (2) Selbstinverse Axiome
+  fehlen für `q`, `e` und `ct`; die Engine braucht sie nicht, ein
+  Vollständigkeitsargument wäre es.
+- **Laufzeit und S5.** Siehe S8a: das Reasoning mit 841 Ketten kostet ein
+  Vielfaches. S5 sollte, bevor ein grosser Datensatz durch die `amt`-Phase geht,
+  `--minimal` und die Zahl der Ereignisse gegen die Laufzeit messen.
+- **Neubau mit `--formats ttl,amt`.** Wer nach geänderten Axiomen
+  `python py/main.py alligator --dataset <ds>` ohne `--formats` laufen lässt,
+  schreibt auch die SVGs neu und bekommt den `-0`-Diff (siehe oben, S7). Für den
+  Neubau von Turtle und AMT genügt `--formats ttl,amt`.
 - `Timeline.writeTimeline` und `Graph.writeGraph` schreiben nach `../timeline/`
   und `../graph/`, `AlligatorAPI.loadCAgetRDF` nach
   `/opt/tomcat/webapps/alligator-files/`. Alle drei sind tote Pfade aus der

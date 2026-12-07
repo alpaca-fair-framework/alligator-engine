@@ -1,0 +1,201 @@
+"""Step S4: the static site.
+
+Two halves. `build_docs` is ours and is tested like the writers: what it copies,
+what it leaves out, that it is byte-stable and that it clears what is no longer
+there. The authored page is tested only for what can be checked without a
+browser -- that it stays offline, and that the files it asks for are the files
+the build produces. How it *looks* was checked by opening it, not by a test.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+import build_docs
+import pytest
+from alligator.core import AlligatorError
+
+ROOT = Path(__file__).resolve().parent.parent
+DOCS = ROOT / "docs"
+
+
+def tree(directory: Path) -> dict[str, bytes]:
+    return {
+        str(path.relative_to(directory)): path.read_bytes()
+        for path in sorted(directory.rglob("*"))
+        if path.is_file()
+    }
+
+
+@pytest.fixture
+def output(tmp_path) -> Path:
+    """A miniature `output/`: one full dataset, one with the AMT phase missing."""
+    out = tmp_path / "output"
+    for name, with_amt in (("alpha", True), ("beta", False)):
+        base = out / name
+        (base / "img").mkdir(parents=True)
+        for pattern in (
+            "{ds}_timeline.json", "{ds}_graph.json", "{ds}_matrix_allen.json",
+            "{ds}_matrix_dist.json", "{ds}_matrix_allen.csv", "{ds}_matrix_dist.csv",
+            "{ds}.ttl", "{ds}_amt.ttl", "{ds}.cypher", "img/{ds}_timeline.svg",
+        ):  # fmt: skip
+            (base / pattern.format(ds=name)).write_text(f"{name} {pattern}\n", encoding="utf-8")
+        (base / f"{name}_amt.jpg").write_bytes(b"\xff\xd8 not copied")
+        (base / "img" / f"{name}_graph.jpg").write_bytes(b"\xff\xd8 not copied")
+        if with_amt:
+            (base / "amt").mkdir()
+            for suffix in (".reasoned.ttl", ".cypher", ".nodes.csv", ".edges.csv", ".html", ".report.md"):
+                (base / "amt" / f"{name}_amt{suffix}").write_text("x\n", encoding="utf-8")
+    (out / "README.md").write_text("not a dataset\n", encoding="utf-8")
+    return out
+
+
+# ---------------------------------------------------------------------------
+# build_docs
+# ---------------------------------------------------------------------------
+def test_datasets_are_the_directories_that_hold_results(output):
+    assert build_docs.datasets(output) == ["alpha", "beta"]
+
+
+def test_a_directory_without_results_is_not_a_dataset(output):
+    (output / "empty").mkdir()
+    (output / "empty" / "notes.txt").write_text("x", encoding="utf-8")
+    assert "empty" not in build_docs.datasets(output)
+
+
+def test_the_files_are_copied_byte_for_byte(output, tmp_path):
+    docs = tmp_path / "docs"
+    build_docs.run(output, docs, None)
+    for relative in ("alpha/alpha_timeline.json", "alpha/amt/alpha_amt.nodes.csv", "beta/beta.ttl"):
+        assert (docs / "data" / relative).read_bytes() == (output / relative).read_bytes()
+
+
+def test_what_the_site_does_not_show_is_left_out(output, tmp_path):
+    """JPEGs (three megabytes for two datasets), the engine's HTML page and report."""
+    docs = tmp_path / "docs"
+    build_docs.run(output, docs, None)
+    names = {path.name for path in (docs / "data").rglob("*") if path.is_file()}
+    assert not [n for n in names if n.endswith((".jpg", ".html", ".report.md"))]
+    assert "README.md" not in names
+
+
+def test_the_index_lists_what_exists_and_no_more(output, tmp_path):
+    docs = tmp_path / "docs"
+    build_docs.run(output, docs, None)
+    index = json.loads((docs / "data" / "index.json").read_text(encoding="utf-8"))
+
+    assert index["format"] == build_docs.INDEX_FORMAT
+    assert [d["id"] for d in index["datasets"]] == ["alpha", "beta"]
+    alpha, beta = (d["files"] for d in index["datasets"])
+    assert alpha["reasoned_nodes"] == "alpha/amt/alpha_amt.nodes.csv"
+    assert alpha["timeline"] == "alpha/alpha_timeline.json"
+    assert "reasoned_nodes" not in beta, "no AMT phase, so no reasoned view is offered"
+    assert "fig_graph" not in beta, "only the SVG that exists is listed"
+    for files in (alpha, beta):
+        for relative in files.values():
+            assert (docs / "data" / relative).is_file(), relative
+
+
+def test_two_runs_give_the_same_bytes(output, tmp_path):
+    docs = tmp_path / "docs"
+    build_docs.run(output, docs, None)
+    first = tree(docs)
+    build_docs.run(output, docs, None)
+    assert tree(docs) == first
+
+
+def test_what_is_no_longer_in_output_leaves_the_site(output, tmp_path):
+    docs = tmp_path / "docs"
+    build_docs.run(output, docs, None)
+    (output / "alpha" / "alpha.cypher").unlink()
+    for path in (output / "beta").rglob("*"):
+        if path.is_file():
+            path.unlink()
+    build_docs.run(output, docs, None)
+
+    assert not (docs / "data" / "alpha" / "alpha.cypher").exists()
+    assert not (docs / "data" / "beta").exists()
+    index = json.loads((docs / "data" / "index.json").read_text(encoding="utf-8"))
+    assert [d["id"] for d in index["datasets"]] == ["alpha"]
+    assert "cypher" not in index["datasets"][0]["files"]
+
+
+def test_only_docs_data_is_touched(output, tmp_path):
+    """The authored page is never overwritten or removed by a rebuild."""
+    docs = tmp_path / "docs"
+    (docs / "assets").mkdir(parents=True)
+    (docs / "index.html").write_text("<!-- hand-written -->\n", encoding="utf-8")
+    (docs / "assets" / "app.js").write_text("// hand-written\n", encoding="utf-8")
+    build_docs.run(output, docs, None)
+    assert (docs / "index.html").read_text(encoding="utf-8") == "<!-- hand-written -->\n"
+    assert (docs / "assets" / "app.js").read_text(encoding="utf-8") == "// hand-written\n"
+
+
+def test_nothing_to_show_is_an_error_that_names_the_phase_to_run(tmp_path):
+    (tmp_path / "output").mkdir()
+    with pytest.raises(AlligatorError, match="python py/main.py alligator"):
+        build_docs.run(tmp_path / "output", tmp_path / "docs", None)
+    with pytest.raises(AlligatorError, match="python py/main.py alligator"):
+        build_docs.run(tmp_path / "missing", tmp_path / "docs", None)
+
+
+def test_the_index_has_no_clock_and_no_absolute_path(output, tmp_path):
+    docs = tmp_path / "docs"
+    build_docs.run(output, docs, None)
+    text = (docs / "data" / "index.json").read_text(encoding="utf-8")
+    assert str(tmp_path) not in text
+    assert not re.search(r"\d{4}-\d{2}-\d{2}", text)
+    assert text.endswith("\n") and "\r" not in text
+
+
+# ---------------------------------------------------------------------------
+# The committed site
+# ---------------------------------------------------------------------------
+def test_the_committed_data_is_what_the_build_makes_from_output(tmp_path):
+    """`docs/data/` is generated and archived; this is what notices it going stale."""
+    build_docs.run(ROOT / "output", tmp_path, None)
+    assert tree(tmp_path / "data") == tree(DOCS / "data")
+
+
+def test_every_view_of_the_page_is_fed_by_a_file_the_build_writes():
+    script = (DOCS / "assets" / "app.js").read_text(encoding="utf-8")
+    needed = {
+        key
+        for match in re.findall(r"needs: \[([^\]]*)\]", script)
+        for key in re.findall(r'"(\w+)"', match)
+    }
+    assert needed and needed <= set(build_docs.FILES)
+    labelled = set(re.findall(r"^\s{4}(\w+): \"", script, flags=re.M))
+    assert labelled <= set(build_docs.FILES), labelled - set(build_docs.FILES)
+
+
+def test_the_page_stays_offline():
+    """No CDN, no web font, no analytics: every script and style is a local path."""
+    html = (DOCS / "index.html").read_text(encoding="utf-8")
+    for attribute in re.findall(r'<(?:script|link|img)\b[^>]*?\b(?:src|href)="([^"]+)"', html):
+        assert not re.match(r"(https?:)?//", attribute), attribute
+    css = (DOCS / "assets" / "app.css").read_text(encoding="utf-8")
+    assert "url(http" not in css and "@import" not in css
+    script = (DOCS / "assets" / "app.js").read_text(encoding="utf-8")
+    assert not re.search(r"""fetch\(\s*["']https?:""", script)
+    assert "$.ajax" not in script and "API_URL" not in script
+
+
+def test_the_local_files_the_page_names_exist():
+    html = (DOCS / "index.html").read_text(encoding="utf-8")
+    for attribute in re.findall(r'(?:src|href)="([^"#:]+)"', html):
+        assert (DOCS / attribute).exists(), attribute
+    css = (DOCS / "assets" / "app.css").read_text(encoding="utf-8")
+    for url in re.findall(r'url\("([^"]+)"\)', css):
+        assert (DOCS / "assets" / url).resolve().exists(), url
+
+
+def test_every_vendored_file_is_accounted_for_in_the_licence_table():
+    table = (DOCS / "vendor" / "LICENSES.md").read_text(encoding="utf-8")
+    for path in sorted((DOCS / "vendor").rglob("*")):
+        if path.is_file() and path.name not in ("LICENSES.md", "OFL.txt"):
+            assert path.name in table, f"{path.name} has no row in vendor/LICENSES.md"
+    assert (DOCS / "vendor" / "fonts" / "OFL.txt").is_file()
+    assert (DOCS / ".nojekyll").is_file()
