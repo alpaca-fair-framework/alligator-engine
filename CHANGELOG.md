@@ -6,6 +6,14 @@ patch version a correction or polish. `v1.0.0` is kept for the release with a
 Zenodo DOI (S7, open). Each heading names the step of `PRIMER.md`, the date and
 the commit; the tags are listed in [Tags](#tags).
 
+## Unreleased — spin-off link
+
+### Added
+- **alligator-ca as the spin-off for step 1.** The README (section *Spin-off for step 1*)
+  and the start page (English and German) link to
+  [alligator-ca](https://github.com/alpaca-fair-framework/alligator-ca), which holds the correspondence analysis in R, Python and
+  JavaScript. This repository keeps its own `ca` phase for now.
+
 ## v0.15.0 — S9d, Patches 20 to 22 — 2026-12-07 — `7706a1d`
 
 ### Added

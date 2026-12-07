@@ -311,6 +311,20 @@ counter and so writes a different file every time. The Java
 implementation satisfies none of these — the differences are registered in
 `PRIMER.md`, part A8.
 
+## Spin-off for step 1: alligator-ca
+
+Step 1, the correspondence analysis that writes the `*.agt` file, also lives in its own
+repository, [alligator-ca](https://github.com/alpaca-fair-framework/alligator-ca): the same method in **R** (a base-R package and an
+RStudio script, for the ADP service and later CRAN), **Python** and **JavaScript**
+(browser and Node), all without dependencies and tested against shared golden files.
+Step 2 is this repository, step 3 is
+[AMT.engine](https://github.com/alpaca-fair-framework/amt-engine).
+
+The `ca` phase here is still the version in `py/alligator/ca.py`. It can do more than the
+spin-off (`--sign-convention lapack` and the text and plot data of the ADP page), so the
+two are not interchangeable yet; the plan is for this repository to take the core of
+`alligator_ca` from there in the end.
+
 ## Relation to the Java tool
 
 The Java service is still running at <https://tools.leiza.de/alligator/> and is

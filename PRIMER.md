@@ -25,7 +25,7 @@ aktuellen Stand sehen.
 |---|---|---|
 | `leiza-rse/alligator` | Java, MIT | der Algorithmus, der AGT-Parser, alle sechs Ausgabeformate, der AMT-Ontologieblock, `ontology/alligator.ttl` (Triceratops Edition) |
 | `leiza-rse/alligator-app` | JS, MIT | die vis.js-Ansichten Timeline, Graph und Matrix — werden zur statischen GitHub-Pages-Seite |
-| `leiza-rse/alligator-ca` | R | die Korrespondenzanalyse, die das AGT-File erzeugt; läuft als ADP auf <https://www4.leiza.de/adp/> |
+| `alpaca-fair-framework/alligator-ca` (bis 2026-12-07 `leiza-rse` und `RGZM`) | R, Python, JavaScript | die Korrespondenzanalyse, die das AGT-File erzeugt; seit 2026-12-07 **Ableger für Schritt 1** (R-Paket, Python, JavaScript, gemeinsame Gold-Dateien, `v0.1.0`); die R-Skripte laufen als ADP auf <https://www4.leiza.de/adp/> |
 | `leiza-rse/alligator-format` | — | die Formatbeschreibung, gespiegelt in `alligator-ca/data/_format/agt.md` |
 
 **Das laufende Java-Werkzeug** steht unter <https://tools.leiza.de/alligator/>.
@@ -139,6 +139,7 @@ darauf läuft.
 |---|---|---|
 | Repo-Name | `alligator-engine` (bis 2026-12-07 `alligator-py`; Python-Paket und Befehle heissen weiter `alligator`) | 2026-12-07 |
 | Einstiegspunkt | ein einziger: `python py/main.py`, phasenbewusst | 2026-08-28 |
+| Schritt 1 als Ableger | Die Korrespondenzanalyse hat ein eigenes Repository, [alligator-ca](https://github.com/alpaca-fair-framework/alligator-ca) (R, Python, JavaScript). Von hier aus wird nur **verlinkt** (README, Startseite, dieser Primer); die `ca`-Phase bleibt vorerst in `py/alligator/ca.py`. **Am Ende** wird `ca.py` aus alligator-ca übernommen: die dortige Fassung ist die *goldene* `ca.py`, hier gibt es keine abweichende Rechnung mehr (siehe Teil D, „Goldene ca.py“) | 2026-12-07 |
 | Ort der portierten Logik | Paket `py/alligator/` | 2026-08-28 |
 | Ort der Ergebnisse | `output/<dataset>/`, versioniert — nicht neben dem Code | 2026-08-28 |
 | Schnittstelle v1 | nur Terminal. FastAPI ist Ausblick, kein Lieferbestandteil | 2026-08-28 |
@@ -2012,6 +2013,14 @@ sinnvoll.
 
 Nicht einem Schritt zugeordnet, aber nicht zu vergessen:
 
+- **Goldene `ca.py` (am Ende, nicht vorher).** Wenn die Arbeit hier ganz durch ist, wird die
+  Rechnung von Schritt 1 aus [alligator-ca](https://github.com/alpaca-fair-framework/alligator-ca) übernommen (`python/src/alligator_ca/`, per pip oder
+  als Kopie mit Versionsangabe), damit es nur noch **eine** Quelle gibt. Dabei zu klären: die Engine kann mehr
+  als der Ableger — `--sign-convention lapack` (braucht numpy; Vorgabe der Seite), `report()` (der ADP-Text) und
+  `plot_data()` — das muss entweder in alligator-ca nachgezogen oder in der Engine als dünne Schicht über
+  `alligator_ca` gehalten werden. Die Tests von `tests/test_ca.py` bleiben als Gegenprobe; der Name in der
+  Provenienz wechselt von `alligator-engine` zu `alligator-ca` (die Gold-Dateien der Engine mit
+  `#provenance` ändern sich dadurch). Prüfpunkt davor: gleiche AGT-Dateien für romanempire und potterlimes.
 - **Die Golden Files müssen neu gezogen werden.** Die sechs Dateien in `v1/`
   stammen aus einem früheren Stand und aus je einem eigenen API-Aufruf, weshalb
   jede andere IDs trägt. Für S1 bis S3 genügt das, weil namensbasiert verglichen
