@@ -117,3 +117,42 @@ a.theme.push { margin-left: auto; }
 a.theme:hover, a.theme[aria-current="page"] { border-color: var(--accent); }
 header.site .in { align-items: center; gap: .4rem .5rem; }
 header.site .in .brand { margin-right: .8rem; }
+
+/* Allen and Freksa page (py/site_freksa.py): pictograms, figure cards and tables.
+   Fine relations wear --asserted, neighbourhoods --accent-strong; the SVG inherits both through currentColor. */
+.fx-fine { color: var(--asserted); }
+.fx-coarse { color: var(--accent-strong); }
+.fx-muted { color: var(--muted); }
+.fx-bad { color: var(--inferred); }
+.fx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: .5rem; }
+.fx-grid.fx-small { grid-template-columns: repeat(auto-fill, minmax(5.8rem, 1fr)); }
+.fx-cell { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: .45rem .5rem .4rem; text-align: center; }
+.fx-cell.fx-out { border-style: dashed; }
+.fx-cell > svg { width: 100%; }
+.fx-name { font-size: .85em; margin-top: .15rem; }
+.fx-desc { font-size: .72em; line-height: 1.25; color: var(--muted); }
+.fx-icon { display: inline-block; vertical-align: middle; height: auto; }
+.fx-icon .edge, figure.fx .edge { stroke: var(--fig-muted); stroke-width: 1.5; }
+.fx-icon .on { fill: currentColor; stroke: currentColor; stroke-width: 1.5; }
+.fx-icon .off { fill: var(--card); stroke: var(--fig-muted); stroke-width: 1.5; }
+figure.fx .bx { fill: var(--asserted); }
+figure.fx .by { fill: var(--accent-strong); }
+figure.fx .bc { fill: var(--accent-strong); opacity: .8; }
+figure.fx .node { fill: var(--card); stroke: var(--asserted); stroke-width: 1.6; }
+figure.fx .guide { stroke: var(--fig-muted); stroke-width: 1; stroke-dasharray: 3 3; }
+figure.fx .arrow { stroke: var(--fig-line); stroke-width: 2; fill: none; }
+figure.fx .arrowhead { fill: var(--fig-line); }
+figure.fx .num { fill: var(--fg); }
+figure.fx .lab { fill: var(--muted); }
+figure.fx .axis { stroke: var(--fig-line); stroke-width: 1; }
+figure.fx text.fx-fine { fill: var(--asserted); }
+figure.fx text.fx-coarse { fill: var(--accent-strong); }
+figure.fx.fx-narrow svg { max-width: 22rem; }
+figure.fx figcaption a { margin-right: 0; }
+.fx-chain { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: .5rem 0 .2rem; }
+.fx-step { display: inline-flex; flex-direction: column; align-items: center; gap: .15rem; }
+.fx-step code { background: none; font-size: .85em; }
+.fx-op { font-size: 1.4rem; color: var(--muted); }
+.fx-scroll { overflow-x: auto; }
+table.fx-table td, table.fx-table th { vertical-align: middle; }
+table.fx-table .mono { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .85em; white-space: nowrap; }

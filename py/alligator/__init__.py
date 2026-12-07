@@ -5,4 +5,4 @@ Every intentional difference from the Java behaviour is registered in
 PRIMER.md, part A8.
 """
 
-__version__ = "0.12.0"
+__version__ = "0.13.0"

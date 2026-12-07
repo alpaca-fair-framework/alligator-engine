@@ -170,3 +170,10 @@ def test_the_site_phase_is_listed():
 
     assert "site" in main.PHASES
     assert "site" in main.DEFAULT_ORDER
+
+
+def test_writing_a_file_logs_nothing_because_main_does_it(tmp_path, caplog):
+    with caplog.at_level("INFO", logger="alligator"):
+        assert build_site.write_text(tmp_path / "x.html", "a\n") == [tmp_path / "x.html"]
+        assert build_site.write_graph(tmp_path / "x.ttl", Graph(), "turtle") == [tmp_path / "x.ttl"]
+    assert caplog.records == []

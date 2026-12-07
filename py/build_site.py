@@ -8,6 +8,7 @@ Writes, below ``docs/``:
     vocab/allen.ttl|rdf|jsonld       the Allen roles of the AMT file, namespace `allen:` (the axioms stay in the repository)
     vocab/alligator-overview.svg     the overview figure, drawn from the vocabulary
     ontology/index.html        the data-model page
+    freksa/index.html          the information page on Allen's relations and Freksa's semi-intervals (py/site_freksa.py)
 
 and, outside ``docs/``, from ``deploy/redirects.json``:
 
@@ -21,6 +22,8 @@ line ends normalised, RDF/XML and JSON-LD as *graphs*, because the byte layout
 of a serialiser can change between rdflib releases and the content cannot.
 
 Standalone:  python py/main.py site
+
+The functions return the files they wrote; `main.py` logs them, so nothing is logged twice.
 """
 
 from __future__ import annotations
@@ -33,6 +36,7 @@ from rdflib import Graph, Literal, URIRef
 from rdflib.compare import isomorphic
 from rdflib.namespace import OWL, RDF, RDFS
 
+import site_freksa as freksa
 import site_redirects as redirects
 import site_vocab as vocab
 
@@ -46,6 +50,7 @@ NAV = (
     ("AGT format", "format.html", "format"),
     ("Vocabulary", "vocab/", "vocab"),
     ("Data model", "ontology/", "ontology"),
+    ("Allen & Freksa", "freksa/", "freksa"),
 )
 
 ALLEN_ONTOLOGY = URIRef("http://archaeology.link/ontology/allen")
@@ -103,7 +108,6 @@ def write_text(path: Path, text: str) -> list[Path]:
         return []
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(_normal(text), encoding="utf-8", newline="\n")
-    LOG.info("      wrote %s", path.relative_to(ROOT))
     return [path]
 
 
@@ -120,7 +124,6 @@ def write_graph(path: Path, graph: Graph, fmt: str) -> list[Path]:
     path.parent.mkdir(parents=True, exist_ok=True)
     data = graph.serialize(format=fmt)
     path.write_text(_normal(data), encoding="utf-8", newline="\n")
-    LOG.info("      wrote %s", path.relative_to(ROOT))
     return [path]
 
 
@@ -176,6 +179,7 @@ def pages() -> dict[Path, str]:
         DOCS / "vocab" / "index.html": vocab.vocab_page(graph, roles, where, shell),
         DOCS / "vocab" / "alligator-overview.svg": vocab.overview_svg(),
         DOCS / "ontology" / "index.html": vocab.ontology_page(shell),
+        DOCS / "freksa" / "index.html": freksa.freksa_page(shell),
     }
     found.update(redirects.outputs())
     return found

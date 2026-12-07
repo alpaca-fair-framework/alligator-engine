@@ -1301,6 +1301,15 @@ Code liegen (siehe A9): welche Datei Kern wird, wohin `semi_intervals.ttl` und
 - **Weiterleitungen:** `deploy/redirects.json` (statt YAML: keine neue Abhängigkeit) → `.htaccess` für `archaeology.link/ontology/allen`, w3id-Eintrag `alligator/` samt README; `py/site_redirects.py`.
 - **Offen, durch den Autor:** `.htaccess` auf archaeology.link ausspielen; Pull Request für `w3id.org/alligator/`; die Namensraum-IRI `http://archaeology.link/ontology#` selbst gehört LADO (S9) und wird nicht von hier bedient.
 
+### S9b — Patch 17: Informationsseite Allen & Freksa — erledigt 2026-12-07
+
+- **Seite** `docs/freksa/` (Phase `site`, `py/site_freksa.py`), aus der HTML-Seite `allen-freksa-amt.html` des Chats „Allen-Freksa Intervalle und temporales Reasoning" übernommen und neu gebaut: Englisch wie die anderen erzeugten Seiten, im Rahmen und in den Farben der Site (heller und dunkler Modus), Abbildungen als Inline-SVG aus den Daten statt von Hand gezeichnet. Verlinkt als „Allen & Freksa" im Kopf jeder Seite.
+- **Gerechnet statt gesetzt:** die 13 Zeichnungen (Test gegen `build_freksa.allen`), die 16 Nachbarschaftskanten (ein Endpunkt wird bewegt), die 808 Nachbarschaften (zusammenhängende Teilmengen), die 29 Mengen, Beschränkungen und Inversen aus `build_freksa.derive()`, die beiden Beispiele (`oc ⊗ hh = oc`, `m ⊗ yc = bc`, Figure 10 und 17) und die OWL-Time-Zeilen. **Zitiert mit Seite:** 82 konvexe Relationen, 169 → 100 → 54 → 25 → 7, 81 von 169, Faktor 2,4.
+- **Gegen das PDF geprüft, drei Fehler der alten Seite behoben:** Abbildung 4 nannte „die 16 groben Relationen" und zeigte 18 (16 sind es ohne `pr` und `sd`); `time:intervalIn` enthält **nicht** `=` (W3C: Ausnahme für gleiche Anfänge und Enden), die alte Tabelle hatte `d s f =`; CIDOC-CRM P114–P120 sind mit ihren Inversen die 13 Allen-Relationen und keine Auswahl.
+- **Gegen den Code geprüft:** die sichere Relation steht seit S8b in Alligator-Datei, AMT-Datei (Gewicht 0,99), Graph, Matrix und Cypher; die Seite sagt das so.
+- **Mit dieser Lieferung:** Phase `site` nennt jede Datei einmal im Log (Doppelmeldung: `build_site.py` und `main.py` loggten beide). Neu: Test je Python-Datei unter `py/` auf einen Backslash im Ausdruck eines f-Strings (S4l, Lehre aus Patch 15). Version 0.13.0.
+- **Offen:** eine deutsche Fassung der Seite (die Seiten der Phase `site` sind nur Englisch, A-Beschluss S9a); Verweis auf die Seite aus der Startseite und dem README des Pages-Repositories.
+
 ### S4k — Patch 13: Allen-Kette und Graph mit Schlussfolgerung — erledigt 2026-12-07
 
 - **Allen-Kette** (`Charts.chain`, Ansicht `chain`): nach `plot_allen_chain` aus CAA2026-alligator.
