@@ -1301,6 +1301,34 @@ Code liegen (siehe A9): welche Datei Kern wird, wohin `semi_intervals.ttl` und
 - **Weiterleitungen:** `deploy/redirects.json` (statt YAML: keine neue Abhängigkeit) → `.htaccess` für `archaeology.link/ontology/allen`, w3id-Eintrag `alligator/` samt README; `py/site_redirects.py`.
 - **Offen, durch den Autor:** `.htaccess` auf archaeology.link ausspielen; Pull Request für `w3id.org/alligator/`; die Namensraum-IRI `http://archaeology.link/ontology#` selbst gehört LADO (S9) und wird nicht von hier bedient.
 
+### S9c — Patch 18: Triceratops bleibt, Allosaurus Edition, Grafiken, Menü — erledigt 2026-12-07
+
+- **Beschluss des Autors:** Die Ontologie dieses Repositories ist nicht mehr die Triceratops Edition des
+  Java-Repositories, sondern eine Ausgabe weiter; sie braucht einen eigenen Dino als Namensträger. Die
+  Triceratops Edition bleibt als **eigene Seite** (`docs/vocab/triceratops/`, HTML, Turtle, RDF/XML,
+  JSON-LD) erhalten; die neue Ausgabe bekommt ein **Changelog** auf der Vokabularseite.
+- **Name: „Allosaurus Edition"** (Arbeitsname, Vorschlag von Claude: A wie Allen und Alligator; TiGeR ist die
+  Stegosaurus Edition). Eine Konstante, `EDITION` in `py/site_vocab.py`; wer einen anderen Dino will,
+  ändert eine Zeile und führt `python py/main.py site` aus. **[OFFEN]**, ob der Name so bleibt.
+- **Ontologie-Kopf der neuen Ausgabe:** `owl:versionInfo` = Allosaurus Edition, `owl:priorVersion` =
+  Turtle-Datei der Triceratops Edition auf den Pages, `rdfs:isDefinedBy` = Vokabularseite. Die Datei
+  `py/alligator/vocab/alligator.ttl` bleibt **unverändert** die Triceratops Edition (byte-gleich mit
+  `leiza-rse/alligator`, `ontology/alligator.ttl`); der neue Kopf entsteht beim Zusammenführen in
+  `vocabulary()`. Jedes Tripel der alten Ausgabe außer dem Kopf steht in der neuen (Test).
+- **Grafiken** (`py/site_diagram.py`, `py/site_figures.py`): Karten für Klassen mit ihren Datenproperties,
+  Chips mittig auf dem Pfeil, nur echte Properties als Beschriftung; der Baukasten prüft Überlappungen.
+  SVG als Datei, **PNG im Browser** (`docs/assets/figures.js`), weil ein serverseitig gerendertes PNG
+  (Schrift, Rasterisierer) je Rechner andere Bytes ergäbe und den Diff verschmutzte (Lehre aus den
+  Matplotlib-SVGs).
+- **Menü in Zeilen nach Kategorien** (Beschluss des Autors, Vorbild GeoScience-FAIRification-LOD): Werkzeug
+  (Startseite, Methodentest, AGT-Format), Vokabular (Vokabular, Triceratops Edition, Datenmodell),
+  Hintergrund (Allen & Freksa). Eine Definition, `py/site_menu.py` (`MENU`); die Phase `site` schreibt sie in
+  alle erzeugten Seiten und zwischen die Marken `<!-- menu -->` der drei handgeschriebenen Seiten. Neue Seite =
+  eine Zeile, neue Kategorie = ein Eintrag und eine Zeile mehr. Die Kopfleiste behält Marke, Alpaka-Link, Schalter.
+- **Offen:** deutsche Fassung der Seiten der Phase `site`; Verweis aus Startseite und Pages-Repository;
+  ob die Seiten des Viewers (`index.html`, `method-test.html`, `format.html`) dieselbe Kopfleiste
+  aus einer Quelle erhalten sollen (heute dreifach von Hand im Link der Leiste).
+
 ### S9b — Patch 17: Informationsseite Allen & Freksa — erledigt 2026-12-07
 
 - **Seite** `docs/freksa/` (Phase `site`, `py/site_freksa.py`), aus der HTML-Seite `allen-freksa-amt.html` des Chats „Allen-Freksa Intervalle und temporales Reasoning" übernommen und neu gebaut: Englisch wie die anderen erzeugten Seiten, im Rahmen und in den Farben der Site (heller und dunkler Modus), Abbildungen als Inline-SVG aus den Daten statt von Hand gezeichnet. Verlinkt als „Allen & Freksa" im Kopf jeder Seite.

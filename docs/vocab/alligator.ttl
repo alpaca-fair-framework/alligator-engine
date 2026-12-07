@@ -13,8 +13,10 @@ alligator: a owl:Ontology ;
     dc:description "The Alligator Vocabulary"@en ;
     dc:licence "http://creativecommons.org/licenses/by/4.0/" ;
     dc:title "The Alligator Vocabulary"@en ;
-    rdfs:isDefinedBy "http://leiza-rse.github.io/alligator/vocab/" ;
-    owl:versionInfo "Triceratops Edition"@en .
+    rdfs:comment "The Allosaurus Edition extends the Triceratops Edition of 2024 (leiza-rse/alligator) with Freksa's semi-interval neighbourhoods and the record of a correspondence analysis. Every term of the earlier edition keeps its IRI and its meaning."@en ;
+    rdfs:isDefinedBy "https://alpaca-fair-framework.github.io/alligator-engine/vocab/" ;
+    owl:priorVersion <https://alpaca-fair-framework.github.io/alligator-engine/vocab/triceratops/alligator.ttl> ;
+    owl:versionInfo "Allosaurus Edition"@en .
 
 alligator:CorrespondenceAnalysis a owl:Class ;
     rdfs:label "CorrespondenceAnalysis" ;

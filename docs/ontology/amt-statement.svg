@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" role="img" aria-labelledby="t d" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="13">
+<title id="t">A statement in the AMT file</title><desc id="d">A reified statement names two events and a role, and carries a weight, a type and a method.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#475569"/></marker></defs>
+<rect width="900" height="520" fill="#ffffff"/>
+<path d="M190 150 L374 68" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M710 150 L526 68" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M360 285 L190 198" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M450 285 L450 194" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M540 285 L710 198" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M360 341 L190 430" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M450 341 L450 430" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M540 341 L710 430" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="350" y="24" width="200" height="44" rx="8" fill="#4c1d95" stroke="#000000" stroke-width="1.2"/><text x="450" y="51" text-anchor="middle" fill="#ffffff" font-weight="500">allen:Event</text>
+<ellipse cx="190" cy="174" rx="100" ry="24" fill="#e2e8f0" stroke="#000000" stroke-width="1.2"/><text x="190" y="179" text-anchor="middle" fill="#000000" font-weight="500">ae:eWCE2JZ2E</text>
+<rect x="350" y="150" width="200" height="44" rx="8" fill="#4c1d95" stroke="#000000" stroke-width="1.2"/><text x="450" y="177" text-anchor="middle" fill="#ffffff" font-weight="500">allen:di</text>
+<ellipse cx="710" cy="174" rx="100" ry="24" fill="#e2e8f0" stroke="#000000" stroke-width="1.2"/><text x="710" y="179" text-anchor="middle" fill="#000000" font-weight="500">ae:eQXCN5T3V</text>
+<rect x="300" y="285" width="300" height="56" rx="8" fill="#e2e8f0" stroke="#000000" stroke-width="1.2"/><text x="450" y="307" text-anchor="middle" fill="#000000" font-weight="500">[ ] statement</text><text x="450" y="324" text-anchor="middle" font-size="11" fill="#000000" fill-opacity=".85">a blank node</text>
+<rect x="90" y="430" width="200" height="44" rx="3" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/><text x="190" y="457" text-anchor="middle" fill="#000000" font-weight="500">&quot;1.0&quot;^^xsd:decimal</text>
+<rect x="350" y="430" width="200" height="44" rx="8" fill="#4c1d95" stroke="#000000" stroke-width="1.2"/><text x="450" y="457" text-anchor="middle" fill="#ffffff" font-weight="500">fw:Certainty</text>
+<rect x="610" y="430" width="200" height="44" rx="8" fill="#4c1d95" stroke="#000000" stroke-width="1.2"/><text x="710" y="457" text-anchor="middle" fill="#ffffff" font-weight="500">alligator:GivenInFile</text>
+<rect x="221.2" y="98" width="121.6" height="22" rx="5" fill="#fbbf24" stroke="#92400e" stroke-width="1"/><text x="282" y="113" text-anchor="middle" fill="#000000">amt:instanceOf</text>
+<rect x="557.2" y="98" width="121.6" height="22" rx="5" fill="#fbbf24" stroke="#92400e" stroke-width="1"/><text x="618" y="113" text-anchor="middle" fill="#000000">amt:instanceOf</text>
+<rect x="225.3" y="230.5" width="99.4" height="22" rx="5" fill="#fbbf24" stroke="#92400e" stroke-width="1"/><text x="275" y="245.5" text-anchor="middle" fill="#000000">rdf:subject</text>
+<rect x="392.9" y="228.5" width="114.2" height="22" rx="5" fill="#fbbf24" stroke="#92400e" stroke-width="1"/><text x="450" y="243.5" text-anchor="middle" fill="#000000">rdf:predicate</text>
+<rect x="579" y="230.5" width="92" height="22" rx="5" fill="#fbbf24" stroke="#92400e" stroke-width="1"/><text x="625" y="245.5" text-anchor="middle" fill="#000000">rdf:object</text>
+<rect x="229" y="374.5" width="92" height="22" rx="5" fill="#fbbf24" stroke="#92400e" stroke-width="1"/><text x="275" y="389.5" text-anchor="middle" fill="#000000">amt:weight</text>
+<rect x="404" y="374.5" width="92" height="22" rx="5" fill="#fbbf24" stroke="#92400e" stroke-width="1"/><text x="450" y="389.5" text-anchor="middle" fill="#000000">fw:hasType</text>
+<rect x="571.6" y="374.5" width="106.8" height="22" rx="5" fill="#fbbf24" stroke="#92400e" stroke-width="1"/><text x="625" y="389.5" text-anchor="middle" fill="#000000">fw:hasMethod</text>
+</svg>

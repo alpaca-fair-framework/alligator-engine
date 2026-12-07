@@ -368,7 +368,8 @@ def test_the_header_is_a_row_of_buttons_and_the_steps_are_tabs():
         page = (DOCS / name).read_text(encoding="utf-8")
         assert "ALLIGATOR.ENGINE" in page, name
         header = page[page.index("<header"):page.index("</header>")]
-        assert 'href="method-test.html"' in header and 'href="format.html"' in header, name
+        menu = page[page.index("<nav class=\"menu\""):page.index("</nav>")]
+        assert 'href="method-test.html"' in menu and 'href="format.html"' in menu, name
         assert "PRIMER" not in header and "AMT.runner" not in header, name
     for name in ("index.html", "method-test.html"):
         page = (DOCS / name).read_text(encoding="utf-8")

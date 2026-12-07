@@ -156,3 +156,38 @@ figure.fx figcaption a { margin-right: 0; }
 .fx-scroll { overflow-x: auto; }
 table.fx-table td, table.fx-table th { vertical-align: middle; }
 table.fx-table .mono { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .85em; white-space: nowrap; }
+
+/* Menu in one row: the bar is wider than the text column, the pills are a little tighter, and
+   below 72rem the labels shrink before anything wraps (Patch 18). */
+header.site .in { max-width: 76rem; gap: .35rem .4rem; }
+header.site .in .brand { margin-right: .5rem; white-space: nowrap; }
+a.theme, button.theme { white-space: nowrap; padding: .1rem .6rem; }
+@media (max-width: 72rem) {
+  header.site .in { gap: .3rem .3rem; padding-left: 10px; padding-right: 10px; }
+  a.theme, button.theme { font-size: .8rem; padding: .1rem .5rem; }
+  header.site .brand { font-size: .95rem; }
+}
+
+/* Figures of the vocabulary and data-model pages: downloads in the caption, a notice on the earlier edition. */
+figure.fig .dl { white-space: nowrap; margin-left: .4rem; }
+figure.fig .dl a { margin-right: .5rem; }
+figure.fig button.btn-s { font: inherit; font-size: .85em; color: var(--fg); background: transparent; border: 1px solid var(--line); border-radius: 99px; padding: 0 .6em; cursor: pointer; }
+figure.fig button.btn-s:hover { border-color: var(--accent-strong); }
+p.notice { border-left: 4px solid var(--accent); background: var(--card); padding: .5rem .8rem; border-radius: 0 6px 6px 0; }
+figure.fig svg { border-radius: 4px; }
+
+/* The menu: rows of categories below the header bar (py/site_menu.py). It replaces the pills of the bar. */
+nav.menu { max-width: 62rem; margin: .9rem auto 0; padding: 0 16px; }
+nav.menu .box { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+nav.menu .row { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem 1.2rem; padding: .5rem .9rem .5rem .8rem; border-left: 4px solid var(--pal-green); }
+nav.menu .row + .row { border-top: 1px solid var(--line); }
+nav.menu .row.r2 { border-left-color: var(--pal-bronze); }
+nav.menu .row.r3 { border-left-color: var(--pal-steel); }
+nav.menu .row.r4 { border-left-color: var(--pal-grey); }
+nav.menu .cat { font-size: .7rem; letter-spacing: .07em; text-transform: uppercase; color: #fff; background: var(--pal-green); border-radius: 4px; padding: .12rem .6rem; min-width: 7.5rem; text-align: center; }
+nav.menu .r2 .cat { background: var(--pal-bronze-dark); }
+nav.menu .r3 .cat { background: var(--pal-steel); }
+nav.menu .r4 .cat { background: var(--pal-grey); }
+nav.menu a { color: var(--muted); text-decoration: none; }
+nav.menu a:hover { color: var(--fg); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
+nav.menu a[aria-current="page"] { color: var(--accent-strong); font-weight: 600; }

@@ -25,6 +25,8 @@ from pathlib import Path
 from rdflib import RDF, RDFS, Graph, Literal, URIRef
 from rdflib.namespace import OWL
 
+import site_figures as figures
+
 ROOT = Path(__file__).resolve().parent.parent
 VOCAB_DIR = ROOT / "py" / "alligator" / "vocab"
 
@@ -34,6 +36,14 @@ NS = "http://archaeology.link/ontology#"
 ALLEN = "http://archaeology.link/ontology/allen#"
 TIME = "http://www.w3.org/2006/time#"
 ONTOLOGY_IRI = URIRef(NS)
+
+#: The editions of the vocabulary, each named after a dinosaur (the TiGeR vocabulary is the
+#: Stegosaurus Edition). The Triceratops Edition is the file of leiza-rse/alligator, kept as it
+#: was published; the Allosaurus Edition is what alligator-engine publishes.
+EDITION = "Allosaurus Edition"
+PRIOR = "Triceratops Edition"
+PAGES = "https://alpaca-fair-framework.github.io/alligator-engine/"
+DC = "http://purl.org/dc/elements/1.1/"
 
 #: Where each part of the merged vocabulary comes from.
 CORE = "alligator.ttl"
@@ -77,9 +87,37 @@ def vocabulary() -> Graph:
     merged = Graph()
     for name in (CORE, SEMI, CA):
         merged += _parse(name)
+    for predicate in (OWL.versionInfo, RDFS.isDefinedBy):
+        merged.remove((ONTOLOGY_IRI, predicate, None))
+    merged.add((ONTOLOGY_IRI, OWL.versionInfo, Literal(EDITION, lang="en")))
+    merged.add((ONTOLOGY_IRI, OWL.priorVersion, URIRef(PAGES + "vocab/triceratops/alligator.ttl")))
+    merged.add((ONTOLOGY_IRI, RDFS.isDefinedBy, Literal(PAGES + "vocab/")))
+    merged.add((
+        ONTOLOGY_IRI,
+        RDFS.comment,
+        Literal(
+            f"The {EDITION} extends the {PRIOR} of 2024 (leiza-rse/alligator) with Freksa's semi-interval "
+            "neighbourhoods and the record of a correspondence analysis. Every term of the earlier edition keeps "
+            "its IRI and its meaning.",
+            lang="en",
+        ),
+    ))
     for prefix, iri in PUBLISHED_PREFIXES.items():
         merged.bind(prefix, iri, override=True, replace=True)
     return merged
+
+
+def triceratops() -> Graph:
+    """The Triceratops Edition exactly as the Java repository published it."""
+    graph = _parse(CORE)
+    for prefix, iri in PUBLISHED_PREFIXES.items():
+        graph.bind(prefix, iri, override=True, replace=True)
+    return graph
+
+
+def triceratops_text() -> str:
+    """The Turtle file of the Triceratops Edition, as published (line ends aside)."""
+    return (VOCAB_DIR / CORE).read_text(encoding="utf-8")
 
 
 def origin() -> dict[str, str]:
@@ -185,82 +223,26 @@ def _terms(graph: Graph, where: dict[str, str], source: str, kinds) -> list[str]
 
 
 # --------------------------------------------------------------------------- #
-# the overview figure
+# the figures
 # --------------------------------------------------------------------------- #
-#: (id, x, y, width, label, kind) -- kind: class (dark orange) or owl (white)
-_BOXES = (
-    ("event", 70, 120, 230, ":Alligator_Event", "class"),
-    ("interval", 70, 20, 230, "time:Interval", "owl"),
-    ("prov", 520, 20, 250, "prov:Activity", "owl"),
-    ("ca", 520, 120, 250, ":CorrespondenceAnalysis", "class"),
-    ("discarded", 520, 250, 250, ":DiscardedItem", "class"),
-)
-
-#: (from, to, label, bend) -- arrows between the boxes; a label is a real property.
-_ARROWS = (
-    ("event", "interval", "rdfs:subClassOf", "up"),
-    ("ca", "prov", "rdfs:subClassOf", "up"),
-    ("ca", "discarded", ":discarded", "down"),
-)
-
-
 def overview_svg() -> str:
     """Classes of the vocabulary and the properties that join them; deterministic text."""
-    width, height = 840, 360
-    box = {b[0]: b for b in _BOXES}
-    out = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img" '
-        f'aria-label="Classes of the Alligator vocabulary and the properties between them" '
-        f'font-family="Roboto, sans-serif" font-size="13">',
-        '<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" '
-        'orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#475569"/></marker></defs>',
-    ]
+    return figures.overview(vocabulary(), origin(), SEMI, CA).svg()
 
-    def centre(name: str) -> tuple[float, float]:
-        _, x, y, w, _, _ = box[name]
-        return x + w / 2, y + 22
 
-    def chip(x: float, y: float, text: str) -> str:
-        w = 8 * len(text) + 14
-        return (
-            f'<rect x="{x - w / 2:.1f}" y="{y - 11:.1f}" width="{w}" height="22" rx="5" fill="#fbbf24" '
-            f'stroke="#92400e" stroke-width="1"/>'
-            f'<text x="{x:.1f}" y="{y + 4:.1f}" text-anchor="middle" fill="#000">{escape(text)}</text>'
-        )
+def model_svg(name: str) -> str:
+    return figures.MODEL_FIGURES[name]().svg()
 
-    # the loops of an event to another event: the Allen relations, the neighbourhoods and the
-    # neighbour links; a label sits on the lowest point of its loop, in the middle of the arrow
-    ex, ey = box["event"][1], box["event"][2]
-    base = ey + 44
-    for depth, text in (
-        (60, "time:intervalBefore  \u2026  (13 Allen relations)"),
-        (110, ":olderThan  \u2026  (15 neighbourhoods)"),
-        (160, ":nfenE, :nfsnE"),
-    ):
-        out.append(
-            f'<path d="M{ex + 40} {base} C {ex - 20} {base + depth} {ex + 250} {base + depth} {ex + 190} {base}" '
-            f'fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>'
-        )
-        out.append(chip(ex + 115, base + 0.75 * depth, text))
-    for source, target, label, direction in _ARROWS:
-        (x1, _), (x2, _) = centre(source), centre(target)
-        if direction == "up":  # from the top edge of the source to the bottom edge of the target
-            y1, y2 = box[source][2], box[target][2] + 44
-        else:
-            y1, y2 = box[source][2] + 44, box[target][2]
-        out.append(
-            f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="#475569" stroke-width="2" '
-            f'marker-end="url(#arrow)"/>'
-        )
-        out.append(chip((x1 + x2) / 2, (y1 + y2) / 2, label))
-    for name, x, y, w, label, kind in _BOXES:
-        fill, ink = ("#9a3412", "#ffffff") if kind == "class" else ("#ffffff", "#000000")
-        out.append(
-            f'<rect x="{x}" y="{y}" width="{w}" height="44" rx="8" fill="{fill}" stroke="#000" stroke-width="1.2"/>'
-            f'<text x="{x + w / 2}" y="{y + 27}" text-anchor="middle" fill="{ink}" font-weight="500">{escape(label)}</text>'
-        )
-    out.append("</svg>")
-    return "\n".join(out) + "\n"
+
+def figure_html(name: str, svg: str, caption: str) -> str:
+    """A figure with its downloads: the SVG file next to the page and a button that draws the PNG in the browser."""
+    inline = svg.replace('<?xml version="1.0" encoding="UTF-8"?>\n', "").rstrip()
+    return (
+        f'<figure class="fig" data-file="{escape(name)}">{inline}'
+        f'<figcaption>{caption} <span class="dl"><a href="{escape(name)}.svg" download>SVG</a>'
+        f'<button type="button" class="btn-s" data-png="{escape(name)}" title="Draw the figure at print resolution">PNG</button></span>'
+        "</figcaption></figure>"
+    )
 
 
 # --------------------------------------------------------------------------- #
@@ -314,6 +296,63 @@ def _role_table(roles: Graph) -> str:
     )
 
 
+def _links(names: list[str]) -> str:
+    return ", ".join(f'<a href="#{escape(n)}"><code>:{escape(n)}</code></a>' for n in names)
+
+
+def _changelog(graph: Graph, where: dict[str, str], version: str) -> str:
+    """The editions and what the current one changes; the numbers and lists are counted from the files."""
+    def of(source: str, kinds) -> list[str]:
+        return sorted(_local(s) for s in _terms(graph, where, source, kinds))
+
+    core_terms = sorted(n for n, f in where.items() if f == CORE)
+    old_classes = of(CORE, [OWL.Class])
+    new_classes = of(CA, [OWL.Class])
+    semi = of(SEMI, [OWL.ObjectProperty, OWL.SymmetricProperty])
+    ca_props = of(CA, [OWL.ObjectProperty, OWL.DatatypeProperty])
+    ca_other = sorted(n for n, f in where.items() if f == CA and n not in new_classes and n not in ca_props)
+    return (
+        '<h2 id="changelog">Editions and changelog</h2>'
+        "<p>Each edition of the vocabulary is named after a dinosaur: the Alligator vocabulary of 2024 is the "
+        f"{PRIOR}, the vocabulary of TiGeR is the Stegosaurus Edition. Both share the namespace "
+        "<code>http://archaeology.link/ontology#</code>, which is why a term is only added here when TiGeR does not "
+        "already use its name (PRIMER A9).</p>"
+        '<table><thead><tr><th>Edition</th><th>Published</th><th>Terms</th><th>Files</th></tr></thead><tbody>'
+        f'<tr><td><a href="triceratops/">{PRIOR}</a></td><td>2024-03-26, leiza-rse/alligator</td>'
+        f"<td>{len(core_terms)}: the class of an event, its data properties, the two neighbour links</td>"
+        '<td><a href="triceratops/alligator.ttl">Turtle</a>, <a href="triceratops/alligator.rdf">RDF/XML</a>, '
+        '<a href="triceratops/alligator.jsonld">JSON-LD</a></td></tr>'
+        f"<tr><td><strong>{escape(version)}</strong></td><td>alligator-engine</td>"
+        f"<td>{len(where)}: the earlier {len(core_terms)} and {len(where) - len(core_terms)} added</td>"
+        '<td><a href="alligator.ttl">Turtle</a>, <a href="alligator.rdf">RDF/XML</a>, '
+        '<a href="alligator.jsonld">JSON-LD</a></td></tr></tbody></table>'
+        f"<h3>Added in the {escape(version)}</h3><ul>"
+        f"<li><strong>{len(semi)} semi-interval neighbourhoods</strong> of Freksa (1992), as properties between two "
+        f'events, with their inverses and sub-property links: see <a href="#semi">above</a>.</li>'
+        f"<li><strong>{len(new_classes)} classes and {len(ca_props)} properties for the provenance of a "
+        f"correspondence analysis</strong>: {_links(new_classes)}; the properties are on the cards "
+        f'<a href="#ca">above</a>.</li>'
+        f"<li><strong>{len(ca_other)} terms for the method of a statement</strong> (<code>fw:hasMethod</code> of the "
+        f"AMT file): {_links(ca_other)}.</li></ul>"
+        "<h3>Changed</h3><ul>"
+        "<li><strong>The ontology header.</strong> <code>owl:versionInfo</code> now names this edition, "
+        "<code>owl:priorVersion</code> points to the Turtle file of the earlier one, and <code>rdfs:isDefinedBy</code> "
+        "points to this page.</li>"
+        "<li><strong>Namespace of the roles.</strong> The roles and axioms of the AMT file were published under "
+        "<code>rgzm:</code> (<code>http://rgzm.de/datingmechanism#</code>), the namespace of the Java tool. They now "
+        f"live in <code>{escape(ALLEN)}</code>. The old namespace is not kept as an alias; files written by the Java "
+        "tool still carry it and are read by AMT.engine as they are, but they do not meet the axioms of this "
+        "repository (PRIMER D-28).</li>"
+        "<li>The two other IRIs of the Java tool (<code>rgzm.github.io/alligator/ontology#</code> and "
+        "<code>rgzm.github.io/alligator/vocab#</code>) are given up (PRIMER A6).</li></ul>"
+        "<h3>Not changed</h3><ul>"
+        f"<li>Every term of the {PRIOR} keeps its IRI, its label, its comment, its domain and its range. "
+        f"The {len(old_classes)} class and {len(core_terms) - len(old_classes)} properties of that edition "
+        "carry no mark on their cards; the terms of this edition are marked <em>added in alligator-engine</em>.</li>"
+        "</ul>"
+    )
+
+
 def vocab_page(graph: Graph, roles: Graph, where: dict[str, str], shell) -> str:
     title = _lit(graph, ONTOLOGY_IRI, URIRef("http://purl.org/dc/elements/1.1/title")) or "The Alligator Vocabulary"
     version = _lit(graph, ONTOLOGY_IRI, OWL.versionInfo)
@@ -338,7 +377,10 @@ def vocab_page(graph: Graph, roles: Graph, where: dict[str, str], shell) -> str:
 
     meta = [
         ("Namespace", f"<code>{escape(NS)}</code> (LADO, the shared term namespace)"),
-        ("Edition", escape(version) + " &mdash; extended in alligator-engine"),
+        ("Edition", f"{escape(version)} &mdash; extends the {PRIOR} of 2024, see the <a href=\"#changelog\">changelog</a>"),
+        ("Earlier edition", f'<a href="triceratops/">{PRIOR}</a> (2024), as published &middot; '
+                            '<a href="triceratops/alligator.ttl">Turtle</a> &middot; <a href="triceratops/alligator.rdf">RDF/XML</a> '
+                            '&middot; <a href="triceratops/alligator.jsonld">JSON-LD</a>'),
         ("First published", escape(created)),
         ("Author", escape(creator)),
         ("Licence", f'<a href="{escape(licence)}">CC BY 4.0</a>' if licence else ""),
@@ -351,7 +393,7 @@ def vocab_page(graph: Graph, roles: Graph, where: dict[str, str], shell) -> str:
         '<ul class="toc"><li><a href="#classes">Classes</a></li><li><a href="#event">Properties of an event</a></li>'
         '<li><a href="#allen">Allen relations (OWL-Time)</a></li><li><a href="#semi">Semi-interval neighbourhoods</a></li>'
         '<li><a href="#ca">Provenance of the correspondence analysis</a></li>'
-        '<li><a href="#allen-roles">Allen roles for AMT</a></li><li><a href="#changes">Changes</a></li></ul>'
+        '<li><a href="#allen-roles">Allen roles for AMT</a></li><li><a href="#changelog">Editions and changelog</a></li></ul>'
     )
     parts = [
         f"<h1>{escape(title)}</h1>",
@@ -362,9 +404,11 @@ def vocab_page(graph: Graph, roles: Graph, where: dict[str, str], shell) -> str:
         f'<dl class="meta">{meta_html}</dl>',
         toc,
         '<h2 id="overview">Overview</h2>',
-        f'<figure class="fig">{overview_svg().rstrip()}'
-        "<figcaption>Classes of the vocabulary and the properties between them, drawn from the vocabulary files. "
-        '<a href="alligator-overview.svg">SVG</a></figcaption></figure>',
+        figure_html(
+            "alligator-overview", overview_svg(),
+            "Classes of the vocabulary, the data properties of an event and the properties between classes, "
+            "drawn from the vocabulary files.",
+        ),
         '<p>How the terms fit together in the two Turtle files of a run is explained on the '
         '<a href="../ontology/">data model page</a>.</p>',
         '<h2 id="classes">Classes</h2>',
@@ -405,24 +449,65 @@ def vocab_page(graph: Graph, roles: Graph, where: dict[str, str], shell) -> str:
         '<a href="http://academic-meta-tool.xyz/vocab">academic-meta-tool.xyz/vocab</a>.</p>'
         + _role_table(roles)
     )
-    parts.append(
-        '<h2 id="changes">Changes</h2><ul>'
-        "<li><strong>Namespace of the roles.</strong> The roles and axioms were published under "
-        "<code>rgzm:</code> (<code>http://rgzm.de/datingmechanism#</code>), the namespace of the Java tool. They now "
-        f"live in <code>{escape(ALLEN)}</code>. The old namespace is not kept as an alias; files written by the Java "
-        "tool still carry it and are read by AMT.engine as they are, but they do not meet the axioms of this "
-        "repository (PRIMER D-28).</li>"
-        "<li><strong>The Triceratops Edition of 2024</strong> is the core: the class of an event, the data properties "
-        "of an event and the two neighbour links. Terms added by alligator-engine are marked on their cards.</li>"
-        "<li>The Alligator namespace is <code>http://archaeology.link/ontology#</code>. The two other IRIs of the Java "
-        "tool (<code>rgzm.github.io/alligator/ontology#</code> and <code>rgzm.github.io/alligator/vocab#</code>) are "
-        "given up (PRIMER A6).</li></ul>"
-    )
+    parts.append(_changelog(graph, where, version))
     return shell(
         title=f"{title} | alligator-engine",
         body="\n".join(parts),
         current="vocab",
         description="Classes, properties, Allen relations and AMT roles of the Alligator vocabulary.",
+    )
+
+
+def triceratops_page(shell) -> str:
+    """The Triceratops Edition of 2024 as a page of its own, drawn from the file as published."""
+    graph = triceratops()
+    where = {
+        _local(str(s)): CORE
+        for s in set(graph.subjects())
+        if isinstance(s, URIRef) and str(s).startswith(NS) and len(s) > len(NS)
+    }
+    title = _lit(graph, ONTOLOGY_IRI, URIRef(DC + "title"))
+    meta = [
+        ("Namespace", f"<code>{escape(NS)}</code>"),
+        ("Edition", escape(_lit(graph, ONTOLOGY_IRI, OWL.versionInfo))),
+        ("Published", escape(_lit(graph, ONTOLOGY_IRI, URIRef(DC + "created")))),
+        ("Author", escape(_lit(graph, ONTOLOGY_IRI, URIRef(DC + "creator")))),
+        ("Licence", f'<a href="{escape(_lit(graph, ONTOLOGY_IRI, URIRef(DC + "licence")))}">CC BY 4.0</a>'),
+        ("Source", '<a href="https://github.com/leiza-rse/alligator/blob/main/ontology/alligator.ttl">'
+                   "leiza-rse/alligator, ontology/alligator.ttl</a>"),
+        ("Download", '<a href="alligator.ttl">Turtle</a> &middot; <a href="alligator.rdf">RDF/XML</a> '
+                     '&middot; <a href="alligator.jsonld">JSON-LD</a>'),
+    ]
+    classes = _terms(graph, where, CORE, [OWL.Class])
+    data = _terms(graph, where, CORE, [OWL.DatatypeProperty])
+    links = _terms(graph, where, CORE, [OWL.ObjectProperty])
+    parts = [
+        f'<h1>{escape(title)} <span class="note">{escape(_lit(graph, ONTOLOGY_IRI, OWL.versionInfo))}</span></h1>',
+        '<p class="lead">The vocabulary of the Java tool, as it was published in 2024: the class of an event, its data '
+        "properties, the two links to the nearest fixed neighbour and the properties of OWL-Time that carry the thirteen "
+        "Allen relations.</p>",
+        f'<p class="notice">This is the earlier edition, kept unchanged. alligator-engine publishes the '
+        f'{EDITION} with the semi-interval neighbourhoods and the provenance of a correspondence analysis; every term '
+        'below is part of it with the same IRI and the same meaning. See the <a href="../#changelog">changelog</a>.</p>',
+        f'<dl class="meta">{"".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in meta)}</dl>',
+        '<ul class="toc"><li><a href="#classes">Classes</a></li><li><a href="#event">Properties of an event</a></li>'
+        '<li><a href="#allen">Allen relations (OWL-Time)</a></li></ul>',
+        '<h2 id="classes">Classes</h2>',
+    ]
+    parts += [_term_card(graph, c, where) for c in classes]
+    parts.append('<h2 id="event">Properties of an event</h2>')
+    parts += [_term_card(graph, q, where) for q in data + links]
+    parts.append(
+        '<h2 id="allen">Allen relations (OWL-Time)</h2>'
+        "<p>The properties of OWL-Time that the file declares with the class of an event as domain and range.</p>"
+        + _allen_table(graph)
+    )
+    return shell(
+        title=f"{title}, {PRIOR} | alligator-engine",
+        body="\n".join(parts),
+        current="triceratops",
+        description="The Alligator vocabulary as published in 2024, the Triceratops Edition.",
+        depth=2,
     )
 
 
@@ -500,6 +585,10 @@ def ontology_page(shell) -> str:
         "<em>Alligator file</em> says what the events are and how they lie in time, the <em>AMT file</em> says "
         "the same as statements of the Academic Meta Tool that carry a weight and a source. Both use the terms of the "
         '<a href="../vocab/">vocabulary</a>.</p>',
+        figure_html(
+            "run-files", model_svg("run-files"),
+            "The files of a run: the AGT file gives two Turtle files that name the same events; AMT.engine reads the second.",
+        ),
         '<h2 id="namespaces">Namespaces</h2>',
         f"<table><thead><tr><th>Prefix</th><th>IRI</th><th>Used for</th></tr></thead><tbody>{rows}</tbody></table>",
         '<p>The events live in <code>ae:</code> in both files. Instances and vocabulary are kept apart: nothing '
@@ -510,6 +599,10 @@ def ontology_page(shell) -> str:
         "are the estimated start and end (years, negative before the common era), its coordinates are those of the "
         "correspondence analysis, and two flags say whether start and end are fixed or were estimated.</p>",
         _snippet("event"),
+        figure_html(
+            "event-pair", model_svg("event-pair"),
+            "Two events of the Alligator file with their dates, their class and the relation between them.",
+        ),
         '<h2 id="relations">Relations between events</h2>',
         "<p>The Alligator file states the Allen relation of an ordered pair with the property of OWL-Time, and "
         "for every relation its inverse. A floating end or start is bridged by the nearest fixed neighbour "
@@ -524,6 +617,10 @@ def ontology_page(shell) -> str:
         "about; together with subject, predicate, object and weight they make the hextuple of a statement.</p>",
         _snippet("concept"),
         _snippet("statement"),
+        figure_html(
+            "amt-statement", model_svg("amt-statement"),
+            "One relation of the AMT file as a statement: two events, a role, a weight, a type and a method.",
+        ),
         "<p>The roles and their axioms (inverse, role chain, disjointness, subsumption) are declared once, in "
         "<code>allen:</code>, and are appended to the file so that AMT.engine finds everything it needs in it. "
         'They are listed with their inverses in the <a href="../vocab/#allen-roles">vocabulary</a>.</p>',

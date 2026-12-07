@@ -3,11 +3,15 @@ Phase ``site`` -- the vocabulary and data-model pages and the redirect files.
 
 Writes, below ``docs/``:
 
+    index.html, method-test.html, format.html   only the menu between its markers (py/site_menu.py)
     vocab/index.html           the vocabulary page: every term of the vocabulary files
     vocab/alligator.ttl|rdf|jsonld   the merged vocabulary (core, semi-interval and provenance fragments)
     vocab/allen.ttl|rdf|jsonld       the Allen roles of the AMT file, namespace `allen:` (the axioms stay in the repository)
     vocab/alligator-overview.svg     the overview figure, drawn from the vocabulary
+    vocab/triceratops/index.html     the Triceratops Edition of 2024 as a page of its own
+    vocab/triceratops/alligator.ttl|rdf|jsonld   that edition as published (the file of leiza-rse/alligator)
     ontology/index.html        the data-model page
+    ontology/*.svg             its three figures (the PNG is drawn in the browser, docs/assets/figures.js)
     freksa/index.html          the information page on Allen's relations and Freksa's semi-intervals (py/site_freksa.py)
 
 and, outside ``docs/``, from ``deploy/redirects.json``:
@@ -37,6 +41,7 @@ from rdflib.compare import isomorphic
 from rdflib.namespace import OWL, RDF, RDFS
 
 import site_freksa as freksa
+import site_menu as menu
 import site_redirects as redirects
 import site_vocab as vocab
 
@@ -44,25 +49,13 @@ LOG = logging.getLogger("alligator")
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 
-#: (label, path from docs/, key); the first two are the pages of the viewer.
-NAV = (
-    ("Method test", "method-test.html", "method"),
-    ("AGT format", "format.html", "format"),
-    ("Vocabulary", "vocab/", "vocab"),
-    ("Data model", "ontology/", "ontology"),
-    ("Allen & Freksa", "freksa/", "freksa"),
-)
-
 ALLEN_ONTOLOGY = URIRef("http://archaeology.link/ontology/allen")
 
 
-def shell(*, title: str, body: str, current: str, description: str = "") -> str:
-    """A page one folder below docs/, in the frame of the viewer's other pages."""
-    here = ' aria-current="page"'
-    nav = "".join(
-        f'<a class="theme" href="../{path}"{here if key == current else ""}>{escape(label)}</a>\n'
-        for label, path, key in NAV
-    )
+def shell(*, title: str, body: str, current: str, description: str = "", depth: int = 1) -> str:
+    """A page ``depth`` folders below docs/ (one by default), in the frame of the viewer's other pages."""
+    up = "../" * depth
+    nav = menu.menu(depth=depth, current=current)
     desc = f'<meta name="description" content="{escape(description, quote=True)}">\n' if description else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -71,17 +64,19 @@ def shell(*, title: str, body: str, current: str, description: str = "") -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)}</title>
 {desc}<meta name="author" content="LEIZA, Florian Thiery, Allard W. Mees">
-<link rel="icon" type="image/png" href="../assets/img/alligator-small.png">
-<link rel="stylesheet" href="../assets/palette.css">
-<link rel="stylesheet" href="../assets/site.css">
-<script src="../assets/site.js"></script>
+<link rel="icon" type="image/png" href="{up}assets/img/alligator-small.png">
+<link rel="stylesheet" href="{up}assets/palette.css">
+<link rel="stylesheet" href="{up}assets/site.css">
+<script src="{up}assets/site.js"></script>
+<script src="{up}assets/figures.js" defer></script>
 </head>
 <body>
 <header class="site"><div class="in">
-<a class="brand" href="../index.html"><img src="../assets/img/alligator-small.png" alt="" width="38" height="44">ALLIGATOR.ENGINE</a>
+<a class="brand" href="{up}index.html"><img src="{up}assets/img/alligator-small.png" alt="" width="38" height="44">ALLIGATOR.ENGINE</a>
 <a class="theme push" href="https://alpaca-fair-framework.github.io/">Alpaka FAIR Framework</a>
-{nav}<button type="button" class="theme" id="theme-toggle" aria-label="Switch between light and dark mode">Dark mode</button>
+<button type="button" class="theme" id="theme-toggle" aria-label="Switch between light and dark mode">Dark mode</button>
 </div></header>
+{nav}
 
 <main>
 {body}
@@ -178,9 +173,16 @@ def pages() -> dict[Path, str]:
     found = {
         DOCS / "vocab" / "index.html": vocab.vocab_page(graph, roles, where, shell),
         DOCS / "vocab" / "alligator-overview.svg": vocab.overview_svg(),
+        DOCS / "vocab" / "triceratops" / "index.html": vocab.triceratops_page(shell),
+        DOCS / "vocab" / "triceratops" / "alligator.ttl": vocab.triceratops_text(),
         DOCS / "ontology" / "index.html": vocab.ontology_page(shell),
         DOCS / "freksa" / "index.html": freksa.freksa_page(shell),
     }
+    for name in vocab.figures.MODEL_FIGURES:
+        found[DOCS / "ontology" / f"{name}.svg"] = vocab.model_svg(name)
+    for name, key in (("index", "start"), ("method-test", "method"), ("format", "format")):
+        path = DOCS / f"{name}.html"
+        found[path] = menu.with_menu(path.read_text(encoding="utf-8").replace("\r\n", "\n"), current=key)
     found.update(redirects.outputs())
     return found
 
@@ -196,6 +198,9 @@ def run(*, args=None) -> list[Path]:
         written += write_text_ttl(DOCS / "vocab" / f"{name}.ttl", source)
         written += write_graph(DOCS / "vocab" / f"{name}.rdf", source, "xml")
         written += write_graph(DOCS / "vocab" / f"{name}.jsonld", source, "json-ld")
+    earlier = vocab.triceratops()
+    written += write_graph(DOCS / "vocab" / "triceratops" / "alligator.rdf", earlier, "xml")
+    written += write_graph(DOCS / "vocab" / "triceratops" / "alligator.jsonld", earlier, "json-ld")
     return written
 
 

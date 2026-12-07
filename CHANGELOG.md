@@ -6,7 +6,46 @@ patch version a correction or polish. `v1.0.0` is kept for the release with a
 Zenodo DOI (S7, open). Each heading names the step of `PRIMER.md`, the date and
 the commit; the tags are listed in [Tags](#tags).
 
-## v0.13.0 — S9a, Patch 17 — 2026-12-07 — this patch
+## v0.14.0 — S9c, Patch 18 — 2026-12-07 — this patch
+
+### Added
+- **The Triceratops Edition stays available.** `docs/vocab/triceratops/` is a page of its own
+  for the vocabulary of leiza-rse/alligator as published in 2024, in the layout of the current
+  page, with the Turtle file as published and its RDF/XML and JSON-LD copies. A test holds the
+  Turtle file to `py/alligator/vocab/alligator.ttl` and says that every triple of the earlier
+  edition except its ontology header is in the current one.
+- **The current vocabulary is the Allosaurus Edition** (named after a dinosaur like the
+  Triceratops Edition and TiGeR's Stegosaurus Edition). Its ontology header says so in
+  `owl:versionInfo`, points to the Turtle file of the earlier edition with `owl:priorVersion`
+  and to the vocabulary page with `rdfs:isDefinedBy`. Terms and IRIs are unchanged. The name is
+  the constant `EDITION` in `py/site_vocab.py`.
+- **Changelog on the vocabulary page** (`#changelog`): the editions with their term counts, what
+  the Allosaurus Edition adds (15 neighbourhoods, the provenance terms, the methods of a
+  statement), what changed (header, namespace of the roles) and what did not. All numbers and
+  term lists are counted from the vocabulary files.
+- **Figures with downloads.** The overview of the vocabulary is redrawn: class cards with
+  their data properties, the three groups of properties between two events as chips on parallel
+  arrows, the classes of the correspondence analysis. The data-model page has three figures
+  of its own: the files of a run, two events with the relation between them, and a statement
+  of the AMT file. Each figure has an SVG file next to the page and a PNG button that draws the
+  PNG in the browser (`docs/assets/figures.js`, at least 3200 px wide); no binary is committed.
+- `py/site_diagram.py`, a small builder for such figures that also checks them: nothing lies on
+  top of anything else, no chip sits on a foreign arrow, nothing leaves the picture.
+  `py/site_figures.py` holds the four figures; the overview reads its rows and counts from the
+  vocabulary graph. `tests/test_site_figures.py` (25 tests).
+
+### Fixed
+- **The menu had outgrown the header bar**: with the seventh entry "Dark mode" went to a second row.
+  The pages are now a menu of their own below the bar, in rows by category (Tool, Vocabulary,
+  Background), as in the GeoScience-FAIRification-LOD documentation. The bar keeps the brand, the link
+  to the Alpaka FAIR Framework and the toggles. `py/site_menu.py` is the one definition: a page is one
+  line, a category one more entry and one more row. Phase `site` writes the menu into every
+  generated page and between `<!-- menu -->` markers of `index.html`, `method-test.html` and
+  `format.html` (bilingual there, English elsewhere). `tests/test_site_menu.py` (8 tests).
+- The overview figure of the vocabulary had loops that ran through their own chips and through
+  the class box; it counted nothing but wrote counts (13, 15) by hand.
+
+## v0.13.0 — S9a, Patch 17 — 2026-12-07 — `a5863d8`
 
 ### Added
 - Information page `docs/freksa/`: Allen's 13 relations and Freksa's semi-intervals,
@@ -316,4 +355,5 @@ Annotated tags, one per version, on the commit that completes it. The step ids a
 | `v0.11.0` | `ade4098` | S4k: Allen chain, reasoned graph fed by step 3 |
 | `v0.11.1` | `837825d` | S4k: chain joins equal midpoints, button at the right |
 | `v0.12.0` | `da724ae` | S9a: vocabulary and data-model pages, Allen roles leave `rgzm:` |
-| `v0.13.0` | the commit of this patch | S9a: Allen and Freksa page; phase `site` logs once |
+| `v0.13.0` | `a5863d8` | S9a: Allen and Freksa page; phase `site` logs once |
+| `v0.14.0` | the commit of this patch | S9c: Allosaurus Edition, Triceratops page, figures with PNG, menu in rows by category |
