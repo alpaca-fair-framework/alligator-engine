@@ -1189,6 +1189,27 @@ Code liegen (siehe A9): welche Datei Kern wird, wohin `semi_intervals.ttl` und
 - **Offen:** der CA-Lauf im Browser (Pyodide über CDN/micropip) ist hier weiter
   nicht geprüft.
 
+### S4f — Patch 6: Berechnungen und Plots nach der CA — erledigt 2026-12-07
+
+- **Wie beim ADP nach „Einstellungen übernehmen".** Nach dem Lauf von Schritt 1
+  zeigt die Seite 2D (Achsen wählbar, Anteil der Achse in der Beschriftung) und 3D
+  (drehbar) mit Types und Units in zwei Farben, SVG/PNG-Export, und die
+  Berechnungen als Text mit Download (`<name>_ca.txt`). Das gilt auch ohne
+  Datierungen (dann steht die Vorlage im Feld und der AGT-Teil bleibt verborgen).
+- **`alligator.ca.report`** schreibt den Text: Einstellungen, Datenmatrix nach den
+  Minimalbedingungen, Hauptträgheiten mit Prozent und Scree, Zeilen und Spalten
+  mit mass, qlt, inr und je Achse Koordinate, cor, ctr (je Tausend, wie das
+  R-Paket `ca`), die 3D-Koordinaten im ADP-Format und die eingelesene Datei.
+  Kein Zeitstempel, kein Pfad. Geprüft gegen den ADP-Lauf auf potterlimes
+  (Minimum 4 / 2): Eigenwerte, Gesamtträgheit 0.711290 und die Zeile „Germanus i"
+  stimmen; Unterschiede: qlt zählt über die drei gezeigten Achsen (ADP: zwei) und
+  die Vorzeichen folgen `sign = maxabs`.
+- **`alligator.ca.plot_data`** liefert die Punkte und die Achsenanteile; `web.ca`
+  gibt beides mit zurück. Die CLI schreibt `output/<ds>/<ds>_ca.txt` neben AGT,
+  JSON und Turtle (die drei anderen bleiben byteweise gleich).
+- **Offen:** die Pyodide-Strecke im Browser ist weiter nicht hier geprüft; der
+  Browsertest ersetzt nur `Upload.ca` durch die echten Python-Antworten.
+
 ## S6 — AMT-Anbindung
 
 **Ziel:** die erzeugte AMT-Datei tatsächlich durch AMT.engine schicken und die

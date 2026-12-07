@@ -376,3 +376,15 @@ def test_the_header_is_a_row_of_buttons_and_the_steps_are_tabs():
         assert 'id="ca-run"' in page and 'id="step2" hidden' in page, name
     method = (DOCS / "method-test.html").read_text(encoding="utf-8")
     assert method.index('id="upload"') < method.index('id="outputs"')
+
+
+def test_step_one_shows_the_plots_and_the_calculations():
+    app = script("app.js")
+    for name in ("index.html", "method-test.html"):
+        page = (DOCS / name).read_text(encoding="utf-8")
+        for needle in ('id="ca-2d"', 'id="ca-3d"', 'id="ca-report"', 'id="ca-download-txt"', 'id="ca-agt-part"'):
+            assert needle in page, (name, needle)
+    for needle in ("showCaFigures", "Charts.caPlot", "Charts.ca3d", 'save("report", "txt"'):
+        assert needle in app, needle
+    charts = script("charts.js")
+    assert "event.group" in charts and "labels" in charts

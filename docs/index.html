@@ -92,12 +92,29 @@
 <div id="ca-result" hidden>
 <p id="ca-summary" class="note"></p>
 <p id="ca-record" class="note"></p>
+<div class="ca-legend" aria-hidden="true">
+<span><span class="dot type"></span><span data-l="en">types</span><span data-l="de">Types</span></span>
+<span><span class="dot unit"></span><span data-l="en">units</span><span data-l="de">Units</span></span>
+</div>
+<div class="ca-figures">
+<div><h3><span data-l="en">2D view</span><span data-l="de">2D-Ansicht</span></h3><div class="sub" id="ca-axes"></div><div id="ca-2d" class="ca-holder"></div></div>
+<div><h3><span data-l="en">3D view</span><span data-l="de">3D-Ansicht</span></h3><p class="note" data-l="en">Drag the plot to turn it.</p><p class="note" data-l="de">Zum Drehen den Plot ziehen.</p><div id="ca-3d" class="ca-holder"></div></div>
+</div>
+<details id="ca-report-box" open>
+<summary><span data-l="en">The calculations (text file)</span><span data-l="de">Die Berechnungen (Textdatei)</span></summary>
+<pre id="ca-report" class="agt-preview report"></pre>
+</details>
+<div class="sub">
+<button type="button" class="btn-s" id="ca-download-txt"><span data-l="en">Download the calculations (.txt)</span><span data-l="de">Berechnungen herunterladen (.txt)</span></button>
+</div>
+<div id="ca-agt-part">
 <pre id="ca-agt" class="agt-preview"></pre>
 <div class="sub">
 <button type="button" class="btn-s" id="ca-download-agt"><span data-l="en">Download the .agt file</span><span data-l="de">.agt-Datei herunterladen</span></button>
 <button type="button" class="btn-s" id="ca-download-json"><span data-l="en">Record as JSON</span><span data-l="de">Protokoll als JSON</span></button>
 <button type="button" class="btn-s" id="ca-download-ttl"><span data-l="en">Record as Turtle</span><span data-l="de">Protokoll als Turtle</span></button>
 <button type="button" class="btn-s on" id="ca-use"><span data-l="en">Continue with step 2 →</span><span data-l="de">Weiter mit Schritt 2 →</span></button>
+</div>
 </div>
 </div>
 </div>

@@ -155,13 +155,60 @@ def test_the_browser_entry_reports_a_broken_table_as_a_message():
     assert "error" in answer
 
 
-def test_the_ca_phase_writes_agt_json_and_turtle(tmp_path):
+def test_the_ca_phase_writes_agt_json_turtle_and_the_calculations(tmp_path):
     done = subprocess.run(
         [sys.executable, str(MAIN), "ca", "--dataset", "romanempire", "--out", str(tmp_path), "--min-types", "1"],
         capture_output=True, text=True, cwd=ROOT,
     )
     assert done.returncode == 0, done.stderr + done.stdout
     folder = tmp_path / "romanempire"
-    for suffix in ("agt", "json", "ttl"):
+    for suffix in ("agt", "json", "ttl", "txt"):
         assert (folder / f"romanempire_ca.{suffix}").is_file(), suffix
     assert agt.parse((folder / "romanempire_ca.agt").read_text(encoding="utf-8")).provenance
+
+
+# -- the printed calculations and the plots ---------------------------------
+def adp_example() -> dict:
+    """The run shown on the ADP page: potterlimes, at least 4 per type and 2 per unit."""
+    return ca.counts_to_agt(data("potterlimes", "counts"), "", ca.Options(min_types=4, min_units=2), name="potterlimes")
+
+
+def test_the_report_has_the_numbers_the_adp_page_prints():
+    text = adp_example()["report"]
+    assert "0.259616   36.5   36.5   *********" in text
+    assert "Total: 0.711290 100.0" in text
+    germanus = next(line for line in text.splitlines() if "| Germanus i " in line)
+    # mass, quality, inertia and the first axis: as printed by the ADP (the sign is the convention's)
+    assert germanus.split("|")[2].split() == ["53", "887", "128"]
+    assert germanus.split("|")[3].split()[1:] == ["799", "281"]
+    assert abs(int(germanus.split("|")[3].split()[0])) == 1170
+
+
+def test_the_report_has_every_section_and_echoes_the_file():
+    text = adp_example()["report"]
+    for heading in ("Settings:", "Data matrix", "Principal inertias", "Rows (types):", "Columns (units):", "Coordinates for the 3D view", "Your uploaded file:"):
+        assert heading in text, heading
+    assert text.rstrip().endswith(data("potterlimes", "counts").replace("\r\n", "\n").strip("\n").splitlines()[-1])
+    assert "\r" not in text and "-0.0000" not in text and "\t\"" in text
+
+
+def test_the_report_is_the_same_every_time_and_comes_with_or_without_dates(roman):
+    again = ca.counts_to_agt(data("romanempire", "counts"), data("romanempire", "dates"), ca.Options(min_types=1), name="romanempire")
+    assert roman["report"] == again["report"]
+    bare = ca.counts_to_agt(data("romanempire", "counts"), "", ca.Options(min_types=1), name="romanempire")
+    assert bare["agt"] == "" and bare["report"] == roman["report"]
+    assert bare["plot"] == roman["plot"]
+
+
+def test_the_plot_data_holds_every_type_and_unit_and_the_share_of_the_axes():
+    answer = adp_example()
+    plot = answer["plot"]
+    assert (len(plot["types"]), len(plot["units"])) == (37, 8)
+    assert plot["percent"] == [36.5, 14.9, 14.5]
+    assert set(plot["types"][0]) == {"name", "x", "y", "z"}
+
+
+def test_the_browser_entry_carries_the_report_and_the_plot():
+    answer = json.loads(web.ca_json(data("romanempire", "counts"), data("romanempire", "dates"), {"name": "romanempire"}))
+    assert answer["report"].startswith("Correspondence analysis: romanempire")
+    assert answer["plot"]["types"] and answer["plot"]["units"]

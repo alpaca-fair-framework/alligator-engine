@@ -94,6 +94,12 @@ class Analysis:
     eigenvalues: list[float]  # one per axis asked for
     inertia: float  # total inertia, the sum of all eigenvalues
     flipped: list[str] = field(default_factory=list)  # axes turned by the sign convention
+    # what the printed report needs: every non-zero eigenvalue, the masses and the inertias per point
+    spectrum: list[float] = field(default_factory=list)
+    row_mass: dict[str, float] = field(default_factory=dict)
+    col_mass: dict[str, float] = field(default_factory=dict)
+    row_inertia: dict[str, float] = field(default_factory=dict)
+    col_inertia: dict[str, float] = field(default_factory=dict)
 
 
 # ---------------------------------------------------------------------------
@@ -320,9 +326,149 @@ def analyse(table: Table, dims: int = 3, sign: str = "maxabs") -> tuple[Analysis
             eigenvalues=eig,
             inertia=sum(values),
             flipped=flipped,
+            spectrum=[v for v in values if v > NEGLIGIBLE * max(top, 1e-300)],
+            row_mass=dict(zip(rows, r)),
+            col_mass=dict(zip(cols, c)),
+            row_inertia={name: sum(x * x for x in s[i]) for i, name in enumerate(rows)},
+            col_inertia={name: sum(s[i][j] ** 2 for i in range(len(rows))) for j, name in enumerate(cols)},
         ),
         warnings,
     )
+
+
+# ---------------------------------------------------------------------------
+# the printed calculations and the data of the plots
+# ---------------------------------------------------------------------------
+REPORT_WIDTH = 110  # the data matrix is cut into blocks of columns that fit this
+
+
+def _fixed(value: float, digits: int, signed: bool = False) -> str:
+    """A number with fixed decimals, never "-0.0000"; `signed` leaves a blank where a plus would be."""
+    text = f"{value:.{digits}f}"
+    if float(text) == 0.0:
+        text = text.lstrip("-")
+    return (" " + text) if signed and not text.startswith("-") else text
+
+
+def _count(value: float) -> str:
+    return str(int(value)) if float(value).is_integer() else f"{value:g}"
+
+
+def _clip(name: str, width: int = 40) -> str:
+    return name if len(name) <= width else name[: width - 3] + "..."
+
+
+def _matrix_blocks(table: Table) -> list[str]:
+    label = max([len(_clip(name)) for name in table.rows] + [5])
+    cells = {key: _count(value) for key, value in table.cells.items()}
+    widths = {unit: max([len(_clip(unit, 18))] + [len(cells.get((kind, unit), "0")) for kind in table.rows]) + 2 for unit in table.cols}
+    blocks: list[str] = []
+    start = 0
+    while start < len(table.cols):
+        stop, used = start, label
+        while stop < len(table.cols) and (stop == start or used + widths[table.cols[stop]] <= REPORT_WIDTH):
+            used += widths[table.cols[stop]]
+            stop += 1
+        units = table.cols[start:stop]
+        lines = [" " * label + "".join(_clip(unit, 18).rjust(widths[unit]) for unit in units)]
+        for kind in table.rows:
+            lines.append(_clip(kind).ljust(label) + "".join(cells.get((kind, unit), "0").rjust(widths[unit]) for unit in units))
+        blocks.append("\n".join(lines))
+        start = stop
+    return blocks
+
+
+def _point_table(title: str, names: list[str], coords: dict, mass: dict, inertia: dict, eigenvalues: list[float], total: float, dims: int) -> list[str]:
+    """The rows or columns as the R package `ca` prints them: per mille, principal coordinates."""
+    width = max([len(_clip(name)) for name in names] + [4])
+    head = f"{'':>3}   {'name'.ljust(width)}   mass  qlt  inr " + "".join(f"|  k={k + 1}  cor  ctr " for k in range(dims))
+    lines = [title, head.rstrip()]
+    for number, name in enumerate(names, 1):
+        point = coords[name]
+        cells = []
+        quality = 0
+        for k in range(dims):
+            share = mass[name] * point[k] ** 2
+            cor = round(1000 * share / inertia[name]) if inertia[name] > 0 else 0
+            ctr = round(1000 * share / eigenvalues[k]) if eigenvalues[k] > 0 else 0
+            quality += cor
+            cells.append(f"|{round(1000 * point[k]):>6} {cor:>4} {ctr:>4} ")
+        share_inertia = round(1000 * inertia[name] / total) if total > 0 else 0
+        lines.append(f"{number:>3} | {_clip(name).ljust(width)} | {round(1000 * mass[name]):>4} {quality:>4} {share_inertia:>4} " + "".join(cells) + "|")
+    return lines
+
+
+def report(table: Table, analysis: Analysis, options: Options, counts_text: str = "", name: str = "mydata") -> str:
+    """What the ADP page prints after a run, as plain text.
+
+    The settings, the table after the minimum conditions, the principal
+    inertias, the rows and columns with mass, quality, inertia, coordinate,
+    correlation and contribution (per mille, as the R package `ca` prints
+    them), the coordinates of the 3D view and the file as it was read.
+    No clock and no path: the same input gives the same text.
+    """
+    dims = options.dims
+    digits = options.precision
+    spectrum = analysis.spectrum
+    total = sum(spectrum) or 1.0
+    lines = [f"Correspondence analysis: {name}", ""]
+    lines += [
+        "Settings:",
+        f"  layout of the counts   {options.layout}" + ("  (type and unit swapped)" if options.swap else ""),
+        f"  field separator        {options.separator!r}   text delimiter {options.quote!r}   header line {options.header if options.header is not None else 'detected'}",
+        f"  minimum for types      {options.min_types}   minimum for units {options.min_units}",
+        f"  repeated pairs         {options.duplicates}   sign convention {options.sign}",
+        f"  entries in the file    {table.read}   after the minimum conditions {table.kept}",
+        f"  types {len(table.rows)}   units {len(table.cols)}   total inertia {_fixed(analysis.inertia, 6)}",
+    ]
+    if table.discarded:
+        kinds = [item.get("kind") for item in table.discarded]
+        lines.append(f"  left out by the minimum conditions: {kinds.count('type')} type(s), {kinds.count('unit')} unit(s)")
+    lines += ["", "Data matrix (types in rows, units in columns, after the minimum conditions):", ""]
+    lines.append("\n\n".join(_matrix_blocks(table)))
+    lines += ["", "Principal inertias (eigenvalues):", "", " dim    value      %   cum%   scree plot"]
+    running = 0.0
+    for number, value in enumerate(spectrum, 1):
+        percent = 100.0 * value / total
+        running += percent
+        lines.append(f" {number:<5}{_fixed(value, 6):>10}{percent:>7.1f}{min(running, 100.0):>7.1f}   {'*' * round(percent / 4)}")
+    lines.append(f"        -------- -----\n Total: {_fixed(analysis.inertia, 6)} 100.0")
+    eig = analysis.eigenvalues
+    lines += [
+        "",
+        "Rows and columns: mass, qlt, inr and the coordinates are per mille. qlt is the quality over the axes shown,",
+        "inr the share of the total inertia, k=n the principal coordinate on axis n, cor its squared correlation",
+        "with the axis and ctr its contribution to the axis. The signs follow the sign convention above.",
+    ]
+    lines += [""] + _point_table("Rows (types):", list(analysis.rows), analysis.rows, analysis.row_mass, analysis.row_inertia, eig, total, dims)
+    lines += [""] + _point_table("Columns (units):", list(analysis.cols), analysis.cols, analysis.col_mass, analysis.col_inertia, eig, total, dims)
+    lines += ["", "Coordinates for the 3D view (axes 1, 2, 3):", ""]
+    for title, points in (("Rows:", analysis.rows), ("Columns:", analysis.cols)):
+        lines.append(title)
+        lines.append(str(len(points)))
+        for point_name, point in points.items():
+            values = "\t".join(f'"{_fixed(point[k] if k < len(point) else 0.0, digits, signed=True)}"' for k in range(3))
+            lines.append(f'"{point_name}"\t{values}')
+    if counts_text.strip():
+        lines += ["", "Your uploaded file:", "", counts_text.replace("\r\n", "\n").strip("\n")]
+    return "\n".join(lines) + "\n"
+
+
+def plot_data(analysis: Analysis, precision: int = 4) -> dict:
+    """The points and the share of each axis, for the 2D and 3D plots of the page."""
+    def points(found: dict) -> list[dict]:
+        out = []
+        for name, point in found.items():
+            padded = list(point) + [0.0] * (3 - len(point))
+            out.append({"name": name, **{axis: round(padded[k], precision) + 0.0 for k, axis in enumerate("xyz")}})
+        return out
+
+    total = sum(analysis.spectrum) or 1.0
+    return {
+        "types": points(analysis.rows),
+        "units": points(analysis.cols),
+        "percent": [round(100.0 * value / total, 1) for value in analysis.eigenvalues],
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -505,7 +651,12 @@ def counts_to_agt(counts: str, dates: str, options: Options | None = None, *, da
     }
     if not dates.strip():
         names = sorted(analysis.cols if options.coords == "col" else analysis.rows if options.coords == "row" else {**analysis.rows, **analysis.cols})
-        return {"agt": "", "dates_template": dates_template(names, options.floating_value), "warnings": warnings + table.notes, "summary": summary, "provenance": None}
+        return {
+            "agt": "", "dates_template": dates_template(names, options.floating_value),
+            "warnings": warnings + table.notes, "summary": summary, "provenance": None,
+            "report": report(table, analysis, options, counts, name or "mydata"),
+            "plot": plot_data(analysis, options.precision),
+        }
     parsed = read_dates(dates, dates_separator)
     text, more, extra = build_agt(analysis, parsed, options, strict)
     summary.update(extra)
@@ -525,6 +676,8 @@ def counts_to_agt(counts: str, dates: str, options: Options | None = None, *, da
         "warnings": warnings + table.notes + more,
         "summary": summary,
         "provenance": record,
+        "report": report(table, analysis, options, counts, name or "mydata"),
+        "plot": plot_data(analysis, options.precision),
     }
 
 

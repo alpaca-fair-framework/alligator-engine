@@ -66,6 +66,10 @@ def run(counts: Path, dates: Path, out: Path, args) -> list[Path]:
     if stem.endswith("_ca"):
         stem = stem[: -len("_ca")]
     written += provenance.write(result["provenance"], out.parent, stem, event_ids)
+    # the calculations as the ADP page prints them
+    from alligator.outputs import files
+
+    written.append(files.write_text(out.parent / f"{stem}_ca.txt", result["report"]))
     return written
 
 

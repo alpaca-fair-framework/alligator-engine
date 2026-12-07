@@ -28,6 +28,8 @@
       "ca.recorded": "The settings and what was left out travel with the file (#provenance) and as JSON and Turtle.",
       "ca.template": "No dates given: a table to fill in was written into the field. Enter from, to and fixed, then run again.",
       "ca.nocounts": "Open a file of counts first.",
+      "ca.analysed": "{entries} entries, {kept} after the minimum conditions; {types} types, {units} units; total inertia {inertia}.",
+      "ca.axis": "{a} ({p} %)", "ca.kind.type": "type", "ca.kind.unit": "unit",
       "ca.o.list": "list: type, unit, incidences", "ca.o.matrix": "matrix of types and units",
       "ca.o.tab": "tab", "ca.o.comma": "comma", "ca.o.semicolon": "semicolon", "ca.o.space": "space",
       "ca.o.double": "double quote", "ca.o.single": "single quote", "ca.o.none": "none",
@@ -88,6 +90,8 @@
       "ca.recorded": "Einstellungen und Verworfenes reisen mit der Datei (#provenance) sowie als JSON und Turtle.",
       "ca.template": "Keine Datierungen angegeben: eine Tabelle zum Ausfüllen steht jetzt im Feld. Trage from, to und fixed ein und starte erneut.",
       "ca.nocounts": "Öffne zuerst eine Datei mit Zählungen.",
+      "ca.analysed": "{entries} Einträge, {kept} nach den Minimalbedingungen; {types} Types, {units} Units; Gesamtträgheit {inertia}.",
+      "ca.axis": "{a} ({p} %)", "ca.kind.type": "Type", "ca.kind.unit": "Unit",
       "ca.o.list": "Liste: Type, Unit, Incidences", "ca.o.matrix": "Matrix aus Types und Units",
       "ca.o.tab": "Tabulator", "ca.o.comma": "Komma", "ca.o.semicolon": "Semikolon", "ca.o.space": "Leerzeichen",
       "ca.o.double": "doppeltes Anführungszeichen", "ca.o.single": "einfaches Anführungszeichen", "ca.o.none": "keiner",
@@ -979,12 +983,20 @@
         els.progress.hidden = true;
         button.disabled = false;
         var result = document.getElementById("ca-result");
+        // what the analysis calculated is shown with or without dates: the plots and the printed calculations
+        state.ca.report = answer.report || "";
+        document.getElementById("ca-report").textContent = state.ca.report;
+        showCaFigures(answer.plot);
         if (!answer.agt) {
           document.getElementById("ca-dates").value = answer.dates_template;
-          result.hidden = true;
+          document.getElementById("ca-agt-part").hidden = true;
+          document.getElementById("ca-record").textContent = "";
+          document.getElementById("ca-summary").textContent = t("ca.analysed", answer.summary) + " " + t("ca.template");
+          result.hidden = false;
           say(t("ca.template"), "warn");
           return;
         }
+        document.getElementById("ca-agt-part").hidden = false;
         state.ca.agt = answer.agt;
         state.ca.json = answer.provenance_json || "";
         state.ca.ttl = answer.provenance_ttl || "";
@@ -1010,6 +1022,53 @@
         button.disabled = false;
         say(t("ca.failed", { message: error.message }), "error");
       });
+  }
+
+  // the plots after a run: the types and the units of the analysis, in 2D and in 3D, as on the ADP page
+  function showCaFigures(plot) {
+    if (!plot) { return; }
+    var events = [];
+    [["types", "type"], ["units", "unit"]].forEach(function (pair) {
+      plot[pair[0]].forEach(function (point, i) {
+        events.push({ id: "ca:" + pair[1] + ":" + i, name: point.name, x: point.x, y: point.y, z: point.z, group: pair[1] });
+      });
+    });
+    state.ca.events = events;
+    state.ca.percent = plot.percent || [];
+    drawCaFigures();
+  }
+
+  function drawCaFigures() {
+    var events = state.ca && state.ca.events;
+    if (!events) { return; }
+    events.forEach(function (e) { e.label = t("ca.kind." + e.group); });
+    var percent = state.ca.percent;
+    var labels = {};
+    ["x", "y", "z"].forEach(function (axis, i) {
+      labels[axis] = t("ca.axis", { a: axis, p: percent[i] === undefined ? "?" : percent[i] });
+    });
+    var name = (document.getElementById("ca-name").value || "mydata").replace(/[^A-Za-z0-9_-]+/g, "_");
+    var axes = document.getElementById("ca-axes");
+    var holder2 = document.getElementById("ca-2d");
+    var holder3 = document.getElementById("ca-3d");
+    state.ca.proj = state.ca.proj || "xy";
+    state.ca.turn = state.ca.turn || { yaw: 0.6, pitch: 0.35 };
+    axes.innerHTML = "";
+    axes.appendChild(labelled(t("side.axes"), segmented(
+      [["xy", "x / y"], ["xz", "x / z"], ["yz", "y / z"]], state.ca.proj,
+      function (value) { state.ca.proj = value; drawCaFigures(); }
+    )));
+    Charts.caPlot(holder2, events, state.ca.proj, labels);
+    Charts.ca3d(holder3, events, state.ca.turn, labels);
+    [[holder2, "ca_2d_" + state.ca.proj], [holder3, "ca_3d"]].forEach(function (pair) {
+      var holder = pair[0];
+      var old = holder.parentNode.querySelector(".figbar");
+      if (old) { old.parentNode.removeChild(old); }
+      holder.parentNode.insertBefore(Figure.bar(
+        holder, function () { return Figure.fromChart(holder.querySelector("svg.chart")); },
+        name + "_" + pair[1], figureLabel
+      ), holder);
+    });
   }
 
   function readInto(inputId, nameId, onText) {
@@ -1050,6 +1109,7 @@
       });
     }
     save("agt", "agt", "text/plain");
+    save("report", "txt", "text/plain");
     save("json", "json", "application/json");
     save("ttl", "ttl", "text/turtle");
     document.getElementById("ca-use").addEventListener("click", function () {
@@ -1172,6 +1232,7 @@
         renderDatasetList();
         els.dataset.value = picked;
       }
+      if (state.ca && state.ca.events) { drawCaFigures(); }
       if (state.dataset && state.view) { renderTabs(); renderDownloads(); render(); } else if (!state.dataset) { say(t("choose")); }
     };
     new MutationObserver(again).observe(root, { attributes: true, attributeFilter: ["data-theme", "data-lang"] });

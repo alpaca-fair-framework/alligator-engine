@@ -82,6 +82,10 @@
 
   // ---------------------------------------------------------- tooltip text
   function describe(event) {
+    if (event.group) {
+      // a point of a correspondence analysis that is not a dated event: a type or a unit
+      return [event.name, event.label || event.group, "CA  x " + number(event.x) + "  y " + number(event.y) + "  z " + number(event.z)].join("\n");
+    }
     var lines = [event.name];
     var range = year(event.start) + " – " + year(event.end);
     lines.push(event.point ? year(event.start) : range);
@@ -99,6 +103,7 @@
   }
 
   function kindOf(event) {
+    if (event.group) { return event.group; }
     return event.reversed ? "error" : event.start_fixed && event.end_fixed ? "fixed" : "floating";
   }
 
@@ -353,7 +358,8 @@
     return handler;
   }
 
-  function caPlot(container, events, projection) {
+  // `labels` ({x, y, z}) replaces the plain axis names, e.g. with the share of each axis
+  function caPlot(container, events, projection, labels) {
     var axes = projection || "xy";
     var a = axes[0];
     var b = axes[1];
@@ -379,8 +385,8 @@
     });
     svg("line", { "class": "zero", x1: px(0), x2: px(0), y1: margin, y2: size - margin }, node);
     svg("line", { "class": "zero", x1: margin, x2: size - margin, y1: py(0), y2: py(0) }, node);
-    svg("text", { x: size - margin, y: size - 6, "text-anchor": "end", "class": "muted" }, node, "CA " + a);
-    svg("text", { x: 4, y: margin - 14, "class": "muted" }, node, "CA " + b);
+    svg("text", { x: size - margin, y: size - 6, "text-anchor": "end", "class": "muted" }, node, labels && labels[a] || "CA " + a);
+    svg("text", { x: 4, y: margin - 14, "class": "muted" }, node, labels && labels[b] || "CA " + b);
 
     var byName = {};
     events.forEach(function (e) { byName[e.name] = e; });
@@ -407,7 +413,7 @@
   // it is dragged. `view` ({yaw, pitch}, radians) is kept by the caller so that a
   // redraw after a change of theme or language keeps the angle; the SVG that is
   // exported is the one on the screen.
-  function ca3d(container, events, view) {
+  function ca3d(container, events, view, labels) {
     var size = 360;
     var margin = 30;
     var reach = (Math.max.apply(null, events.map(function (e) {
@@ -446,7 +452,7 @@
         var from = project(-a[0] * reach, -a[1] * reach, -a[2] * reach);
         var to = project(a[0] * reach, a[1] * reach, a[2] * reach);
         svg("line", { "class": "grid", x1: from.x, y1: from.y, x2: to.x, y2: to.y }, axis);
-        svg("text", { x: to.x + (to.x > size / 2 ? 4 : -4), y: to.y + 4, "text-anchor": to.x > size / 2 ? "start" : "end", "class": "muted" }, node, "CA " + a[3]);
+        svg("text", { x: to.x + (to.x > size / 2 ? 4 : -4), y: to.y + 4, "text-anchor": to.x > size / 2 ? "start" : "end", "class": "muted" }, node, labels && labels[a[3]] || "CA " + a[3]);
       });
       // the three coordinate planes through the origin, as faint frames
       [[0, 1], [0, 2], [1, 2]].forEach(function (pair) {

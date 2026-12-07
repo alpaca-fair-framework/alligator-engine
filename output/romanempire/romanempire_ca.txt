@@ -1,0 +1,91 @@
+Correspondence analysis: romanempire
+
+Settings:
+  layout of the counts   list
+  field separator        '\t'   text delimiter '"'   header line detected
+  minimum for types      1   minimum for units 1
+  repeated pairs         last   sign convention maxabs
+  entries in the file    21   after the minimum conditions 21
+  types 4   units 8   total inertia 0.373106
+
+Data matrix (types in rows, units in columns, after the minimum conditions):
+
+                     Domitian  Galba  Nerva  Otho  Titus  Trajan  Vespasian  Vitellius
+2ndHalfFirstCentury        15      1      2     1      2       2         10          1
+DomitianConsulate2          1      0      0     0      0       0          0          0
+Usurpator                   0      1      0     1      0       0          1          1
+fruehkaiserzeitlich        15      1      2     1      2      19         10          1
+
+Principal inertias (eigenvalues):
+
+ dim    value      %   cum%   scree plot
+ 1      0.238043   63.8   63.8   ****************
+ 2      0.121938   32.7   96.5   ********
+ 3      0.013125    3.5  100.0   *
+        -------- -----
+ Total: 0.373106 100.0
+
+Rows and columns: mass, qlt, inr and the coordinates are per mille. qlt is the quality over the axes shown,
+inr the share of the total inertia, k=n the principal coordinate on axis n, cor its squared correlation
+with the axis and ctr its contribution to the axis. The signs follow the sign convention above.
+
+Rows (types):
+      name                  mass  qlt  inr |  k=1  cor  ctr |  k=2  cor  ctr |  k=3  cor  ctr
+  1 | 2ndHalfFirstCentury |  378 1000  187 |    70   27    8 |   421  961  548 |   -48   12   66 |
+  2 | DomitianConsulate2  |   11 1000   57 |  -330   57    5 |   842  372   65 |  1042  571  919 |
+  3 | Usurpator           |   44 1001  583 |  2173  965  881 |  -411   35   62 |    61    1   13 |
+  4 | fruehkaiserzeitlich |  567 1000  174 |  -211  388  106 |  -265  612  326 |     7    0    2 |
+
+Columns (units):
+      name        mass  qlt  inr |  k=1  cor  ctr |  k=2  cor  ctr |  k=3  cor  ctr
+  1 | Domitian  |  344 1000  117 |  -161  205   38 |   294  682  244 |   119  113  374 |
+  2 | Galba     |   33 1000  178 |  1388  968  270 |  -244   30   16 |    58    2    9 |
+  3 | Nerva     |   44 1000   12 |  -144  201    4 |   223  485   18 |  -180  314  110 |
+  4 | Otho      |   33 1000  178 |  1388  968  270 |  -244   30   16 |    58    2    9 |
+  5 | Titus     |   44 1000   12 |  -144  201    4 |   223  485   18 |  -180  314  110 |
+  6 | Trajan    |  233 1000  293 |  -377  304  139 |  -571  696  624 |    13    0    3 |
+  7 | Vespasian |  233 1000   32 |    75  109    6 |   157  477   47 |  -146  414  378 |
+  8 | Vitellius |   33 1000  178 |  1388  968  270 |  -244   30   16 |    58    2    9 |
+
+Coordinates for the 3D view (axes 1, 2, 3):
+
+Rows:
+4
+"2ndHalfFirstCentury"	" 0.0703"	" 0.4207"	"-0.0479"
+"DomitianConsulate2"	"-0.3303"	" 0.8416"	" 1.0421"
+"Usurpator"	" 2.1726"	"-0.4113"	" 0.0611"
+"fruehkaiserzeitlich"	"-0.2108"	"-0.2647"	" 0.0067"
+Columns:
+8
+"Domitian"	"-0.1612"	" 0.2939"	" 0.1194"
+"Galba"	" 1.3883"	"-0.2437"	" 0.0580"
+"Nerva"	"-0.1440"	" 0.2233"	"-0.1798"
+"Otho"	" 1.3883"	"-0.2437"	" 0.0580"
+"Titus"	"-0.1440"	" 0.2233"	"-0.1798"
+"Trajan"	"-0.3772"	"-0.5711"	" 0.0133"
+"Vespasian"	" 0.0749"	" 0.1566"	"-0.1459"
+"Vitellius"	" 1.3883"	"-0.2437"	" 0.0580"
+
+Your uploaded file:
+
+fruehkaiserzeitlich	Vitellius	1
+fruehkaiserzeitlich	Galba	1
+fruehkaiserzeitlich	Otho	1
+fruehkaiserzeitlich	Vespasian	10
+fruehkaiserzeitlich	Titus	2
+fruehkaiserzeitlich	Domitian	15
+fruehkaiserzeitlich	Nerva	2
+fruehkaiserzeitlich	Trajan	19
+2ndHalfFirstCentury	Vitellius	1
+2ndHalfFirstCentury	Galba	1
+2ndHalfFirstCentury	Otho	1
+2ndHalfFirstCentury	Vespasian	10
+2ndHalfFirstCentury	Titus	2
+2ndHalfFirstCentury	Domitian	15
+2ndHalfFirstCentury	Nerva	2
+2ndHalfFirstCentury	Trajan	2
+Usurpator	Galba	1
+Usurpator	Otho	1
+Usurpator	Vitellius	1
+Usurpator	Vespasian	1
+DomitianConsulate2	Domitian	1

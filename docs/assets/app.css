@@ -17,9 +17,11 @@
   --fixed: var(--pal-green);
   --floating: var(--pal-bronze);
   --error: var(--pal-red);
+  --kind-type: var(--pal-steel);
+  --kind-unit: var(--pal-bronze);
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --fixed: var(--pal-green-teal); --floating: var(--pal-gold); --error: #ff7b7b; } }
-:root[data-theme="dark"] { --fixed: var(--pal-green-teal); --floating: var(--pal-gold); --error: #ff7b7b; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --fixed: var(--pal-green-teal); --floating: var(--pal-gold); --error: #ff7b7b; --kind-type: var(--pal-steel-light); --kind-unit: var(--pal-gold); } }
+:root[data-theme="dark"] { --fixed: var(--pal-green-teal); --floating: var(--pal-gold); --error: #ff7b7b; --kind-type: var(--pal-steel-light); --kind-unit: var(--pal-gold); }
 
 header.site .brand img { height: 44px; }
 main, header.site .in, footer.site { max-width: 78rem; }
@@ -86,6 +88,8 @@ svg.chart .pt { stroke: var(--card); stroke-width: 2; }
 svg.chart .pt.fixed { fill: var(--fixed); }
 svg.chart .pt.floating { fill: var(--floating); }
 svg.chart .pt.error { fill: var(--error); }
+svg.chart .pt.type { fill: var(--kind-type); }
+svg.chart .pt.unit { fill: var(--kind-unit); }
 svg.chart .pt.on { stroke: var(--fg); }
 svg.chart .link { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; fill: none; }
 svg.chart .strip { stroke: var(--line); }
@@ -195,3 +199,13 @@ svg.chart.ca3d .pt { stroke: none; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .
 .steptabs button:hover { border-bottom-color: var(--line); }
 .steptabs button[aria-selected="true"] { border-bottom-color: var(--accent); font-weight: 600; }
 .step[hidden] { display: none; }
+
+/* what step 1 shows after a run: the two plots, the printed calculations */
+.ca-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: .8rem 1.2rem; margin: .6rem 0; }
+.ca-figures h3 { margin: .2rem 0; font-size: 1rem; }
+.ca-legend { display: flex; gap: 1.2rem; flex-wrap: wrap; margin: .2rem 0 .6rem; }
+.ca-legend .dot { display: inline-block; width: .8rem; height: .8rem; border-radius: 50%; margin-right: .35rem; vertical-align: -.05rem; }
+.ca-legend .dot.type { background: var(--kind-type); }
+.ca-legend .dot.unit { background: var(--kind-unit); }
+pre.report { max-height: 26rem; overflow: auto; font-size: .78rem; line-height: 1.35; white-space: pre; }
+.ca-figures svg.chart { max-width: 30rem; width: 100%; height: auto; }

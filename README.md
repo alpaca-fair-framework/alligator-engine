@@ -174,7 +174,11 @@ python py/main.py alligator --dataset potterlimes
 ```
 
 The `ca` phase reads `data/<ds>/counts.csv` and `dates.csv` and writes
-`output/<ds>/<ds>_ca.agt`, `<ds>_ca.json` and `<ds>_ca.ttl`. It is written in
+`output/<ds>/<ds>_ca.agt`, `<ds>_ca.json`, `<ds>_ca.ttl` and `<ds>_ca.txt`. The text
+file holds the calculations as the ADP page prints them (settings, the table, the
+principal inertias, mass, quality, inertia, coordinate, correlation and
+contribution of every type and unit, the 3D coordinates, the input file); on the web page it
+is shown after a run, next to the 2D and 3D plots, and can be downloaded. It is written in
 pure Python, with the settings of the ADP page as switches (`--layout`, `--sep`,
 `--quote`, `--header`, `--swap`, `--min-types`, `--min-units`, `--duplicates`,
 `--coords`, `--sign-convention`, `--weights`, `--precision`, `--floating-value`).
