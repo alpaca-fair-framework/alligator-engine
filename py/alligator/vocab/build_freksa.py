@@ -54,12 +54,13 @@ Two of the 29 relations are disjoint exactly when their Allen sets are, and an
 edge pair that carries two disjoint roles is a contradiction the engine's
 consistency check can report. That is what makes the estimated Allen relation
 and the safe Freksa relation of one pair checkable against each other. The file
-declares one `amt:DisjointAxiom` per unordered pair of disjoint relations, 149
-of them: every pair between a fine relation and a neighbourhood and every pair
-of neighbourhoods. Pairs of two fine relations are not written, because the
-Allen block has an opinion of its own on them (it declares six pairs, the Java
-original's choice); completing those 74 is a decision about the Allen block,
-not about Freksa (PRIMER, part D).
+declares one `amt:DisjointAxiom` per unordered pair of disjoint relations: every
+pair between a fine relation and a neighbourhood, every pair of neighbourhoods
+(149), and, since D-26, every pair of two fine relations that the Allen block
+does not declare itself (76: of the 78 pairs of the 13 fine relations it
+declares `a`/`b` and `m`/`mi`, in both directions, the Java original's choice).
+A pair with `<` and `o` at once is therefore a contradiction the consistency
+check finds, not only one with `<` and `>`.
 
 Second output (step S8c)
 ------------------------
@@ -128,6 +129,11 @@ ROLE_ORDER = (
 
 #: The 13 fine relations, in the order of the Allen block.
 FINE = ("e", "b", "a", "d", "di", "o", "oi", "m", "mi", "s", "si", "f", "fi")
+
+#: The two pairs of fine relations that `amt_allen_axioms.ttl` declares disjoint
+#: itself (DA001-DA004, each in both directions), and that this file therefore
+#: leaves out.
+ALLEN_DECLARED = frozenset({frozenset(("a", "b")), frozenset(("m", "mi"))})
 
 #: Labels exactly as in `amt_allen_axioms.ttl`; shared roles stay identical
 #: triple for triple.
@@ -277,7 +283,8 @@ class Model:
         self.self_disjoint: list[str] = []
         self.chains: list[tuple[str, str, str]] = []
         self.subsumptions: list[tuple[str, str]] = []
-        #: Unordered pairs of disjoint relations, fine-fine pairs left out.
+        #: Unordered pairs of disjoint relations, except the two fine-fine pairs
+        #: that the Allen block declares itself (ALLEN_DECLARED).
         self.disjoint: list[tuple[str, str]] = []
         self.subset_pairs: list[tuple[str, str]] = []
 
@@ -345,8 +352,8 @@ def derive() -> Model:
         1 for r in system if "e" not in model.sets[r]
     )
 
-    # 4b. Disjointness: no Allen relation in common. Of the 227 pairs, those
-    # between two fine relations stay with the Allen block (see the docstring).
+    # 4b. Disjointness: no Allen relation in common. Of the 227 + 78 pairs the
+    # Allen block declares two between fine relations itself (D-26, see the docstring).
     disjoint = [
         (one, two)
         for one, two in itertools.combinations(system, 2)
@@ -354,7 +361,7 @@ def derive() -> Model:
     ]
     model.counts["disjoint pairs among the 29"] = len(disjoint)
     model.disjoint = [
-        (one, two) for one, two in disjoint if not (one in FINE and two in FINE)
+        (one, two) for one, two in disjoint if frozenset((one, two)) not in ALLEN_DECLARED
     ]
 
     # 5. Subsumption: proper subsets, and of those the covering pairs.

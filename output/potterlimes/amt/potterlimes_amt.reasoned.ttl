@@ -2,6 +2,7 @@
 @prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix fw:       <http://w3id.org/fw_ontology/> .
 @prefix ex:   <http://rgzm.de/> .
 
 # Concepts
@@ -274,599 +275,903 @@ ex:datingmechanism#DA006 amt:role2 ex:datingmechanism#sd .
 
 ex:datingmechanism#FDA001 rdf:type amt:DisjointAxiom .
 ex:datingmechanism#FDA001 amt:role1 ex:datingmechanism#e .
-ex:datingmechanism#FDA001 amt:role2 ex:datingmechanism#ol .
+ex:datingmechanism#FDA001 amt:role2 ex:datingmechanism#b .
 
 ex:datingmechanism#FDA002 rdf:type amt:DisjointAxiom .
 ex:datingmechanism#FDA002 amt:role1 ex:datingmechanism#e .
-ex:datingmechanism#FDA002 amt:role2 ex:datingmechanism#yo .
+ex:datingmechanism#FDA002 amt:role2 ex:datingmechanism#a .
 
 ex:datingmechanism#FDA003 rdf:type amt:DisjointAxiom .
 ex:datingmechanism#FDA003 amt:role1 ex:datingmechanism#e .
-ex:datingmechanism#FDA003 amt:role2 ex:datingmechanism#sv .
+ex:datingmechanism#FDA003 amt:role2 ex:datingmechanism#d .
 
 ex:datingmechanism#FDA004 rdf:type amt:DisjointAxiom .
 ex:datingmechanism#FDA004 amt:role1 ex:datingmechanism#e .
-ex:datingmechanism#FDA004 amt:role2 ex:datingmechanism#sb .
+ex:datingmechanism#FDA004 amt:role2 ex:datingmechanism#di .
 
 ex:datingmechanism#FDA005 rdf:type amt:DisjointAxiom .
 ex:datingmechanism#FDA005 amt:role1 ex:datingmechanism#e .
-ex:datingmechanism#FDA005 amt:role2 ex:datingmechanism#ob .
+ex:datingmechanism#FDA005 amt:role2 ex:datingmechanism#o .
 
 ex:datingmechanism#FDA006 rdf:type amt:DisjointAxiom .
 ex:datingmechanism#FDA006 amt:role1 ex:datingmechanism#e .
-ex:datingmechanism#FDA006 amt:role2 ex:datingmechanism#ys .
+ex:datingmechanism#FDA006 amt:role2 ex:datingmechanism#oi .
 
 ex:datingmechanism#FDA007 rdf:type amt:DisjointAxiom .
 ex:datingmechanism#FDA007 amt:role1 ex:datingmechanism#e .
-ex:datingmechanism#FDA007 amt:role2 ex:datingmechanism#sc .
+ex:datingmechanism#FDA007 amt:role2 ex:datingmechanism#m .
 
 ex:datingmechanism#FDA008 rdf:type amt:DisjointAxiom .
 ex:datingmechanism#FDA008 amt:role1 ex:datingmechanism#e .
-ex:datingmechanism#FDA008 amt:role2 ex:datingmechanism#bc .
+ex:datingmechanism#FDA008 amt:role2 ex:datingmechanism#mi .
 
 ex:datingmechanism#FDA009 rdf:type amt:DisjointAxiom .
 ex:datingmechanism#FDA009 amt:role1 ex:datingmechanism#e .
-ex:datingmechanism#FDA009 amt:role2 ex:datingmechanism#oc .
+ex:datingmechanism#FDA009 amt:role2 ex:datingmechanism#s .
 
 ex:datingmechanism#FDA010 rdf:type amt:DisjointAxiom .
 ex:datingmechanism#FDA010 amt:role1 ex:datingmechanism#e .
-ex:datingmechanism#FDA010 amt:role2 ex:datingmechanism#yc .
+ex:datingmechanism#FDA010 amt:role2 ex:datingmechanism#si .
 
 ex:datingmechanism#FDA011 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA011 amt:role1 ex:datingmechanism#b .
-ex:datingmechanism#FDA011 amt:role2 ex:datingmechanism#yo .
+ex:datingmechanism#FDA011 amt:role1 ex:datingmechanism#e .
+ex:datingmechanism#FDA011 amt:role2 ex:datingmechanism#f .
 
 ex:datingmechanism#FDA012 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA012 amt:role1 ex:datingmechanism#b .
-ex:datingmechanism#FDA012 amt:role2 ex:datingmechanism#hh .
+ex:datingmechanism#FDA012 amt:role1 ex:datingmechanism#e .
+ex:datingmechanism#FDA012 amt:role2 ex:datingmechanism#fi .
 
 ex:datingmechanism#FDA013 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA013 amt:role1 ex:datingmechanism#b .
-ex:datingmechanism#FDA013 amt:role2 ex:datingmechanism#tt .
+ex:datingmechanism#FDA013 amt:role1 ex:datingmechanism#e .
+ex:datingmechanism#FDA013 amt:role2 ex:datingmechanism#ol .
 
 ex:datingmechanism#FDA014 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA014 amt:role1 ex:datingmechanism#b .
-ex:datingmechanism#FDA014 amt:role2 ex:datingmechanism#sv .
+ex:datingmechanism#FDA014 amt:role1 ex:datingmechanism#e .
+ex:datingmechanism#FDA014 amt:role2 ex:datingmechanism#yo .
 
 ex:datingmechanism#FDA015 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA015 amt:role1 ex:datingmechanism#b .
-ex:datingmechanism#FDA015 amt:role2 ex:datingmechanism#db .
+ex:datingmechanism#FDA015 amt:role1 ex:datingmechanism#e .
+ex:datingmechanism#FDA015 amt:role2 ex:datingmechanism#sv .
 
 ex:datingmechanism#FDA016 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA016 amt:role1 ex:datingmechanism#b .
-ex:datingmechanism#FDA016 amt:role2 ex:datingmechanism#ys .
+ex:datingmechanism#FDA016 amt:role1 ex:datingmechanism#e .
+ex:datingmechanism#FDA016 amt:role2 ex:datingmechanism#sb .
 
 ex:datingmechanism#FDA017 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA017 amt:role1 ex:datingmechanism#b .
-ex:datingmechanism#FDA017 amt:role2 ex:datingmechanism#sc .
+ex:datingmechanism#FDA017 amt:role1 ex:datingmechanism#e .
+ex:datingmechanism#FDA017 amt:role2 ex:datingmechanism#ob .
 
 ex:datingmechanism#FDA018 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA018 amt:role1 ex:datingmechanism#b .
-ex:datingmechanism#FDA018 amt:role2 ex:datingmechanism#bc .
+ex:datingmechanism#FDA018 amt:role1 ex:datingmechanism#e .
+ex:datingmechanism#FDA018 amt:role2 ex:datingmechanism#ys .
 
 ex:datingmechanism#FDA019 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA019 amt:role1 ex:datingmechanism#b .
-ex:datingmechanism#FDA019 amt:role2 ex:datingmechanism#oc .
+ex:datingmechanism#FDA019 amt:role1 ex:datingmechanism#e .
+ex:datingmechanism#FDA019 amt:role2 ex:datingmechanism#sc .
 
 ex:datingmechanism#FDA020 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA020 amt:role1 ex:datingmechanism#b .
-ex:datingmechanism#FDA020 amt:role2 ex:datingmechanism#yc .
+ex:datingmechanism#FDA020 amt:role1 ex:datingmechanism#e .
+ex:datingmechanism#FDA020 amt:role2 ex:datingmechanism#bc .
 
 ex:datingmechanism#FDA021 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA021 amt:role1 ex:datingmechanism#b .
-ex:datingmechanism#FDA021 amt:role2 ex:datingmechanism#ct .
+ex:datingmechanism#FDA021 amt:role1 ex:datingmechanism#e .
+ex:datingmechanism#FDA021 amt:role2 ex:datingmechanism#oc .
 
 ex:datingmechanism#FDA022 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA022 amt:role1 ex:datingmechanism#a .
-ex:datingmechanism#FDA022 amt:role2 ex:datingmechanism#ol .
+ex:datingmechanism#FDA022 amt:role1 ex:datingmechanism#e .
+ex:datingmechanism#FDA022 amt:role2 ex:datingmechanism#yc .
 
 ex:datingmechanism#FDA023 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA023 amt:role1 ex:datingmechanism#a .
-ex:datingmechanism#FDA023 amt:role2 ex:datingmechanism#hh .
+ex:datingmechanism#FDA023 amt:role1 ex:datingmechanism#b .
+ex:datingmechanism#FDA023 amt:role2 ex:datingmechanism#d .
 
 ex:datingmechanism#FDA024 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA024 amt:role1 ex:datingmechanism#a .
-ex:datingmechanism#FDA024 amt:role2 ex:datingmechanism#tt .
+ex:datingmechanism#FDA024 amt:role1 ex:datingmechanism#b .
+ex:datingmechanism#FDA024 amt:role2 ex:datingmechanism#di .
 
 ex:datingmechanism#FDA025 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA025 amt:role1 ex:datingmechanism#a .
-ex:datingmechanism#FDA025 amt:role2 ex:datingmechanism#sb .
+ex:datingmechanism#FDA025 amt:role1 ex:datingmechanism#b .
+ex:datingmechanism#FDA025 amt:role2 ex:datingmechanism#o .
 
 ex:datingmechanism#FDA026 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA026 amt:role1 ex:datingmechanism#a .
-ex:datingmechanism#FDA026 amt:role2 ex:datingmechanism#bd .
+ex:datingmechanism#FDA026 amt:role1 ex:datingmechanism#b .
+ex:datingmechanism#FDA026 amt:role2 ex:datingmechanism#oi .
 
 ex:datingmechanism#FDA027 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA027 amt:role1 ex:datingmechanism#a .
-ex:datingmechanism#FDA027 amt:role2 ex:datingmechanism#ob .
+ex:datingmechanism#FDA027 amt:role1 ex:datingmechanism#b .
+ex:datingmechanism#FDA027 amt:role2 ex:datingmechanism#m .
 
 ex:datingmechanism#FDA028 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA028 amt:role1 ex:datingmechanism#a .
-ex:datingmechanism#FDA028 amt:role2 ex:datingmechanism#sc .
+ex:datingmechanism#FDA028 amt:role1 ex:datingmechanism#b .
+ex:datingmechanism#FDA028 amt:role2 ex:datingmechanism#mi .
 
 ex:datingmechanism#FDA029 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA029 amt:role1 ex:datingmechanism#a .
-ex:datingmechanism#FDA029 amt:role2 ex:datingmechanism#bc .
+ex:datingmechanism#FDA029 amt:role1 ex:datingmechanism#b .
+ex:datingmechanism#FDA029 amt:role2 ex:datingmechanism#s .
 
 ex:datingmechanism#FDA030 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA030 amt:role1 ex:datingmechanism#a .
-ex:datingmechanism#FDA030 amt:role2 ex:datingmechanism#oc .
+ex:datingmechanism#FDA030 amt:role1 ex:datingmechanism#b .
+ex:datingmechanism#FDA030 amt:role2 ex:datingmechanism#si .
 
 ex:datingmechanism#FDA031 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA031 amt:role1 ex:datingmechanism#a .
-ex:datingmechanism#FDA031 amt:role2 ex:datingmechanism#yc .
+ex:datingmechanism#FDA031 amt:role1 ex:datingmechanism#b .
+ex:datingmechanism#FDA031 amt:role2 ex:datingmechanism#f .
 
 ex:datingmechanism#FDA032 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA032 amt:role1 ex:datingmechanism#a .
-ex:datingmechanism#FDA032 amt:role2 ex:datingmechanism#ct .
+ex:datingmechanism#FDA032 amt:role1 ex:datingmechanism#b .
+ex:datingmechanism#FDA032 amt:role2 ex:datingmechanism#fi .
 
 ex:datingmechanism#FDA033 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA033 amt:role1 ex:datingmechanism#d .
-ex:datingmechanism#FDA033 amt:role2 ex:datingmechanism#ol .
+ex:datingmechanism#FDA033 amt:role1 ex:datingmechanism#b .
+ex:datingmechanism#FDA033 amt:role2 ex:datingmechanism#yo .
 
 ex:datingmechanism#FDA034 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA034 amt:role1 ex:datingmechanism#d .
+ex:datingmechanism#FDA034 amt:role1 ex:datingmechanism#b .
 ex:datingmechanism#FDA034 amt:role2 ex:datingmechanism#hh .
 
 ex:datingmechanism#FDA035 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA035 amt:role1 ex:datingmechanism#d .
+ex:datingmechanism#FDA035 amt:role1 ex:datingmechanism#b .
 ex:datingmechanism#FDA035 amt:role2 ex:datingmechanism#tt .
 
 ex:datingmechanism#FDA036 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA036 amt:role1 ex:datingmechanism#d .
+ex:datingmechanism#FDA036 amt:role1 ex:datingmechanism#b .
 ex:datingmechanism#FDA036 amt:role2 ex:datingmechanism#sv .
 
 ex:datingmechanism#FDA037 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA037 amt:role1 ex:datingmechanism#d .
-ex:datingmechanism#FDA037 amt:role2 ex:datingmechanism#ob .
+ex:datingmechanism#FDA037 amt:role1 ex:datingmechanism#b .
+ex:datingmechanism#FDA037 amt:role2 ex:datingmechanism#db .
 
 ex:datingmechanism#FDA038 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA038 amt:role1 ex:datingmechanism#d .
+ex:datingmechanism#FDA038 amt:role1 ex:datingmechanism#b .
 ex:datingmechanism#FDA038 amt:role2 ex:datingmechanism#ys .
 
 ex:datingmechanism#FDA039 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA039 amt:role1 ex:datingmechanism#d .
+ex:datingmechanism#FDA039 amt:role1 ex:datingmechanism#b .
 ex:datingmechanism#FDA039 amt:role2 ex:datingmechanism#sc .
 
 ex:datingmechanism#FDA040 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA040 amt:role1 ex:datingmechanism#d .
-ex:datingmechanism#FDA040 amt:role2 ex:datingmechanism#oc .
+ex:datingmechanism#FDA040 amt:role1 ex:datingmechanism#b .
+ex:datingmechanism#FDA040 amt:role2 ex:datingmechanism#bc .
 
 ex:datingmechanism#FDA041 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA041 amt:role1 ex:datingmechanism#di .
-ex:datingmechanism#FDA041 amt:role2 ex:datingmechanism#yo .
+ex:datingmechanism#FDA041 amt:role1 ex:datingmechanism#b .
+ex:datingmechanism#FDA041 amt:role2 ex:datingmechanism#oc .
 
 ex:datingmechanism#FDA042 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA042 amt:role1 ex:datingmechanism#di .
-ex:datingmechanism#FDA042 amt:role2 ex:datingmechanism#hh .
+ex:datingmechanism#FDA042 amt:role1 ex:datingmechanism#b .
+ex:datingmechanism#FDA042 amt:role2 ex:datingmechanism#yc .
 
 ex:datingmechanism#FDA043 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA043 amt:role1 ex:datingmechanism#di .
-ex:datingmechanism#FDA043 amt:role2 ex:datingmechanism#tt .
+ex:datingmechanism#FDA043 amt:role1 ex:datingmechanism#b .
+ex:datingmechanism#FDA043 amt:role2 ex:datingmechanism#ct .
 
 ex:datingmechanism#FDA044 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA044 amt:role1 ex:datingmechanism#di .
-ex:datingmechanism#FDA044 amt:role2 ex:datingmechanism#sb .
+ex:datingmechanism#FDA044 amt:role1 ex:datingmechanism#a .
+ex:datingmechanism#FDA044 amt:role2 ex:datingmechanism#d .
 
 ex:datingmechanism#FDA045 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA045 amt:role1 ex:datingmechanism#di .
-ex:datingmechanism#FDA045 amt:role2 ex:datingmechanism#ob .
+ex:datingmechanism#FDA045 amt:role1 ex:datingmechanism#a .
+ex:datingmechanism#FDA045 amt:role2 ex:datingmechanism#di .
 
 ex:datingmechanism#FDA046 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA046 amt:role1 ex:datingmechanism#di .
-ex:datingmechanism#FDA046 amt:role2 ex:datingmechanism#ys .
+ex:datingmechanism#FDA046 amt:role1 ex:datingmechanism#a .
+ex:datingmechanism#FDA046 amt:role2 ex:datingmechanism#o .
 
 ex:datingmechanism#FDA047 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA047 amt:role1 ex:datingmechanism#di .
-ex:datingmechanism#FDA047 amt:role2 ex:datingmechanism#bc .
+ex:datingmechanism#FDA047 amt:role1 ex:datingmechanism#a .
+ex:datingmechanism#FDA047 amt:role2 ex:datingmechanism#oi .
 
 ex:datingmechanism#FDA048 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA048 amt:role1 ex:datingmechanism#di .
-ex:datingmechanism#FDA048 amt:role2 ex:datingmechanism#yc .
+ex:datingmechanism#FDA048 amt:role1 ex:datingmechanism#a .
+ex:datingmechanism#FDA048 amt:role2 ex:datingmechanism#m .
 
 ex:datingmechanism#FDA049 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA049 amt:role1 ex:datingmechanism#o .
-ex:datingmechanism#FDA049 amt:role2 ex:datingmechanism#yo .
+ex:datingmechanism#FDA049 amt:role1 ex:datingmechanism#a .
+ex:datingmechanism#FDA049 amt:role2 ex:datingmechanism#mi .
 
 ex:datingmechanism#FDA050 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA050 amt:role1 ex:datingmechanism#o .
-ex:datingmechanism#FDA050 amt:role2 ex:datingmechanism#hh .
+ex:datingmechanism#FDA050 amt:role1 ex:datingmechanism#a .
+ex:datingmechanism#FDA050 amt:role2 ex:datingmechanism#s .
 
 ex:datingmechanism#FDA051 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA051 amt:role1 ex:datingmechanism#o .
-ex:datingmechanism#FDA051 amt:role2 ex:datingmechanism#tt .
+ex:datingmechanism#FDA051 amt:role1 ex:datingmechanism#a .
+ex:datingmechanism#FDA051 amt:role2 ex:datingmechanism#si .
 
 ex:datingmechanism#FDA052 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA052 amt:role1 ex:datingmechanism#o .
-ex:datingmechanism#FDA052 amt:role2 ex:datingmechanism#sv .
+ex:datingmechanism#FDA052 amt:role1 ex:datingmechanism#a .
+ex:datingmechanism#FDA052 amt:role2 ex:datingmechanism#f .
 
 ex:datingmechanism#FDA053 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA053 amt:role1 ex:datingmechanism#o .
-ex:datingmechanism#FDA053 amt:role2 ex:datingmechanism#ys .
+ex:datingmechanism#FDA053 amt:role1 ex:datingmechanism#a .
+ex:datingmechanism#FDA053 amt:role2 ex:datingmechanism#fi .
 
 ex:datingmechanism#FDA054 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA054 amt:role1 ex:datingmechanism#o .
-ex:datingmechanism#FDA054 amt:role2 ex:datingmechanism#sc .
+ex:datingmechanism#FDA054 amt:role1 ex:datingmechanism#a .
+ex:datingmechanism#FDA054 amt:role2 ex:datingmechanism#ol .
 
 ex:datingmechanism#FDA055 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA055 amt:role1 ex:datingmechanism#o .
-ex:datingmechanism#FDA055 amt:role2 ex:datingmechanism#yc .
+ex:datingmechanism#FDA055 amt:role1 ex:datingmechanism#a .
+ex:datingmechanism#FDA055 amt:role2 ex:datingmechanism#hh .
 
 ex:datingmechanism#FDA056 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA056 amt:role1 ex:datingmechanism#oi .
-ex:datingmechanism#FDA056 amt:role2 ex:datingmechanism#ol .
+ex:datingmechanism#FDA056 amt:role1 ex:datingmechanism#a .
+ex:datingmechanism#FDA056 amt:role2 ex:datingmechanism#tt .
 
 ex:datingmechanism#FDA057 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA057 amt:role1 ex:datingmechanism#oi .
-ex:datingmechanism#FDA057 amt:role2 ex:datingmechanism#hh .
+ex:datingmechanism#FDA057 amt:role1 ex:datingmechanism#a .
+ex:datingmechanism#FDA057 amt:role2 ex:datingmechanism#sb .
 
 ex:datingmechanism#FDA058 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA058 amt:role1 ex:datingmechanism#oi .
-ex:datingmechanism#FDA058 amt:role2 ex:datingmechanism#tt .
+ex:datingmechanism#FDA058 amt:role1 ex:datingmechanism#a .
+ex:datingmechanism#FDA058 amt:role2 ex:datingmechanism#bd .
 
 ex:datingmechanism#FDA059 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA059 amt:role1 ex:datingmechanism#oi .
-ex:datingmechanism#FDA059 amt:role2 ex:datingmechanism#sb .
+ex:datingmechanism#FDA059 amt:role1 ex:datingmechanism#a .
+ex:datingmechanism#FDA059 amt:role2 ex:datingmechanism#ob .
 
 ex:datingmechanism#FDA060 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA060 amt:role1 ex:datingmechanism#oi .
-ex:datingmechanism#FDA060 amt:role2 ex:datingmechanism#ob .
+ex:datingmechanism#FDA060 amt:role1 ex:datingmechanism#a .
+ex:datingmechanism#FDA060 amt:role2 ex:datingmechanism#sc .
 
 ex:datingmechanism#FDA061 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA061 amt:role1 ex:datingmechanism#oi .
+ex:datingmechanism#FDA061 amt:role1 ex:datingmechanism#a .
 ex:datingmechanism#FDA061 amt:role2 ex:datingmechanism#bc .
 
 ex:datingmechanism#FDA062 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA062 amt:role1 ex:datingmechanism#oi .
+ex:datingmechanism#FDA062 amt:role1 ex:datingmechanism#a .
 ex:datingmechanism#FDA062 amt:role2 ex:datingmechanism#oc .
 
 ex:datingmechanism#FDA063 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA063 amt:role1 ex:datingmechanism#m .
-ex:datingmechanism#FDA063 amt:role2 ex:datingmechanism#yo .
+ex:datingmechanism#FDA063 amt:role1 ex:datingmechanism#a .
+ex:datingmechanism#FDA063 amt:role2 ex:datingmechanism#yc .
 
 ex:datingmechanism#FDA064 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA064 amt:role1 ex:datingmechanism#m .
-ex:datingmechanism#FDA064 amt:role2 ex:datingmechanism#hh .
+ex:datingmechanism#FDA064 amt:role1 ex:datingmechanism#a .
+ex:datingmechanism#FDA064 amt:role2 ex:datingmechanism#ct .
 
 ex:datingmechanism#FDA065 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA065 amt:role1 ex:datingmechanism#m .
-ex:datingmechanism#FDA065 amt:role2 ex:datingmechanism#tt .
+ex:datingmechanism#FDA065 amt:role1 ex:datingmechanism#d .
+ex:datingmechanism#FDA065 amt:role2 ex:datingmechanism#di .
 
 ex:datingmechanism#FDA066 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA066 amt:role1 ex:datingmechanism#m .
-ex:datingmechanism#FDA066 amt:role2 ex:datingmechanism#sv .
+ex:datingmechanism#FDA066 amt:role1 ex:datingmechanism#d .
+ex:datingmechanism#FDA066 amt:role2 ex:datingmechanism#o .
 
 ex:datingmechanism#FDA067 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA067 amt:role1 ex:datingmechanism#m .
-ex:datingmechanism#FDA067 amt:role2 ex:datingmechanism#db .
+ex:datingmechanism#FDA067 amt:role1 ex:datingmechanism#d .
+ex:datingmechanism#FDA067 amt:role2 ex:datingmechanism#oi .
 
 ex:datingmechanism#FDA068 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA068 amt:role1 ex:datingmechanism#m .
-ex:datingmechanism#FDA068 amt:role2 ex:datingmechanism#ys .
+ex:datingmechanism#FDA068 amt:role1 ex:datingmechanism#d .
+ex:datingmechanism#FDA068 amt:role2 ex:datingmechanism#m .
 
 ex:datingmechanism#FDA069 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA069 amt:role1 ex:datingmechanism#m .
-ex:datingmechanism#FDA069 amt:role2 ex:datingmechanism#sc .
+ex:datingmechanism#FDA069 amt:role1 ex:datingmechanism#d .
+ex:datingmechanism#FDA069 amt:role2 ex:datingmechanism#mi .
 
 ex:datingmechanism#FDA070 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA070 amt:role1 ex:datingmechanism#m .
-ex:datingmechanism#FDA070 amt:role2 ex:datingmechanism#bc .
+ex:datingmechanism#FDA070 amt:role1 ex:datingmechanism#d .
+ex:datingmechanism#FDA070 amt:role2 ex:datingmechanism#s .
 
 ex:datingmechanism#FDA071 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA071 amt:role1 ex:datingmechanism#m .
-ex:datingmechanism#FDA071 amt:role2 ex:datingmechanism#oc .
+ex:datingmechanism#FDA071 amt:role1 ex:datingmechanism#d .
+ex:datingmechanism#FDA071 amt:role2 ex:datingmechanism#si .
 
 ex:datingmechanism#FDA072 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA072 amt:role1 ex:datingmechanism#m .
-ex:datingmechanism#FDA072 amt:role2 ex:datingmechanism#yc .
+ex:datingmechanism#FDA072 amt:role1 ex:datingmechanism#d .
+ex:datingmechanism#FDA072 amt:role2 ex:datingmechanism#f .
 
 ex:datingmechanism#FDA073 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA073 amt:role1 ex:datingmechanism#m .
-ex:datingmechanism#FDA073 amt:role2 ex:datingmechanism#ct .
+ex:datingmechanism#FDA073 amt:role1 ex:datingmechanism#d .
+ex:datingmechanism#FDA073 amt:role2 ex:datingmechanism#fi .
 
 ex:datingmechanism#FDA074 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA074 amt:role1 ex:datingmechanism#mi .
+ex:datingmechanism#FDA074 amt:role1 ex:datingmechanism#d .
 ex:datingmechanism#FDA074 amt:role2 ex:datingmechanism#ol .
 
 ex:datingmechanism#FDA075 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA075 amt:role1 ex:datingmechanism#mi .
+ex:datingmechanism#FDA075 amt:role1 ex:datingmechanism#d .
 ex:datingmechanism#FDA075 amt:role2 ex:datingmechanism#hh .
 
 ex:datingmechanism#FDA076 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA076 amt:role1 ex:datingmechanism#mi .
+ex:datingmechanism#FDA076 amt:role1 ex:datingmechanism#d .
 ex:datingmechanism#FDA076 amt:role2 ex:datingmechanism#tt .
 
 ex:datingmechanism#FDA077 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA077 amt:role1 ex:datingmechanism#mi .
-ex:datingmechanism#FDA077 amt:role2 ex:datingmechanism#sb .
+ex:datingmechanism#FDA077 amt:role1 ex:datingmechanism#d .
+ex:datingmechanism#FDA077 amt:role2 ex:datingmechanism#sv .
 
 ex:datingmechanism#FDA078 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA078 amt:role1 ex:datingmechanism#mi .
-ex:datingmechanism#FDA078 amt:role2 ex:datingmechanism#bd .
+ex:datingmechanism#FDA078 amt:role1 ex:datingmechanism#d .
+ex:datingmechanism#FDA078 amt:role2 ex:datingmechanism#ob .
 
 ex:datingmechanism#FDA079 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA079 amt:role1 ex:datingmechanism#mi .
-ex:datingmechanism#FDA079 amt:role2 ex:datingmechanism#ob .
+ex:datingmechanism#FDA079 amt:role1 ex:datingmechanism#d .
+ex:datingmechanism#FDA079 amt:role2 ex:datingmechanism#ys .
 
 ex:datingmechanism#FDA080 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA080 amt:role1 ex:datingmechanism#mi .
+ex:datingmechanism#FDA080 amt:role1 ex:datingmechanism#d .
 ex:datingmechanism#FDA080 amt:role2 ex:datingmechanism#sc .
 
 ex:datingmechanism#FDA081 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA081 amt:role1 ex:datingmechanism#mi .
-ex:datingmechanism#FDA081 amt:role2 ex:datingmechanism#bc .
+ex:datingmechanism#FDA081 amt:role1 ex:datingmechanism#d .
+ex:datingmechanism#FDA081 amt:role2 ex:datingmechanism#oc .
 
 ex:datingmechanism#FDA082 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA082 amt:role1 ex:datingmechanism#mi .
-ex:datingmechanism#FDA082 amt:role2 ex:datingmechanism#oc .
+ex:datingmechanism#FDA082 amt:role1 ex:datingmechanism#di .
+ex:datingmechanism#FDA082 amt:role2 ex:datingmechanism#o .
 
 ex:datingmechanism#FDA083 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA083 amt:role1 ex:datingmechanism#mi .
-ex:datingmechanism#FDA083 amt:role2 ex:datingmechanism#yc .
+ex:datingmechanism#FDA083 amt:role1 ex:datingmechanism#di .
+ex:datingmechanism#FDA083 amt:role2 ex:datingmechanism#oi .
 
 ex:datingmechanism#FDA084 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA084 amt:role1 ex:datingmechanism#mi .
-ex:datingmechanism#FDA084 amt:role2 ex:datingmechanism#ct .
+ex:datingmechanism#FDA084 amt:role1 ex:datingmechanism#di .
+ex:datingmechanism#FDA084 amt:role2 ex:datingmechanism#m .
 
 ex:datingmechanism#FDA085 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA085 amt:role1 ex:datingmechanism#s .
-ex:datingmechanism#FDA085 amt:role2 ex:datingmechanism#ol .
+ex:datingmechanism#FDA085 amt:role1 ex:datingmechanism#di .
+ex:datingmechanism#FDA085 amt:role2 ex:datingmechanism#mi .
 
 ex:datingmechanism#FDA086 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA086 amt:role1 ex:datingmechanism#s .
-ex:datingmechanism#FDA086 amt:role2 ex:datingmechanism#yo .
+ex:datingmechanism#FDA086 amt:role1 ex:datingmechanism#di .
+ex:datingmechanism#FDA086 amt:role2 ex:datingmechanism#s .
 
 ex:datingmechanism#FDA087 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA087 amt:role1 ex:datingmechanism#s .
-ex:datingmechanism#FDA087 amt:role2 ex:datingmechanism#tt .
+ex:datingmechanism#FDA087 amt:role1 ex:datingmechanism#di .
+ex:datingmechanism#FDA087 amt:role2 ex:datingmechanism#si .
 
 ex:datingmechanism#FDA088 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA088 amt:role1 ex:datingmechanism#s .
-ex:datingmechanism#FDA088 amt:role2 ex:datingmechanism#sv .
+ex:datingmechanism#FDA088 amt:role1 ex:datingmechanism#di .
+ex:datingmechanism#FDA088 amt:role2 ex:datingmechanism#f .
 
 ex:datingmechanism#FDA089 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA089 amt:role1 ex:datingmechanism#s .
-ex:datingmechanism#FDA089 amt:role2 ex:datingmechanism#ob .
+ex:datingmechanism#FDA089 amt:role1 ex:datingmechanism#di .
+ex:datingmechanism#FDA089 amt:role2 ex:datingmechanism#fi .
 
 ex:datingmechanism#FDA090 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA090 amt:role1 ex:datingmechanism#s .
-ex:datingmechanism#FDA090 amt:role2 ex:datingmechanism#ys .
+ex:datingmechanism#FDA090 amt:role1 ex:datingmechanism#di .
+ex:datingmechanism#FDA090 amt:role2 ex:datingmechanism#yo .
 
 ex:datingmechanism#FDA091 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA091 amt:role1 ex:datingmechanism#s .
-ex:datingmechanism#FDA091 amt:role2 ex:datingmechanism#sc .
+ex:datingmechanism#FDA091 amt:role1 ex:datingmechanism#di .
+ex:datingmechanism#FDA091 amt:role2 ex:datingmechanism#hh .
 
 ex:datingmechanism#FDA092 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA092 amt:role1 ex:datingmechanism#s .
-ex:datingmechanism#FDA092 amt:role2 ex:datingmechanism#oc .
+ex:datingmechanism#FDA092 amt:role1 ex:datingmechanism#di .
+ex:datingmechanism#FDA092 amt:role2 ex:datingmechanism#tt .
 
 ex:datingmechanism#FDA093 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA093 amt:role1 ex:datingmechanism#s .
-ex:datingmechanism#FDA093 amt:role2 ex:datingmechanism#yc .
+ex:datingmechanism#FDA093 amt:role1 ex:datingmechanism#di .
+ex:datingmechanism#FDA093 amt:role2 ex:datingmechanism#sb .
 
 ex:datingmechanism#FDA094 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA094 amt:role1 ex:datingmechanism#si .
-ex:datingmechanism#FDA094 amt:role2 ex:datingmechanism#ol .
+ex:datingmechanism#FDA094 amt:role1 ex:datingmechanism#di .
+ex:datingmechanism#FDA094 amt:role2 ex:datingmechanism#ob .
 
 ex:datingmechanism#FDA095 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA095 amt:role1 ex:datingmechanism#si .
-ex:datingmechanism#FDA095 amt:role2 ex:datingmechanism#yo .
+ex:datingmechanism#FDA095 amt:role1 ex:datingmechanism#di .
+ex:datingmechanism#FDA095 amt:role2 ex:datingmechanism#ys .
 
 ex:datingmechanism#FDA096 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA096 amt:role1 ex:datingmechanism#si .
-ex:datingmechanism#FDA096 amt:role2 ex:datingmechanism#tt .
+ex:datingmechanism#FDA096 amt:role1 ex:datingmechanism#di .
+ex:datingmechanism#FDA096 amt:role2 ex:datingmechanism#bc .
 
 ex:datingmechanism#FDA097 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA097 amt:role1 ex:datingmechanism#si .
-ex:datingmechanism#FDA097 amt:role2 ex:datingmechanism#sb .
+ex:datingmechanism#FDA097 amt:role1 ex:datingmechanism#di .
+ex:datingmechanism#FDA097 amt:role2 ex:datingmechanism#yc .
 
 ex:datingmechanism#FDA098 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA098 amt:role1 ex:datingmechanism#si .
-ex:datingmechanism#FDA098 amt:role2 ex:datingmechanism#ob .
+ex:datingmechanism#FDA098 amt:role1 ex:datingmechanism#o .
+ex:datingmechanism#FDA098 amt:role2 ex:datingmechanism#oi .
 
 ex:datingmechanism#FDA099 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA099 amt:role1 ex:datingmechanism#si .
-ex:datingmechanism#FDA099 amt:role2 ex:datingmechanism#ys .
+ex:datingmechanism#FDA099 amt:role1 ex:datingmechanism#o .
+ex:datingmechanism#FDA099 amt:role2 ex:datingmechanism#m .
 
 ex:datingmechanism#FDA100 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA100 amt:role1 ex:datingmechanism#si .
-ex:datingmechanism#FDA100 amt:role2 ex:datingmechanism#bc .
+ex:datingmechanism#FDA100 amt:role1 ex:datingmechanism#o .
+ex:datingmechanism#FDA100 amt:role2 ex:datingmechanism#mi .
 
 ex:datingmechanism#FDA101 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA101 amt:role1 ex:datingmechanism#si .
-ex:datingmechanism#FDA101 amt:role2 ex:datingmechanism#oc .
+ex:datingmechanism#FDA101 amt:role1 ex:datingmechanism#o .
+ex:datingmechanism#FDA101 amt:role2 ex:datingmechanism#s .
 
 ex:datingmechanism#FDA102 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA102 amt:role1 ex:datingmechanism#si .
-ex:datingmechanism#FDA102 amt:role2 ex:datingmechanism#yc .
+ex:datingmechanism#FDA102 amt:role1 ex:datingmechanism#o .
+ex:datingmechanism#FDA102 amt:role2 ex:datingmechanism#si .
 
 ex:datingmechanism#FDA103 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA103 amt:role1 ex:datingmechanism#f .
-ex:datingmechanism#FDA103 amt:role2 ex:datingmechanism#ol .
+ex:datingmechanism#FDA103 amt:role1 ex:datingmechanism#o .
+ex:datingmechanism#FDA103 amt:role2 ex:datingmechanism#f .
 
 ex:datingmechanism#FDA104 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA104 amt:role1 ex:datingmechanism#f .
-ex:datingmechanism#FDA104 amt:role2 ex:datingmechanism#hh .
+ex:datingmechanism#FDA104 amt:role1 ex:datingmechanism#o .
+ex:datingmechanism#FDA104 amt:role2 ex:datingmechanism#fi .
 
 ex:datingmechanism#FDA105 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA105 amt:role1 ex:datingmechanism#f .
-ex:datingmechanism#FDA105 amt:role2 ex:datingmechanism#sv .
+ex:datingmechanism#FDA105 amt:role1 ex:datingmechanism#o .
+ex:datingmechanism#FDA105 amt:role2 ex:datingmechanism#yo .
 
 ex:datingmechanism#FDA106 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA106 amt:role1 ex:datingmechanism#f .
-ex:datingmechanism#FDA106 amt:role2 ex:datingmechanism#sb .
+ex:datingmechanism#FDA106 amt:role1 ex:datingmechanism#o .
+ex:datingmechanism#FDA106 amt:role2 ex:datingmechanism#hh .
 
 ex:datingmechanism#FDA107 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA107 amt:role1 ex:datingmechanism#f .
-ex:datingmechanism#FDA107 amt:role2 ex:datingmechanism#ob .
+ex:datingmechanism#FDA107 amt:role1 ex:datingmechanism#o .
+ex:datingmechanism#FDA107 amt:role2 ex:datingmechanism#tt .
 
 ex:datingmechanism#FDA108 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA108 amt:role1 ex:datingmechanism#f .
-ex:datingmechanism#FDA108 amt:role2 ex:datingmechanism#ys .
+ex:datingmechanism#FDA108 amt:role1 ex:datingmechanism#o .
+ex:datingmechanism#FDA108 amt:role2 ex:datingmechanism#sv .
 
 ex:datingmechanism#FDA109 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA109 amt:role1 ex:datingmechanism#f .
-ex:datingmechanism#FDA109 amt:role2 ex:datingmechanism#sc .
+ex:datingmechanism#FDA109 amt:role1 ex:datingmechanism#o .
+ex:datingmechanism#FDA109 amt:role2 ex:datingmechanism#ys .
 
 ex:datingmechanism#FDA110 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA110 amt:role1 ex:datingmechanism#f .
-ex:datingmechanism#FDA110 amt:role2 ex:datingmechanism#bc .
+ex:datingmechanism#FDA110 amt:role1 ex:datingmechanism#o .
+ex:datingmechanism#FDA110 amt:role2 ex:datingmechanism#sc .
 
 ex:datingmechanism#FDA111 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA111 amt:role1 ex:datingmechanism#f .
-ex:datingmechanism#FDA111 amt:role2 ex:datingmechanism#oc .
+ex:datingmechanism#FDA111 amt:role1 ex:datingmechanism#o .
+ex:datingmechanism#FDA111 amt:role2 ex:datingmechanism#yc .
 
 ex:datingmechanism#FDA112 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA112 amt:role1 ex:datingmechanism#fi .
-ex:datingmechanism#FDA112 amt:role2 ex:datingmechanism#yo .
+ex:datingmechanism#FDA112 amt:role1 ex:datingmechanism#oi .
+ex:datingmechanism#FDA112 amt:role2 ex:datingmechanism#m .
 
 ex:datingmechanism#FDA113 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA113 amt:role1 ex:datingmechanism#fi .
-ex:datingmechanism#FDA113 amt:role2 ex:datingmechanism#hh .
+ex:datingmechanism#FDA113 amt:role1 ex:datingmechanism#oi .
+ex:datingmechanism#FDA113 amt:role2 ex:datingmechanism#mi .
 
 ex:datingmechanism#FDA114 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA114 amt:role1 ex:datingmechanism#fi .
-ex:datingmechanism#FDA114 amt:role2 ex:datingmechanism#sv .
+ex:datingmechanism#FDA114 amt:role1 ex:datingmechanism#oi .
+ex:datingmechanism#FDA114 amt:role2 ex:datingmechanism#s .
 
 ex:datingmechanism#FDA115 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA115 amt:role1 ex:datingmechanism#fi .
-ex:datingmechanism#FDA115 amt:role2 ex:datingmechanism#sb .
+ex:datingmechanism#FDA115 amt:role1 ex:datingmechanism#oi .
+ex:datingmechanism#FDA115 amt:role2 ex:datingmechanism#si .
 
 ex:datingmechanism#FDA116 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA116 amt:role1 ex:datingmechanism#fi .
-ex:datingmechanism#FDA116 amt:role2 ex:datingmechanism#ob .
+ex:datingmechanism#FDA116 amt:role1 ex:datingmechanism#oi .
+ex:datingmechanism#FDA116 amt:role2 ex:datingmechanism#f .
 
 ex:datingmechanism#FDA117 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA117 amt:role1 ex:datingmechanism#fi .
-ex:datingmechanism#FDA117 amt:role2 ex:datingmechanism#ys .
+ex:datingmechanism#FDA117 amt:role1 ex:datingmechanism#oi .
+ex:datingmechanism#FDA117 amt:role2 ex:datingmechanism#fi .
 
 ex:datingmechanism#FDA118 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA118 amt:role1 ex:datingmechanism#fi .
-ex:datingmechanism#FDA118 amt:role2 ex:datingmechanism#sc .
+ex:datingmechanism#FDA118 amt:role1 ex:datingmechanism#oi .
+ex:datingmechanism#FDA118 amt:role2 ex:datingmechanism#ol .
 
 ex:datingmechanism#FDA119 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA119 amt:role1 ex:datingmechanism#fi .
-ex:datingmechanism#FDA119 amt:role2 ex:datingmechanism#bc .
+ex:datingmechanism#FDA119 amt:role1 ex:datingmechanism#oi .
+ex:datingmechanism#FDA119 amt:role2 ex:datingmechanism#hh .
 
 ex:datingmechanism#FDA120 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA120 amt:role1 ex:datingmechanism#fi .
-ex:datingmechanism#FDA120 amt:role2 ex:datingmechanism#yc .
+ex:datingmechanism#FDA120 amt:role1 ex:datingmechanism#oi .
+ex:datingmechanism#FDA120 amt:role2 ex:datingmechanism#tt .
 
 ex:datingmechanism#FDA121 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA121 amt:role1 ex:datingmechanism#ol .
-ex:datingmechanism#FDA121 amt:role2 ex:datingmechanism#yo .
+ex:datingmechanism#FDA121 amt:role1 ex:datingmechanism#oi .
+ex:datingmechanism#FDA121 amt:role2 ex:datingmechanism#sb .
 
 ex:datingmechanism#FDA122 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA122 amt:role1 ex:datingmechanism#ol .
-ex:datingmechanism#FDA122 amt:role2 ex:datingmechanism#hh .
+ex:datingmechanism#FDA122 amt:role1 ex:datingmechanism#oi .
+ex:datingmechanism#FDA122 amt:role2 ex:datingmechanism#ob .
 
 ex:datingmechanism#FDA123 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA123 amt:role1 ex:datingmechanism#ol .
-ex:datingmechanism#FDA123 amt:role2 ex:datingmechanism#ys .
+ex:datingmechanism#FDA123 amt:role1 ex:datingmechanism#oi .
+ex:datingmechanism#FDA123 amt:role2 ex:datingmechanism#bc .
 
 ex:datingmechanism#FDA124 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA124 amt:role1 ex:datingmechanism#ol .
-ex:datingmechanism#FDA124 amt:role2 ex:datingmechanism#yc .
+ex:datingmechanism#FDA124 amt:role1 ex:datingmechanism#oi .
+ex:datingmechanism#FDA124 amt:role2 ex:datingmechanism#oc .
 
 ex:datingmechanism#FDA125 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA125 amt:role1 ex:datingmechanism#yo .
-ex:datingmechanism#FDA125 amt:role2 ex:datingmechanism#hh .
+ex:datingmechanism#FDA125 amt:role1 ex:datingmechanism#m .
+ex:datingmechanism#FDA125 amt:role2 ex:datingmechanism#s .
 
 ex:datingmechanism#FDA126 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA126 amt:role1 ex:datingmechanism#yo .
-ex:datingmechanism#FDA126 amt:role2 ex:datingmechanism#ob .
+ex:datingmechanism#FDA126 amt:role1 ex:datingmechanism#m .
+ex:datingmechanism#FDA126 amt:role2 ex:datingmechanism#si .
 
 ex:datingmechanism#FDA127 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA127 amt:role1 ex:datingmechanism#yo .
-ex:datingmechanism#FDA127 amt:role2 ex:datingmechanism#oc .
+ex:datingmechanism#FDA127 amt:role1 ex:datingmechanism#m .
+ex:datingmechanism#FDA127 amt:role2 ex:datingmechanism#f .
 
 ex:datingmechanism#FDA128 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA128 amt:role1 ex:datingmechanism#hh .
-ex:datingmechanism#FDA128 amt:role2 ex:datingmechanism#ob .
+ex:datingmechanism#FDA128 amt:role1 ex:datingmechanism#m .
+ex:datingmechanism#FDA128 amt:role2 ex:datingmechanism#fi .
 
 ex:datingmechanism#FDA129 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA129 amt:role1 ex:datingmechanism#hh .
-ex:datingmechanism#FDA129 amt:role2 ex:datingmechanism#ys .
+ex:datingmechanism#FDA129 amt:role1 ex:datingmechanism#m .
+ex:datingmechanism#FDA129 amt:role2 ex:datingmechanism#yo .
 
 ex:datingmechanism#FDA130 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA130 amt:role1 ex:datingmechanism#hh .
-ex:datingmechanism#FDA130 amt:role2 ex:datingmechanism#oc .
+ex:datingmechanism#FDA130 amt:role1 ex:datingmechanism#m .
+ex:datingmechanism#FDA130 amt:role2 ex:datingmechanism#hh .
 
 ex:datingmechanism#FDA131 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA131 amt:role1 ex:datingmechanism#hh .
-ex:datingmechanism#FDA131 amt:role2 ex:datingmechanism#yc .
+ex:datingmechanism#FDA131 amt:role1 ex:datingmechanism#m .
+ex:datingmechanism#FDA131 amt:role2 ex:datingmechanism#tt .
 
 ex:datingmechanism#FDA132 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA132 amt:role1 ex:datingmechanism#tt .
+ex:datingmechanism#FDA132 amt:role1 ex:datingmechanism#m .
 ex:datingmechanism#FDA132 amt:role2 ex:datingmechanism#sv .
 
 ex:datingmechanism#FDA133 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA133 amt:role1 ex:datingmechanism#tt .
-ex:datingmechanism#FDA133 amt:role2 ex:datingmechanism#sb .
+ex:datingmechanism#FDA133 amt:role1 ex:datingmechanism#m .
+ex:datingmechanism#FDA133 amt:role2 ex:datingmechanism#db .
 
 ex:datingmechanism#FDA134 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA134 amt:role1 ex:datingmechanism#tt .
-ex:datingmechanism#FDA134 amt:role2 ex:datingmechanism#ob .
+ex:datingmechanism#FDA134 amt:role1 ex:datingmechanism#m .
+ex:datingmechanism#FDA134 amt:role2 ex:datingmechanism#ys .
 
 ex:datingmechanism#FDA135 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA135 amt:role1 ex:datingmechanism#tt .
-ex:datingmechanism#FDA135 amt:role2 ex:datingmechanism#ys .
+ex:datingmechanism#FDA135 amt:role1 ex:datingmechanism#m .
+ex:datingmechanism#FDA135 amt:role2 ex:datingmechanism#sc .
 
 ex:datingmechanism#FDA136 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA136 amt:role1 ex:datingmechanism#tt .
-ex:datingmechanism#FDA136 amt:role2 ex:datingmechanism#sc .
+ex:datingmechanism#FDA136 amt:role1 ex:datingmechanism#m .
+ex:datingmechanism#FDA136 amt:role2 ex:datingmechanism#bc .
 
 ex:datingmechanism#FDA137 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA137 amt:role1 ex:datingmechanism#tt .
-ex:datingmechanism#FDA137 amt:role2 ex:datingmechanism#bc .
+ex:datingmechanism#FDA137 amt:role1 ex:datingmechanism#m .
+ex:datingmechanism#FDA137 amt:role2 ex:datingmechanism#oc .
 
 ex:datingmechanism#FDA138 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA138 amt:role1 ex:datingmechanism#sv .
-ex:datingmechanism#FDA138 amt:role2 ex:datingmechanism#sb .
+ex:datingmechanism#FDA138 amt:role1 ex:datingmechanism#m .
+ex:datingmechanism#FDA138 amt:role2 ex:datingmechanism#yc .
 
 ex:datingmechanism#FDA139 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA139 amt:role1 ex:datingmechanism#sv .
-ex:datingmechanism#FDA139 amt:role2 ex:datingmechanism#ob .
+ex:datingmechanism#FDA139 amt:role1 ex:datingmechanism#m .
+ex:datingmechanism#FDA139 amt:role2 ex:datingmechanism#ct .
 
 ex:datingmechanism#FDA140 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA140 amt:role1 ex:datingmechanism#sv .
-ex:datingmechanism#FDA140 amt:role2 ex:datingmechanism#bc .
+ex:datingmechanism#FDA140 amt:role1 ex:datingmechanism#mi .
+ex:datingmechanism#FDA140 amt:role2 ex:datingmechanism#s .
 
 ex:datingmechanism#FDA141 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA141 amt:role1 ex:datingmechanism#sb .
-ex:datingmechanism#FDA141 amt:role2 ex:datingmechanism#ys .
+ex:datingmechanism#FDA141 amt:role1 ex:datingmechanism#mi .
+ex:datingmechanism#FDA141 amt:role2 ex:datingmechanism#si .
 
 ex:datingmechanism#FDA142 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA142 amt:role1 ex:datingmechanism#sb .
-ex:datingmechanism#FDA142 amt:role2 ex:datingmechanism#sc .
+ex:datingmechanism#FDA142 amt:role1 ex:datingmechanism#mi .
+ex:datingmechanism#FDA142 amt:role2 ex:datingmechanism#f .
 
 ex:datingmechanism#FDA143 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA143 amt:role1 ex:datingmechanism#ob .
-ex:datingmechanism#FDA143 amt:role2 ex:datingmechanism#ys .
+ex:datingmechanism#FDA143 amt:role1 ex:datingmechanism#mi .
+ex:datingmechanism#FDA143 amt:role2 ex:datingmechanism#fi .
 
 ex:datingmechanism#FDA144 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA144 amt:role1 ex:datingmechanism#ob .
-ex:datingmechanism#FDA144 amt:role2 ex:datingmechanism#sc .
+ex:datingmechanism#FDA144 amt:role1 ex:datingmechanism#mi .
+ex:datingmechanism#FDA144 amt:role2 ex:datingmechanism#ol .
 
 ex:datingmechanism#FDA145 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA145 amt:role1 ex:datingmechanism#ob .
-ex:datingmechanism#FDA145 amt:role2 ex:datingmechanism#yc .
+ex:datingmechanism#FDA145 amt:role1 ex:datingmechanism#mi .
+ex:datingmechanism#FDA145 amt:role2 ex:datingmechanism#hh .
 
 ex:datingmechanism#FDA146 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA146 amt:role1 ex:datingmechanism#ys .
-ex:datingmechanism#FDA146 amt:role2 ex:datingmechanism#bc .
+ex:datingmechanism#FDA146 amt:role1 ex:datingmechanism#mi .
+ex:datingmechanism#FDA146 amt:role2 ex:datingmechanism#tt .
 
 ex:datingmechanism#FDA147 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA147 amt:role1 ex:datingmechanism#ys .
-ex:datingmechanism#FDA147 amt:role2 ex:datingmechanism#oc .
+ex:datingmechanism#FDA147 amt:role1 ex:datingmechanism#mi .
+ex:datingmechanism#FDA147 amt:role2 ex:datingmechanism#sb .
 
 ex:datingmechanism#FDA148 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA148 amt:role1 ex:datingmechanism#sc .
-ex:datingmechanism#FDA148 amt:role2 ex:datingmechanism#bc .
+ex:datingmechanism#FDA148 amt:role1 ex:datingmechanism#mi .
+ex:datingmechanism#FDA148 amt:role2 ex:datingmechanism#bd .
 
 ex:datingmechanism#FDA149 rdf:type amt:DisjointAxiom .
-ex:datingmechanism#FDA149 amt:role1 ex:datingmechanism#oc .
-ex:datingmechanism#FDA149 amt:role2 ex:datingmechanism#yc .
+ex:datingmechanism#FDA149 amt:role1 ex:datingmechanism#mi .
+ex:datingmechanism#FDA149 amt:role2 ex:datingmechanism#ob .
+
+ex:datingmechanism#FDA150 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA150 amt:role1 ex:datingmechanism#mi .
+ex:datingmechanism#FDA150 amt:role2 ex:datingmechanism#sc .
+
+ex:datingmechanism#FDA151 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA151 amt:role1 ex:datingmechanism#mi .
+ex:datingmechanism#FDA151 amt:role2 ex:datingmechanism#bc .
+
+ex:datingmechanism#FDA152 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA152 amt:role1 ex:datingmechanism#mi .
+ex:datingmechanism#FDA152 amt:role2 ex:datingmechanism#oc .
+
+ex:datingmechanism#FDA153 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA153 amt:role1 ex:datingmechanism#mi .
+ex:datingmechanism#FDA153 amt:role2 ex:datingmechanism#yc .
+
+ex:datingmechanism#FDA154 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA154 amt:role1 ex:datingmechanism#mi .
+ex:datingmechanism#FDA154 amt:role2 ex:datingmechanism#ct .
+
+ex:datingmechanism#FDA155 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA155 amt:role1 ex:datingmechanism#s .
+ex:datingmechanism#FDA155 amt:role2 ex:datingmechanism#si .
+
+ex:datingmechanism#FDA156 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA156 amt:role1 ex:datingmechanism#s .
+ex:datingmechanism#FDA156 amt:role2 ex:datingmechanism#f .
+
+ex:datingmechanism#FDA157 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA157 amt:role1 ex:datingmechanism#s .
+ex:datingmechanism#FDA157 amt:role2 ex:datingmechanism#fi .
+
+ex:datingmechanism#FDA158 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA158 amt:role1 ex:datingmechanism#s .
+ex:datingmechanism#FDA158 amt:role2 ex:datingmechanism#ol .
+
+ex:datingmechanism#FDA159 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA159 amt:role1 ex:datingmechanism#s .
+ex:datingmechanism#FDA159 amt:role2 ex:datingmechanism#yo .
+
+ex:datingmechanism#FDA160 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA160 amt:role1 ex:datingmechanism#s .
+ex:datingmechanism#FDA160 amt:role2 ex:datingmechanism#tt .
+
+ex:datingmechanism#FDA161 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA161 amt:role1 ex:datingmechanism#s .
+ex:datingmechanism#FDA161 amt:role2 ex:datingmechanism#sv .
+
+ex:datingmechanism#FDA162 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA162 amt:role1 ex:datingmechanism#s .
+ex:datingmechanism#FDA162 amt:role2 ex:datingmechanism#ob .
+
+ex:datingmechanism#FDA163 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA163 amt:role1 ex:datingmechanism#s .
+ex:datingmechanism#FDA163 amt:role2 ex:datingmechanism#ys .
+
+ex:datingmechanism#FDA164 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA164 amt:role1 ex:datingmechanism#s .
+ex:datingmechanism#FDA164 amt:role2 ex:datingmechanism#sc .
+
+ex:datingmechanism#FDA165 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA165 amt:role1 ex:datingmechanism#s .
+ex:datingmechanism#FDA165 amt:role2 ex:datingmechanism#oc .
+
+ex:datingmechanism#FDA166 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA166 amt:role1 ex:datingmechanism#s .
+ex:datingmechanism#FDA166 amt:role2 ex:datingmechanism#yc .
+
+ex:datingmechanism#FDA167 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA167 amt:role1 ex:datingmechanism#si .
+ex:datingmechanism#FDA167 amt:role2 ex:datingmechanism#f .
+
+ex:datingmechanism#FDA168 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA168 amt:role1 ex:datingmechanism#si .
+ex:datingmechanism#FDA168 amt:role2 ex:datingmechanism#fi .
+
+ex:datingmechanism#FDA169 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA169 amt:role1 ex:datingmechanism#si .
+ex:datingmechanism#FDA169 amt:role2 ex:datingmechanism#ol .
+
+ex:datingmechanism#FDA170 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA170 amt:role1 ex:datingmechanism#si .
+ex:datingmechanism#FDA170 amt:role2 ex:datingmechanism#yo .
+
+ex:datingmechanism#FDA171 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA171 amt:role1 ex:datingmechanism#si .
+ex:datingmechanism#FDA171 amt:role2 ex:datingmechanism#tt .
+
+ex:datingmechanism#FDA172 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA172 amt:role1 ex:datingmechanism#si .
+ex:datingmechanism#FDA172 amt:role2 ex:datingmechanism#sb .
+
+ex:datingmechanism#FDA173 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA173 amt:role1 ex:datingmechanism#si .
+ex:datingmechanism#FDA173 amt:role2 ex:datingmechanism#ob .
+
+ex:datingmechanism#FDA174 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA174 amt:role1 ex:datingmechanism#si .
+ex:datingmechanism#FDA174 amt:role2 ex:datingmechanism#ys .
+
+ex:datingmechanism#FDA175 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA175 amt:role1 ex:datingmechanism#si .
+ex:datingmechanism#FDA175 amt:role2 ex:datingmechanism#bc .
+
+ex:datingmechanism#FDA176 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA176 amt:role1 ex:datingmechanism#si .
+ex:datingmechanism#FDA176 amt:role2 ex:datingmechanism#oc .
+
+ex:datingmechanism#FDA177 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA177 amt:role1 ex:datingmechanism#si .
+ex:datingmechanism#FDA177 amt:role2 ex:datingmechanism#yc .
+
+ex:datingmechanism#FDA178 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA178 amt:role1 ex:datingmechanism#f .
+ex:datingmechanism#FDA178 amt:role2 ex:datingmechanism#fi .
+
+ex:datingmechanism#FDA179 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA179 amt:role1 ex:datingmechanism#f .
+ex:datingmechanism#FDA179 amt:role2 ex:datingmechanism#ol .
+
+ex:datingmechanism#FDA180 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA180 amt:role1 ex:datingmechanism#f .
+ex:datingmechanism#FDA180 amt:role2 ex:datingmechanism#hh .
+
+ex:datingmechanism#FDA181 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA181 amt:role1 ex:datingmechanism#f .
+ex:datingmechanism#FDA181 amt:role2 ex:datingmechanism#sv .
+
+ex:datingmechanism#FDA182 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA182 amt:role1 ex:datingmechanism#f .
+ex:datingmechanism#FDA182 amt:role2 ex:datingmechanism#sb .
+
+ex:datingmechanism#FDA183 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA183 amt:role1 ex:datingmechanism#f .
+ex:datingmechanism#FDA183 amt:role2 ex:datingmechanism#ob .
+
+ex:datingmechanism#FDA184 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA184 amt:role1 ex:datingmechanism#f .
+ex:datingmechanism#FDA184 amt:role2 ex:datingmechanism#ys .
+
+ex:datingmechanism#FDA185 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA185 amt:role1 ex:datingmechanism#f .
+ex:datingmechanism#FDA185 amt:role2 ex:datingmechanism#sc .
+
+ex:datingmechanism#FDA186 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA186 amt:role1 ex:datingmechanism#f .
+ex:datingmechanism#FDA186 amt:role2 ex:datingmechanism#bc .
+
+ex:datingmechanism#FDA187 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA187 amt:role1 ex:datingmechanism#f .
+ex:datingmechanism#FDA187 amt:role2 ex:datingmechanism#oc .
+
+ex:datingmechanism#FDA188 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA188 amt:role1 ex:datingmechanism#fi .
+ex:datingmechanism#FDA188 amt:role2 ex:datingmechanism#yo .
+
+ex:datingmechanism#FDA189 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA189 amt:role1 ex:datingmechanism#fi .
+ex:datingmechanism#FDA189 amt:role2 ex:datingmechanism#hh .
+
+ex:datingmechanism#FDA190 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA190 amt:role1 ex:datingmechanism#fi .
+ex:datingmechanism#FDA190 amt:role2 ex:datingmechanism#sv .
+
+ex:datingmechanism#FDA191 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA191 amt:role1 ex:datingmechanism#fi .
+ex:datingmechanism#FDA191 amt:role2 ex:datingmechanism#sb .
+
+ex:datingmechanism#FDA192 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA192 amt:role1 ex:datingmechanism#fi .
+ex:datingmechanism#FDA192 amt:role2 ex:datingmechanism#ob .
+
+ex:datingmechanism#FDA193 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA193 amt:role1 ex:datingmechanism#fi .
+ex:datingmechanism#FDA193 amt:role2 ex:datingmechanism#ys .
+
+ex:datingmechanism#FDA194 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA194 amt:role1 ex:datingmechanism#fi .
+ex:datingmechanism#FDA194 amt:role2 ex:datingmechanism#sc .
+
+ex:datingmechanism#FDA195 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA195 amt:role1 ex:datingmechanism#fi .
+ex:datingmechanism#FDA195 amt:role2 ex:datingmechanism#bc .
+
+ex:datingmechanism#FDA196 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA196 amt:role1 ex:datingmechanism#fi .
+ex:datingmechanism#FDA196 amt:role2 ex:datingmechanism#yc .
+
+ex:datingmechanism#FDA197 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA197 amt:role1 ex:datingmechanism#ol .
+ex:datingmechanism#FDA197 amt:role2 ex:datingmechanism#yo .
+
+ex:datingmechanism#FDA198 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA198 amt:role1 ex:datingmechanism#ol .
+ex:datingmechanism#FDA198 amt:role2 ex:datingmechanism#hh .
+
+ex:datingmechanism#FDA199 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA199 amt:role1 ex:datingmechanism#ol .
+ex:datingmechanism#FDA199 amt:role2 ex:datingmechanism#ys .
+
+ex:datingmechanism#FDA200 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA200 amt:role1 ex:datingmechanism#ol .
+ex:datingmechanism#FDA200 amt:role2 ex:datingmechanism#yc .
+
+ex:datingmechanism#FDA201 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA201 amt:role1 ex:datingmechanism#yo .
+ex:datingmechanism#FDA201 amt:role2 ex:datingmechanism#hh .
+
+ex:datingmechanism#FDA202 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA202 amt:role1 ex:datingmechanism#yo .
+ex:datingmechanism#FDA202 amt:role2 ex:datingmechanism#ob .
+
+ex:datingmechanism#FDA203 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA203 amt:role1 ex:datingmechanism#yo .
+ex:datingmechanism#FDA203 amt:role2 ex:datingmechanism#oc .
+
+ex:datingmechanism#FDA204 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA204 amt:role1 ex:datingmechanism#hh .
+ex:datingmechanism#FDA204 amt:role2 ex:datingmechanism#ob .
+
+ex:datingmechanism#FDA205 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA205 amt:role1 ex:datingmechanism#hh .
+ex:datingmechanism#FDA205 amt:role2 ex:datingmechanism#ys .
+
+ex:datingmechanism#FDA206 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA206 amt:role1 ex:datingmechanism#hh .
+ex:datingmechanism#FDA206 amt:role2 ex:datingmechanism#oc .
+
+ex:datingmechanism#FDA207 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA207 amt:role1 ex:datingmechanism#hh .
+ex:datingmechanism#FDA207 amt:role2 ex:datingmechanism#yc .
+
+ex:datingmechanism#FDA208 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA208 amt:role1 ex:datingmechanism#tt .
+ex:datingmechanism#FDA208 amt:role2 ex:datingmechanism#sv .
+
+ex:datingmechanism#FDA209 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA209 amt:role1 ex:datingmechanism#tt .
+ex:datingmechanism#FDA209 amt:role2 ex:datingmechanism#sb .
+
+ex:datingmechanism#FDA210 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA210 amt:role1 ex:datingmechanism#tt .
+ex:datingmechanism#FDA210 amt:role2 ex:datingmechanism#ob .
+
+ex:datingmechanism#FDA211 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA211 amt:role1 ex:datingmechanism#tt .
+ex:datingmechanism#FDA211 amt:role2 ex:datingmechanism#ys .
+
+ex:datingmechanism#FDA212 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA212 amt:role1 ex:datingmechanism#tt .
+ex:datingmechanism#FDA212 amt:role2 ex:datingmechanism#sc .
+
+ex:datingmechanism#FDA213 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA213 amt:role1 ex:datingmechanism#tt .
+ex:datingmechanism#FDA213 amt:role2 ex:datingmechanism#bc .
+
+ex:datingmechanism#FDA214 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA214 amt:role1 ex:datingmechanism#sv .
+ex:datingmechanism#FDA214 amt:role2 ex:datingmechanism#sb .
+
+ex:datingmechanism#FDA215 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA215 amt:role1 ex:datingmechanism#sv .
+ex:datingmechanism#FDA215 amt:role2 ex:datingmechanism#ob .
+
+ex:datingmechanism#FDA216 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA216 amt:role1 ex:datingmechanism#sv .
+ex:datingmechanism#FDA216 amt:role2 ex:datingmechanism#bc .
+
+ex:datingmechanism#FDA217 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA217 amt:role1 ex:datingmechanism#sb .
+ex:datingmechanism#FDA217 amt:role2 ex:datingmechanism#ys .
+
+ex:datingmechanism#FDA218 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA218 amt:role1 ex:datingmechanism#sb .
+ex:datingmechanism#FDA218 amt:role2 ex:datingmechanism#sc .
+
+ex:datingmechanism#FDA219 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA219 amt:role1 ex:datingmechanism#ob .
+ex:datingmechanism#FDA219 amt:role2 ex:datingmechanism#ys .
+
+ex:datingmechanism#FDA220 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA220 amt:role1 ex:datingmechanism#ob .
+ex:datingmechanism#FDA220 amt:role2 ex:datingmechanism#sc .
+
+ex:datingmechanism#FDA221 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA221 amt:role1 ex:datingmechanism#ob .
+ex:datingmechanism#FDA221 amt:role2 ex:datingmechanism#yc .
+
+ex:datingmechanism#FDA222 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA222 amt:role1 ex:datingmechanism#ys .
+ex:datingmechanism#FDA222 amt:role2 ex:datingmechanism#bc .
+
+ex:datingmechanism#FDA223 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA223 amt:role1 ex:datingmechanism#ys .
+ex:datingmechanism#FDA223 amt:role2 ex:datingmechanism#oc .
+
+ex:datingmechanism#FDA224 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA224 amt:role1 ex:datingmechanism#sc .
+ex:datingmechanism#FDA224 amt:role2 ex:datingmechanism#bc .
+
+ex:datingmechanism#FDA225 rdf:type amt:DisjointAxiom .
+ex:datingmechanism#FDA225 amt:role1 ex:datingmechanism#oc .
+ex:datingmechanism#FDA225 amt:role2 ex:datingmechanism#yc .
 
 ex:datingmechanism#IA001 rdf:type amt:InverseAxiom .
 ex:datingmechanism#IA001 amt:antecedent ex:datingmechanism#b .
@@ -6323,253 +6628,337 @@ _:a1
     rdf:subject   <http://data.archaeology.link/data/ae/eQ2R6SEVH> ;
     rdf:predicate ex:datingmechanism#a ;
     rdf:object    <http://data.archaeology.link/data/ae/eUPPM2U32> ;
-    amt:weight    "0.990000"^^xsd:decimal .
+    amt:weight    "1.000000"^^xsd:decimal ;
+    fw:hasType    fw:Certainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#GivenInFile> .
 
 _:a2
     rdf:subject   <http://data.archaeology.link/data/ae/eQ2R6SEVH> ;
     rdf:predicate ex:datingmechanism#f ;
     rdf:object    <http://data.archaeology.link/data/ae/e5M7GWB3A> ;
-    amt:weight    "0.990000"^^xsd:decimal .
+    amt:weight    "1.000000"^^xsd:decimal ;
+    fw:hasType    fw:Certainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#GivenInFile> .
 
 _:a3
     rdf:subject   <http://data.archaeology.link/data/ae/eQ2R6SEVH> ;
     rdf:predicate ex:datingmechanism#oi ;
     rdf:object    <http://data.archaeology.link/data/ae/ePVCUCL2E> ;
-    amt:weight    "0.990000"^^xsd:decimal .
+    amt:weight    "1.000000"^^xsd:decimal ;
+    fw:hasType    fw:Certainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#GivenInFile> .
 
 _:a4
     rdf:subject   <http://data.archaeology.link/data/ae/eQ2R6SEVH> ;
     rdf:predicate ex:datingmechanism#fi ;
-    rdf:object    <http://data.archaeology.link/data/ae/eAXY5BXML> ;
-    amt:weight    "0.990000"^^xsd:decimal .
+    rdf:object    <http://data.archaeology.link/data/ae/eNICCMT3N> ;
+    amt:weight    "1.000000"^^xsd:decimal ;
+    fw:hasType    fw:Certainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#GivenInFile> .
 
 _:a5
     rdf:subject   <http://data.archaeology.link/data/ae/eQ2R6SEVH> ;
     rdf:predicate ex:datingmechanism#fi ;
-    rdf:object    <http://data.archaeology.link/data/ae/eNICCMT3N> ;
-    amt:weight    "0.990000"^^xsd:decimal .
+    rdf:object    <http://data.archaeology.link/data/ae/eZWCSP56Y> ;
+    amt:weight    "1.000000"^^xsd:decimal ;
+    fw:hasType    fw:Certainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#GivenInFile> .
 
 _:a6
-    rdf:subject   <http://data.archaeology.link/data/ae/eQ2R6SEVH> ;
-    rdf:predicate ex:datingmechanism#fi ;
-    rdf:object    <http://data.archaeology.link/data/ae/eFECDTHNZ> ;
-    amt:weight    "0.990000"^^xsd:decimal .
+    rdf:subject   <http://data.archaeology.link/data/ae/eUPPM2U32> ;
+    rdf:predicate ex:datingmechanism#b ;
+    rdf:object    <http://data.archaeology.link/data/ae/eQ2R6SEVH> ;
+    amt:weight    "1.000000"^^xsd:decimal ;
+    fw:hasType    fw:Certainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#GivenInFile> .
 
 _:a7
-    rdf:subject   <http://data.archaeology.link/data/ae/eQ2R6SEVH> ;
-    rdf:predicate ex:datingmechanism#fi ;
-    rdf:object    <http://data.archaeology.link/data/ae/eZWCSP56Y> ;
-    amt:weight    "0.990000"^^xsd:decimal .
+    rdf:subject   <http://data.archaeology.link/data/ae/eUPPM2U32> ;
+    rdf:predicate ex:datingmechanism#m ;
+    rdf:object    <http://data.archaeology.link/data/ae/e5M7GWB3A> ;
+    amt:weight    "1.000000"^^xsd:decimal ;
+    fw:hasType    fw:Certainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#GivenInFile> .
 
 _:a8
     rdf:subject   <http://data.archaeology.link/data/ae/eUPPM2U32> ;
     rdf:predicate ex:datingmechanism#b ;
-    rdf:object    <http://data.archaeology.link/data/ae/eQ2R6SEVH> ;
-    amt:weight    "0.990000"^^xsd:decimal .
+    rdf:object    <http://data.archaeology.link/data/ae/ePVCUCL2E> ;
+    amt:weight    "1.000000"^^xsd:decimal ;
+    fw:hasType    fw:Certainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#GivenInFile> .
 
 _:a9
     rdf:subject   <http://data.archaeology.link/data/ae/eUPPM2U32> ;
-    rdf:predicate ex:datingmechanism#m ;
-    rdf:object    <http://data.archaeology.link/data/ae/e5M7GWB3A> ;
-    amt:weight    "0.990000"^^xsd:decimal .
+    rdf:predicate ex:datingmechanism#b ;
+    rdf:object    <http://data.archaeology.link/data/ae/eNICCMT3N> ;
+    amt:weight    "1.000000"^^xsd:decimal ;
+    fw:hasType    fw:Certainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#GivenInFile> .
 
 _:a10
     rdf:subject   <http://data.archaeology.link/data/ae/eUPPM2U32> ;
     rdf:predicate ex:datingmechanism#b ;
-    rdf:object    <http://data.archaeology.link/data/ae/ePVCUCL2E> ;
-    amt:weight    "0.990000"^^xsd:decimal .
+    rdf:object    <http://data.archaeology.link/data/ae/eZWCSP56Y> ;
+    amt:weight    "1.000000"^^xsd:decimal ;
+    fw:hasType    fw:Certainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#GivenInFile> .
 
 _:a11
-    rdf:subject   <http://data.archaeology.link/data/ae/eUPPM2U32> ;
-    rdf:predicate ex:datingmechanism#b ;
-    rdf:object    <http://data.archaeology.link/data/ae/eAXY5BXML> ;
-    amt:weight    "0.990000"^^xsd:decimal .
+    rdf:subject   <http://data.archaeology.link/data/ae/e5M7GWB3A> ;
+    rdf:predicate ex:datingmechanism#fi ;
+    rdf:object    <http://data.archaeology.link/data/ae/eQ2R6SEVH> ;
+    amt:weight    "1.000000"^^xsd:decimal ;
+    fw:hasType    fw:Certainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#GivenInFile> .
 
 _:a12
-    rdf:subject   <http://data.archaeology.link/data/ae/eUPPM2U32> ;
-    rdf:predicate ex:datingmechanism#b ;
-    rdf:object    <http://data.archaeology.link/data/ae/eNICCMT3N> ;
-    amt:weight    "0.990000"^^xsd:decimal .
+    rdf:subject   <http://data.archaeology.link/data/ae/e5M7GWB3A> ;
+    rdf:predicate ex:datingmechanism#mi ;
+    rdf:object    <http://data.archaeology.link/data/ae/eUPPM2U32> ;
+    amt:weight    "1.000000"^^xsd:decimal ;
+    fw:hasType    fw:Certainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#GivenInFile> .
 
 _:a13
-    rdf:subject   <http://data.archaeology.link/data/ae/eUPPM2U32> ;
-    rdf:predicate ex:datingmechanism#b ;
-    rdf:object    <http://data.archaeology.link/data/ae/eFECDTHNZ> ;
-    amt:weight    "0.990000"^^xsd:decimal .
+    rdf:subject   <http://data.archaeology.link/data/ae/e5M7GWB3A> ;
+    rdf:predicate ex:datingmechanism#di ;
+    rdf:object    <http://data.archaeology.link/data/ae/ePVCUCL2E> ;
+    amt:weight    "1.000000"^^xsd:decimal ;
+    fw:hasType    fw:Certainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#GivenInFile> .
 
 _:a14
-    rdf:subject   <http://data.archaeology.link/data/ae/eUPPM2U32> ;
-    rdf:predicate ex:datingmechanism#b ;
-    rdf:object    <http://data.archaeology.link/data/ae/eZWCSP56Y> ;
-    amt:weight    "0.990000"^^xsd:decimal .
+    rdf:subject   <http://data.archaeology.link/data/ae/e5M7GWB3A> ;
+    rdf:predicate ex:datingmechanism#fi ;
+    rdf:object    <http://data.archaeology.link/data/ae/eNICCMT3N> ;
+    amt:weight    "1.000000"^^xsd:decimal ;
+    fw:hasType    fw:Certainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#GivenInFile> .
 
 _:a15
     rdf:subject   <http://data.archaeology.link/data/ae/e5M7GWB3A> ;
     rdf:predicate ex:datingmechanism#fi ;
-    rdf:object    <http://data.archaeology.link/data/ae/eQ2R6SEVH> ;
-    amt:weight    "0.990000"^^xsd:decimal .
+    rdf:object    <http://data.archaeology.link/data/ae/eZWCSP56Y> ;
+    amt:weight    "1.000000"^^xsd:decimal ;
+    fw:hasType    fw:Certainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#GivenInFile> .
 
 _:a16
-    rdf:subject   <http://data.archaeology.link/data/ae/e5M7GWB3A> ;
-    rdf:predicate ex:datingmechanism#mi ;
-    rdf:object    <http://data.archaeology.link/data/ae/eUPPM2U32> ;
-    amt:weight    "0.990000"^^xsd:decimal .
-
-_:a17
-    rdf:subject   <http://data.archaeology.link/data/ae/e5M7GWB3A> ;
-    rdf:predicate ex:datingmechanism#di ;
-    rdf:object    <http://data.archaeology.link/data/ae/ePVCUCL2E> ;
-    amt:weight    "0.990000"^^xsd:decimal .
-
-_:a18
-    rdf:subject   <http://data.archaeology.link/data/ae/e5M7GWB3A> ;
-    rdf:predicate ex:datingmechanism#fi ;
-    rdf:object    <http://data.archaeology.link/data/ae/eAXY5BXML> ;
-    amt:weight    "0.990000"^^xsd:decimal .
-
-_:a19
-    rdf:subject   <http://data.archaeology.link/data/ae/e5M7GWB3A> ;
-    rdf:predicate ex:datingmechanism#fi ;
-    rdf:object    <http://data.archaeology.link/data/ae/eNICCMT3N> ;
-    amt:weight    "0.990000"^^xsd:decimal .
-
-_:a20
-    rdf:subject   <http://data.archaeology.link/data/ae/e5M7GWB3A> ;
-    rdf:predicate ex:datingmechanism#fi ;
-    rdf:object    <http://data.archaeology.link/data/ae/eFECDTHNZ> ;
-    amt:weight    "0.990000"^^xsd:decimal .
-
-_:a21
-    rdf:subject   <http://data.archaeology.link/data/ae/e5M7GWB3A> ;
-    rdf:predicate ex:datingmechanism#fi ;
-    rdf:object    <http://data.archaeology.link/data/ae/eZWCSP56Y> ;
-    amt:weight    "0.990000"^^xsd:decimal .
-
-_:a22
     rdf:subject   <http://data.archaeology.link/data/ae/ePVCUCL2E> ;
     rdf:predicate ex:datingmechanism#o ;
     rdf:object    <http://data.archaeology.link/data/ae/eQ2R6SEVH> ;
-    amt:weight    "0.990000"^^xsd:decimal .
+    amt:weight    "1.000000"^^xsd:decimal ;
+    fw:hasType    fw:Certainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#GivenInFile> .
 
-_:a23
+_:a17
     rdf:subject   <http://data.archaeology.link/data/ae/ePVCUCL2E> ;
     rdf:predicate ex:datingmechanism#a ;
     rdf:object    <http://data.archaeology.link/data/ae/eUPPM2U32> ;
-    amt:weight    "0.990000"^^xsd:decimal .
+    amt:weight    "1.000000"^^xsd:decimal ;
+    fw:hasType    fw:Certainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#GivenInFile> .
 
-_:a24
+_:a18
     rdf:subject   <http://data.archaeology.link/data/ae/ePVCUCL2E> ;
     rdf:predicate ex:datingmechanism#d ;
     rdf:object    <http://data.archaeology.link/data/ae/e5M7GWB3A> ;
-    amt:weight    "0.990000"^^xsd:decimal .
+    amt:weight    "1.000000"^^xsd:decimal ;
+    fw:hasType    fw:Certainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#GivenInFile> .
 
-_:a25
-    rdf:subject   <http://data.archaeology.link/data/ae/ePVCUCL2E> ;
-    rdf:predicate ex:datingmechanism#b ;
-    rdf:object    <http://data.archaeology.link/data/ae/eAXY5BXML> ;
-    amt:weight    "0.990000"^^xsd:decimal .
-
-_:a26
+_:a19
     rdf:subject   <http://data.archaeology.link/data/ae/ePVCUCL2E> ;
     rdf:predicate ex:datingmechanism#b ;
     rdf:object    <http://data.archaeology.link/data/ae/eNICCMT3N> ;
-    amt:weight    "0.990000"^^xsd:decimal .
+    amt:weight    "1.000000"^^xsd:decimal ;
+    fw:hasType    fw:Certainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#GivenInFile> .
 
-_:a27
-    rdf:subject   <http://data.archaeology.link/data/ae/ePVCUCL2E> ;
-    rdf:predicate ex:datingmechanism#b ;
-    rdf:object    <http://data.archaeology.link/data/ae/eFECDTHNZ> ;
-    amt:weight    "0.990000"^^xsd:decimal .
-
-_:a28
+_:a20
     rdf:subject   <http://data.archaeology.link/data/ae/ePVCUCL2E> ;
     rdf:predicate ex:datingmechanism#b ;
     rdf:object    <http://data.archaeology.link/data/ae/eZWCSP56Y> ;
-    amt:weight    "0.990000"^^xsd:decimal .
+    amt:weight    "1.000000"^^xsd:decimal ;
+    fw:hasType    fw:Certainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#GivenInFile> .
 
-_:a29
+_:a21
     rdf:subject   <http://data.archaeology.link/data/ae/eNICCMT3N> ;
     rdf:predicate ex:datingmechanism#f ;
     rdf:object    <http://data.archaeology.link/data/ae/eQ2R6SEVH> ;
-    amt:weight    "0.990000"^^xsd:decimal .
+    amt:weight    "1.000000"^^xsd:decimal ;
+    fw:hasType    fw:Certainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#GivenInFile> .
 
-_:a30
+_:a22
     rdf:subject   <http://data.archaeology.link/data/ae/eNICCMT3N> ;
     rdf:predicate ex:datingmechanism#a ;
     rdf:object    <http://data.archaeology.link/data/ae/eUPPM2U32> ;
-    amt:weight    "0.990000"^^xsd:decimal .
+    amt:weight    "1.000000"^^xsd:decimal ;
+    fw:hasType    fw:Certainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#GivenInFile> .
 
-_:a31
+_:a23
     rdf:subject   <http://data.archaeology.link/data/ae/eNICCMT3N> ;
     rdf:predicate ex:datingmechanism#f ;
     rdf:object    <http://data.archaeology.link/data/ae/e5M7GWB3A> ;
-    amt:weight    "0.990000"^^xsd:decimal .
+    amt:weight    "1.000000"^^xsd:decimal ;
+    fw:hasType    fw:Certainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#GivenInFile> .
 
-_:a32
+_:a24
     rdf:subject   <http://data.archaeology.link/data/ae/eNICCMT3N> ;
     rdf:predicate ex:datingmechanism#a ;
     rdf:object    <http://data.archaeology.link/data/ae/ePVCUCL2E> ;
-    amt:weight    "0.990000"^^xsd:decimal .
+    amt:weight    "1.000000"^^xsd:decimal ;
+    fw:hasType    fw:Certainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#GivenInFile> .
+
+_:a25
+    rdf:subject   <http://data.archaeology.link/data/ae/eNICCMT3N> ;
+    rdf:predicate ex:datingmechanism#f ;
+    rdf:object    <http://data.archaeology.link/data/ae/eZWCSP56Y> ;
+    amt:weight    "1.000000"^^xsd:decimal ;
+    fw:hasType    fw:Certainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#GivenInFile> .
+
+_:a26
+    rdf:subject   <http://data.archaeology.link/data/ae/eZWCSP56Y> ;
+    rdf:predicate ex:datingmechanism#f ;
+    rdf:object    <http://data.archaeology.link/data/ae/eQ2R6SEVH> ;
+    amt:weight    "1.000000"^^xsd:decimal ;
+    fw:hasType    fw:Certainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#GivenInFile> .
+
+_:a27
+    rdf:subject   <http://data.archaeology.link/data/ae/eZWCSP56Y> ;
+    rdf:predicate ex:datingmechanism#a ;
+    rdf:object    <http://data.archaeology.link/data/ae/eUPPM2U32> ;
+    amt:weight    "1.000000"^^xsd:decimal ;
+    fw:hasType    fw:Certainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#GivenInFile> .
+
+_:a28
+    rdf:subject   <http://data.archaeology.link/data/ae/eZWCSP56Y> ;
+    rdf:predicate ex:datingmechanism#f ;
+    rdf:object    <http://data.archaeology.link/data/ae/e5M7GWB3A> ;
+    amt:weight    "1.000000"^^xsd:decimal ;
+    fw:hasType    fw:Certainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#GivenInFile> .
+
+_:a29
+    rdf:subject   <http://data.archaeology.link/data/ae/eZWCSP56Y> ;
+    rdf:predicate ex:datingmechanism#a ;
+    rdf:object    <http://data.archaeology.link/data/ae/ePVCUCL2E> ;
+    amt:weight    "1.000000"^^xsd:decimal ;
+    fw:hasType    fw:Certainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#GivenInFile> .
+
+_:a30
+    rdf:subject   <http://data.archaeology.link/data/ae/eZWCSP56Y> ;
+    rdf:predicate ex:datingmechanism#fi ;
+    rdf:object    <http://data.archaeology.link/data/ae/eNICCMT3N> ;
+    amt:weight    "1.000000"^^xsd:decimal ;
+    fw:hasType    fw:Certainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#GivenInFile> .
+
+_:a31
+    rdf:subject   <http://data.archaeology.link/data/ae/eQ2R6SEVH> ;
+    rdf:predicate ex:datingmechanism#fi ;
+    rdf:object    <http://data.archaeology.link/data/ae/eAXY5BXML> ;
+    amt:weight    "0.990000"^^xsd:decimal ;
+    fw:hasType    fw:Uncertainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#NearestFixedNeighbour> .
+
+_:a32
+    rdf:subject   <http://data.archaeology.link/data/ae/eQ2R6SEVH> ;
+    rdf:predicate ex:datingmechanism#fi ;
+    rdf:object    <http://data.archaeology.link/data/ae/eFECDTHNZ> ;
+    amt:weight    "0.990000"^^xsd:decimal ;
+    fw:hasType    fw:Uncertainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#NearestFixedNeighbour> .
 
 _:a33
+    rdf:subject   <http://data.archaeology.link/data/ae/eUPPM2U32> ;
+    rdf:predicate ex:datingmechanism#b ;
+    rdf:object    <http://data.archaeology.link/data/ae/eAXY5BXML> ;
+    amt:weight    "0.990000"^^xsd:decimal ;
+    fw:hasType    fw:Uncertainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#NearestFixedNeighbour> .
+
+_:a34
+    rdf:subject   <http://data.archaeology.link/data/ae/eUPPM2U32> ;
+    rdf:predicate ex:datingmechanism#b ;
+    rdf:object    <http://data.archaeology.link/data/ae/eFECDTHNZ> ;
+    amt:weight    "0.990000"^^xsd:decimal ;
+    fw:hasType    fw:Uncertainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#NearestFixedNeighbour> .
+
+_:a35
+    rdf:subject   <http://data.archaeology.link/data/ae/e5M7GWB3A> ;
+    rdf:predicate ex:datingmechanism#fi ;
+    rdf:object    <http://data.archaeology.link/data/ae/eAXY5BXML> ;
+    amt:weight    "0.990000"^^xsd:decimal ;
+    fw:hasType    fw:Uncertainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#NearestFixedNeighbour> .
+
+_:a36
+    rdf:subject   <http://data.archaeology.link/data/ae/e5M7GWB3A> ;
+    rdf:predicate ex:datingmechanism#fi ;
+    rdf:object    <http://data.archaeology.link/data/ae/eFECDTHNZ> ;
+    amt:weight    "0.990000"^^xsd:decimal ;
+    fw:hasType    fw:Uncertainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#NearestFixedNeighbour> .
+
+_:a37
+    rdf:subject   <http://data.archaeology.link/data/ae/ePVCUCL2E> ;
+    rdf:predicate ex:datingmechanism#b ;
+    rdf:object    <http://data.archaeology.link/data/ae/eAXY5BXML> ;
+    amt:weight    "0.990000"^^xsd:decimal ;
+    fw:hasType    fw:Uncertainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#NearestFixedNeighbour> .
+
+_:a38
+    rdf:subject   <http://data.archaeology.link/data/ae/ePVCUCL2E> ;
+    rdf:predicate ex:datingmechanism#b ;
+    rdf:object    <http://data.archaeology.link/data/ae/eFECDTHNZ> ;
+    amt:weight    "0.990000"^^xsd:decimal ;
+    fw:hasType    fw:Uncertainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#NearestFixedNeighbour> .
+
+_:a39
     rdf:subject   <http://data.archaeology.link/data/ae/eNICCMT3N> ;
     rdf:predicate ex:datingmechanism#f ;
     rdf:object    <http://data.archaeology.link/data/ae/eAXY5BXML> ;
-    amt:weight    "0.990000"^^xsd:decimal .
+    amt:weight    "0.990000"^^xsd:decimal ;
+    fw:hasType    fw:Uncertainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#NearestFixedNeighbour> .
 
-_:a34
+_:a40
     rdf:subject   <http://data.archaeology.link/data/ae/eNICCMT3N> ;
     rdf:predicate ex:datingmechanism#fi ;
     rdf:object    <http://data.archaeology.link/data/ae/eFECDTHNZ> ;
-    amt:weight    "0.990000"^^xsd:decimal .
-
-_:a35
-    rdf:subject   <http://data.archaeology.link/data/ae/eNICCMT3N> ;
-    rdf:predicate ex:datingmechanism#f ;
-    rdf:object    <http://data.archaeology.link/data/ae/eZWCSP56Y> ;
-    amt:weight    "0.990000"^^xsd:decimal .
-
-_:a36
-    rdf:subject   <http://data.archaeology.link/data/ae/eZWCSP56Y> ;
-    rdf:predicate ex:datingmechanism#f ;
-    rdf:object    <http://data.archaeology.link/data/ae/eQ2R6SEVH> ;
-    amt:weight    "0.990000"^^xsd:decimal .
-
-_:a37
-    rdf:subject   <http://data.archaeology.link/data/ae/eZWCSP56Y> ;
-    rdf:predicate ex:datingmechanism#a ;
-    rdf:object    <http://data.archaeology.link/data/ae/eUPPM2U32> ;
-    amt:weight    "0.990000"^^xsd:decimal .
-
-_:a38
-    rdf:subject   <http://data.archaeology.link/data/ae/eZWCSP56Y> ;
-    rdf:predicate ex:datingmechanism#f ;
-    rdf:object    <http://data.archaeology.link/data/ae/e5M7GWB3A> ;
-    amt:weight    "0.990000"^^xsd:decimal .
-
-_:a39
-    rdf:subject   <http://data.archaeology.link/data/ae/eZWCSP56Y> ;
-    rdf:predicate ex:datingmechanism#a ;
-    rdf:object    <http://data.archaeology.link/data/ae/ePVCUCL2E> ;
-    amt:weight    "0.990000"^^xsd:decimal .
-
-_:a40
-    rdf:subject   <http://data.archaeology.link/data/ae/eZWCSP56Y> ;
-    rdf:predicate ex:datingmechanism#e ;
-    rdf:object    <http://data.archaeology.link/data/ae/eAXY5BXML> ;
-    amt:weight    "0.990000"^^xsd:decimal .
+    amt:weight    "0.990000"^^xsd:decimal ;
+    fw:hasType    fw:Uncertainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#NearestFixedNeighbour> .
 
 _:a41
     rdf:subject   <http://data.archaeology.link/data/ae/eZWCSP56Y> ;
-    rdf:predicate ex:datingmechanism#fi ;
-    rdf:object    <http://data.archaeology.link/data/ae/eNICCMT3N> ;
-    amt:weight    "0.990000"^^xsd:decimal .
+    rdf:predicate ex:datingmechanism#e ;
+    rdf:object    <http://data.archaeology.link/data/ae/eAXY5BXML> ;
+    amt:weight    "0.990000"^^xsd:decimal ;
+    fw:hasType    fw:Uncertainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#NearestFixedNeighbour> .
 
 _:a42
     rdf:subject   <http://data.archaeology.link/data/ae/eZWCSP56Y> ;
     rdf:predicate ex:datingmechanism#fi ;
     rdf:object    <http://data.archaeology.link/data/ae/eFECDTHNZ> ;
-    amt:weight    "0.990000"^^xsd:decimal .
+    amt:weight    "0.990000"^^xsd:decimal ;
+    fw:hasType    fw:Uncertainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#NearestFixedNeighbour> .
 
 _:a43
     rdf:subject   <http://data.archaeology.link/data/ae/eQ2R6SEVH> ;
@@ -6623,85 +7012,113 @@ _:a51
     rdf:subject   <http://data.archaeology.link/data/ae/eAXY5BXML> ;
     rdf:predicate ex:datingmechanism#f ;
     rdf:object    <http://data.archaeology.link/data/ae/eQ2R6SEVH> ;
-    amt:weight    "0.950000"^^xsd:decimal .
+    amt:weight    "0.950000"^^xsd:decimal ;
+    fw:hasType    fw:Uncertainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#NearestFixedNeighbour> .
 
 _:a52
     rdf:subject   <http://data.archaeology.link/data/ae/eAXY5BXML> ;
     rdf:predicate ex:datingmechanism#a ;
     rdf:object    <http://data.archaeology.link/data/ae/eUPPM2U32> ;
-    amt:weight    "0.950000"^^xsd:decimal .
+    amt:weight    "0.950000"^^xsd:decimal ;
+    fw:hasType    fw:Uncertainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#NearestFixedNeighbour> .
 
 _:a53
     rdf:subject   <http://data.archaeology.link/data/ae/eAXY5BXML> ;
     rdf:predicate ex:datingmechanism#f ;
     rdf:object    <http://data.archaeology.link/data/ae/e5M7GWB3A> ;
-    amt:weight    "0.950000"^^xsd:decimal .
+    amt:weight    "0.950000"^^xsd:decimal ;
+    fw:hasType    fw:Uncertainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#NearestFixedNeighbour> .
 
 _:a54
     rdf:subject   <http://data.archaeology.link/data/ae/eAXY5BXML> ;
     rdf:predicate ex:datingmechanism#a ;
     rdf:object    <http://data.archaeology.link/data/ae/ePVCUCL2E> ;
-    amt:weight    "0.950000"^^xsd:decimal .
+    amt:weight    "0.950000"^^xsd:decimal ;
+    fw:hasType    fw:Uncertainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#NearestFixedNeighbour> .
 
 _:a55
     rdf:subject   <http://data.archaeology.link/data/ae/eAXY5BXML> ;
     rdf:predicate ex:datingmechanism#fi ;
     rdf:object    <http://data.archaeology.link/data/ae/eNICCMT3N> ;
-    amt:weight    "0.950000"^^xsd:decimal .
+    amt:weight    "0.950000"^^xsd:decimal ;
+    fw:hasType    fw:Uncertainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#NearestFixedNeighbour> .
 
 _:a56
     rdf:subject   <http://data.archaeology.link/data/ae/eAXY5BXML> ;
     rdf:predicate ex:datingmechanism#fi ;
     rdf:object    <http://data.archaeology.link/data/ae/eFECDTHNZ> ;
-    amt:weight    "0.950000"^^xsd:decimal .
+    amt:weight    "0.950000"^^xsd:decimal ;
+    fw:hasType    fw:Uncertainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#NearestFixedNeighbour> .
 
 _:a57
     rdf:subject   <http://data.archaeology.link/data/ae/eAXY5BXML> ;
     rdf:predicate ex:datingmechanism#e ;
     rdf:object    <http://data.archaeology.link/data/ae/eZWCSP56Y> ;
-    amt:weight    "0.950000"^^xsd:decimal .
+    amt:weight    "0.950000"^^xsd:decimal ;
+    fw:hasType    fw:Uncertainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#NearestFixedNeighbour> .
 
 _:a58
     rdf:subject   <http://data.archaeology.link/data/ae/eFECDTHNZ> ;
     rdf:predicate ex:datingmechanism#f ;
     rdf:object    <http://data.archaeology.link/data/ae/eQ2R6SEVH> ;
-    amt:weight    "0.950000"^^xsd:decimal .
+    amt:weight    "0.950000"^^xsd:decimal ;
+    fw:hasType    fw:Uncertainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#NearestFixedNeighbour> .
 
 _:a59
     rdf:subject   <http://data.archaeology.link/data/ae/eFECDTHNZ> ;
     rdf:predicate ex:datingmechanism#a ;
     rdf:object    <http://data.archaeology.link/data/ae/eUPPM2U32> ;
-    amt:weight    "0.950000"^^xsd:decimal .
+    amt:weight    "0.950000"^^xsd:decimal ;
+    fw:hasType    fw:Uncertainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#NearestFixedNeighbour> .
 
 _:a60
     rdf:subject   <http://data.archaeology.link/data/ae/eFECDTHNZ> ;
     rdf:predicate ex:datingmechanism#f ;
     rdf:object    <http://data.archaeology.link/data/ae/e5M7GWB3A> ;
-    amt:weight    "0.950000"^^xsd:decimal .
+    amt:weight    "0.950000"^^xsd:decimal ;
+    fw:hasType    fw:Uncertainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#NearestFixedNeighbour> .
 
 _:a61
     rdf:subject   <http://data.archaeology.link/data/ae/eFECDTHNZ> ;
     rdf:predicate ex:datingmechanism#a ;
     rdf:object    <http://data.archaeology.link/data/ae/ePVCUCL2E> ;
-    amt:weight    "0.950000"^^xsd:decimal .
+    amt:weight    "0.950000"^^xsd:decimal ;
+    fw:hasType    fw:Uncertainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#NearestFixedNeighbour> .
 
 _:a62
     rdf:subject   <http://data.archaeology.link/data/ae/eFECDTHNZ> ;
     rdf:predicate ex:datingmechanism#f ;
     rdf:object    <http://data.archaeology.link/data/ae/eAXY5BXML> ;
-    amt:weight    "0.950000"^^xsd:decimal .
+    amt:weight    "0.950000"^^xsd:decimal ;
+    fw:hasType    fw:Uncertainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#NearestFixedNeighbour> .
 
 _:a63
     rdf:subject   <http://data.archaeology.link/data/ae/eFECDTHNZ> ;
     rdf:predicate ex:datingmechanism#f ;
     rdf:object    <http://data.archaeology.link/data/ae/eNICCMT3N> ;
-    amt:weight    "0.950000"^^xsd:decimal .
+    amt:weight    "0.950000"^^xsd:decimal ;
+    fw:hasType    fw:Uncertainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#NearestFixedNeighbour> .
 
 _:a64
     rdf:subject   <http://data.archaeology.link/data/ae/eFECDTHNZ> ;
     rdf:predicate ex:datingmechanism#f ;
     rdf:object    <http://data.archaeology.link/data/ae/eZWCSP56Y> ;
-    amt:weight    "0.950000"^^xsd:decimal .
+    amt:weight    "0.950000"^^xsd:decimal ;
+    fw:hasType    fw:Uncertainty ;
+    fw:hasMethod  <http://archaeology.link/ontology#NearestFixedNeighbour> .
 
 # Inferred Assertions
 _:i1
@@ -6709,6 +7126,7 @@ _:i1
     rdf:predicate  ex:datingmechanism#oc ;
     rdf:object     <http://data.archaeology.link/data/ae/eFECDTHNZ> ;
     amt:weight     "0.980100"^^xsd:decimal ;
+    fw:hasType     fw:FuzzinessWobbliness ;
     amt:inferred   "true"^^xsd:boolean ;
     amt:provenance ex:datingmechanism#FRCA0056, ex:datingmechanism#FRCA0404, ex:datingmechanism#IA028 .
 
@@ -6716,7 +7134,8 @@ _:i2
     rdf:subject    <http://data.archaeology.link/data/ae/eAXY5BXML> ;
     rdf:predicate  ex:datingmechanism#yo ;
     rdf:object     <http://data.archaeology.link/data/ae/e5M7GWB3A> ;
-    amt:weight     "0.980100"^^xsd:decimal ;
+    amt:weight     "0.990000"^^xsd:decimal ;
+    fw:hasType     fw:Uncertainty ;
     amt:inferred   "true"^^xsd:boolean ;
     amt:provenance ex:datingmechanism#FRCA0092, ex:datingmechanism#FRCA0096, ex:datingmechanism#FRCA0103, ex:datingmechanism#FRCA0364, ex:datingmechanism#FRCA0365, ex:datingmechanism#FRCA0376, ex:datingmechanism#FRCA0448, ex:datingmechanism#FRCA0451, ex:datingmechanism#FRCA0452, ex:datingmechanism#FRCA0463, ex:datingmechanism#FRCA0672, ex:datingmechanism#FRCA0683, ex:datingmechanism#IA013, ex:datingmechanism#FRCA0045, ex:datingmechanism#FRCA0109, ex:datingmechanism#FRCA0113, ex:datingmechanism#FRCA0116, ex:datingmechanism#FRCA0440 .
 
@@ -6724,7 +7143,8 @@ _:i3
     rdf:subject    <http://data.archaeology.link/data/ae/eAXY5BXML> ;
     rdf:predicate  ex:datingmechanism#yo ;
     rdf:object     <http://data.archaeology.link/data/ae/eQ2R6SEVH> ;
-    amt:weight     "0.980100"^^xsd:decimal ;
+    amt:weight     "0.990000"^^xsd:decimal ;
+    fw:hasType     fw:Uncertainty ;
     amt:inferred   "true"^^xsd:boolean ;
     amt:provenance ex:datingmechanism#FRCA0094, ex:datingmechanism#IA013, ex:datingmechanism#FRCA0045 .
 
@@ -6732,7 +7152,8 @@ _:i4
     rdf:subject    <http://data.archaeology.link/data/ae/ePVCUCL2E> ;
     rdf:predicate  ex:datingmechanism#ct ;
     rdf:object     <http://data.archaeology.link/data/ae/ePVCUCL2E> ;
-    amt:weight     "0.980100"^^xsd:decimal ;
+    amt:weight     "1.000000"^^xsd:decimal ;
+    fw:hasType     fw:Certainty ;
     amt:inferred   "true"^^xsd:boolean ;
     amt:provenance ex:datingmechanism#FRCA0182, ex:datingmechanism#IA031 .
 
@@ -6740,7 +7161,8 @@ _:i5
     rdf:subject    <http://data.archaeology.link/data/ae/eUPPM2U32> ;
     rdf:predicate  ex:datingmechanism#tt ;
     rdf:object     <http://data.archaeology.link/data/ae/eUPPM2U32> ;
-    amt:weight     "0.980100"^^xsd:decimal ;
+    amt:weight     "1.000000"^^xsd:decimal ;
+    fw:hasType     fw:Certainty ;
     amt:inferred   "true"^^xsd:boolean ;
     amt:provenance ex:datingmechanism#FRCA0242, ex:datingmechanism#FRCA0511, ex:datingmechanism#IA016 .
 
@@ -6748,7 +7170,8 @@ _:i6
     rdf:subject    <http://data.archaeology.link/data/ae/e5M7GWB3A> ;
     rdf:predicate  ex:datingmechanism#hh ;
     rdf:object     <http://data.archaeology.link/data/ae/e5M7GWB3A> ;
-    amt:weight     "0.980100"^^xsd:decimal ;
+    amt:weight     "1.000000"^^xsd:decimal ;
+    fw:hasType     fw:Certainty ;
     amt:inferred   "true"^^xsd:boolean ;
     amt:provenance ex:datingmechanism#FRCA0270, ex:datingmechanism#FRCA0481, ex:datingmechanism#IA015 .
 
@@ -6756,7 +7179,8 @@ _:i7
     rdf:subject    <http://data.archaeology.link/data/ae/eAXY5BXML> ;
     rdf:predicate  ex:datingmechanism#ys ;
     rdf:object     <http://data.archaeology.link/data/ae/ePVCUCL2E> ;
-    amt:weight     "0.980100"^^xsd:decimal ;
+    amt:weight     "0.990000"^^xsd:decimal ;
+    fw:hasType     fw:Uncertainty ;
     amt:inferred   "true"^^xsd:boolean ;
     amt:provenance ex:datingmechanism#FRCA0356, ex:datingmechanism#IA023, ex:datingmechanism#FRCA0053 .
 
@@ -6764,7 +7188,8 @@ _:i8
     rdf:subject    <http://data.archaeology.link/data/ae/eFECDTHNZ> ;
     rdf:predicate  ex:datingmechanism#ys ;
     rdf:object     <http://data.archaeology.link/data/ae/ePVCUCL2E> ;
-    amt:weight     "0.980100"^^xsd:decimal ;
+    amt:weight     "0.990000"^^xsd:decimal ;
+    fw:hasType     fw:Uncertainty ;
     amt:inferred   "true"^^xsd:boolean ;
     amt:provenance ex:datingmechanism#FRCA0356, ex:datingmechanism#FRCA0372, ex:datingmechanism#IA023 .
 
@@ -6772,7 +7197,8 @@ _:i9
     rdf:subject    <http://data.archaeology.link/data/ae/eQ2R6SEVH> ;
     rdf:predicate  ex:datingmechanism#tt ;
     rdf:object     <http://data.archaeology.link/data/ae/eQ2R6SEVH> ;
-    amt:weight     "0.980100"^^xsd:decimal ;
+    amt:weight     "1.000000"^^xsd:decimal ;
+    fw:hasType     fw:Certainty ;
     amt:inferred   "true"^^xsd:boolean ;
     amt:provenance ex:datingmechanism#FRCA0362, ex:datingmechanism#FRCA0390, ex:datingmechanism#FRCA0395, ex:datingmechanism#FRCA0506, ex:datingmechanism#FRCA0507, ex:datingmechanism#FRCA0511, ex:datingmechanism#IA016, ex:datingmechanism#FRCA0366 .
 
@@ -6780,7 +7206,8 @@ _:i10
     rdf:subject    <http://data.archaeology.link/data/ae/eNICCMT3N> ;
     rdf:predicate  ex:datingmechanism#tt ;
     rdf:object     <http://data.archaeology.link/data/ae/eNICCMT3N> ;
-    amt:weight     "0.980100"^^xsd:decimal ;
+    amt:weight     "1.000000"^^xsd:decimal ;
+    fw:hasType     fw:Certainty ;
     amt:inferred   "true"^^xsd:boolean ;
     amt:provenance ex:datingmechanism#FRCA0362, ex:datingmechanism#FRCA0366, ex:datingmechanism#FRCA0390, ex:datingmechanism#FRCA0395, ex:datingmechanism#FRCA0506, ex:datingmechanism#FRCA0507, ex:datingmechanism#FRCA0511, ex:datingmechanism#IA016 .
 
@@ -6788,87 +7215,98 @@ _:i11
     rdf:subject    <http://data.archaeology.link/data/ae/eZWCSP56Y> ;
     rdf:predicate  ex:datingmechanism#tt ;
     rdf:object     <http://data.archaeology.link/data/ae/eZWCSP56Y> ;
-    amt:weight     "0.980100"^^xsd:decimal ;
+    amt:weight     "1.000000"^^xsd:decimal ;
+    fw:hasType     fw:Certainty ;
     amt:inferred   "true"^^xsd:boolean ;
     amt:provenance ex:datingmechanism#FRCA0362, ex:datingmechanism#FRCA0366, ex:datingmechanism#FRCA0390, ex:datingmechanism#FRCA0395, ex:datingmechanism#FRCA0495, ex:datingmechanism#FRCA0506, ex:datingmechanism#FRCA0507, ex:datingmechanism#FRCA0511, ex:datingmechanism#IA016, ex:datingmechanism#FRCA0047 .
 
 _:i12
     rdf:subject    <http://data.archaeology.link/data/ae/eAXY5BXML> ;
     rdf:predicate  ex:datingmechanism#tt ;
-    rdf:object     <http://data.archaeology.link/data/ae/eAXY5BXML> ;
-    amt:weight     "0.970299"^^xsd:decimal ;
+    rdf:object     <http://data.archaeology.link/data/ae/eNICCMT3N> ;
+    amt:weight     "0.990000"^^xsd:decimal ;
+    fw:hasType     fw:Uncertainty ;
     amt:inferred   "true"^^xsd:boolean ;
-    amt:provenance ex:datingmechanism#FRCA0362, ex:datingmechanism#FRCA0366, ex:datingmechanism#FRCA0390, ex:datingmechanism#FRCA0395, ex:datingmechanism#FRCA0495, ex:datingmechanism#FRCA0506, ex:datingmechanism#FRCA0507, ex:datingmechanism#FRCA0511, ex:datingmechanism#IA016, ex:datingmechanism#FRCA0047 .
+    amt:provenance ex:datingmechanism#FRCA0362, ex:datingmechanism#FRCA0366, ex:datingmechanism#FRCA0390, ex:datingmechanism#FRCA0395, ex:datingmechanism#FRCA0506, ex:datingmechanism#FRCA0507, ex:datingmechanism#FRCA0511, ex:datingmechanism#IA016, ex:datingmechanism#FRCA0047 .
 
 _:i13
     rdf:subject    <http://data.archaeology.link/data/ae/eAXY5BXML> ;
     rdf:predicate  ex:datingmechanism#tt ;
-    rdf:object     <http://data.archaeology.link/data/ae/eNICCMT3N> ;
-    amt:weight     "0.980100"^^xsd:decimal ;
+    rdf:object     <http://data.archaeology.link/data/ae/eZWCSP56Y> ;
+    amt:weight     "0.990000"^^xsd:decimal ;
+    fw:hasType     fw:Uncertainty ;
     amt:inferred   "true"^^xsd:boolean ;
-    amt:provenance ex:datingmechanism#FRCA0362, ex:datingmechanism#FRCA0366, ex:datingmechanism#FRCA0390, ex:datingmechanism#FRCA0395, ex:datingmechanism#FRCA0506, ex:datingmechanism#FRCA0507, ex:datingmechanism#FRCA0511, ex:datingmechanism#IA016, ex:datingmechanism#FRCA0047 .
+    amt:provenance ex:datingmechanism#FRCA0362, ex:datingmechanism#FRCA0366, ex:datingmechanism#FRCA0390, ex:datingmechanism#FRCA0395, ex:datingmechanism#FRCA0495, ex:datingmechanism#FRCA0506, ex:datingmechanism#FRCA0507, ex:datingmechanism#FRCA0511, ex:datingmechanism#IA016, ex:datingmechanism#FRCA0047 .
 
 _:i14
     rdf:subject    <http://data.archaeology.link/data/ae/eAXY5BXML> ;
     rdf:predicate  ex:datingmechanism#tt ;
-    rdf:object     <http://data.archaeology.link/data/ae/eFECDTHNZ> ;
-    amt:weight     "0.970299"^^xsd:decimal ;
+    rdf:object     <http://data.archaeology.link/data/ae/eAXY5BXML> ;
+    amt:weight     "0.980100"^^xsd:decimal ;
+    fw:hasType     fw:Uncertainty ;
     amt:inferred   "true"^^xsd:boolean ;
-    amt:provenance ex:datingmechanism#FRCA0362, ex:datingmechanism#FRCA0366, ex:datingmechanism#FRCA0395, ex:datingmechanism#FRCA0507, ex:datingmechanism#FRCA0511, ex:datingmechanism#IA016, ex:datingmechanism#FRCA0047 .
+    amt:provenance ex:datingmechanism#FRCA0362, ex:datingmechanism#FRCA0366, ex:datingmechanism#FRCA0390, ex:datingmechanism#FRCA0395, ex:datingmechanism#FRCA0495, ex:datingmechanism#FRCA0506, ex:datingmechanism#FRCA0507, ex:datingmechanism#FRCA0511, ex:datingmechanism#IA016, ex:datingmechanism#FRCA0047 .
 
 _:i15
     rdf:subject    <http://data.archaeology.link/data/ae/eAXY5BXML> ;
     rdf:predicate  ex:datingmechanism#tt ;
-    rdf:object     <http://data.archaeology.link/data/ae/eZWCSP56Y> ;
+    rdf:object     <http://data.archaeology.link/data/ae/eFECDTHNZ> ;
     amt:weight     "0.980100"^^xsd:decimal ;
+    fw:hasType     fw:Uncertainty ;
     amt:inferred   "true"^^xsd:boolean ;
-    amt:provenance ex:datingmechanism#FRCA0362, ex:datingmechanism#FRCA0366, ex:datingmechanism#FRCA0390, ex:datingmechanism#FRCA0395, ex:datingmechanism#FRCA0495, ex:datingmechanism#FRCA0506, ex:datingmechanism#FRCA0507, ex:datingmechanism#FRCA0511, ex:datingmechanism#IA016, ex:datingmechanism#FRCA0047 .
+    amt:provenance ex:datingmechanism#FRCA0362, ex:datingmechanism#FRCA0366, ex:datingmechanism#FRCA0395, ex:datingmechanism#FRCA0507, ex:datingmechanism#FRCA0511, ex:datingmechanism#IA016, ex:datingmechanism#FRCA0047 .
 
 _:i16
     rdf:subject    <http://data.archaeology.link/data/ae/eAXY5BXML> ;
     rdf:predicate  ex:datingmechanism#tt ;
     rdf:object     <http://data.archaeology.link/data/ae/eQ2R6SEVH> ;
-    amt:weight     "0.980100"^^xsd:decimal ;
+    amt:weight     "0.990000"^^xsd:decimal ;
+    fw:hasType     fw:Uncertainty ;
     amt:inferred   "true"^^xsd:boolean ;
     amt:provenance ex:datingmechanism#FRCA0362, ex:datingmechanism#FRCA0366, ex:datingmechanism#FRCA0390, ex:datingmechanism#FRCA0395, ex:datingmechanism#FRCA0506, ex:datingmechanism#FRCA0507, ex:datingmechanism#FRCA0511, ex:datingmechanism#IA016, ex:datingmechanism#FRCA0047 .
 
 _:i17
     rdf:subject    <http://data.archaeology.link/data/ae/eFECDTHNZ> ;
     rdf:predicate  ex:datingmechanism#tt ;
-    rdf:object     <http://data.archaeology.link/data/ae/eAXY5BXML> ;
-    amt:weight     "0.970299"^^xsd:decimal ;
+    rdf:object     <http://data.archaeology.link/data/ae/eNICCMT3N> ;
+    amt:weight     "0.990000"^^xsd:decimal ;
+    fw:hasType     fw:Uncertainty ;
     amt:inferred   "true"^^xsd:boolean ;
-    amt:provenance ex:datingmechanism#FRCA0362, ex:datingmechanism#FRCA0366, ex:datingmechanism#FRCA0495, ex:datingmechanism#FRCA0506, ex:datingmechanism#FRCA0507, ex:datingmechanism#FRCA0511, ex:datingmechanism#IA016 .
+    amt:provenance ex:datingmechanism#FRCA0362, ex:datingmechanism#FRCA0366, ex:datingmechanism#FRCA0506, ex:datingmechanism#FRCA0507, ex:datingmechanism#FRCA0511, ex:datingmechanism#IA016 .
 
 _:i18
     rdf:subject    <http://data.archaeology.link/data/ae/eFECDTHNZ> ;
     rdf:predicate  ex:datingmechanism#tt ;
-    rdf:object     <http://data.archaeology.link/data/ae/eNICCMT3N> ;
-    amt:weight     "0.980100"^^xsd:decimal ;
+    rdf:object     <http://data.archaeology.link/data/ae/eZWCSP56Y> ;
+    amt:weight     "0.990000"^^xsd:decimal ;
+    fw:hasType     fw:Uncertainty ;
     amt:inferred   "true"^^xsd:boolean ;
-    amt:provenance ex:datingmechanism#FRCA0362, ex:datingmechanism#FRCA0366, ex:datingmechanism#FRCA0506, ex:datingmechanism#FRCA0507, ex:datingmechanism#FRCA0511, ex:datingmechanism#IA016 .
+    amt:provenance ex:datingmechanism#FRCA0362, ex:datingmechanism#FRCA0366, ex:datingmechanism#FRCA0495, ex:datingmechanism#FRCA0506, ex:datingmechanism#FRCA0507, ex:datingmechanism#FRCA0511, ex:datingmechanism#IA016 .
 
 _:i19
     rdf:subject    <http://data.archaeology.link/data/ae/eFECDTHNZ> ;
     rdf:predicate  ex:datingmechanism#tt ;
-    rdf:object     <http://data.archaeology.link/data/ae/eFECDTHNZ> ;
-    amt:weight     "0.970299"^^xsd:decimal ;
+    rdf:object     <http://data.archaeology.link/data/ae/eAXY5BXML> ;
+    amt:weight     "0.980100"^^xsd:decimal ;
+    fw:hasType     fw:Uncertainty ;
     amt:inferred   "true"^^xsd:boolean ;
-    amt:provenance ex:datingmechanism#FRCA0362, ex:datingmechanism#FRCA0366, ex:datingmechanism#FRCA0507, ex:datingmechanism#FRCA0511, ex:datingmechanism#IA016 .
+    amt:provenance ex:datingmechanism#FRCA0362, ex:datingmechanism#FRCA0366, ex:datingmechanism#FRCA0495, ex:datingmechanism#FRCA0506, ex:datingmechanism#FRCA0507, ex:datingmechanism#FRCA0511, ex:datingmechanism#IA016 .
 
 _:i20
     rdf:subject    <http://data.archaeology.link/data/ae/eFECDTHNZ> ;
     rdf:predicate  ex:datingmechanism#tt ;
-    rdf:object     <http://data.archaeology.link/data/ae/eZWCSP56Y> ;
+    rdf:object     <http://data.archaeology.link/data/ae/eFECDTHNZ> ;
     amt:weight     "0.980100"^^xsd:decimal ;
+    fw:hasType     fw:Uncertainty ;
     amt:inferred   "true"^^xsd:boolean ;
-    amt:provenance ex:datingmechanism#FRCA0362, ex:datingmechanism#FRCA0366, ex:datingmechanism#FRCA0495, ex:datingmechanism#FRCA0506, ex:datingmechanism#FRCA0507, ex:datingmechanism#FRCA0511, ex:datingmechanism#IA016 .
+    amt:provenance ex:datingmechanism#FRCA0362, ex:datingmechanism#FRCA0366, ex:datingmechanism#FRCA0507, ex:datingmechanism#FRCA0511, ex:datingmechanism#IA016 .
 
 _:i21
     rdf:subject    <http://data.archaeology.link/data/ae/eFECDTHNZ> ;
     rdf:predicate  ex:datingmechanism#tt ;
     rdf:object     <http://data.archaeology.link/data/ae/eQ2R6SEVH> ;
-    amt:weight     "0.980100"^^xsd:decimal ;
+    amt:weight     "0.990000"^^xsd:decimal ;
+    fw:hasType     fw:Uncertainty ;
     amt:inferred   "true"^^xsd:boolean ;
     amt:provenance ex:datingmechanism#FRCA0362, ex:datingmechanism#FRCA0366, ex:datingmechanism#FRCA0506, ex:datingmechanism#FRCA0507, ex:datingmechanism#FRCA0511, ex:datingmechanism#IA016 .
 
@@ -6876,7 +7314,8 @@ _:i22
     rdf:subject    <http://data.archaeology.link/data/ae/eAXY5BXML> ;
     rdf:predicate  ex:datingmechanism#sv ;
     rdf:object     <http://data.archaeology.link/data/ae/eUPPM2U32> ;
-    amt:weight     "0.980100"^^xsd:decimal ;
+    amt:weight     "0.990000"^^xsd:decimal ;
+    fw:hasType     fw:Uncertainty ;
     amt:inferred   "true"^^xsd:boolean ;
     amt:provenance ex:datingmechanism#FRCA0367, ex:datingmechanism#FRCA0381, ex:datingmechanism#FRCA0396, ex:datingmechanism#FRCA0497, ex:datingmechanism#FRCA0503, ex:datingmechanism#FRCA0512, ex:datingmechanism#FRCA0526, ex:datingmechanism#FRCA0540, ex:datingmechanism#FRCA0541, ex:datingmechanism#FRCA0613, ex:datingmechanism#FRCA0619, ex:datingmechanism#FRCA0686, ex:datingmechanism#FRCA0758, ex:datingmechanism#FRCA0816, ex:datingmechanism#FRCA0822, ex:datingmechanism#IA018, ex:datingmechanism#FRCA0048 .
 
@@ -6884,70 +7323,61 @@ _:i23
     rdf:subject    <http://data.archaeology.link/data/ae/eFECDTHNZ> ;
     rdf:predicate  ex:datingmechanism#sv ;
     rdf:object     <http://data.archaeology.link/data/ae/eUPPM2U32> ;
-    amt:weight     "0.970299"^^xsd:decimal ;
+    amt:weight     "0.990000"^^xsd:decimal ;
+    fw:hasType     fw:Uncertainty ;
     amt:inferred   "true"^^xsd:boolean ;
     amt:provenance ex:datingmechanism#FRCA0367, ex:datingmechanism#FRCA0497, ex:datingmechanism#FRCA0512, ex:datingmechanism#FRCA0526, ex:datingmechanism#FRCA0540, ex:datingmechanism#FRCA0541, ex:datingmechanism#FRCA0613, ex:datingmechanism#FRCA0619, ex:datingmechanism#FRCA0686, ex:datingmechanism#IA018, ex:datingmechanism#FRCA0503 .
 
 _:i24
-    rdf:subject    <http://data.archaeology.link/data/ae/eFECDTHNZ> ;
-    rdf:predicate  ex:datingmechanism#db ;
-    rdf:object     <http://data.archaeology.link/data/ae/eFECDTHNZ> ;
-    amt:weight     "0.980100"^^xsd:decimal ;
-    amt:inferred   "true"^^xsd:boolean ;
-    amt:provenance ex:datingmechanism#FRCA0375, ex:datingmechanism#FRCA0515, ex:datingmechanism#FRCA0520, ex:datingmechanism#IA021, ex:datingmechanism#FRCA0370 .
-
-_:i25
     rdf:subject    <http://data.archaeology.link/data/ae/e5M7GWB3A> ;
     rdf:predicate  ex:datingmechanism#tt ;
     rdf:object     <http://data.archaeology.link/data/ae/e5M7GWB3A> ;
-    amt:weight     "0.980100"^^xsd:decimal ;
+    amt:weight     "1.000000"^^xsd:decimal ;
+    fw:hasType     fw:Certainty ;
     amt:inferred   "true"^^xsd:boolean ;
     amt:provenance ex:datingmechanism#FRCA0390, ex:datingmechanism#FRCA0395, ex:datingmechanism#FRCA0506, ex:datingmechanism#FRCA0511, ex:datingmechanism#IA016 .
 
-_:i26
+_:i25
     rdf:subject    <http://data.archaeology.link/data/ae/eAXY5BXML> ;
     rdf:predicate  ex:datingmechanism#tt ;
     rdf:object     <http://data.archaeology.link/data/ae/e5M7GWB3A> ;
-    amt:weight     "0.980100"^^xsd:decimal ;
+    amt:weight     "0.990000"^^xsd:decimal ;
+    fw:hasType     fw:Uncertainty ;
     amt:inferred   "true"^^xsd:boolean ;
     amt:provenance ex:datingmechanism#FRCA0390, ex:datingmechanism#FRCA0395, ex:datingmechanism#FRCA0506, ex:datingmechanism#FRCA0511, ex:datingmechanism#IA016, ex:datingmechanism#FRCA0047, ex:datingmechanism#FRCA0366 .
 
-_:i27
+_:i26
     rdf:subject    <http://data.archaeology.link/data/ae/eFECDTHNZ> ;
     rdf:predicate  ex:datingmechanism#tt ;
     rdf:object     <http://data.archaeology.link/data/ae/e5M7GWB3A> ;
-    amt:weight     "0.970299"^^xsd:decimal ;
+    amt:weight     "0.990000"^^xsd:decimal ;
+    fw:hasType     fw:Uncertainty ;
     amt:inferred   "true"^^xsd:boolean ;
     amt:provenance ex:datingmechanism#FRCA0506, ex:datingmechanism#FRCA0511, ex:datingmechanism#IA016, ex:datingmechanism#FRCA0366 .
 
-_:i28
+_:i27
     rdf:subject    <http://data.archaeology.link/data/ae/eFECDTHNZ> ;
     rdf:predicate  ex:datingmechanism#yc ;
     rdf:object     <http://data.archaeology.link/data/ae/eAXY5BXML> ;
     amt:weight     "0.980100"^^xsd:decimal ;
+    fw:hasType     fw:FuzzinessWobbliness ;
     amt:inferred   "true"^^xsd:boolean ;
     amt:provenance ex:datingmechanism#FRCA0785, ex:datingmechanism#FRCA0796, ex:datingmechanism#IA027 .
 
-_:i29
-    rdf:subject    <http://data.archaeology.link/data/ae/eFECDTHNZ> ;
-    rdf:predicate  ex:datingmechanism#bd ;
-    rdf:object     <http://data.archaeology.link/data/ae/eFECDTHNZ> ;
-    amt:weight     "0.980100"^^xsd:decimal ;
-    amt:inferred   "true"^^xsd:boolean ;
-    amt:provenance ex:datingmechanism#FRCA0797, ex:datingmechanism#FRCA0801, ex:datingmechanism#IA022, ex:datingmechanism#FRCA0594, ex:datingmechanism#FRCA0598 .
-
-_:i30
+_:i28
     rdf:subject    <http://data.archaeology.link/data/ae/eZWCSP56Y> ;
     rdf:predicate  ex:datingmechanism#e ;
     rdf:object     <http://data.archaeology.link/data/ae/eZWCSP56Y> ;
     amt:weight     "0.940500"^^xsd:decimal ;
+    fw:hasType     fw:Uncertainty ;
     amt:inferred   "true"^^xsd:boolean ;
     amt:provenance ex:datingmechanism#RCA0091, ex:datingmechanism#IA030 .
 
-_:i31
+_:i29
     rdf:subject    <http://data.archaeology.link/data/ae/eAXY5BXML> ;
     rdf:predicate  ex:datingmechanism#e ;
     rdf:object     <http://data.archaeology.link/data/ae/eAXY5BXML> ;
     amt:weight     "0.940500"^^xsd:decimal ;
+    fw:hasType     fw:Uncertainty ;
     amt:inferred   "true"^^xsd:boolean ;
     amt:provenance ex:datingmechanism#RCA0091, ex:datingmechanism#IA030 .

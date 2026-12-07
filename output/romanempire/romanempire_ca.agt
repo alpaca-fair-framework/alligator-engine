@@ -1,0 +1,72 @@
+#9999
+#true
+#0.238043|0.121938|0.013125
+#data
+name	x	y	z	von	bis	fixed
+fruehkaiserzeitlich	-0.2108	-0.2647	0.0067	1	150	fixed
+2ndHalfFirstCentury	0.0703	0.4207	-0.0479	50	100	fixed
+Usurpator	2.1726	-0.4113	0.0611	69	69	fixed
+Galba	1.3883	-0.2437	0.0580	69	69	fixed
+Otho	1.3883	-0.2437	0.0580	69	69	fixed
+Vespasian	0.0749	0.1566	-0.1459	69	79	fixed
+Titus	-0.1440	0.2233	-0.1798	79	81	fixed
+Domitian	-0.1612	0.2939	0.1194	81	96	fixed
+Nerva	-0.1440	0.2233	-0.1798	96	98	fixed
+Trajan	-0.3772	-0.5711	0.0133	98	117	fixed
+Vitellius	1.3883	-0.2437	0.0580	69	69	fixed
+DomitianConsulate2	-0.3303	0.8416	1.0421	9999	9999	floating
+#provenance
+{
+  "discarded": {
+    "analysed_without_date": [],
+    "by_minimum": [],
+    "dated_without_point": []
+  },
+  "format": 1,
+  "input": {
+    "counts_sha256": "ada837279d275e4a195f0dbcd754633355517f176316096542fb4996f9a06cfb",
+    "dates_sha256": "cdcd49aaf45f89c4fffae411bd440a111a50b957704c7a32d535a7e3d8719e03",
+    "entries": 21,
+    "entries_kept": 21,
+    "pairs_repeated": 0,
+    "types": 4,
+    "units": 8
+  },
+  "method": "correspondence analysis, principal coordinates (Benzecri); after the R script of the ADP service by Allard Mees (FactoMineR CA)",
+  "name": "romanempire",
+  "result": {
+    "axes_turned": [],
+    "eigenvalues": [
+      0.238043,
+      0.121938,
+      0.013125
+    ],
+    "explained_percent": [
+      63.8,
+      32.68,
+      3.52
+    ],
+    "inertia": 0.373106,
+    "points_written": 12
+  },
+  "settings": {
+    "axes": 3,
+    "decimals": 4,
+    "field_separator": "tab",
+    "floating_value": "9999",
+    "header": "detected",
+    "layout": "list",
+    "minimum_for_types": 1,
+    "minimum_for_units": 1,
+    "points_written": "both",
+    "repeated_pairs": "last",
+    "sign_convention": "maxabs",
+    "swap_type_and_unit": false,
+    "text_delimiter": "double",
+    "weights": "eigen"
+  },
+  "software": {
+    "name": "alligator-engine",
+    "version": "0.1.0"
+  }
+}

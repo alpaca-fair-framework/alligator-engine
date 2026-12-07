@@ -109,7 +109,7 @@ def test_everything_a_browser_run_writes_is_what_write_would_write(potterlimes, 
 # ---------------------------------------------------------------------------
 def test_the_package_runs_from_an_unpacked_zip_with_nothing_but_rdflib(tmp_path):
     """Pyodide extracts the ZIP into a directory on sys.path; so does this."""
-    package = build_docs.package(ROOT / "py" / "alligator", tmp_path / "alligator-py.zip")
+    package = build_docs.package(ROOT / "py" / "alligator", tmp_path / "alligator-engine.zip")
     target = tmp_path / "pkg"
     with zipfile.ZipFile(package) as archive:
         archive.extractall(target)

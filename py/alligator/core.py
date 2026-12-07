@@ -259,6 +259,7 @@ def calculate(
         floating_value=marker,
         warnings=tuple(warnings.messages),
         semi=semi,
+        provenance=agt.provenance,
     )
 
 

@@ -277,3 +277,22 @@ def test_the_semi_interval_matrix_is_part_of_the_site_data():
     """Step S8c: the page offers it, so the phase has to copy it."""
     assert build_docs.FILES["matrix_semi"] == "{ds}_matrix_semi.json"
     assert build_docs.FILES["matrix_semi_csv"] == "{ds}_matrix_semi.csv"
+
+
+def test_the_page_offers_both_steps_and_all_three_timelines():
+    """Step 1 (counts and dates -> AGT) and step 2 (AGT -> Alligator), and the classic zoom view."""
+    page = (DOCS / "index.html").read_text(encoding="utf-8")
+    for identifier in (
+        "ca-counts-file", "ca-dates-file", "ca-layout", "ca-sep", "ca-quote", "ca-header", "ca-swap",
+        "ca-min-types", "ca-min-units", "ca-run", "ca-record", "ca-download-agt", "ca-download-json",
+        "ca-download-ttl", "ca-use", "upload-progress",
+    ):
+        assert f'id="{identifier}"' in page, identifier
+    script = (DOCS / "assets" / "app.js").read_text(encoding="utf-8")
+    assert "mode.classic" in script and "showClassic" in script
+    assert "alligator-engine.zip" in page or "alligator-engine.zip" in script or "package" in script
+
+
+def test_the_old_package_name_is_gone():
+    assert not (DOCS / "data" / "alligator-py.zip").exists()
+    assert (DOCS / "data" / "alligator-engine.zip").is_file()

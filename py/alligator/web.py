@@ -5,7 +5,8 @@ the page: the text goes in, the files the `alligator` phase would have written
 come out, and the page shows them with the views it uses for the committed
 results. Nothing is sent anywhere.
 
-Only what needs no engine is offered: the timeline, the graph, the three
+Step 1, `ca`, turns a table of counts and a list of dates into the AGT file
+that step 2 reads (step S5). Step 2 offers only what needs no engine: the timeline, the graph, the three
 matrices, the events, Cypher and both Turtle files. The reasoned graph needs
 AMT.engine and its SHACL and OWL stack, which Pyodide does not carry, so an
 upload has no "reasoned" views (PRIMER, A4).
@@ -72,5 +73,55 @@ def transform_json(text: str, name: str = "upload", **options) -> str:
     """
     try:
         return json.dumps(transform(text, name, **options), ensure_ascii=False)
+    except (AlligatorError, agt_module.AgtError) as error:
+        return json.dumps({"error": str(error)}, ensure_ascii=False)
+
+
+#: The settings of step 1 as the page names them (the ADP's own wording where it
+#: has one) and the names `alligator.ca.Options` uses.
+CA_KEYS = {
+    "layout": "layout", "header": "header", "swap": "swap", "min_types": "min_types",
+    "min_units": "min_units", "duplicates": "duplicates", "coords": "coords",
+    "sign": "sign", "weights": "weights", "precision": "precision",
+}
+
+
+def ca(counts: str, dates: str = "", settings: dict | None = None) -> dict:
+    """Step 1: a table of counts and the dates become an AGT file.
+
+    Returns `{"agt", "dates_template", "warnings", "summary"}`. Without dates the
+    AGT text is empty and `dates_template` is a `dates.csv` to fill in.
+    """
+    from alligator import ca as ca_module
+
+    settings = settings or {}
+    options = ca_module.Options()
+    for key, name in CA_KEYS.items():
+        if key in settings and settings[key] is not None:
+            setattr(options, name, settings[key])
+    if settings.get("sep"):
+        options.separator = ca_module.SEPARATORS[settings["sep"]]
+    if settings.get("quote"):
+        options.quote = ca_module.QUOTES[settings["quote"]]
+    if settings.get("floating_value"):
+        options.floating_value = str(settings["floating_value"])
+    separator = ca_module.SEPARATORS[settings["dates_sep"]] if settings.get("dates_sep") else None
+    name = settings.get("name") or "mydata"
+    answer = ca_module.counts_to_agt(counts, dates, options, dates_separator=separator, name=name)
+    if answer["provenance"] is not None:
+        from alligator import ids
+        from alligator.outputs import provenance
+
+        event_ids = [ids.event_id(row) for row in agt_module.parse(answer["agt"]).rows]
+        record = json.loads(json.dumps(answer["provenance"], sort_keys=True))
+        answer["provenance_json"] = json.dumps(record, indent=2, ensure_ascii=False) + "\n"
+        answer["provenance_ttl"] = provenance.prefixed(provenance.turtle(record, event_ids))
+    return answer
+
+
+def ca_json(counts: str, dates: str = "", settings: dict | None = None) -> str:
+    """`ca`, serialised, with a failure as `{"error": message}`."""
+    try:
+        return json.dumps(ca(counts, dates, settings), ensure_ascii=False)
     except (AlligatorError, agt_module.AgtError) as error:
         return json.dumps({"error": str(error)}, ensure_ascii=False)

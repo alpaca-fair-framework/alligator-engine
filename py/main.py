@@ -1,4 +1,4 @@
-"""alligator-py — single entry point for the whole pipeline.
+"""alligator-engine — single entry point for the whole pipeline.
 
 Run from the repository root:
 
@@ -45,10 +45,13 @@ def phase_ca(args: argparse.Namespace) -> list[Path]:
     """Correspondence analysis: counts + dates -> *.agt."""
     from ca.ca import run
 
+    # The result goes to output/, not over data/<ds>/<ds>.agt: the committed
+    # AGT files are the ADP's own and cannot all be rebuilt from the counts
+    # (PRIMER, S5), so an input must never be overwritten by a phase.
     return run(
         counts=DATA_DIR / args.dataset / "counts.csv",
         dates=DATA_DIR / args.dataset / "dates.csv",
-        out=DATA_DIR / args.dataset / f"{args.dataset}.agt",
+        out=OUTPUT_DIR / args.dataset / f"{args.dataset}_ca.agt",
         args=args,
     )
 
@@ -109,7 +112,7 @@ DEFAULT_ORDER = ["ca", "alligator", "docs"]
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="python py/main.py",
-        description="alligator-py — Allen transformer pipeline.",
+        description="alligator-engine — Allen transformer pipeline.",
     )
     parser.add_argument(
         "phase",
@@ -148,6 +151,11 @@ def build_parser() -> argparse.ArgumentParser:
         ),
     )
 
+    ca_group = parser.add_argument_group("ca phase (the settings of the ADP page)")
+    from alligator import ca as ca_module
+
+    ca_module.add_arguments(ca_group)
+
     group = parser.add_argument_group("alligator phase")
     group.add_argument(
         "--floating-value",
@@ -162,7 +170,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     group.add_argument(
         "--formats",
-        default="timeline,graph,matrix,cypher,img,ttl,amt",
+        default="timeline,graph,matrix,cypher,img,ttl,amt,events",
         help=(
             "comma-separated list of output formats to write; 'img' draws the "
             "four figures as SVG and JPEG"

@@ -289,10 +289,16 @@ def test_no_event_is_related_to_itself(romanempire, written_ttl):
 # --------------------------------------------------------------------------
 # the AMT file
 # --------------------------------------------------------------------------
+def without_weight(found: set[tuple]) -> set[tuple]:
+    """The relations alone. Since D-27 a relation between two dated events is
+    fw:Certainty with weight 1.0, where the Java original wrote 0.99."""
+    return {item[:3] for item in found}
+
+
 def test_the_amt_relations_match_the_reference(golden, written_amt):
     ours = parse(written_amt)
     theirs = parse(golden["amt"])
-    assert statements(ours, amt_names(ours)) == statements(theirs, amt_names(theirs))
+    assert without_weight(statements(ours, amt_names(ours))) == without_weight(statements(theirs, amt_names(theirs)))
 
 
 def test_the_potterlimes_amt_relations_match_the_reference(
@@ -300,7 +306,7 @@ def test_the_potterlimes_amt_relations_match_the_reference(
 ):
     ours = parse(amt_module.amt(potterlimes))
     theirs = parse(golden_potterlimes["amt"])
-    assert statements(ours, amt_names(ours)) == statements(theirs, amt_names(theirs))
+    assert without_weight(statements(ours, amt_names(ours))) == without_weight(statements(theirs, amt_names(theirs)))
 
 
 def test_the_weights_are_decimals_and_follow_the_subject(romanempire, written_amt):
@@ -310,7 +316,32 @@ def test_the_weights_are_decimals_and_follow_the_subject(romanempire, written_am
         weight = graph.value(node, amt_module.AMT.weight)
         assert weight.datatype == XSD.decimal
         weights[str(weight)] = weights.get(str(weight), 0) + 1
-    assert weights == {"0.99": 61, "0.95": 7}
+    # D-27: the 54 relations between two dated events are certain (1.0), the
+    # 7 + 7 with a floating end keep the Java weights.
+    assert weights == {"1.0": 54, "0.99": 7, "0.95": 7}
+
+
+def test_every_relation_says_how_certain_it_is_and_how_it_got_there(romanempire, written_amt):
+    """D-27: the hextuple. Certainty comes with weight 1.0, uncertainty with a method."""
+    from rdflib import Namespace
+
+    fw = Namespace("http://w3id.org/fw_ontology/")
+    alligator = Namespace("http://archaeology.link/ontology#")
+    graph = parse(written_amt)
+    seen = {}
+    for node in graph.subjects(RDF.subject, None):
+        role = str(graph.value(node, RDF.predicate)).rsplit("#", 1)[-1]
+        if role in SEMI_ROLES:
+            assert graph.value(node, fw.hasType) is None
+            continue
+        kind, method = graph.value(node, fw.hasType), graph.value(node, fw.hasMethod)
+        weight = str(graph.value(node, amt_module.AMT.weight))
+        seen[(kind, method, weight == "1.0")] = True
+        if kind == fw.Certainty:
+            assert method == alligator.GivenInFile and weight == "1.0"
+        else:
+            assert kind == fw.Uncertainty and method == alligator.NearestFixedNeighbour and weight != "1.0"
+    assert len(seen) == 2
 
 
 def test_every_relation_with_the_dated_event_as_subject_is_the_lighter_one(

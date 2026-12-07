@@ -1,6 +1,6 @@
 # alligator (Java) — reference copy
 
-This is the implementation alligator-py is ported from, kept here **for reading
+This is the implementation alligator-engine is ported from, kept here **for reading
 only**. It is not built, not run and not modified by anything in this
 repository; it exists so that a question about the original behaviour can be
 answered from the same checkout as the answer.
@@ -48,7 +48,7 @@ Kept, and why:
 
 The known defects in this code are registered in `PRIMER.md`, part A8, with the
 evidence for each. Read that table before concluding that a difference in
-alligator-py is a porting mistake.
+alligator-engine is a porting mistake.
 
 ## Upstream README
 

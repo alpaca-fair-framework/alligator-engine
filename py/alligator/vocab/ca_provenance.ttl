@@ -1,0 +1,40 @@
+# Terms of the Alligator namespace used by the provenance of a correspondence
+# analysis (py/alligator/outputs/provenance.py). A fragment without an
+# owl:Ontology header, like semi_intervals.ttl: meant to move into the LADO core
+# (PRIMER A9, S9). Written by hand, one line per term.
+
+@prefix : <http://archaeology.link/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix fw: <http://w3id.org/fw_ontology/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:CorrespondenceAnalysis a owl:Class ; rdfs:subClassOf prov:Activity ; rdfs:label "CorrespondenceAnalysis" ; rdfs:comment "The correspondence analysis that turned a table of counts into the coordinates of an AGT file." .
+:DiscardedItem a owl:Class ; rdfs:label "DiscardedItem" ; rdfs:comment "Something the analysis left out: a type or unit under the minimum, a point without a date, a date without a point." .
+:setting a owl:ObjectProperty ; rdfs:label "setting" ; rdfs:comment "a setting of the analysis, as a name and a value" .
+:settingName a owl:DatatypeProperty ; rdfs:label "settingName" ; rdfs:comment "name of a setting" .
+:settingValue a owl:DatatypeProperty ; rdfs:label "settingValue" ; rdfs:comment "value of a setting, as text" .
+:discarded a owl:ObjectProperty ; rdfs:label "discarded" ; rdfs:comment "something the analysis left out" .
+:discardedKind a owl:DatatypeProperty ; rdfs:label "discardedKind" ; rdfs:comment "what was left out: type, unit, point or date" .
+:discardedReason a owl:DatatypeProperty ; rdfs:label "discardedReason" ; rdfs:comment "why it was left out" .
+:softwareVersion a owl:DatatypeProperty ; rdfs:label "softwareVersion" ; rdfs:comment "version of the software that ran the analysis" .
+:countsSha256 a owl:DatatypeProperty ; rdfs:label "countsSha256" ; rdfs:comment "SHA-256 of the table of counts as read" .
+:datesSha256 a owl:DatatypeProperty ; rdfs:label "datesSha256" ; rdfs:comment "SHA-256 of the table of dates as read" .
+:entriesRead a owl:DatatypeProperty ; rdfs:label "entriesRead" ; rdfs:comment "type/unit pairs in the table of counts" .
+:entriesKept a owl:DatatypeProperty ; rdfs:label "entriesKept" ; rdfs:comment "pairs left after the minimum conditions" .
+:typesKept a owl:DatatypeProperty ; rdfs:label "typesKept" ; rdfs:comment "types left after the minimum conditions" .
+:unitsKept a owl:DatatypeProperty ; rdfs:label "unitsKept" ; rdfs:comment "units left after the minimum conditions" .
+:inertia a owl:DatatypeProperty ; rdfs:label "inertia" ; rdfs:comment "total inertia of the table, the sum of all eigenvalues" .
+:pointsWritten a owl:DatatypeProperty ; rdfs:label "pointsWritten" ; rdfs:comment "points written into the AGT file" .
+:eigenvalueX a owl:DatatypeProperty ; rdfs:label "eigenvalueX" ; rdfs:comment "eigenvalue of the first axis" .
+:eigenvalueY a owl:DatatypeProperty ; rdfs:label "eigenvalueY" ; rdfs:comment "eigenvalue of the second axis" .
+:eigenvalueZ a owl:DatatypeProperty ; rdfs:label "eigenvalueZ" ; rdfs:comment "eigenvalue of the third axis" .
+:explainedPercentX a owl:DatatypeProperty ; rdfs:label "explainedPercentX" ; rdfs:comment "percentage of the inertia on the first axis" .
+:explainedPercentY a owl:DatatypeProperty ; rdfs:label "explainedPercentY" ; rdfs:comment "percentage of the inertia on the second axis" .
+:explainedPercentZ a owl:DatatypeProperty ; rdfs:label "explainedPercentZ" ; rdfs:comment "percentage of the inertia on the third axis" .
+:axisTurned a owl:DatatypeProperty ; rdfs:label "axisTurned" ; rdfs:comment "an axis whose sign was turned by the sign convention" .
+
+# How an Alligator relation got its weight (fw:hasMethod of the hextuple, D-27).
+:GivenInFile a fw:PropagationMethod ; rdfs:label "given in file" ; rdfs:comment "Both events are dated in the AGT file; the relation is read from those dates." .
+:NearestFixedNeighbour a fw:PropagationMethod ; rdfs:label "nearest fixed neighbour" ; rdfs:comment "At least one end of an event was floating and taken from its nearest fixed neighbour (Java original)." .

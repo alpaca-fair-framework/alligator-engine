@@ -104,6 +104,8 @@ class Result:
     #: `sb`, ...), only where it says more than `?` and less than a single Allen
     #: relation (step S8b, `freksa.written_role`).
     semi: dict[str, dict[str, str]] = field(default_factory=dict)
+    #: What the correspondence analysis recorded at the end of the AGT file, if it did.
+    provenance: dict | None = None
 
     def __len__(self) -> int:
         return len(self.events)

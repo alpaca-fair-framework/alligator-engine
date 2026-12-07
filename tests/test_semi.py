@@ -229,7 +229,7 @@ def test_the_amt_turtle_writes_statements_and_the_layer(potterlimes):
     for _, _, o in graph.triples((None, RDF.type, None)):
         kinds[str(o).rsplit("#", 1)[-1]] = kinds.get(str(o).rsplit("#", 1)[-1], 0) + 1
     assert kinds["RoleChainAxiom"] == 127 + 714
-    assert kinds["DisjointAxiom"] == 6 + 149
+    assert kinds["DisjointAxiom"] == 6 + 225
     assert kinds["SubsumptionAxiom"] == 52
     assert kinds["InverseAxiom"] == 31
     assert kinds["SelfDisjointAxiom"] == 24

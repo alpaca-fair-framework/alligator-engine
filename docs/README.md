@@ -8,7 +8,7 @@ place to transform an `*.agt` file of your own.
 | `index.html`, `assets/app.js`, `charts.js`, `figure.js`, `upload.js`, `app.css`, `.nojekyll` | authored | the page |
 | `assets/palette.css`, `site.css`, `site.js`, `img/`, `vendor/roboto/` | copied | from `alpaca-fair-framework.github.io`, so that the viewer looks like the other pages of the family; licences in `vendor/LICENSES.md` |
 | `vendor/` | authored, third-party | vis.js, CodeMirror, Roboto |
-| `data/` | **generated** | `python py/main.py docs` copies what the page shows from `output/<dataset>/` under the same names, writes `data/index.json` and `data/alligator-py.zip` (the package that runs in the browser) |
+| `data/` | **generated** | `python py/main.py docs` copies what the page shows from `output/<dataset>/` under the same names, writes `data/index.json` and `data/alligator-engine.zip` (the package that runs in the browser) |
 
 Rebuild after any change to `output/` or to `py/alligator/`:
 

@@ -12,7 +12,7 @@ Both sets share two caveats from `PRIMER.md`:
 2. **Two known intentional deviations.** The Cypher files contain `DURINGi`,
    `MEETSi` and `OVERLAPSi` instead of `CONTAINS`, `MET_BY` and
    `OVERLAPPED_BY` (A8, D-02), and the matrix, graph and Cypher files contain
-   self-relations that alligator-py excludes (A8, D-13). Tests name these as
+   self-relations that alligator-engine excludes (A8, D-13). Tests name these as
    explicit exception tables rather than loosening the comparison.
 
 ## romanempire/

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alligator | An Allen Transformer</title>
+<title>alligator-engine | An Allen Transformer</title>
 <meta name="description" content="Alligator, an Allen transformer: timeline, graph, matrices and RDF of archaeological correspondence analysis results.">
 <meta name="author" content="LEIZA, Florian Thiery, Allard W. Mees">
 <link rel="icon" type="image/png" href="assets/img/alligator-small.png">
@@ -21,14 +21,14 @@
 <a href="https://alpaca-fair-framework.github.io/">Alpaca FAIR Framework</a>
 <a href="https://alpaca-fair-framework.github.io/amt-engine/">AMT.engine</a>
 <a href="https://github.com/alpaca-fair-framework/amt-runner">AMT.runner</a>
-<a href="https://github.com/alpaca-fair-framework/alligator-py">GitHub</a>
-<a href="https://github.com/alpaca-fair-framework/alligator-py/blob/main/PRIMER.md">PRIMER</a>
+<a href="https://github.com/alpaca-fair-framework/alligator-engine">GitHub</a>
+<a href="https://github.com/alpaca-fair-framework/alligator-engine/blob/main/PRIMER.md">PRIMER</a>
 </nav>
 <button type="button" class="theme push" id="lang-toggle" aria-label="Switch language: English or German">Deutsch</button><button type="button" class="theme" id="theme-toggle" aria-label="Switch between light and dark mode">Dark mode</button>
 </div></header>
 
 <main>
-<h1>alligator-py <span class="note">An Allen Transformer</span></h1>
+<h1>alligator-engine <span class="note">An Allen Transformer</span></h1>
 <p class="lead" data-l="en">The results of the Alligator pipeline, as the committed files of the repository show them: timeline, graph, matrices, RDF. Or drop your own <code>*.agt</code> file below and transform it right here.</p>
 <p class="lead" data-l="de">Die Ergebnisse der Alligator-Pipeline, so wie die eingecheckten Dateien des Repositorys sie zeigen: Zeitleiste, Graph, Matrizen, RDF. Oder ziehe unten eine eigene <code>*.agt</code>-Datei hinein und wandle sie gleich hier um.</p>
 
@@ -37,18 +37,83 @@
 <select id="dataset" aria-label="Dataset"></select>
 <label class="btn-s" for="agt-file"><span data-l="en">Open an .agt file…</span><span data-l="de">.agt-Datei öffnen…</span></label>
 <input class="hidden-input" type="file" id="agt-file" accept=".agt,.txt,text/plain">
+<button type="button" class="btn-s" id="own-toggle"><span data-l="en">Your own data…</span><span data-l="de">Eigene Daten…</span></button>
 <div id="views" role="tablist" aria-label="Views"></div>
 </section>
 
 <section id="upload" class="card" hidden>
-<h2 style="margin-top:.2rem"><span data-l="en">Your own file</span><span data-l="de">Deine eigene Datei</span></h2>
+<h2 style="margin-top:.2rem"><span data-l="en">Your own data</span><span data-l="de">Deine eigenen Daten</span></h2>
+<p class="note" data-l="en">Two steps, as on the ADP page: <b>1</b> turns a table of counts and the dates of its units into an AGT file with a correspondence analysis, <b>2</b> transforms an AGT file. Start with step 2 if you already have one. Everything runs in your browser, with the same Python package as the command line; nothing is sent anywhere.</p>
+<p class="note" data-l="de">Zwei Schritte wie auf der ADP-Seite: <b>1</b> macht aus einer Zähltabelle und den Datierungen ihrer Units mit einer Korrespondenzanalyse eine AGT-Datei, <b>2</b> wandelt eine AGT-Datei um. Wer schon eine hat, beginnt mit Schritt 2. Alles läuft in deinem Browser, mit demselben Python-Paket wie auf der Kommandozeile; nichts wird gesendet.</p>
+
+<p id="upload-status" class="note" aria-live="polite"></p>
+<div class="step" id="step1">
+<h3><span class="badge">1</span> <span data-l="en">Correspondence analysis: counts and dates → AGT</span><span data-l="de">Korrespondenzanalyse: Zählungen und Datierungen → AGT</span></h3>
+<div class="sub">
+<label class="btn-s" for="ca-counts-file"><span data-l="en">Open counts…</span><span data-l="de">Zählungen öffnen…</span></label>
+<input class="hidden-input" type="file" id="ca-counts-file" accept=".csv,.tsv,.txt,text/plain">
+<span id="ca-counts-name" class="note"></span>
+<label class="btn-s" for="ca-dates-file"><span data-l="en">Open dates…</span><span data-l="de">Datierungen öffnen…</span></label>
+<input class="hidden-input" type="file" id="ca-dates-file" accept=".csv,.txt,text/plain">
+<span id="ca-dates-name" class="note"></span>
+</div>
+<div class="settings">
+<label><span data-l="en">Format of the counts</span><span data-l="de">Format der Zählungen</span>
+<select id="ca-layout"></select></label>
+<label><span data-l="en">Field separator</span><span data-l="de">Feldtrenner</span>
+<select id="ca-sep"></select></label>
+<label><span data-l="en">Text delimiter</span><span data-l="de">Texttrenner</span>
+<select id="ca-quote"></select></label>
+<label><span data-l="en">Header line</span><span data-l="de">Kopfzeile</span>
+<select id="ca-header"></select></label>
+<label><input type="checkbox" id="ca-swap"> <span data-l="en">swap type and unit</span><span data-l="de">Type und Unit vertauschen</span></label>
+<label><span data-l="en">Minimum for types</span><span data-l="de">Minimum für Types</span> <input type="number" id="ca-min-types" min="1" value="1"></label>
+<label><span data-l="en">Minimum for units</span><span data-l="de">Minimum für Units</span> <input type="number" id="ca-min-units" min="1" value="1"></label>
+<label><span data-l="en">Points in the file</span><span data-l="de">Punkte in der Datei</span>
+<select id="ca-coords"></select></label>
+</div>
+<details class="more"><summary><span data-l="en">More settings</span><span data-l="de">Weitere Einstellungen</span></summary>
+<div class="settings">
+<label><span data-l="en">A pair that occurs twice</span><span data-l="de">Ein Paar, das doppelt vorkommt</span>
+<select id="ca-duplicates"></select></label>
+<label><span data-l="en">Sign of the axes</span><span data-l="de">Vorzeichen der Achsen</span>
+<select id="ca-sign"></select></label>
+<label><span data-l="en">Weights (line 3)</span><span data-l="de">Gewichte (Zeile 3)</span>
+<select id="ca-weights"></select></label>
+<label><span data-l="en">Decimals</span><span data-l="de">Nachkommastellen</span> <input type="number" id="ca-precision" min="1" max="10" value="4"></label>
+<label><span data-l="en">Floating value</span><span data-l="de">Floating-Wert</span> <input type="text" id="ca-floating" value="9999" size="6"></label>
+</div>
+</details>
+<p class="note" data-l="en"><b>Dates</b> as CSV with the header <code>name,from,to,fixed</code>, one line per point; <code>fixed</code> is <code>fixed</code> or <code>floating</code>, an open end is <code>9999</code>. Leave it empty and run: you get a table to fill in.</p>
+<p class="note" data-l="de"><b>Datierungen</b> als CSV mit der Kopfzeile <code>name,from,to,fixed</code>, eine Zeile je Punkt; <code>fixed</code> ist <code>fixed</code> oder <code>floating</code>, ein offenes Ende ist <code>9999</code>. Leer lassen und starten: dann entsteht eine Tabelle zum Ausfüllen.</p>
+<textarea id="ca-dates" rows="6" spellcheck="false" aria-label="Dates"></textarea>
+<div class="sub">
+<label><span data-l="en">Name of the dataset</span><span data-l="de">Name des Datensatzes</span> <input type="text" id="ca-name" value="mydata" size="14"></label>
+<button type="button" class="btn-s on" id="ca-run"><span data-l="en">Run the correspondence analysis</span><span data-l="de">Korrespondenzanalyse starten</span></button>
+</div>
+<div id="ca-result" hidden>
+<p id="ca-summary" class="note"></p>
+<p id="ca-record" class="note"></p>
+<pre id="ca-agt" class="agt-preview"></pre>
+<div class="sub">
+<button type="button" class="btn-s" id="ca-download-agt"><span data-l="en">Download the .agt file</span><span data-l="de">.agt-Datei herunterladen</span></button>
+<button type="button" class="btn-s" id="ca-download-json"><span data-l="en">Record as JSON</span><span data-l="de">Protokoll als JSON</span></button>
+<button type="button" class="btn-s" id="ca-download-ttl"><span data-l="en">Record as Turtle</span><span data-l="de">Protokoll als Turtle</span></button>
+<button type="button" class="btn-s on" id="ca-use"><span data-l="en">Continue with step 2 →</span><span data-l="de">Weiter mit Schritt 2 →</span></button>
+</div>
+</div>
+</div>
+
+<div class="step" id="step2">
+<h3><span class="badge">2</span> <span data-l="en">Transform an AGT file</span><span data-l="de">AGT-Datei umwandeln</span></h3>
 <div class="drop" id="drop">
-<span data-l="en">Drop an <code>*.agt</code> file here, or use “Open an .agt file…”.</span>
-<span data-l="de">Ziehe eine <code>*.agt</code>-Datei hierher oder nutze „.agt-Datei öffnen…“.</span>
+<span data-l="en">Drop an <code>*.agt</code> file here, or use “Open an .agt file…” above.</span>
+<span data-l="de">Ziehe eine <code>*.agt</code>-Datei hierher oder nutze oben „.agt-Datei öffnen…“.</span>
 </div>
 <progress id="upload-progress" max="100" hidden></progress>
-<p class="note" data-l="en">The transformation runs in your browser, with the same Python package as the command line. Your file is not sent anywhere. The first use loads Python (Pyodide, about 10 MB) from cdn.jsdelivr.net and the library rdflib from PyPI; nothing is loaded before you choose a file. The reasoned AMT views need AMT.engine and are only available for the committed datasets.</p>
-<p class="note" data-l="de">Die Umwandlung läuft in deinem Browser, mit demselben Python-Paket wie auf der Kommandozeile. Deine Datei wird nirgendwohin gesendet. Die erste Benutzung lädt Python (Pyodide, etwa 10 MB) von cdn.jsdelivr.net und die Bibliothek rdflib von PyPI; vor der Dateiwahl wird nichts geladen. Die AMT-Ansichten mit Schlussfolgerung brauchen die AMT.engine und gibt es nur für die eingecheckten Datensätze.</p>
+<p class="note" data-l="en">The first use loads Python (Pyodide, about 10 MB) from cdn.jsdelivr.net and the library rdflib from PyPI; nothing is loaded before you use one of the two steps. The reasoned AMT views need AMT.engine and are only available for the committed datasets.</p>
+<p class="note" data-l="de">Die erste Benutzung lädt Python (Pyodide, etwa 10 MB) von cdn.jsdelivr.net und die Bibliothek rdflib von PyPI; vor dem Benutzen eines der beiden Schritte wird nichts geladen. Die AMT-Ansichten mit Schlussfolgerung brauchen die AMT.engine und gibt es nur für die eingecheckten Datensätze.</p>
+</div>
 </section>
 
 <section id="stage" class="card" aria-live="polite">

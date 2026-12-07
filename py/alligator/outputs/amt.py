@@ -64,8 +64,18 @@ PREFIXES: dict[str, str] = {
     "amt": str(AMT),
     "rgzm": str(RGZM),
     "ae": str(EVENT),
+    "fw": "http://w3id.org/fw_ontology/",
+    "alligator": "http://archaeology.link/ontology#",
     "xsd": str(XSD),
 }
+
+FW = Namespace(PREFIXES["fw"])
+ALLIGATOR = Namespace(PREFIXES["alligator"])
+
+#: How a statement came about (hextuple, D-27): both events are dated in the
+#: file, or at least one end was taken from the nearest fixed neighbour.
+METHOD_GIVEN = ALLIGATOR.GivenInFile
+METHOD_NEIGHBOUR = ALLIGATOR.NearestFixedNeighbour
 
 #: The concept every event is an instance of.
 EVENT_CONCEPT = RGZM.Event
@@ -87,6 +97,10 @@ ROLES: dict[str, str] = {
     "d": "d",
     "di": "di",
 }
+
+#: Weight of a relation between two events that are both dated in the file.
+#: A certain statement holds fully (fw:Certainty, AMT-W206).
+WEIGHT_CERTAIN = Literal("1.0", datatype=XSD.decimal)
 
 #: Weight of a relation whose subject was dated in the file.
 WEIGHT_FIXED = Literal("0.99", datatype=XSD.decimal)
@@ -175,6 +189,7 @@ def document(result: Result) -> turtle.Document:
         doc.add(subject, RDFS.label, Literal(event.name))
         doc.end_block()
 
+    by_id = {event.id: event for event in result.events}
     for one in result.events:
         for other in result.events:
             sign = result.relation(one.id, other.id)
@@ -184,11 +199,15 @@ def document(result: Result) -> turtle.Document:
             doc.add(statement, RDF.subject, iri(one.id))
             doc.add(statement, RDF.object, iri(other.id))
             doc.add(statement, RDF.predicate, role(sign))
-            doc.add(
-                statement,
-                AMT.weight,
-                WEIGHT_FIXED if one.fixed else WEIGHT_DATED,
-            )
+            other_event = by_id[other.id]
+            if one.fixed and other_event.fixed:
+                doc.add(statement, AMT.weight, WEIGHT_CERTAIN)
+                doc.add(statement, FW.hasType, FW.Certainty)
+                doc.add(statement, FW.hasMethod, METHOD_GIVEN)
+            else:
+                doc.add(statement, AMT.weight, WEIGHT_FIXED if one.fixed else WEIGHT_DATED)
+                doc.add(statement, FW.hasType, FW.Uncertainty)
+                doc.add(statement, FW.hasMethod, METHOD_NEIGHBOUR)
 
     for one in result.events:
         for other in result.events:

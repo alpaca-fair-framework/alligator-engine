@@ -20,7 +20,22 @@
       "view.matrix_semi": "Semi-interval matrix", "view.matrix_dist": "Distance matrix",
       "view.ttl": "Turtle", "view.amt_ttl": "AMT Turtle", "view.cypher": "Cypher",
       "view.reasoned": "Reasoned graph", "view.reasoned_ttl": "Reasoned Turtle",
-      "mode.bars": "Bars", "mode.rows": "Rows with CA",
+      "mode.bars": "Bars", "mode.rows": "Rows with CA", "mode.classic": "Classic (zoom)",
+      "side.2d": "2D", "side.3d": "3D", "side.hint3d": "Drag the plot to turn it.",
+      "ca.run": "Calculating the correspondence analysis…", "ca.failed": "The analysis failed: {message}",
+      "ca.summary": "{entries} entries, {kept} after the minimum conditions; {types} types, {units} units; {points} points written, eigenvalues {eig}.",
+      "ca.discarded": "Left out: {types} type(s) and {units} unit(s) under the minimum, {nodate} point(s) without a date, {nopoint} date(s) without a point.",
+      "ca.recorded": "The settings and what was left out travel with the file (#provenance) and as JSON and Turtle.",
+      "ca.template": "No dates given: a table to fill in was written into the field. Enter from, to and fixed, then run again.",
+      "ca.nocounts": "Open a file of counts first.",
+      "ca.o.list": "list: type, unit, incidences", "ca.o.matrix": "matrix of types and units",
+      "ca.o.tab": "tab", "ca.o.comma": "comma", "ca.o.semicolon": "semicolon", "ca.o.space": "space",
+      "ca.o.double": "double quote", "ca.o.single": "single quote", "ca.o.none": "none",
+      "ca.o.auto": "detect", "ca.o.yes": "yes", "ca.o.no": "no",
+      "ca.o.both": "units and types", "ca.o.col": "units only (as the R script)", "ca.o.row": "types only",
+      "ca.o.last": "last count (as the R script)", "ca.o.sum": "add up",
+      "ca.o.maxabs": "largest coordinate positive", "ca.o.asis": "as calculated",
+      "ca.o.eigen": "eigenvalues", "ca.o.equal": "equal, 1|1|1",
       "fig.svg": "SVG", "fig.png": "PNG (high resolution)", "fig.full": "Full screen",
       "sort.label": "Sort by", "sort.start": "start", "sort.name": "name", "sort.x": "CA x", "sort.y": "CA y", "sort.z": "CA z",
       "layout.label": "Layout", "layout.force": "force", "layout.circle": "circle", "layout.time": "by time",
@@ -61,7 +76,22 @@
       "view.matrix_semi": "Halbintervall-Matrix", "view.matrix_dist": "Distanzmatrix",
       "view.ttl": "Turtle", "view.amt_ttl": "AMT-Turtle", "view.cypher": "Cypher",
       "view.reasoned": "Graph mit Schlussfolgerung", "view.reasoned_ttl": "Turtle mit Schlussfolgerung",
-      "mode.bars": "Balken", "mode.rows": "Zeilen mit CA",
+      "mode.bars": "Balken", "mode.rows": "Zeilen mit CA", "mode.classic": "Klassisch (Zoom)",
+      "side.2d": "2D", "side.3d": "3D", "side.hint3d": "Zum Drehen den Plot ziehen.",
+      "ca.run": "Die Korrespondenzanalyse wird berechnet …", "ca.failed": "Die Analyse ist fehlgeschlagen: {message}",
+      "ca.summary": "{entries} Einträge, {kept} nach den Minimalbedingungen; {types} Types, {units} Units; {points} Punkte geschrieben, Eigenwerte {eig}.",
+      "ca.discarded": "Weggelassen: {types} Type(s) und {units} Unit(s) unter dem Minimum, {nodate} Punkt(e) ohne Datierung, {nopoint} Datierung(en) ohne Punkt.",
+      "ca.recorded": "Einstellungen und Verworfenes reisen mit der Datei (#provenance) sowie als JSON und Turtle.",
+      "ca.template": "Keine Datierungen angegeben: eine Tabelle zum Ausfüllen steht jetzt im Feld. Trage from, to und fixed ein und starte erneut.",
+      "ca.nocounts": "Öffne zuerst eine Datei mit Zählungen.",
+      "ca.o.list": "Liste: Type, Unit, Incidences", "ca.o.matrix": "Matrix aus Types und Units",
+      "ca.o.tab": "Tabulator", "ca.o.comma": "Komma", "ca.o.semicolon": "Semikolon", "ca.o.space": "Leerzeichen",
+      "ca.o.double": "doppeltes Anführungszeichen", "ca.o.single": "einfaches Anführungszeichen", "ca.o.none": "keiner",
+      "ca.o.auto": "erkennen", "ca.o.yes": "ja", "ca.o.no": "nein",
+      "ca.o.both": "Units und Types", "ca.o.col": "nur Units (wie das R-Skript)", "ca.o.row": "nur Types",
+      "ca.o.last": "letzte Zählung (wie das R-Skript)", "ca.o.sum": "addieren",
+      "ca.o.maxabs": "größte Koordinate positiv", "ca.o.asis": "wie berechnet",
+      "ca.o.eigen": "Eigenwerte", "ca.o.equal": "gleich, 1|1|1",
       "fig.svg": "SVG", "fig.png": "PNG (hochauflösend)", "fig.full": "Vollbild",
       "sort.label": "Sortieren nach", "sort.start": "Beginn", "sort.name": "Name", "sort.x": "CA x", "sort.y": "CA y", "sort.z": "CA z",
       "layout.label": "Anordnung", "layout.force": "Kräfte", "layout.circle": "Kreis", "layout.time": "nach Zeit",
@@ -163,7 +193,8 @@
 
   var state = {
     index: null, datasets: [], dataset: null, view: null, live: null,
-    mode: "bars", sort: "start", layout: "force", proj: "xy",
+    mode: "bars", sort: "start", layout: "force", proj: "xy", dim: "2d", turn: { yaw: 0.6, pitch: 0.35 },
+    ca: null,
     hidden: {}, inferred: true
   };
   var memory = {};
@@ -212,6 +243,11 @@
     els.message.hidden = !text;
     els.message.className = kind || "";
     els.message.textContent = text || "";
+    var status = document.getElementById("upload-status");
+    if (status && !els.upload.hidden) {
+      status.textContent = text || "";
+      status.className = "note " + (kind || "");
+    }
   }
 
   function escapeHtml(value) {
@@ -344,32 +380,86 @@
     els.figbar.hidden = false;
   }
 
-  // the CA plot beside a view, with a choice of the two axes
+  // the CA plot beside a view: two axes at a time, or all three turned by hand
   function sidePanel(events) {
     els.split.className = "split";
     els.side.hidden = false;
     els.side.innerHTML = "<h3>" + escapeHtml(t("side.ca")) + "</h3>";
-    var pick = segmented(
-      [["xy", "x / y"], ["xz", "x / z"], ["yz", "y / z"]], state.proj,
-      function (value) { state.proj = value; render(); }
-    );
     var head = document.createElement("div");
     head.className = "sub";
-    head.appendChild(labelled(t("side.axes"), pick));
-    els.side.appendChild(head);
+    head.appendChild(segmented([["2d", t("side.2d")], ["3d", t("side.3d")]], state.dim, function (value) { state.dim = value; render(); }));
     var holder = document.createElement("div");
     holder.className = "ca-holder";
-    Charts.caPlot(holder, events, state.proj);
+    var suffix;
+    if (state.dim === "3d") {
+      head.appendChild(document.createTextNode(t("side.hint3d")));
+      Charts.ca3d(holder, events, state.turn);
+      suffix = "3d";
+    } else {
+      head.appendChild(labelled(t("side.axes"), segmented(
+        [["xy", "x / y"], ["xz", "x / z"], ["yz", "y / z"]], state.proj,
+        function (value) { state.proj = value; render(); }
+      )));
+      Charts.caPlot(holder, events, state.proj);
+      suffix = state.proj;
+    }
+    els.side.appendChild(head);
     els.side.appendChild(Figure.bar(
       holder, function () { return Figure.fromChart(holder.querySelector("svg.chart")); },
-      state.dataset.id + "_ca_" + state.proj, figureLabel
+      state.dataset.id + "_ca_" + suffix, figureLabel
     ));
     els.side.appendChild(holder);
   }
 
   // ----------------------------------------------------------------- views
+  // The timeline of the first version of the page: vis.js, with zoom and pan.
+  // Years become dates (the year 69 is 69 CE) so that the axis reads as years.
+  function yearDate(value) {
+    var date = new Date(Date.UTC(2000, 0, 1));
+    date.setUTCFullYear(Math.floor(value), 0, 1);
+    return date;
+  }
+
+  function showClassic(dataset) {
+    return Promise.all([load(dataset.files.timeline, "json"), loadEvents(dataset)]).then(function (both) {
+      var items = both[0].map(function (item) {
+        var start = Math.min(item.start, item.end);
+        var end = Math.max(item.start, item.end);
+        var out = { id: item.id, content: item.content, className: item.className, start: yearDate(start) };
+        if (item.type === "point" || start === end) {
+          out.type = "point";
+        } else {
+          out.end = yearDate(end);
+        }
+        return out;
+      });
+      legend([
+        chip(t("legend.fixed"), "background: var(--fixed)"),
+        chip(t("legend.floating"), "background: var(--floating)"),
+        chip(t("legend.error"), "background: var(--error)")
+      ]);
+      state.live = new vis.Timeline(els.canvas, new vis.DataSet(items), {
+        orientation: "top",
+        format: { minorLabels: { year: "Y" }, majorLabels: { year: "", month: "Y", day: "Y" } }
+      });
+      // the figure of this variant is the bars chart of the same events
+      figure(function () {
+        var scratch = document.createElement("div");
+        scratch.style.cssText = "position:absolute;left:-9999px;top:0;width:900px";
+        document.body.appendChild(scratch);
+        try {
+          Charts.timeline(scratch, both[1], { strips: false, sort: "start" });
+          return Figure.fromChart(scratch.querySelector("svg.chart"));
+        } finally {
+          document.body.removeChild(scratch);
+        }
+      }, "bars");
+      sidePanel(both[1]);
+    });
+  }
+
   function showTimeline(dataset) {
-    var modes = [["bars", t("mode.bars")], ["rows", t("mode.rows")]];
+    var modes = [["bars", t("mode.bars")], ["rows", t("mode.rows")], ["classic", t("mode.classic")]];
     var nodes = [segmented(modes, state.mode, function (value) { state.mode = value; render(); })];
     {
       var select = document.createElement("select");
@@ -385,6 +475,9 @@
     }
     toolbar(nodes);
 
+    if (state.mode === "classic") {
+      return showClassic(dataset);
+    }
     return loadEvents(dataset).then(function (events) {
       legend([
         chip(t("legend.fixed"), "background: var(--fixed)"),
@@ -766,7 +859,7 @@
     els.upload.hidden = false;
     els.drop.classList.remove("over");
     progress(0, 4);
-    Upload.transform(file, DATA + (state.index.package || "alligator-py.zip"), progress)
+    Upload.transform(file, DATA + (state.index.package || "alligator-engine.zip"), progress)
       .then(function (answer) {
         els.progress.hidden = true;
         register(answer);
@@ -783,7 +876,145 @@
       });
   }
 
+  // ------------------------------------------------- step 1: the analysis
+  // the choices of step 1, value -> text key (the select boxes are filled from
+  // here so that the words follow the language of the page)
+  var CA_CHOICES = {
+    "ca-layout": ["list", "matrix"],
+    "ca-sep": ["tab", "comma", "semicolon", "space"],
+    "ca-quote": ["double", "single", "none"],
+    "ca-header": ["auto", "yes", "no"],
+    "ca-coords": ["both", "col", "row"],
+    "ca-duplicates": ["last", "sum"],
+    "ca-sign": ["maxabs", "asis"],
+    "ca-weights": ["eigen", "equal"]
+  };
+
+  function fillChoices() {
+    Object.keys(CA_CHOICES).forEach(function (id) {
+      var box = document.getElementById(id);
+      var current = box.value;
+      box.innerHTML = CA_CHOICES[id].map(function (value) {
+        return "<option value='" + value + "'>" + escapeHtml(t("ca.o." + value)) + "</option>";
+      }).join("");
+      box.value = current || CA_CHOICES[id][0];
+    });
+  }
+
+  function caSettings() {
+    function value(id) { return document.getElementById(id).value; }
+    var header = value("ca-header");
+    var sign = value("ca-sign");
+    return {
+      layout: value("ca-layout"), sep: value("ca-sep"), quote: value("ca-quote"),
+      header: header === "auto" ? null : header === "yes",
+      swap: document.getElementById("ca-swap").checked,
+      min_types: Math.max(1, parseInt(value("ca-min-types"), 10) || 1),
+      min_units: Math.max(1, parseInt(value("ca-min-units"), 10) || 1),
+      coords: value("ca-coords"), duplicates: value("ca-duplicates"),
+      sign: sign === "asis" ? "none" : sign, weights: value("ca-weights"),
+      precision: Math.max(1, Math.min(10, parseInt(value("ca-precision"), 10) || 4)),
+      floating_value: value("ca-floating") || "9999"
+    };
+  }
+
+  function runCa() {
+    var counts = state.ca && state.ca.counts;
+    if (!counts) { say(t("ca.nocounts"), "warn"); return; }
+    var dates = document.getElementById("ca-dates").value;
+    var button = document.getElementById("ca-run");
+    button.disabled = true;
+    say(t("ca.run"));
+    Upload.ca(counts, dates, caSettings(), DATA + (state.index.package || "alligator-engine.zip"), progress)
+      .then(function (answer) {
+        els.progress.hidden = true;
+        button.disabled = false;
+        var result = document.getElementById("ca-result");
+        if (!answer.agt) {
+          document.getElementById("ca-dates").value = answer.dates_template;
+          result.hidden = true;
+          say(t("ca.template"), "warn");
+          return;
+        }
+        state.ca.agt = answer.agt;
+        state.ca.json = answer.provenance_json || "";
+        state.ca.ttl = answer.provenance_ttl || "";
+        var drop = answer.provenance.discarded;
+        var count = function (kind) { return drop.by_minimum.filter(function (item) { return item.kind === kind; }).length; };
+        var record = document.getElementById("ca-record");
+        record.textContent = t("ca.discarded", {
+          types: count("type"), units: count("unit"),
+          nodate: drop.analysed_without_date.length, nopoint: drop.dated_without_point.length
+        }) + " " + t("ca.recorded");
+        document.getElementById("ca-agt").textContent = answer.agt;
+        var info = answer.summary;
+        var note = t("ca.summary", {
+          entries: info.entries, kept: info.kept, types: info.types, units: info.units,
+          points: info.points, eig: info.eigenvalues.join(" | ")
+        });
+        document.getElementById("ca-summary").textContent = note + (answer.warnings.length ? " " + answer.warnings.join(" ") : "");
+        result.hidden = false;
+        say(note, answer.warnings.length ? "warn" : undefined);
+      })
+      .catch(function (error) {
+        els.progress.hidden = true;
+        button.disabled = false;
+        say(t("ca.failed", { message: error.message }), "error");
+      });
+  }
+
+  function readInto(inputId, nameId, onText) {
+    var input = document.getElementById(inputId);
+    input.addEventListener("change", function () {
+      var file = input.files[0];
+      input.value = "";
+      if (!file) { return; }
+      file.text().then(function (text) {
+        document.getElementById(nameId).textContent = file.name;
+        onText(text, file);
+      });
+    });
+  }
+
+  function wireCa() {
+    fillChoices();
+    state.ca = { counts: "", agt: "" };
+    readInto("ca-counts-file", "ca-counts-name", function (text, file) {
+      state.ca.counts = text;
+      document.getElementById("ca-name").value = Upload.stem(file.name) === "counts" ? "mydata" : Upload.stem(file.name);
+      var first = text.split(/\r?\n/)[0] || "";
+      var guess = first.indexOf("\t") >= 0 ? "tab" : first.indexOf(";") >= 0 ? "semicolon" : first.indexOf(",") >= 0 ? "comma" : null;
+      if (guess) { document.getElementById("ca-sep").value = guess; }
+    });
+    readInto("ca-dates-file", "ca-dates-name", function (text) {
+      document.getElementById("ca-dates").value = text;
+    });
+    document.getElementById("ca-run").addEventListener("click", runCa);
+    function save(key, extension, type) {
+      document.getElementById("ca-download-" + extension).addEventListener("click", function () {
+        var name = (document.getElementById("ca-name").value || "mydata").replace(/[^A-Za-z0-9_-]+/g, "_");
+        var link = document.createElement("a");
+        link.href = URL.createObjectURL(new Blob([state.ca[key]], { type: type + ";charset=utf-8" }));
+        link.download = name + (extension === "agt" ? "" : "_ca") + "." + extension;
+        link.click();
+        setTimeout(function () { URL.revokeObjectURL(link.href); }, 2000);
+      });
+    }
+    save("agt", "agt", "text/plain");
+    save("json", "json", "application/json");
+    save("ttl", "ttl", "text/turtle");
+    document.getElementById("ca-use").addEventListener("click", function () {
+      var name = (document.getElementById("ca-name").value || "mydata").replace(/[^A-Za-z0-9_-]+/g, "_");
+      handleFile(new File([state.ca.agt], name + ".agt", { type: "text/plain" }));
+    });
+  }
+
   function wireUpload() {
+    wireCa();
+    document.getElementById("own-toggle").addEventListener("click", function () {
+      els.upload.hidden = !els.upload.hidden;
+      if (!els.upload.hidden) { els.upload.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    });
     els.file.addEventListener("change", function () {
       handleFile(els.file.files[0]);
       els.file.value = "";
@@ -810,7 +1041,7 @@
   // the colours of the charts come from CSS variables, and vis.js and the
   // networks need them resolved: redraw when the theme or the language changes
   function watch() {
-    var again = function () { if (state.dataset && state.view) { renderTabs(); renderDownloads(); renderDatasetList(); render(); } };
+    var again = function () { fillChoices(); if (state.dataset && state.view) { renderTabs(); renderDownloads(); renderDatasetList(); render(); } };
     new MutationObserver(again).observe(root, { attributes: true, attributeFilter: ["data-theme", "data-lang"] });
     if (window.matchMedia) {
       var query = matchMedia("(prefers-color-scheme: dark)");

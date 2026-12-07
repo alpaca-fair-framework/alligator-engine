@@ -209,7 +209,7 @@ def test_the_file_counts(freksa_graph):
         "Role": 31,
         "InverseAxiom": 31,
         "SelfDisjointAxiom": 24,
-        "DisjointAxiom": 149,
+        "DisjointAxiom": 225,
         "SubsumptionAxiom": 52,
         "RoleChainAxiom": 841,
     }
@@ -393,3 +393,18 @@ def test_the_engine_rebuilds_our_137_pairs_from_the_46(model):
         (a, b) for a in system for b in system if model.sets[a] < model.sets[b]
     }
     assert closure == set(model.subset_pairs)
+
+
+def test_fine_pairs_are_declared_except_the_two_the_allen_block_owns(model, freksa_graph):
+    """D-26: 13 fine relations make 78 pairs; a/b and m/mi stay with the Allen block."""
+    from itertools import combinations
+
+    fine = sorted(r for r in model.sets if len(model.sets[r]) == 1)
+    assert len(fine) == 13
+    declared = set()
+    for axiom in freksa_graph.subjects(RDF.type, AMT.DisjointAxiom):
+        roles = {local(o) for o in freksa_graph.objects(axiom, None) if local(o) in model.sets}
+        declared.add(frozenset(roles))
+    pairs = {frozenset(pair) for pair in combinations(fine, 2)}
+    assert len(pairs) == 78
+    assert pairs - declared == {frozenset(("a", "b")), frozenset(("m", "mi"))}

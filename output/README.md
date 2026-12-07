@@ -6,6 +6,9 @@ identical inputs give byte-identical outputs (`PRIMER.md`, part A3).
 
 ```
 output/<dataset>/
+├── <dataset>_ca.agt               step 1: the AGT file the correspondence analysis wrote, with its #provenance block
+├── <dataset>_ca.json              what was chosen and left out, as JSON
+├── <dataset>_ca.ttl               the same as PROV-O Turtle
 ├── <dataset>_timeline.json        vis.js timeline items
 ├── <dataset>_graph.json           vis.js network, nodes and edges
 ├── <dataset>_matrix_allen.json    the Allen matrix, for the web page

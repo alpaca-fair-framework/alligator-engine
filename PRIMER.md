@@ -1,10 +1,10 @@
-# Primer — alligator-py
+# Primer — alligator-engine
 
 Arbeitsplan für die Portierung des Java-Werkzeugs `alligator` (Allen
 Transformer) nach Python, als Teil des Alpaka-Frameworks aus Alligator und
 Academic Meta Tool.
 
-**Ort.** <https://github.com/alpaca-fair-framework/alligator-py/blob/main/PRIMER.md>
+**Ort.** <https://github.com/alpaca-fair-framework/alligator-engine/blob/main/PRIMER.md>
 
 **So wird es benutzt.** Es wird in jedem Chat vollständig hochgeladen (oder aus
 dem öffentlichen Repo gelesen, siehe A5). Danach
@@ -33,7 +33,7 @@ Es ist die Referenz, gegen die portiert wird, und die Quelle der Golden Files.
 Sein Quelltext liegt seit dem 2026-08-28 unter `reference/alligator-java/` im
 Repo; nachzuschlagen ist also nichts mehr hochzuladen.
 
-**Der Ort.** alligator-py liegt unter `alpaca-fair-framework`, also in derselben
+**Der Ort.** alligator-engine liegt unter `alpaca-fair-framework`, also in derselben
 Organisation wie `amt-engine`, `amt-runner` und die Landing Page
 `alpaca-fair-framework.github.io` (umgezogen von `n4o-rse`, GitHub leitet die
 alte Adresse um). Die Vorläufer `alligator`, `alligator-app` und `alligator-ca`
@@ -58,12 +58,12 @@ in `pyproject.toml` unter `[project.optional-dependencies] amt`.
 | erster Pin | `968e80e` | 0.2.0 | S6 |
 | aktuell | `a50822c` | 0.3.0 | S6c |
 
-`amt-runner` steht bei `bab9ea8`. Wir benutzen es nicht — `alligator-py` ruft
+`amt-runner` steht bei `bab9ea8`. Wir benutzen es nicht — `alligator-engine` ruft
 `python -m amt.runner` aus der Engine auf, nicht das gleichnamige Standalone-Skript
 (die Begründung steht in S6).
 
 Damit ist Alpaka zum ersten Mal durchgängig in einer Sprache erreichbar:
-`Zähltabelle → CA → AGT → alligator-py → AMT-TTL → amt-engine → Viewer`.
+`Zähltabelle → CA → AGT → alligator-engine → AMT-TTL → amt-engine → Viewer`.
 
 **Was der Java-Code tatsächlich ist.** 3 886 Zeilen in 19 Klassen, davon:
 
@@ -91,9 +91,9 @@ floating Ende. Dazu die sechs Referenzausgaben in `v1/`.
 
 ## A2. Zielbild
 
-**alligator-py ist ein Dateiwerkzeug, kein Dienst.** Der Java-Alligator ist eine
+**alligator-engine ist ein Dateiwerkzeug, kein Dienst.** Der Java-Alligator ist eine
 Web-Anwendung: Eingabe per POST, Ausgabe im Antwortkörper, nichts bleibt liegen.
-alligator-py liest ein AGT-File und schreibt Dateien, die versioniert, zitiert
+alligator-engine liest ein AGT-File und schreibt Dateien, die versioniert, zitiert
 und wieder gelesen werden können.
 
 - Eine Pipeline, ein Einstiegspunkt: `python py/main.py`.
@@ -101,7 +101,7 @@ und wieder gelesen werden können.
   Byte-Gleichheit erzwingt und A4 die zufälligen IDs abschafft.
 - Die Timeline läuft ohne Server: GitHub Pages liest die erzeugte JSON-Datei,
   es gibt keine API mehr.
-- Die Grenze zu AMT bleibt scharf. alligator-py **schreibt** eine AMT-Datei und
+- Die Grenze zu AMT bleibt scharf. alligator-engine **schreibt** eine AMT-Datei und
   ruft optional `amt-engine` auf; es reimplementiert kein Reasoning.
 - Was AMT.engine bereits leistet, wird nicht nachgebaut: die Vokabulardatei
   `ontology/amt.ttl` lädt die Engine selbst, unsere Ausgabe muss sie nicht
@@ -137,7 +137,7 @@ darauf läuft.
 
 | Frage | Beschluss | seit |
 |---|---|---|
-| Repo-Name | `alligator-py` | 2026-08-28 |
+| Repo-Name | `alligator-engine` (bis 2026-12-07 `alligator-py`; Python-Paket und Befehle heissen weiter `alligator`) | 2026-12-07 |
 | Einstiegspunkt | ein einziger: `python py/main.py`, phasenbewusst | 2026-08-28 |
 | Ort der portierten Logik | Paket `py/alligator/` | 2026-08-28 |
 | Ort der Ergebnisse | `output/<dataset>/`, versioniert — nicht neben dem Code | 2026-08-28 |
@@ -192,7 +192,7 @@ darauf läuft.
 Die Zeile **Uploads** bei jedem Schritt in Teil C nennt, was zusätzlich gebraucht
 wird. Für den Regelfall gilt: **gar nichts.**
 
-**Das Repo ist öffentlich.** <https://github.com/alpaca-fair-framework/alligator-py> lässt sich
+**Das Repo ist öffentlich.** <https://github.com/alpaca-fair-framework/alligator-engine> lässt sich
 im Chat direkt klonen; ein Upload ist nur nötig, wenn ungepushte Arbeit im Spiel
 ist. Der Satz „Wir machen S1" genügt also, sofern der Stand auf `main` liegt.
 
@@ -205,10 +205,10 @@ gerade nicht erreichbar. Ein Befehl, **eine** Zeile; `&` statt `&&`, weil
 robocopy bei Erfolg Exitcode 1 liefert und `&&` daran abbräche:
 
 ```cmd
-cd /d C:\git & rmdir /s /q bundle 2>nul & robocopy alligator-py bundle\alligator-py /E /MAX:2000000 /NFL /NDL /XD .git .venv __pycache__ .pytest_cache vendor & powershell -NoProfile -Command "Compress-Archive -Path 'bundle\alligator-py' -DestinationPath 'alligator-py_bundle.zip' -Force"
+cd /d C:\git & rmdir /s /q bundle 2>nul & robocopy alligator-engine bundle\alligator-engine /E /MAX:2000000 /NFL /NDL /XD .git .venv __pycache__ .pytest_cache vendor & powershell -NoProfile -Command "Compress-Archive -Path 'bundle\alligator-engine' -DestinationPath 'alligator-engine_bundle.zip' -Force"
 ```
 
-Ergebnis: `C:\git\alligator-py_bundle.zip`, derzeit rund 700 KB. `/XD vendor`
+Ergebnis: `C:\git\alligator-engine_bundle.zip`, derzeit rund 700 KB. `/XD vendor`
 greift erst ab S4, wenn `docs/vendor/` mit vis.js und den Schriften dazukommt.
 
 **Rückweg.** Änderungen aus dem Chat kommen als Patch-ZIP zurück: nur neue und
@@ -294,7 +294,7 @@ DomitianConsulate2	-0.2646	-0.8560	1.0336	9999	9999	floating
 Jede beabsichtigte Abweichung steht hier. Alle Befunde sind an
 `v1/`-Referenzausgaben oder am Java-Quelltext belegt.
 
-| ID | Java | alligator-py | Warum |
+| ID | Java | alligator-engine | Warum |
 |---|---|---|---|
 | D-01 | pro Ereignis ein Hashid aus einer frischen Zufalls-UUID | deterministische ID aus dem Zeileninhalt | In `v1/` trägt **jede der sechs Dateien andere IDs**, weil jede aus einem eigenen API-Aufruf stammt. Ergebnisse sind so weder vergleichbar noch versionierbar. `--random-ids` bringt zufällige IDs zurück, aber nicht die Hashid-Bibliothek |
 | D-02 | `Cypher` baut die Relationsnamen mit einer Kette von `replace()` | Dictionary | Belegt in `alligator_re_results_cypther.cql`: dort stehen `DURINGi`, `MEETSi`, `OVERLAPSi` statt `CONTAINS`, `MET_BY`, `OVERLAPPED_BY`. `di` wurde zu `DURING`+`i`, weil `d` zuerst ersetzt wird. Betrifft `mi`, `oi`, `si`, `fi`, `di` |
@@ -344,7 +344,7 @@ Fremdabhängigkeit, sondern eine Frage der Bauform.
 | | Datei | Umfang | Selbstbezeichnung |
 |---|---|---|---|
 | Kern | [`archaeolink/lado`](https://github.com/archaeolink/lado) `lado.ttl` | 1007 Tripel, 51 Klassen, 48 Object-, 24 Datatype-Properties | „classes to describe data of the LEIZA" |
-| Modul | `alligator-py` `py/alligator/vocab/alligator.ttl` | 176 Tripel, 1 Klasse, 2 Object-, 10 Datatype-Properties | Triceratops Edition |
+| Modul | `alligator-engine` `py/alligator/vocab/alligator.ttl` | 176 Tripel, 1 Klasse, 2 Object-, 10 Datatype-Properties | Triceratops Edition |
 | Modul | [`leiza-rse/tiger`](https://github.com/leiza-rse/tiger) `ontology/TiGeR.ttl` | 85 Tripel, 1 Klasse, 5 Datatype-Properties | Stegosaurus Edition |
 
 Der Kern trägt die Fachbegriffe — `Location`, `DiscoverySite`, `Event`
@@ -425,12 +425,12 @@ ist — im Zweifel gehört er in den Kern.
 | S3 | RDF-Ausgaben: Alligator-TTL und AMT-TTL | S1, S2 | **erledigt** 2026-08-28 |
 | S4 | GitHub Pages | S2 | **erledigt** 2026-12-07 |
 | S4b | Viewer im Stil der Organisation, Visualisierungen, Upload per Pyodide | S4, S8c | **erledigt** 2026-12-07 |
-| S5 | CA-Phase: Zähltabelle → AGT | S1 | offen |
+| S5 | CA-Phase: Zähltabelle → AGT, mit Protokoll (`#provenance`, JSON, Turtle), im Browser als Schritt 1 | S1 | **erledigt** 2026-12-07 |
 | S6 | AMT-Anbindung: `amt-engine` als optionale Phase | S3 | **erledigt** 2026-08-28 |
 | S6b | Korrektur des Allen-Axiomblocks | S6 | **erledigt** 2026-08-28 |
 | S6c | Nachziehen auf AMT.engine 0.3 | S6b | **erledigt** 2026-12-07 |
 | S7a | Politur, erster Teil: Engine-Pin 0.7.0, Lizenzfeld, Lint, Zeilenenden, Lücken im Allen-Block | — | **erledigt** 2026-12-07 |
-| S7 | Politur, Rest: CITATION.cff, Release, Zenodo | alle | offen |
+| S7 | Politur, Rest: Umbenennung in `alligator-engine`, `CITATION.cff` erledigt (2026-12-07); Release und Zenodo-DOI offen, nicht von Claude erledigbar | alle | teilweise |
 | S8a | Freksas Semi-Intervalle als AMT-Vokabular | — | **erledigt** 2026-12-07 |
 | S8b | Halbintervall-Relationen im Alligator | S8a, S1 | **erledigt** 2026-12-07 |
 | S8c | Ausgaben und Vokabular für die Semi-Intervalle | S8b | **erledigt** 2026-12-07 |
@@ -469,7 +469,7 @@ PRIMER.
 ### Verzeichnisbaum
 
 ```
-alligator-py/
+alligator-engine/
 ├── data/                          Eingaben, versioniert
 │   └── romanempire/
 │       ├── romanempire.csv            CA-Eingabe: name TAB name TAB count
@@ -882,7 +882,7 @@ lässt sich als SVG und als PNG (mindestens 3200 px) laden und im Vollbild zeige
 Die klassische vis-Timeline ist entfallen.
 
 **Neu.** `events` als achtes Ausgabeformat (`<ds>_events.json`), `alligator.web`,
-`docs/data/alligator-py.zip` (deterministisch: ZIP_STORED, festes Datum, sortierte
+`docs/data/alligator-engine.zip` (deterministisch: ZIP_STORED, festes Datum, sortierte
 Namen), `index.json` Format 2 mit `package` und `version`.
 
 **Grenzen.** Pyodide kommt von jsDelivr, rdflib über micropip von PyPI; offline
@@ -892,8 +892,25 @@ Webfonts), es greift die Systemschrift. Der Pyodide-Pfad wurde in Headless-Chrom
 mit lokalem Pyodide und lokalen rdflib-Wheels geprüft, micropip selbst und die
 CDN-Adresse nicht (im Sandkasten gesperrt).
 
-**Weiter offen (Teil D):** D-26 (74 fine/fine-DisjointAxioms), die ungenutzten
-Hextupel-Felder `fw:hasType`/`fw:hasMethod`, S5, Rest von S7, S9.
+**Weiter offen (Teil D):** Rest von S7 (Release, Zenodo), S9. D-26, das Hextupel
+und S5 sind mit Patch 3 erledigt (unten).
+
+### S4c — Patch 3: klassische Timeline, zwei Schritte, Herkunftsangaben — erledigt 2026-12-07
+
+- **Klassische vis-Timeline** wieder da, als dritter Modus („Classic (zoom)")
+  neben Balken und Zeilen mit CA. Der Figure-Export des klassischen Modus ist
+  das Balkendiagramm, offscreen gezeichnet.
+- **CA-Bild** neu: überlappungsfreie Beschriftung, dazu eine **3D-Variante**
+  (SVG, per Zeigerziehen drehbar, Export über `Figure.fromChart`).
+- **Zwei Schritte im Browser**, wie auf der ADP-Seite: Schritt 1 Zähltabelle und
+  Datierungen → CA → AGT (Format Liste/Matrix, Feldtrenner, Texttrenner, Kopfzeile,
+  Typ/Unit vertauschen, Minimum für Types/Units), Schritt 2 AGT → Alligator.
+  Beides rechnet in Pyodide (`alligator.web.ca_json`, `transform_json`); das
+  Ergebnis ist byteweise das der Kommandozeile (geprüft in Pyodide unter Node).
+- **Umbenennung** `alligator-py` → `alligator-engine` (Repo, Paket, ZIP der Seite).
+- Beschlüsse: **D-27** Hextupel, **D-28** Herkunftsangaben, **D-26** erledigt.
+
+
 
 ## S5 — Korrespondenzanalyse
 
@@ -1064,6 +1081,66 @@ benennt es: *„für sowas braucht man python."*
   formulieren, nicht als Gefühl.
 - **Bleibt `alligator-ca` bestehen?** Solange die ADP-Seite darauf läuft, ja.
   Ein Umzug der ADP-Seite ist keine Frage dieses Repos.
+
+### Stand S5 — erledigt 2026-12-07
+
+- `py/alligator/ca.py` (neu) rechnet die Korrespondenzanalyse **in reinem Python**,
+  ohne numpy, damit die Seite in Pyodide nichts Zusätzliches lädt: Massen,
+  standardisierte Residuen, Eigenzerlegung der kleineren Gram-Matrix (Jacobi),
+  Hauptkoordinaten, Vorzeichen „grösster Betrag positiv". Gegen numpy auf
+  2,5e-13 genau; die Konventionen sind die von FactoMineR (`CA`), dem Vorbild in
+  Allards R-Skript.
+- Die Einstellungen der ADP-Seite sind Parameter (Kommandozeile und Browser):
+  Format Liste/Matrix, Feldtrenner, Texttrenner, Kopfzeile, Typ/Unit
+  vertauschen, Minimum für Types und Units (iteriert bis stabil), doppelte Paare
+  (`last` wie im R-Skript oder `sum`), welche Punkte geschrieben werden,
+  Vorzeichen, Gewichte, Nachkommastellen, Platzhalter. Probe: Minimum 2/2 auf
+  den Potter-Limes-Zählungen ergibt 533 → 396 Einträge, 128 Types, 10 Units —
+  genau die Zahlen des ADP-Screenshots.
+- **Kein ADP-Referenzpaar.** Die committeten AGT-Dateien stammen aus anderen
+  Eingaben; ein Paar aus Tabelle und ADP-Ergebnis, das zusammengehört, liegt
+  nicht vor. Abnahme daher: numpy-Vergleich, die ADP-Filterzahlen und innere
+  Konsistenz, nicht Zeile für Zeile gegen die ADP-Seite.
+- Das R-Skript schreibt nur Spaltenkoordinaten und hat einen Fehler bei den
+  Metadaten (die Zeile Eigenwert/Prozent/kumuliert wird als Gewichte gelesen);
+  beides ist hier nicht übernommen.
+- Die Phase schreibt nach `output/<ds>/<ds>_ca.agt` und überschreibt so nie die
+  committeten, aus anderen Eingaben stammenden `data/<ds>/<ds>.agt`.
+
+### D-27 — Hextupel; D-28 — Herkunftsangaben der CA
+
+**D-27.** Jede Allen-Relation der AMT-Datei trägt jetzt `fw:hasType` und
+`fw:hasMethod`. Zwei bekannte Enden (beide Ereignisse in der Datei datiert):
+`fw:Certainty`, Gewicht 1.0, Methode `alligator:GivenInFile`. Sonst:
+`fw:Uncertainty`, Gewicht wie bisher (0.99 / 0.95), Methode
+`alligator:NearestFixedNeighbour`. Halbintervall-Relationen bleiben ohne Typ
+(Gewicht 0.99 beruht auf gegebenen Daten, würde bei `Certainty` aber AMT-W206
+auslösen). **Folge:** Gewicht 1.0 statt 0.99 weicht vom Java-Original ab; die
+Vergleiche mit den Goldenfiles prüfen deshalb die Relationen ohne Gewicht, und
+ein eigener Test prüft Gewicht und Hextupel.
+
+**D-28.** Was zwischen Zähltabelle und AGT entschieden und verworfen wurde, geht
+nicht verloren: ein JSON-Protokoll (SHA-256 beider Eingaben, Einstellungen,
+Eigenwerte, verworfene Types/Units/Punkte) steht am Ende der AGT-Datei unter
+`#provenance`, wird von `agt.parse` gelesen, liegt als `<ds>_ca.json` und
+`<ds>_ca.ttl` (PROV-O) daneben und steht, wenn vorhanden, auch im Alligator-Turtle
+(`prov:wasGeneratedBy` an jedem Ereignis). Kein Zeitstempel, damit dieselbe
+Eingabe dieselben Bytes schreibt. **Grenze:** der Java-Alligator liest
+streng positionell und stolpert über die Zeile `#provenance`; dafür gibt es
+`--no-provenance`. Vokabular: `py/alligator/vocab/ca_provenance.ttl` (Fragment
+für das LADO-Modul, S9).
+
+### Referenz-Repositorien
+
+`leiza-rse/alligator-ca` (R-Skripte), `alligator-mt-data` (Originalausgaben und
+Kaiser-Methodentest), `alligator-format` (Formatbeschreibung, Beispiel-AGTs),
+`amt-limes` (Limes mit Nordseeküste). Sie wurden gelesen, nicht eingebunden.
+
+### Offen für S9
+
+Die Konsolidierung des LADO-Namensraums braucht Entscheidungen, die nicht im
+Code liegen (siehe A9): welche Datei Kern wird, wohin `semi_intervals.ttl` und
+`ca_provenance.ttl` ziehen, und wer die IRIs vergibt.
 
 ## S6 — AMT-Anbindung
 
@@ -1351,7 +1428,7 @@ Release.
   neun echte: 5 × `I001` unsortierte Importe, 2 × `UP031` `%`-Formatierung,
   1 × `FURB188`, 1 × `PLW1510` `subprocess.run` ohne `check`. Die neun sind ein
   Zehnminuten-Commit.
-- **[OFFEN]** eigene Zenodo-DOI für alligator-py, oder Teil einer
+- **[OFFEN]** eigene Zenodo-DOI für alligator-engine, oder Teil einer
   Alpaka-Sammlung?
 
 ---
@@ -1772,18 +1849,19 @@ Nicht einem Schritt zugeordnet, aber nicht zu vergessen:
   reflexiv, alle drei dürfen nicht selbstdisjunkt sein. Die Rechnung in S8a hat
   zwei weitere gefunden, `bd` und `db`; zusammen D-21. Dazu D-22 (`hh`, `tt`
   selbstinvers).
-- **Disjunktheit zwischen feinen Relationen — offen.** Der Allen-Block deklariert
-  von den 78 Paaren zweier feiner Relationen nur sechs (`a`/`b`, `m`/`mi`,
-  `pr`/`sd`, je beide Richtungen; die Java-Fassung hat es so). Ein Paar mit `<`
-  und `o` zugleich fängt die Konsistenzprüfung also nicht. Die 74 fehlenden
-  gehörten in den Allen-Block, nicht in die Freksa-Datei; ob wir sie
-  nachtragen, ist eine Entscheidung über den Block (D-26, falls ja). Die
-  Paare mit einer Nachbarschaft sind seit S8b deklariert.
+- **Disjunktheit zwischen feinen Relationen — erledigt (D-26).** Der Allen-Block
+  deklariert von den 78 Paaren zweier feiner Relationen nur zwei (`a`/`b`,
+  `m`/`mi`, je beide Richtungen; die Java-Fassung hat es so). Die übrigen 76
+  stehen seit Patch 3 in `freksa_axioms.ttl` (jetzt 225 statt 149
+  `DisjointAxiom`); `build_freksa.py` nimmt nur die beiden des Allen-Blocks aus.
+  Die frühere Zahl 74 war falsch gezählt. Ein Paar mit `<` und `o` zugleich
+  fängt die Konsistenzprüfung damit. Die Ausgaben beider Datensätze wurden neu
+  gebaut; die Engine meldet keine neuen Inkonsistenzen.
 - **Laufzeit und S5.** Siehe S8b: das Reasoning mit 1103 Axiomen kostet auf
   acht bis zwölf Ereignissen rund acht Sekunden. S5 sollte, bevor ein grosser
   Datensatz durch die `amt`-Phase geht, die Zahl der Ereignisse gegen die
   Laufzeit messen; das Wachstum ist mindestens kubisch (Ketten über Tripel).
-- **Das Hextupel der Engine 0.7.0 ungenutzt.** Seit 0.6.0 kann jede Aussage
+- **Das Hextupel der Engine 0.7.0 — erledigt (D-27, siehe unten).** Ursprüngliche Frage: Seit 0.6.0 kann jede Aussage
   `fw:hasType` (`fw:Vagueness`, `fw:Uncertainty`, `fw:FuzzinessWobbliness`,
   seit 0.7.0 `fw:Certainty`) und `fw:hasMethod` tragen. Wir schreiben beides
   nicht. Naheliegend wäre: eine aus zwei bekannten Enden gerechnete Relation

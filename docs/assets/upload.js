@@ -8,9 +8,9 @@
  * can be named in the address, `?pyodide=<address of the mirror>`, for a
  * network that cannot reach the CDN.
  *
- * The package is `data/alligator-py.zip`, written by `python py/main.py docs`
- * from py/alligator/; `alligator.web.transform_json` is the only function the
- * page calls.
+ * The package is `data/alligator-engine.zip`, written by `python py/main.py docs`
+ * from py/alligator/; `alligator.web.transform_json` (step 2) and
+ * `alligator.web.ca_json` (step 1) are the only functions the page calls.
  */
 (function (root) {
   "use strict";
@@ -112,6 +112,26 @@
     });
   }
 
-  var Upload = { transform: transform, stem: stem, hooks: { install: null } };
+  // Step 1: counts and dates in, `{agt, dates_template, warnings, summary}` out.
+  function ca(counts, dates, settings, packageUrl, progress) {
+    progress = progress || function () {};
+    return ready(packageUrl, progress).then(function (pyodide) {
+      progress(4, 4);
+      pyodide.globals.set("ca_counts", counts);
+      pyodide.globals.set("ca_dates", dates);
+      pyodide.globals.set("ca_settings", JSON.stringify(settings));
+      return new Promise(function (resolve) { setTimeout(resolve, 30); }).then(function () {
+        var answer = JSON.parse(pyodide.runPython(
+          "import json\nfrom alligator.web import ca_json\nca_json(ca_counts, ca_dates, json.loads(ca_settings))"
+        ));
+        if (answer.error) {
+          throw new Error(answer.error);
+        }
+        return answer;
+      });
+    });
+  }
+
+  var Upload = { transform: transform, ca: ca, stem: stem, hooks: { install: null } };
   root.Upload = Upload;
 })(window);

@@ -15,6 +15,7 @@ Implemented in step S1 of the work plan.
 
 from __future__ import annotations
 
+import json
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -74,6 +75,9 @@ class AgtFile:
     #: read and written again is unchanged.
     floating_raw: str = ""
     weights_raw: str = ""
+    #: The record a correspondence analysis leaves at the end of the file
+    #: (`#provenance`, then JSON); `None` for a file that has none.
+    provenance: dict | None = None
 
     def __post_init__(self) -> None:
         if not self.floating_raw:
@@ -100,6 +104,25 @@ def _parse_float(text: str, *, field: str, line: int) -> float:
         raise AgtError(f"line {line}: {field} is not a number: {text!r}") from error
 
 
+#: The line that starts the provenance record after the data block.
+PROVENANCE_MARKER = "#provenance"
+
+
+def _split_provenance(body: str) -> tuple[str, dict | None]:
+    """Cut the trailer off the data block and read it."""
+    lines = body.splitlines()
+    for number, line in enumerate(lines):
+        if line.strip() == PROVENANCE_MARKER:
+            try:
+                record = json.loads("\n".join(lines[number + 1 :]))
+            except ValueError as error:
+                raise AgtError(f"the {PROVENANCE_MARKER} block is not valid JSON: {error}") from error
+            if not isinstance(record, dict):
+                raise AgtError(f"the {PROVENANCE_MARKER} block must be a JSON object")
+            return "\n".join(lines[:number]), record
+    return body, None
+
+
 def parse(text: str) -> AgtFile:
     """Parse the text of an AGT file.
 
@@ -112,6 +135,7 @@ def parse(text: str) -> AgtFile:
         raise AgtError("no '#data' separator found; this is not an AGT file")
 
     head, _, body = text.partition("#data")
+    body, provenance = _split_provenance(body)
 
     metadata = re.sub(r"[\r\n]+", "", head)
     parts = metadata.split("#")
@@ -175,6 +199,7 @@ def parse(text: str) -> AgtFile:
         header=header,
         floating_raw=floating_raw,
         weights_raw=weights_raw,
+        provenance=provenance,
     )
 
 
@@ -193,6 +218,9 @@ def dumps(agt: AgtFile) -> str:
         "\t".join(agt.header),
     ]
     lines.extend(row.as_line() for row in agt.rows)
+    if agt.provenance is not None:
+        lines.append(PROVENANCE_MARKER)
+        lines.append(json.dumps(agt.provenance, indent=2, sort_keys=True, ensure_ascii=False))
     return "\n".join(lines) + "\n"
 
 

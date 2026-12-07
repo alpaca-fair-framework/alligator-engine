@@ -15,7 +15,7 @@ What lives where
   It mirrors `output/<dataset>/` file for file, under the same names, limited
   to what the page shows or offers for download, plus `docs/data/index.json`,
   which tells the page which datasets and which files exist, and
-  `docs/data/alligator-py.zip`, the package the page runs under Pyodide when
+  `docs/data/alligator-engine.zip`, the package the page runs under Pyodide when
   somebody uploads an `*.agt` file (step S4b).
 
 Decisions it carries out
@@ -26,7 +26,7 @@ Decisions it carries out
   its run report. PRIMER S6c left this open for S4.
 * *The client-side mode is the same code*: an uploaded `*.agt` is transformed by
   `alligator.web` under Pyodide, from the package shipped as
-  `alligator-py.zip`, not by a second implementation in JavaScript. The ZIP is
+  `alligator-engine.zip`, not by a second implementation in JavaScript. The ZIP is
   written uncompressed with fixed timestamps and sorted names, because
   deflate output depends on the zlib that wrote it and the file has to be
   byte-identical on every machine (PRIMER A3).
@@ -79,7 +79,7 @@ FILES: dict[str, str] = {
 INDEX_FORMAT = 2
 
 #: The package the page unpacks under Pyodide, beside `index.json`.
-PACKAGE = "alligator-py.zip"
+PACKAGE = "alligator-engine.zip"
 
 #: What of `py/alligator/` goes into it: the code and the vocabularies the code
 #: reads at run time. Not the READMEs and not the bytecode.

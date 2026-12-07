@@ -1,0 +1,756 @@
+#9999
+#true
+#0.405639|0.238461|0.201708
+#data
+name	x	y	z	von	bis	fixed
+AlbLimes	0.3510	-0.2584	1.4377	97	260	fixed
+DonauLimesPhase1	-0.7771	0.0451	0.0581	30	70	fixed
+DonauLimesPhase2	-0.0481	-0.0850	0.1983	70	260	fixed
+Elisabethenstrasse	-0.2482	-0.0220	-0.2216	74	104	fixed
+HadriansWall	1.4192	-0.4267	1.6330	9999	9999	floating
+Neckarlimes	0.2370	-0.1298	-0.1769	117	260	fixed
+NoordzeeKust	0.6611	-0.1689	-0.3479	120	9999	floating
+Wetteraulimes	1.0469	0.0552	-0.2703	110	260	fixed
+Odenwaldlimes	1.9200	0.0361	-1.0027	110	260	fixed
+RätischeLimes	0.3521	9.4289	1.2608	110	260	fixed
+#provenance
+{
+  "discarded": {
+    "analysed_without_date": [],
+    "by_minimum": [
+      {
+        "kind": "type",
+        "name": "Abitus (Habitus)",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Acanus (Acaunus)",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Acutus i",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Albus i",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Amandus iii (Amandinus)?",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Ardacus ii",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Astaurus (Asaurus or Tastaurus?)",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Atica (Athca)?",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Atticus i",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Auro (Aro)?",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Bamsinus or Bamasinus?",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Bassinus i",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Bellicus i",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Bilicatus (Bilicatos)",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Biragillus i",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Blaesus ii",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "C. Ex- Albinus",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "C. Iulius Clemens (C. Iul- Clem-)",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "C. N- Celsus",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "C. Valerius Albanus?",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Cabuca",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Cabucatus",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Cacabio (Cacabus)?",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Candidus i",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Capito i",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Carbo",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Carus ii",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Carus iii",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Casius?",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Celer iii",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Cennatus",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Cinnamus i",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Cocus i",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Cottus",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Cotulo (Cotulus)",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Cra- i",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Crassus",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Crucuro i",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Crucus (Crucius)",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Cuxus i",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Donatus i",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Dontio",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Ego (Ego-)?",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Era-?",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Felicio i",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Felicio ii",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Flavius Sabinus",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Formosus",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Fronto ii",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Fuscus i",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Fuscus i or ii",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "G. At- Pas-",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Geminus i",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Giro",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Illiomarus i (Iliomarus)",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Ingenuus iii",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Iulius ii",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Iullus i",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Ivenalis",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "L. Fabu-",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "L. Iulius Senex",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Lartius",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Lauratus",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Legitumus",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Lentu-",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Lepidus ii",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Libertus i",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Lic- Seve- (Licinius Severus)?",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Lucius ii",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Lupercus i",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "M. Iulius Seve- (M. Iu- Seve-)",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Ma- ii",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Maccarus ii",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Macer i",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Mando",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Mansuetus i (Masuetus)",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Marianus i",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Marinus i",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Martialis i",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Mas- iv",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Maternus i (Mate-)?",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Maternus ii (Mater-)?",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Melus i",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Momo",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Montius (Montus)?",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Nequres",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Nertus i",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Nestor",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Nic- i",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Notus",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Oce- ii",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Onc-Pa-",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Ortius Paullus",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Pas-",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Pi-",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Pleveus",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Polio ii (Pollio)",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Potitus i",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Potitus ii",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Priamus ii",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Primus i",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Primus iii-Pater",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Primus iii-Sco-",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Pudens i",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Pudens ii",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Pugnus i",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Quartus iii",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Quintus iii",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Rogatus",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Romanus i",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Rusticus",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "S- Verius (Sex. Verius)?",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Salutus",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Secu-",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Secundus i or ii",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Senecio ii",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Senico",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Senilis i",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Senomant-",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Sentrus i",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Senus ii",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Sextus i",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Silanus ii",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Silvinus i",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Stabilio",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Successus ii (Sucesus)",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "T. Iulius Apa- (T. Iul- Apa-)",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Tertius iii",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Tetio ii",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Tetus (Tetius)",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Urs- i (Ursus i)?",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Vaxius?",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Vebr-",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Ver- ii",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Vin- i",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Virtus i",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      },
+      {
+        "kind": "type",
+        "name": "Volus",
+        "reason": "occurs in 1 unit(s); the minimum is 2"
+      }
+    ],
+    "dated_without_point": []
+  },
+  "format": 1,
+  "input": {
+    "counts_sha256": "b0cce592cd67414d8ecd9869176b9b2046826c8aece6c04962aef2d979468733",
+    "dates_sha256": "15a585f50d4e05ffb128c12c16c0e0360e8317d28ca4db2b3e84bdb0bb902a50",
+    "entries": 533,
+    "entries_kept": 396,
+    "pairs_repeated": 0,
+    "types": 128,
+    "units": 10
+  },
+  "method": "correspondence analysis, principal coordinates (Benzecri); after the R script of the ADP service by Allard Mees (FactoMineR CA)",
+  "name": "potterlimes",
+  "result": {
+    "axes_turned": [],
+    "eigenvalues": [
+      0.405639,
+      0.238461,
+      0.201708
+    ],
+    "explained_percent": [
+      26.65,
+      15.67,
+      13.25
+    ],
+    "inertia": 1.522135,
+    "points_written": 10
+  },
+  "settings": {
+    "axes": 3,
+    "decimals": 4,
+    "field_separator": "tab",
+    "floating_value": "9999",
+    "header": "detected",
+    "layout": "list",
+    "minimum_for_types": 2,
+    "minimum_for_units": 2,
+    "points_written": "col",
+    "repeated_pairs": "last",
+    "sign_convention": "maxabs",
+    "swap_type_and_unit": false,
+    "text_delimiter": "double",
+    "weights": "eigen"
+  },
+  "software": {
+    "name": "alligator-engine",
+    "version": "0.1.0"
+  }
+}

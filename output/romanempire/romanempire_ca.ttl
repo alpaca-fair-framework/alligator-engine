@@ -1,0 +1,49 @@
+# Provenance of an Alligator correspondence analysis
+# vocabulary: py/alligator/vocab/ca_provenance.ttl
+
+# How the coordinates came about: the correspondence analysis (PROV-O)
+<http://data.archaeology.link/data/ca/romanempire> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://archaeology.link/ontology#CorrespondenceAnalysis> , <http://www.w3.org/ns/prov#Activity> ;
+    <http://www.w3.org/2000/01/rdf-schema#label> "Correspondence analysis romanempire" ;
+    <http://www.w3.org/2000/01/rdf-schema#comment> "correspondence analysis, principal coordinates (Benzecri); after the R script of the ADP service by Allard Mees (FactoMineR CA)" ;
+    <http://www.w3.org/ns/prov#wasAssociatedWith> <https://github.com/alpaca-fair-framework/alligator-engine> ;
+    <http://archaeology.link/ontology#softwareVersion> "0.1.0" ;
+    <http://archaeology.link/ontology#countsSha256> "ada837279d275e4a195f0dbcd754633355517f176316096542fb4996f9a06cfb" ;
+    <http://archaeology.link/ontology#datesSha256> "cdcd49aaf45f89c4fffae411bd440a111a50b957704c7a32d535a7e3d8719e03" ;
+    <http://archaeology.link/ontology#entriesRead> "21"^^<http://www.w3.org/2001/XMLSchema#integer> ;
+    <http://archaeology.link/ontology#entriesKept> "21"^^<http://www.w3.org/2001/XMLSchema#integer> ;
+    <http://archaeology.link/ontology#typesKept> "4"^^<http://www.w3.org/2001/XMLSchema#integer> ;
+    <http://archaeology.link/ontology#unitsKept> "8"^^<http://www.w3.org/2001/XMLSchema#integer> ;
+    <http://archaeology.link/ontology#inertia> "0.373106"^^<http://www.w3.org/2001/XMLSchema#double> ;
+    <http://archaeology.link/ontology#pointsWritten> "12"^^<http://www.w3.org/2001/XMLSchema#integer> ;
+    <http://archaeology.link/ontology#eigenvalueX> "0.238043"^^<http://www.w3.org/2001/XMLSchema#double> ;
+    <http://archaeology.link/ontology#explainedPercentX> "63.8"^^<http://www.w3.org/2001/XMLSchema#double> ;
+    <http://archaeology.link/ontology#eigenvalueY> "0.121938"^^<http://www.w3.org/2001/XMLSchema#double> ;
+    <http://archaeology.link/ontology#explainedPercentY> "32.68"^^<http://www.w3.org/2001/XMLSchema#double> ;
+    <http://archaeology.link/ontology#eigenvalueZ> "0.013125"^^<http://www.w3.org/2001/XMLSchema#double> ;
+    <http://archaeology.link/ontology#explainedPercentZ> "3.52"^^<http://www.w3.org/2001/XMLSchema#double> ;
+    <http://archaeology.link/ontology#setting> [ <http://archaeology.link/ontology#settingName> "axes" ; <http://archaeology.link/ontology#settingValue> "3" ] ;
+    <http://archaeology.link/ontology#setting> [ <http://archaeology.link/ontology#settingName> "decimals" ; <http://archaeology.link/ontology#settingValue> "4" ] ;
+    <http://archaeology.link/ontology#setting> [ <http://archaeology.link/ontology#settingName> "field_separator" ; <http://archaeology.link/ontology#settingValue> "tab" ] ;
+    <http://archaeology.link/ontology#setting> [ <http://archaeology.link/ontology#settingName> "floating_value" ; <http://archaeology.link/ontology#settingValue> "9999" ] ;
+    <http://archaeology.link/ontology#setting> [ <http://archaeology.link/ontology#settingName> "header" ; <http://archaeology.link/ontology#settingValue> "detected" ] ;
+    <http://archaeology.link/ontology#setting> [ <http://archaeology.link/ontology#settingName> "layout" ; <http://archaeology.link/ontology#settingValue> "list" ] ;
+    <http://archaeology.link/ontology#setting> [ <http://archaeology.link/ontology#settingName> "minimum_for_types" ; <http://archaeology.link/ontology#settingValue> "1" ] ;
+    <http://archaeology.link/ontology#setting> [ <http://archaeology.link/ontology#settingName> "minimum_for_units" ; <http://archaeology.link/ontology#settingValue> "1" ] ;
+    <http://archaeology.link/ontology#setting> [ <http://archaeology.link/ontology#settingName> "points_written" ; <http://archaeology.link/ontology#settingValue> "both" ] ;
+    <http://archaeology.link/ontology#setting> [ <http://archaeology.link/ontology#settingName> "repeated_pairs" ; <http://archaeology.link/ontology#settingValue> "last" ] ;
+    <http://archaeology.link/ontology#setting> [ <http://archaeology.link/ontology#settingName> "sign_convention" ; <http://archaeology.link/ontology#settingValue> "maxabs" ] ;
+    <http://archaeology.link/ontology#setting> [ <http://archaeology.link/ontology#settingName> "swap_type_and_unit" ; <http://archaeology.link/ontology#settingValue> "False" ] ;
+    <http://archaeology.link/ontology#setting> [ <http://archaeology.link/ontology#settingName> "text_delimiter" ; <http://archaeology.link/ontology#settingValue> "double" ] ;
+    <http://archaeology.link/ontology#setting> [ <http://archaeology.link/ontology#settingName> "weights" ; <http://archaeology.link/ontology#settingValue> "eigen" ] .
+<http://data.archaeology.link/data/ae/eAUCWXCSZ> <http://www.w3.org/ns/prov#wasGeneratedBy> <http://data.archaeology.link/data/ca/romanempire> .
+<http://data.archaeology.link/data/ae/eMN2HQ5VO> <http://www.w3.org/ns/prov#wasGeneratedBy> <http://data.archaeology.link/data/ca/romanempire> .
+<http://data.archaeology.link/data/ae/e6GPDVCMG> <http://www.w3.org/ns/prov#wasGeneratedBy> <http://data.archaeology.link/data/ca/romanempire> .
+<http://data.archaeology.link/data/ae/eQYFQG6S2> <http://www.w3.org/ns/prov#wasGeneratedBy> <http://data.archaeology.link/data/ca/romanempire> .
+<http://data.archaeology.link/data/ae/e32HGISBA> <http://www.w3.org/ns/prov#wasGeneratedBy> <http://data.archaeology.link/data/ca/romanempire> .
+<http://data.archaeology.link/data/ae/e3MORPWZ6> <http://www.w3.org/ns/prov#wasGeneratedBy> <http://data.archaeology.link/data/ca/romanempire> .
+<http://data.archaeology.link/data/ae/eNFODTYCF> <http://www.w3.org/ns/prov#wasGeneratedBy> <http://data.archaeology.link/data/ca/romanempire> .
+<http://data.archaeology.link/data/ae/eIZXSLJQC> <http://www.w3.org/ns/prov#wasGeneratedBy> <http://data.archaeology.link/data/ca/romanempire> .
+<http://data.archaeology.link/data/ae/e2NZF52RD> <http://www.w3.org/ns/prov#wasGeneratedBy> <http://data.archaeology.link/data/ca/romanempire> .
+<http://data.archaeology.link/data/ae/eKVPSSXQE> <http://www.w3.org/ns/prov#wasGeneratedBy> <http://data.archaeology.link/data/ca/romanempire> .
+<http://data.archaeology.link/data/ae/eJ7INWIVF> <http://www.w3.org/ns/prov#wasGeneratedBy> <http://data.archaeology.link/data/ca/romanempire> .
+<http://data.archaeology.link/data/ae/eGAD7XZYG> <http://www.w3.org/ns/prov#wasGeneratedBy> <http://data.archaeology.link/data/ca/romanempire> .

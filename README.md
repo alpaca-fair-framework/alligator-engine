@@ -1,4 +1,4 @@
-# alligator-py
+# alligator-engine
 
 Allen transformer — a Python port of the Java tool
 [`leiza-rse/alligator`](https://github.com/leiza-rse/alligator), turned from a
@@ -65,7 +65,7 @@ extra relationships in the Cypher file, and as its own matrix.
 ## Repository structure
 
 ```
-alligator-py/
+alligator-engine/
 ├── data/<dataset>/          input: counts.csv, dates.csv, <dataset>.agt
 ├── output/<dataset>/        generated results (version-controlled)
 │   ├── img/                 the same views as SVG and 300 dpi JPEG
@@ -105,8 +105,8 @@ alligator-py/
 Tested with **Python 3.10+**.
 
 ```bash
-git clone https://github.com/alpaca-fair-framework/alligator-py.git
-cd alligator-py
+git clone https://github.com/alpaca-fair-framework/alligator-engine.git
+cd alligator-engine
 
 python -m venv .venv
 .venv\Scripts\activate          # Windows
@@ -146,7 +146,7 @@ blocked by the browser's `fetch` rules). The page shows the timeline (two
 variants), the Allen graph, both matrices as heat maps and the CA plot; every
 figure can be downloaded as SVG and as high-resolution PNG, or shown full screen.
 A `*.agt` file dropped on the page is transformed in the browser: the package
-`docs/data/alligator-py.zip` runs under [Pyodide](https://pyodide.org)
+`docs/data/alligator-engine.zip` runs under [Pyodide](https://pyodide.org)
 (fetched from jsDelivr, with rdflib from PyPI, only after a file was chosen;
 `?pyodide=<address>` names a mirror), and nothing leaves the machine. Freksa's vocabulary is rebuilt with
 `python py/alligator/vocab/build_freksa.py` (it writes `freksa_axioms.ttl` and
@@ -156,6 +156,27 @@ Useful flags: `--verbose`, `--strict`, `--dataset NAME`, `--out DIR`, `--docs-di
 `alligator` phase additionally takes `--floating-value`, `--dimensions`,
 `--formats`, `--dpi`, `--max-neighbour-distance` and `--random-ids`. `all`
 takes `--with-amt`.
+
+### Correspondence analysis (step 1) and the Alligator (step 2)
+
+```bash
+python py/main.py ca --dataset potterlimes --coords col --min-types 2 --min-units 2
+python py/main.py alligator --dataset potterlimes
+```
+
+The `ca` phase reads `data/<ds>/counts.csv` and `dates.csv` and writes
+`output/<ds>/<ds>_ca.agt`, `<ds>_ca.json` and `<ds>_ca.ttl`. It is written in
+pure Python, with the settings of the ADP page as switches (`--layout`, `--sep`,
+`--quote`, `--header`, `--swap`, `--min-types`, `--min-units`, `--duplicates`,
+`--coords`, `--sign-convention`, `--weights`, `--precision`, `--floating-value`).
+The same two steps run in the browser on the web page.
+
+What was chosen and what was left out travels with the result: the AGT file ends
+with a `#provenance` block (JSON: hashes of the inputs, the settings, the
+eigenvalues, every type, unit or point that was dropped), the same record is
+written as JSON and as PROV-O Turtle, and the Alligator Turtle repeats it when the
+input file has one. The old Java reader stops at that line; `--no-provenance`
+leaves it out.
 
 ### Outputs
 

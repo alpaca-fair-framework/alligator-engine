@@ -72,6 +72,9 @@
     emit: function (id) {
       hub.handlers.forEach(function (handler) { handler(id); });
     },
+    off: function (handler) {
+      hub.handlers = hub.handlers.filter(function (h) { return h !== handler; });
+    },
     reset: function () {
       hub.handlers = [];
     }
@@ -252,16 +255,110 @@
   // Two of the three CA axes, one dot per event. A dashed line joins an event
   // to the fixed neighbour its date was taken from, so that the estimates can
   // be seen as what they are: a step through CA space.
+  // Labels for a scatter: each gets the first of eight places around its dot
+  // where it touches no dot and no label placed before it and stays inside the
+  // plot. A label that finds none is hidden and shown on hover instead, so a
+  // crowd of points is a plot with fewer names, not a smear of them.
+  var SPOTS = [[1, 0], [-1, 0], [0, -1], [0, 1], [1, -1], [1, 1], [-1, -1], [-1, 1]];
+
+  function placeLabels(points, width, height, margin) {
+    var boxes = [];
+    function hits(box) {
+      return boxes.some(function (o) {
+        return box.x < o.x + o.w && box.x + box.w > o.x && box.y < o.y + o.h && box.y + box.h > o.y;
+      });
+    }
+    points.forEach(function (p) { boxes.push({ x: p.x - 8, y: p.y - 8, w: 16, h: 16 }); });
+    return points.map(function (p) {
+      var w = p.text.length * 6 + 4;
+      var h = 13;
+      for (var n = 0; n < SPOTS.length; n++) {
+        var dx = SPOTS[n][0];
+        var dy = SPOTS[n][1];
+        var box = {
+          x: dx > 0 ? p.x + 9 : dx < 0 ? p.x - 9 - w : p.x - w / 2,
+          y: dy > 0 ? p.y + 9 : dy < 0 ? p.y - 9 - h : p.y - h / 2,
+          w: w, h: h
+        };
+        if (box.x < margin - 28 || box.x + w > width - 2 || box.y < 4 || box.y + h > height - 4) { continue; }
+        if (hits(box)) { continue; }
+        boxes.push(box);
+        return {
+          x: dx > 0 ? p.x + 9 : dx < 0 ? p.x - 9 : p.x,
+          y: box.y + h - 3,
+          anchor: dx > 0 ? "start" : dx < 0 ? "end" : "middle"
+        };
+      }
+      return null;
+    });
+  }
+
+  // points that land on the same spot are one dot with one label
+  function merged(items) {
+    var seen = {};
+    var out = [];
+    items.forEach(function (item) {
+      var key = Math.round(item.x / 3) + "/" + Math.round(item.y / 3);
+      if (seen[key]) {
+        seen[key].members.push(item);
+      } else {
+        seen[key] = { x: item.x, y: item.y, members: [item], depth: item.depth };
+        out.push(seen[key]);
+      }
+    });
+    return out;
+  }
+
+  function groupText(group) {
+    var first = short(group.members[0].event.name, 14);
+    return group.members.length > 1 ? first + " +" + (group.members.length - 1) : first;
+  }
+
+  // dots, labels and the hover link; `place` gives the position of an event
+  function scatter(node, events, place, size, margin, extra) {
+    var items = events.map(function (e) {
+      var spot = place(e);
+      return { x: spot.x, y: spot.y, depth: spot.depth || 0, event: e };
+    });
+    var groups = merged(items).sort(function (a, b) { return a.depth - b.depth; });
+    var spots = placeLabels(groups.map(function (g) { return { x: g.x, y: g.y, text: groupText(g) }; }), size, size, margin);
+    var dots = {};
+    groups.forEach(function (group, n) {
+      var g = svg("g", { "class": "row", "data-id": group.members[0].event.id }, node);
+      svg("title", {}, g, group.members.map(function (m) { return describe(m.event); }).join("\n\n"));
+      var kind = kindOf(group.members[0].event);
+      var radius = 6 * (extra && extra.scale ? extra.scale(group.depth) : 1);
+      svg("circle", { "class": "pt " + kind, cx: group.x, cy: group.y, r: radius }, g);
+      var spot = spots[n];
+      svg("text", {
+        "class": "plabel" + (spot ? "" : " hidden"),
+        x: spot ? spot.x : group.x + 9, y: spot ? spot.y : group.y + 4,
+        "text-anchor": spot ? spot.anchor : "start"
+      }, g, groupText(group));
+      g.addEventListener("mouseenter", function () { group.members.forEach(function (m) { hub.emit(m.event.id); }); });
+      g.addEventListener("mouseleave", function () { hub.emit(null); });
+      group.members.forEach(function (m) { dots[m.event.id] = g; });
+    });
+    var handler = function (id) {
+      Object.keys(dots).forEach(function (key) {
+        dots[key].classList.toggle("dim", id !== null && dots[key] !== dots[id]);
+        dots[key].querySelector("circle").classList.toggle("on", key === id);
+      });
+    };
+    hub.on(handler);
+    return handler;
+  }
+
   function caPlot(container, events, projection) {
     var axes = projection || "xy";
     var a = axes[0];
     var b = axes[1];
-    var size = 320;
-    var margin = 34;
+    var size = 360;
+    var margin = 36;
     var reach = Math.max.apply(null, events.map(function (e) {
       return Math.max(Math.abs(e[a]), Math.abs(e[b]));
     })) || 1;
-    reach *= 1.08;
+    reach *= 1.12;
     function px(value) { return margin + ((value + reach) / (2 * reach)) * (size - 2 * margin); }
     function py(value) { return size - margin - ((value + reach) / (2 * reach)) * (size - 2 * margin); }
 
@@ -279,7 +376,7 @@
     svg("line", { "class": "zero", x1: px(0), x2: px(0), y1: margin, y2: size - margin }, node);
     svg("line", { "class": "zero", x1: margin, x2: size - margin, y1: py(0), y2: py(0) }, node);
     svg("text", { x: size - margin, y: size - 6, "text-anchor": "end", "class": "muted" }, node, "CA " + a);
-    svg("text", { x: 4, y: margin - 12, "class": "muted" }, node, "CA " + b);
+    svg("text", { x: 4, y: margin - 14, "class": "muted" }, node, "CA " + b);
 
     var byName = {};
     events.forEach(function (e) { byName[e.name] = e; });
@@ -297,41 +394,95 @@
       });
     });
 
-    var dots = {};
-    var labels = {};
-    events.forEach(function (e) {
-      var kind = kindOf(e);
-      var g = svg("g", { "class": "row", "data-id": e.id }, node);
-      svg("title", {}, g, describe(e));
-      svg("circle", { "class": "pt " + kind, cx: px(e[a]), cy: py(e[b]), r: 6 }, g);
-      // a label that would run out of the plot on the right goes to the left of its dot
-      var flip = px(e[a]) > size * 0.62;
-      var label = svg("text", {
-        "class": "plabel", x: px(e[a]) + (flip ? -9 : 9), y: py(e[b]) + 4,
-        "text-anchor": flip ? "end" : "start"
-      }, g, short(e.name, 16));
-      g.addEventListener("mouseenter", function () { hub.emit(e.id); });
-      g.addEventListener("mouseleave", function () { hub.emit(null); });
-      dots[e.id] = g;
-      labels[e.id] = label;
-    });
-    hub.on(function (id) {
-      Object.keys(dots).forEach(function (key) {
-        dots[key].classList.toggle("dim", id !== null && key !== id);
-        dots[key].querySelector("circle").classList.toggle("on", key === id);
-      });
-    });
-
+    scatter(node, events, function (e) { return { x: px(e[a]), y: py(e[b]) }; }, size, margin);
     container.innerHTML = "";
     container.appendChild(node);
   }
 
-  // --------------------------------------------------------------- matrices
-  var ALLEN_GROUP = {
-    "<": "before", ">": "before", m: "meets", mi: "meets", o: "overlaps", oi: "overlaps",
-    s: "borders", si: "borders", f: "borders", fi: "borders", d: "inside", di: "inside",
-    "=": "equals"
-  };
+  // The three axes at once: a box in perspective-free projection that turns when
+  // it is dragged. `view` ({yaw, pitch}, radians) is kept by the caller so that a
+  // redraw after a change of theme or language keeps the angle; the SVG that is
+  // exported is the one on the screen.
+  function ca3d(container, events, view) {
+    var size = 360;
+    var margin = 30;
+    var reach = (Math.max.apply(null, events.map(function (e) {
+      return Math.max(Math.abs(e.x), Math.abs(e.y), Math.abs(e.z));
+    })) || 1) * 1.1;
+    var node = svg("svg", {
+      "class": "chart ca3d", viewBox: "0 0 " + size + " " + size, role: "img",
+      "aria-label": t("aria.ca", { axes: "x / y / z" })
+    });
+
+    function project(x, y, z) {
+      var cy = Math.cos(view.yaw);
+      var sy = Math.sin(view.yaw);
+      var cp = Math.cos(view.pitch);
+      var sp = Math.sin(view.pitch);
+      var x1 = (cy * x + sy * z) / reach;
+      var z1 = (-sy * x + cy * z) / reach;
+      var y1 = (cp * (y / reach) - sp * z1);
+      var z2 = (sp * (y / reach) + cp * z1);
+      // The cube of side 2 turns inside a sphere of radius sqrt(3); this unit keeps every corner on the plot.
+      var unit = (size - 2 * margin) / 2 / 1.75;
+      return { x: size / 2 + x1 * unit, y: size / 2 - y1 * unit, depth: z2 };
+    }
+
+    var handler = null;
+    function draw() {
+      while (node.firstChild) { node.removeChild(node.firstChild); }
+      if (handler) { hub.off(handler); }
+      var axis = svg("g", { "class": "axis" }, node);
+      [[1, 0, 0, "x"], [0, 1, 0, "y"], [0, 0, 1, "z"]].forEach(function (a) {
+        var from = project(-a[0] * reach, -a[1] * reach, -a[2] * reach);
+        var to = project(a[0] * reach, a[1] * reach, a[2] * reach);
+        svg("line", { "class": "grid", x1: from.x, y1: from.y, x2: to.x, y2: to.y }, axis);
+        svg("text", { x: to.x + (to.x > size / 2 ? 4 : -4), y: to.y + 4, "text-anchor": to.x > size / 2 ? "start" : "end", "class": "muted" }, node, "CA " + a[3]);
+      });
+      // the three coordinate planes through the origin, as faint frames
+      [[0, 1], [0, 2], [1, 2]].forEach(function (pair) {
+        var corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(function (c) {
+          var v = [0, 0, 0];
+          v[pair[0]] = c[0] * reach;
+          v[pair[1]] = c[1] * reach;
+          return project(v[0], v[1], v[2]);
+        });
+        svg("polygon", {
+          "class": "plane", points: corners.map(function (c) { return number(c.x) + "," + number(c.y); }).join(" ")
+        }, axis);
+      });
+
+      handler = scatter(node, events, function (e) {
+        var spot = project(e.x, e.y, e.z);
+        return { x: spot.x, y: spot.y, depth: spot.depth };
+      }, size, margin, { scale: function (depth) { return 0.8 + 0.25 * (depth + 1); } });
+
+    }
+    draw();
+
+    // dragging turns the box; the plot is drawn again from the new angle
+    var last = null;
+    node.style.touchAction = "none";
+    node.style.cursor = "grab";
+    node.addEventListener("pointerdown", function (event) {
+      last = { x: event.clientX, y: event.clientY };
+      node.setPointerCapture(event.pointerId);
+      node.style.cursor = "grabbing";
+    });
+    node.addEventListener("pointermove", function (event) {
+      if (!last) { return; }
+      view.yaw += (event.clientX - last.x) * 0.01;
+      view.pitch = Math.max(-1.5, Math.min(1.5, view.pitch + (event.clientY - last.y) * 0.01));
+      last = { x: event.clientX, y: event.clientY };
+      draw();
+    });
+    function release() { last = null; }
+    node.addEventListener("pointerup", release);
+    node.addEventListener("pointercancel", release);
+
+    container.innerHTML = "";
+    container.appendChild(node);
+  }
 
   function html(value) {
     return String(value).replace(/[&<>"]/g, function (c) {
@@ -422,6 +573,7 @@
     text: null,
     timeline: timeline,
     caPlot: caPlot,
+    ca3d: ca3d,
     heatmap: heatmap,
     groups: ["before", "meets", "overlaps", "borders", "inside", "equals", "any"],
     allenGroup: function (relation) { return ALLEN_GROUP[relation] || "any"; }

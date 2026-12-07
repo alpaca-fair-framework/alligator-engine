@@ -39,7 +39,7 @@ from pathlib import Path
 from alligator import allen as allen_module
 from alligator import freksa
 from alligator.model import Event, Result
-from alligator.outputs import files, turtle
+from alligator.outputs import files, provenance, turtle
 from rdflib import Literal, Namespace, URIRef
 from rdflib.namespace import RDF, RDFS, XSD
 
@@ -133,6 +133,9 @@ def document(result: Result) -> turtle.Document:
                 doc.add(
                     iri(one.id), ALLIGATOR[freksa.PROPERTY_OF_ROLE[role]], iri(other.id)
                 )
+    # Where the coordinates came from, if the AGT file says (step S5b).
+    if result.provenance:
+        doc.append(provenance.turtle(result.provenance, [event.id for event in result.events]))
     return doc
 
 
