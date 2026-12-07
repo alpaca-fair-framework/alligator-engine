@@ -6,6 +6,12 @@ patch version a correction or polish. `v1.0.0` is kept for the state after S9
 (LADO consolidation, open); the first release with a Zenodo DOI is `v0.16.0`. Each heading names the step of `PRIMER.md`, the date and
 the commit; the tags are listed in [Tags](#tags).
 
+## Unreleased
+
+### Added
+- **Zenodo DOI.** `CITATION.cff` and the README carry the DOI of the software: concept DOI `10.5281/zenodo.24950492` (all versions),
+  version DOI `10.5281/zenodo.24950493` (v0.16.0). Same for alligator-ca: `10.5281/zenodo.24950475` and `10.5281/zenodo.24950476` (v0.1.0).
+
 ## v0.16.0 — C2, C3: the calculation of step 1 comes from alligator-ca — 2026-12-07
 
 ### Changed

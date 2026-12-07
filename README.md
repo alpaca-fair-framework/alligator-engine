@@ -355,6 +355,9 @@ under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 If you use this software, please cite it using the metadata in
 [`CITATION.cff`](CITATION.cff).
+Every version is archived on Zenodo. The DOI
+[10.5281/zenodo.24950492](https://doi.org/10.5281/zenodo.24950492) always resolves to the latest version; version 0.16.0
+is [10.5281/zenodo.24950493](https://doi.org/10.5281/zenodo.24950493).
 
 ## Acknowledgements
 

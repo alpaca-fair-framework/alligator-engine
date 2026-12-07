@@ -20,7 +20,11 @@ license: MIT
 version: "0.16.0"
 date-released: "2026-12-07"
 repository-code: "https://github.com/alpaca-fair-framework/alligator-engine"
-# doi: "10.5281/zenodo.XXXXXXX"  # TODO: add Zenodo DOI once minted
+doi: "10.5281/zenodo.24950492"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24950493"
+    description: "Version 0.16.0"
 keywords:
   - Linked Open Data
   - Allen Interval Algebra
