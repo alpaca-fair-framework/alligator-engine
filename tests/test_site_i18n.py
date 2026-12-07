@@ -132,3 +132,12 @@ def test_the_logo_in_the_header_has_one_height_on_every_page():
     site = re.search(height, (DOCS / "assets" / "site.css").read_text(encoding="utf-8"))
     app = re.search(height, (DOCS / "assets" / "app.css").read_text(encoding="utf-8"))
     assert site and app and site.group(1) == app.group(1)
+
+
+def test_the_start_page_points_to_the_four_generated_pages_in_both_languages():
+    html = (DOCS / "index.html").read_text(encoding="utf-8")
+    block = html[html.index('id="pages-links"'): html.index('<section id="controls"')]
+    for key in ("vocab", "triceratops", "ontology", "freksa"):
+        en, de = menu.url(key), menu.url(key, lang="de")
+        assert f'href="{en}" data-en="{en}" data-de="{de}"' in block
+        assert (DOCS / de).is_file()

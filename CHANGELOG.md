@@ -6,7 +6,7 @@ patch version a correction or polish. `v1.0.0` is kept for the release with a
 Zenodo DOI (S7, open). Each heading names the step of `PRIMER.md`, the date and
 the commit; the tags are listed in [Tags](#tags).
 
-## v0.15.0 — S9d, Patch 20 — 2026-12-07 — `(hash follows with the next patch)`
+## v0.15.0 — S9d, Patches 20 to 22 — 2026-12-07 — `7706a1d`
 
 ### Added
 - **German versions of the generated pages.** `vocab/`, `vocab/triceratops/`, `ontology/` and `freksa/` each have
@@ -39,6 +39,9 @@ the commit; the tags are listed in [Tags](#tags).
   date of the earlier edition next to it.
 - **The logo in the header has the same height (44 px) on the generated and the viewer pages**; it was 48 px on
   the first and 44 px on the second.
+- **The start page points to the four generated pages** (a line under the heading, in both languages; the links
+  follow the language chosen), and the landing page of the Alpaka FAIR Framework links to Alligator (its own
+  repository).
 - Version 0.15.0.
 
 ## v0.14.0 — S9c, Patch 18 — 2026-12-07 — `19c5f0c`
@@ -392,3 +395,4 @@ Annotated tags, one per version, on the commit that completes it. The step ids a
 | `v0.12.0` | `da724ae` | S9a: vocabulary and data-model pages, Allen roles leave `rgzm:` |
 | `v0.13.0` | `a5863d8` | S9a: Allen and Freksa page; phase `site` logs once |
 | `v0.14.0` | `19c5f0c` | S9c: Allosaurus Edition, Triceratops page, figures with PNG, menu in rows by category |
+| `v0.15.0` | `7706a1d` | S9d: German pages, language link, SVG button, one content width (Patches 21 and 22 follow the tag) |

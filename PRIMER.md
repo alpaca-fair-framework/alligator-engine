@@ -1319,7 +1319,10 @@ Code liegen (siehe A9): welche Datei Kern wird, wohin `semi_intervals.ttl` und
   Fließtext der erzeugten Seiten höchstens 62rem.
 - **Links:** Terme der Prosa → Karte im Vokabular, OWL-Time → W3C, Literatur → DOI; ein Test prüft jeden
   relativen Link und jedes `#fragment` der acht Seiten.
-- **Offen:** Verweis aus der Startseite und dem Pages-Repository; die Inhalte der Viewer-Seiten sind schon
+- **Erledigt nach S9d:** Verweis aus der Startseite (Absatz unter der Überschrift, zweisprachig) und aus dem
+  Pages-Repository (Karte „Alligator" mit Links, README). Patches 21/22: Datum der Allosaurus Edition 2026-12-07,
+  Logo im Kopf überall 44 px.
+- **Offen:** Gegenlektüre der deutschen Texte durch den Autor; die Inhalte der Viewer-Seiten sind schon
   zweisprachig; ob die Beschreibungstexte der Terme (`rdfs:comment`) deutsch ergänzt werden sollen (als
   `@de`-Literale im Vokabular, würde die Dateien ändern); Kopf der drei Viewer-Seiten noch von Hand.
 

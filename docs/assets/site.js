@@ -17,7 +17,7 @@
   /* the menu of a bilingual page links to the German page where there is one */
   function menuLinks() {
     var de = root.getAttribute("data-lang") === "de";
-    Array.prototype.forEach.call(document.querySelectorAll("nav.menu a[data-de]"), function (a) {
+    Array.prototype.forEach.call(document.querySelectorAll("a[data-de][data-en]"), function (a) {
       a.setAttribute("href", de ? a.getAttribute("data-de") : a.getAttribute("data-en"));
     });
   }
