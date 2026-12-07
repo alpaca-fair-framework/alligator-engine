@@ -329,6 +329,10 @@
       var kind = kindOf(group.members[0].event);
       var radius = 6 * (extra && extra.scale ? extra.scale(group.depth) : 1);
       svg("circle", { "class": "pt " + kind, cx: group.x, cy: group.y, r: radius }, g);
+      if (extra && extra.shade) {
+        // a ball, not a disc: light from the upper left, a darker rim, a soft shadow below
+        svg("circle", { "class": "shade", cx: group.x, cy: group.y, r: radius, fill: "url(#" + extra.shade + ")" }, g);
+      }
       var spot = spots[n];
       svg("text", {
         "class": "plabel" + (spot ? "" : " hidden"),
@@ -424,7 +428,7 @@
       var y1 = (cp * (y / reach) - sp * z1);
       var z2 = (sp * (y / reach) + cp * z1);
       // The cube of side 2 turns inside a sphere of radius sqrt(3); this unit keeps every corner on the plot.
-      var unit = (size - 2 * margin) / 2 / 1.75;
+      var unit = (size / 2 - 12) / 1.73;
       return { x: size / 2 + x1 * unit, y: size / 2 - y1 * unit, depth: z2 };
     }
 
@@ -432,6 +436,11 @@
     function draw() {
       while (node.firstChild) { node.removeChild(node.firstChild); }
       if (handler) { hub.off(handler); }
+      var defs = svg("defs", {}, node);
+      var shade = svg("radialGradient", { id: "ball-shade", cx: "36%", cy: "30%", r: "72%" }, defs);
+      [["0", "#fff", ".85"], ["0.3", "#fff", ".18"], ["0.75", "#000", ".08"], ["1", "#000", ".42"]].forEach(function (stop) {
+        svg("stop", { offset: stop[0], "stop-color": stop[1], "stop-opacity": stop[2] }, shade);
+      });
       var axis = svg("g", { "class": "axis" }, node);
       [[1, 0, 0, "x"], [0, 1, 0, "y"], [0, 0, 1, "z"]].forEach(function (a) {
         var from = project(-a[0] * reach, -a[1] * reach, -a[2] * reach);
@@ -455,7 +464,7 @@
       handler = scatter(node, events, function (e) {
         var spot = project(e.x, e.y, e.z);
         return { x: spot.x, y: spot.y, depth: spot.depth };
-      }, size, margin, { scale: function (depth) { return 0.8 + 0.25 * (depth + 1); } });
+      }, size, margin, { shade: "ball-shade", scale: function (depth) { return 1.15 + 0.4 * (depth + 1); } });
 
     }
     draw();

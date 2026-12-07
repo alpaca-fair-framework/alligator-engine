@@ -131,3 +131,31 @@ def test_the_package_runs_from_an_unpacked_zip_with_nothing_but_rdflib(tmp_path)
     assert result.returncode == 0, result.stderr
     expected = (ROOT / "output" / "potterlimes" / "potterlimes_graph.json").read_text(encoding="utf-8")
     assert json.loads(result.stdout) == expected
+
+
+# ---------------------------------------------------------------------------
+# the format checker of the AGT format page
+# ---------------------------------------------------------------------------
+def test_the_format_check_reads_a_file_the_way_the_engine_does():
+    answer = json.loads(web.check_json(agt_text("potterlimes")))
+    assert answer["events"] == 8 and answer["floating_value"] == "9999"
+    assert answer["rows"][0]["name"] and answer["provenance"] is None and answer["notes"] == []
+
+
+def test_the_format_check_reports_the_provenance_block():
+    from alligator import ca
+
+    counts = (ROOT / "data" / "romanempire" / "counts.csv").read_text(encoding="utf-8")
+    dates = (ROOT / "data" / "romanempire" / "dates.csv").read_text(encoding="utf-8")
+    text = ca.counts_to_agt(counts, dates, ca.Options(min_types=1), name="romanempire")["agt"]
+    answer = json.loads(web.check_json(text))
+    assert answer["provenance"]["name"] == "romanempire"
+    assert any("Java reader" in note for note in answer["notes"])
+
+
+def test_the_format_check_names_a_repeated_event_and_a_broken_file():
+    text = agt_text("romanempire")
+    first = text.split("\n")[5]
+    repeated = text.rstrip("\n") + "\n" + first + "\n"
+    assert any("more than once" in n for n in json.loads(web.check_json(repeated))["notes"])
+    assert "error" in json.loads(web.check_json("this is not an AGT file"))

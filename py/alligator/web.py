@@ -125,3 +125,46 @@ def ca_json(counts: str, dates: str = "", settings: dict | None = None) -> str:
         return json.dumps(ca(counts, dates, settings), ensure_ascii=False)
     except (AlligatorError, agt_module.AgtError) as error:
         return json.dumps({"error": str(error)}, ensure_ascii=False)
+
+
+def check(text: str) -> dict:
+    """What an AGT file says about itself, for the format page.
+
+    Reads it the way the engine does and reports the header, every line, the
+    provenance record if there is one, and what looks odd. A file that cannot
+    be read is an error with the message the engine gives.
+    """
+    parsed = agt_module.parse(text)
+    notes: list[str] = []
+    if "\r\n" in text:
+        notes.append("the lines end in CR+LF, as the Java format description has it; the engine reads LF as well")
+    names = [row.name for row in parsed.rows]
+    for name in sorted({n for n in names if names.count(n) > 1}):
+        notes.append(f"the name {name!r} occurs more than once")
+    rows = [
+        {
+            "name": row.name, "x": row.x, "y": row.y, "z": row.z,
+            "from": row.start, "to": row.end, "fixed": row.flag,
+        }
+        for row in parsed.rows
+    ]
+    if parsed.provenance is not None:
+        notes.append("has a #provenance block: the Java reader stops at that line")
+    return {
+        "floating_value": parsed.floating_raw,
+        "use_ca_values": parsed.use_weights,
+        "weights": parsed.weights_raw,
+        "header": list(parsed.header),
+        "events": len(rows),
+        "rows": rows,
+        "provenance": parsed.provenance,
+        "notes": notes,
+    }
+
+
+def check_json(text: str) -> str:
+    """`check`, serialised, with a failure as `{"error": message}`."""
+    try:
+        return json.dumps(check(text), ensure_ascii=False)
+    except (AlligatorError, agt_module.AgtError) as error:
+        return json.dumps({"error": str(error)}, ensure_ascii=False)

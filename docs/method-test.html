@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Method test | alligator-engine</title>
+<meta name="description" content="Method test of Alligator: the Roman emperors, run with the current tools.">
+<meta name="author" content="LEIZA, Florian Thiery, Allard W. Mees">
+<link rel="icon" type="image/png" href="assets/img/alligator-small.png">
+<link rel="stylesheet" href="assets/palette.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="vendor/vis/vis-timeline-graph2d.min.css">
+<link rel="stylesheet" href="vendor/codemirror/codemirror.css">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/site.js"></script>
+</head>
+<body data-dataset="romanempire">
+<header class="site"><div class="in">
+<a class="brand" href="https://alpaca-fair-framework.github.io/"><img src="assets/img/alligator-small.png" alt="" width="38" height="44">Alligator</a>
+<nav>
+<a href="https://alpaca-fair-framework.github.io/">Alpaca FAIR Framework</a>
+<a href="method-test.html"><span data-l="en">Method test</span><span data-l="de">Methodentest</span></a>
+<a href="format.html"><span data-l="en">AGT format</span><span data-l="de">AGT-Format</span></a>
+<a href="https://alpaca-fair-framework.github.io/amt-engine/">AMT.engine</a>
+<a href="https://github.com/alpaca-fair-framework/amt-runner">AMT.runner</a>
+<a href="https://github.com/alpaca-fair-framework/alligator-engine">GitHub</a>
+<a href="https://github.com/alpaca-fair-framework/alligator-engine/blob/main/PRIMER.md">PRIMER</a>
+</nav>
+<button type="button" class="theme push" id="lang-toggle" aria-label="Switch language: English or German">Deutsch</button><button type="button" class="theme" id="theme-toggle" aria-label="Switch between light and dark mode">Dark mode</button>
+</div></header>
+
+<main>
+<h1>Method test <span class="note">the Roman emperors</span></h1>
+<p class="lead" data-l="en">The method test of Alligator has always been the same small case: twelve Roman emperors and periods, dated from a correspondence analysis of what was found at their sites. Here it runs on the current tools, in your browser, from the files of the repository.</p>
+<p class="lead" data-l="de">Der Methodentest von Alligator war immer derselbe kleine Fall: zwölf römische Kaiser und Zeitabschnitte, datiert aus einer Korrespondenzanalyse dessen, was an ihren Fundstellen lag. Hier läuft er mit den heutigen Werkzeugen, im Browser, aus den Dateien des Repositorys.</p>
+
+<section class="card">
+<h2 style="margin-top:.2rem"><span data-l="en">What is tested</span><span data-l="de">Was geprüft wird</span></h2>
+<ol>
+<li data-l="en"><b>Counts → AGT.</b> A table of 21 counts (4 types, 8 units) goes through the correspondence analysis, step 1 of the <a href="index.html">start page</a>, and gives three coordinates per point.</li>
+<li data-l="de"><b>Zählungen → AGT.</b> Eine Tabelle mit 21 Zählungen (4 Types, 8 Units) durchläuft die Korrespondenzanalyse, Schritt 1 der <a href="index.html">Startseite</a>, und liefert drei Koordinaten je Punkt.</li>
+<li data-l="en"><b>AGT → relations.</b> Floating ends are dated from the nearest fixed neighbour in CA space, then the Allen relation of every pair is read from the dates.</li>
+<li data-l="de"><b>AGT → Relationen.</b> Offene Enden werden vom nächsten festen Nachbarn im CA-Raum datiert, dann wird aus den Daten die Allen-Relation jedes Paares gelesen.</li>
+<li data-l="en"><b>Against the Java original.</b> The relations are those of the Java Alligator (<code>v1</code>), pair by pair; the repository tests it.</li>
+<li data-l="de"><b>Gegen das Java-Original.</b> Die Relationen sind die des Java-Alligators (<code>v1</code>), Paar für Paar; das Repository prüft es.</li>
+</ol>
+<h3><span data-l="en">What is new compared with the Java version</span><span data-l="de">Was gegenüber der Java-Fassung neu ist</span></h3>
+<ul>
+<li data-l="en">Every relation says how certain it is (<code>fw:Certainty</code>, weight 1.0, or <code>fw:Uncertainty</code>) and how it got there; Java wrote 0.99 and 0.95 only.</li>
+<li data-l="de">Jede Relation sagt, wie sicher sie ist (<code>fw:Certainty</code>, Gewicht 1,0, oder <code>fw:Uncertainty</code>) und wie sie zustande kam; Java schrieb nur 0,99 und 0,95.</li>
+<li data-l="en">The safe semi-interval relations of Freksa (1992) next to the Allen relations, and the 3D view of the CA space.</li>
+<li data-l="de">Die sicheren Halbintervall-Relationen nach Freksa (1992) neben den Allen-Relationen, und die 3D-Ansicht des CA-Raums.</li>
+<li data-l="en">The correspondence analysis itself, with a record of every setting and of everything it left out.</li>
+<li data-l="de">Die Korrespondenzanalyse selbst, mit einem Protokoll jeder Einstellung und von allem, was sie weggelassen hat.</li>
+<li data-l="en">Reasoning and consistency check with AMT.engine, and the files for Neo4j, RDF and AMT.</li>
+<li data-l="de">Schlussfolgern und Konsistenzprüfung mit AMT.engine, dazu die Dateien für Neo4j, RDF und AMT.</li>
+</ul>
+</section>
+
+<section id="outputs" class="card">
+<h2 style="margin-top:.2rem"><span data-l="en">Output</span><span data-l="de">Ausgabe</span></h2>
+<p class="note" data-l="en">What do you want to see of the chosen dataset?</p>
+<p class="note" data-l="de">Was möchtest du vom gewählten Datensatz sehen?</p>
+<div id="views" role="tablist" aria-label="Views"></div>
+</section>
+
+<section id="stage" class="card" aria-live="polite">
+<p id="message">Loading…</p>
+<div id="toolbar" class="sub" hidden></div>
+<div id="legend" class="legend" hidden></div>
+<div id="split" class="split single">
+<div id="main-pane"><div id="figbar" class="figbar-row" hidden></div><div id="canvas"></div></div>
+<aside id="side" class="side" hidden></aside>
+</div>
+</section>
+
+
+<section id="downloads" class="card" hidden>
+<h2 style="margin-top:.2rem"><span data-l="en">Files of this dataset</span><span data-l="de">Dateien dieses Datensatzes</span></h2>
+<ul id="downloads-list"></ul>
+</section>
+
+<section class="card">
+<h2 style="margin-top:.2rem"><span data-l="en">The Java originals</span><span data-l="de">Die Java-Originale</span></h2>
+<p class="note" data-l="en">What the Java Alligator wrote from the same table (version 1), and the AGT file of the latest version of the test. Data of <a href="https://github.com/leiza-rse/alligator-mt-data">alligator-mt-data</a> under the ODC-BY licence.</p>
+<p class="note" data-l="de">Was der Java-Alligator aus derselben Tabelle geschrieben hat (Version 1) und die AGT-Datei der neuesten Fassung des Tests. Daten aus <a href="https://github.com/leiza-rse/alligator-mt-data">alligator-mt-data</a> unter der ODC-BY-Lizenz.</p>
+<ul>
+<li><a href="data/originals/v1/alligator_re_ca.csv" download>alligator_re_ca.csv</a> — <span data-l="en">the table of counts</span><span data-l="de">die Zähltabelle</span></li>
+<li><a href="data/originals/v2/romanempire.agt" download>romanempire.agt</a> — <span data-l="en">the AGT file (version 2)</span><span data-l="de">die AGT-Datei (Version 2)</span></li>
+<li><a href="data/originals/v1/alligator_re_results_virtualtimeline.json" download>alligator_re_results_virtualtimeline.json</a></li>
+<li><a href="data/originals/v1/alligator_re_results_intervalgraph.json" download>alligator_re_results_intervalgraph.json</a></li>
+<li><a href="data/originals/v1/alligator_re_results_allenmatrix.json" download>alligator_re_results_allenmatrix.json</a></li>
+<li><a href="data/originals/v1/alligator_re_results_distancesmatrix.json" download>alligator_re_results_distancesmatrix.json</a></li>
+<li><a href="data/originals/v1/alligator_re_results_rdf.ttl" download>alligator_re_results_rdf.ttl</a></li>
+<li><a href="data/originals/v1/alligator_re_results_amt.ttl" download>alligator_re_results_amt.ttl</a></li>
+<li><a href="data/originals/v1/alligator_re_results_cypther.cql" download>alligator_re_results_cypther.cql</a></li>
+</ul>
+</section>
+<section class="card" id="legend-allen">
+<h2 style="margin-top:.2rem"><span data-l="en">Reading the relations</span><span data-l="de">Die Relationen lesen</span></h2>
+<p data-l="en">Read as <em>row relation column</em>. <b>Allen:</b> <b>&lt;</b> before, <b>&gt;</b> after, <b>m</b> meets, <b>mi</b> met-by, <b>o</b> overlaps, <b>oi</b> overlapped-by, <b>s</b> starts, <b>si</b> started-by, <b>f</b> finishes, <b>fi</b> finished-by, <b>d</b> during, <b>di</b> contains, <b>=</b> equals. Alligator writes no relation of an event to itself; the reasoned graph may contain loops that AMT.engine derives, <b>q</b> being the relation that stands for “any of them”.</p>
+<p data-l="en"><b>Semi-intervals (Freksa 1992):</b> where the file leaves an end open, the dated end is only an estimate. The safe relation uses just the ends the file really gives, and is written next to the Allen relation when it is coarser, for example <b>oc</b> “older contemporary of”, <b>yc</b> “younger contemporary of”, <b>sb</b> “survived by”.</p>
+<p data-l="de">Zu lesen als <em>Zeile Relation Spalte</em>. <b>Allen:</b> <b>&lt;</b> vor, <b>&gt;</b> nach, <b>m</b> trifft, <b>mi</b> getroffen von, <b>o</b> überlappt, <b>oi</b> überlappt von, <b>s</b> beginnt, <b>si</b> begonnen von, <b>f</b> endet, <b>fi</b> beendet von, <b>d</b> während, <b>di</b> enthält, <b>=</b> gleich. Alligator schreibt keine Relation eines Ereignisses zu sich selbst; der Graph mit Schlussfolgerung kann Schleifen enthalten, die AMT.engine ableitet, <b>q</b> steht für „irgendeine davon“.</p>
+<p data-l="de"><b>Halbintervalle (Freksa 1992):</b> wo die Datei ein Ende offen lässt, ist das datierte Ende nur eine Schätzung. Die sichere Relation nutzt allein die Enden, die die Datei wirklich angibt, und steht neben der Allen-Relation, wenn sie gröber ist, etwa <b>oc</b> „älterer Zeitgenosse von“, <b>yc</b> „jüngerer Zeitgenosse von“, <b>sb</b> „überlebt von“.</p>
+</section>
+
+</main>
+
+<footer class="site">
+<p data-l="en">MIT License · Leibniz-Zentrum für Archäologie (LEIZA) · Florian Thiery, Allard W. Mees · part of the <a href="https://alpaca-fair-framework.github.io/">Alpaca FAIR Framework</a> · front end after <a href="https://github.com/leiza-rse/alligator-app">leiza-rse/alligator-app</a> · third-party files and their licences in <a href="vendor/LICENSES.md">vendor/LICENSES.md</a></p>
+<p data-l="de">MIT-Lizenz · Leibniz-Zentrum für Archäologie (LEIZA) · Florian Thiery, Allard W. Mees · Teil des <a href="https://alpaca-fair-framework.github.io/">Alpaca FAIR Framework</a> · Oberfläche nach <a href="https://github.com/leiza-rse/alligator-app">leiza-rse/alligator-app</a> · Fremddateien und ihre Lizenzen in <a href="vendor/LICENSES.md">vendor/LICENSES.md</a></p>
+</footer>
+
+<script src="vendor/vis/vis.js"></script>
+<script src="vendor/codemirror/codemirror.js"></script>
+<script src="vendor/codemirror/turtle.js"></script>
+<script src="assets/charts.js"></script>
+<script src="assets/figure.js"></script>
+<script src="assets/upload.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

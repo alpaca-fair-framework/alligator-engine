@@ -53,6 +53,9 @@
       "tip.end": "end estimated from {name} (CA distance {d})",
       "tip.reversed": "the end lies before the start",
       "aria.timeline": "Timeline of the events", "aria.ca": "Events in CA space, axes {axes}",
+      "choose": "Choose a dataset above, or make your own: pick an example or open files under “Your own data…”.",
+      "choose.option": "— choose a dataset —", "example.option": "— load an example —",
+      "example.loading": "Loading the example…", "example.failed": "The example could not be loaded: {message}",
       "loading": "Loading…", "none": "No view is available for this dataset.",
       "nodata": "No dataset yet. Run python py/main.py alligator, then python py/main.py docs.",
       "serve": " — the page needs to be served over HTTP, for example with `python -m http.server -d docs`; opening the file directly is blocked by the browser.",
@@ -109,6 +112,9 @@
       "tip.end": "Ende geschätzt nach {name} (CA-Distanz {d})",
       "tip.reversed": "das Ende liegt vor dem Beginn",
       "aria.timeline": "Zeitleiste der Ereignisse", "aria.ca": "Ereignisse im CA-Raum, Achsen {axes}",
+      "choose": "Wähle oben einen Datensatz, oder mache einen eigenen: nimm ein Beispiel oder öffne unter „Eigene Daten…“ Dateien.",
+      "choose.option": "— Datensatz wählen —", "example.option": "— Beispiel laden —",
+      "example.loading": "Lade das Beispiel …", "example.failed": "Das Beispiel ließ sich nicht laden: {message}",
       "loading": "Lade …", "none": "Für diesen Datensatz gibt es keine Ansicht.",
       "nodata": "Noch kein Datensatz. Führe python py/main.py alligator aus, danach python py/main.py docs.",
       "serve": " — die Seite muss über HTTP ausgeliefert werden, etwa mit `python -m http.server -d docs`; die Datei direkt zu öffnen blockiert der Browser.",
@@ -188,8 +194,12 @@
     upload: document.getElementById("upload"),
     drop: document.getElementById("drop"),
     progress: document.getElementById("upload-progress"),
-    file: document.getElementById("agt-file")
+    file: document.getElementById("agt-file"),
+    outputs: document.getElementById("outputs")
   };
+
+  // A page that shows one dataset only (the method test) names it on the body.
+  var FIXED = document.body.getAttribute("data-dataset") || "";
 
   var state = {
     index: null, datasets: [], dataset: null, view: null, live: null,
@@ -244,7 +254,7 @@
     els.message.className = kind || "";
     els.message.textContent = text || "";
     var status = document.getElementById("upload-status");
-    if (status && !els.upload.hidden) {
+    if (status && els.upload && !els.upload.hidden) {
       status.textContent = text || "";
       status.className = "note " + (kind || "");
     }
@@ -422,10 +432,15 @@
 
   function showClassic(dataset) {
     return Promise.all([load(dataset.files.timeline, "json"), loadEvents(dataset)]).then(function (both) {
-      var items = both[0].map(function (item) {
+      // One row per event, its name in the left column: a name that is longer than its
+      // bar then never runs over the next bar, and the bars need no text of their own.
+      var groups = [];
+      var items = both[0].map(function (item, n) {
         var start = Math.min(item.start, item.end);
         var end = Math.max(item.start, item.end);
-        var out = { id: item.id, content: item.content, className: item.className, start: yearDate(start) };
+        var plain = String(item.content).replace(/<[^>]*>/g, "");
+        groups.push({ id: n, content: escapeHtml(plain) });
+        var out = { id: item.id, group: n, content: "", title: plain + ": " + start + " – " + end, className: item.className, start: yearDate(start) };
         if (item.type === "point" || start === end) {
           out.type = "point";
         } else {
@@ -438,8 +453,9 @@
         chip(t("legend.floating"), "background: var(--floating)"),
         chip(t("legend.error"), "background: var(--error)")
       ]);
-      state.live = new vis.Timeline(els.canvas, new vis.DataSet(items), {
+      state.live = new vis.Timeline(els.canvas, new vis.DataSet(items), new vis.DataSet(groups), {
         orientation: "top",
+        stack: false, groupHeightMode: "fixed",
         format: { minorLabels: { year: "Y" }, majorLabels: { year: "", month: "Y", day: "Y" } }
       });
       // the figure of this variant is the bars chart of the same events
@@ -806,7 +822,8 @@
   }
 
   function renderDatasetList() {
-    els.dataset.innerHTML = state.datasets
+    if (!els.dataset) { return; }
+    els.dataset.innerHTML = "<option value=''>" + escapeHtml(t("choose.option")) + "</option>" + state.datasets
       .map(function (d) {
         return "<option value='" + escapeHtml(d.id) + "'>" + escapeHtml(d.id) + (d.uploaded ? escapeHtml(t("upload.label")) : "") + "</option>";
       })
@@ -814,10 +831,26 @@
     els.dataset.value = state.dataset ? state.dataset.id : "";
   }
 
+  // Nothing chosen yet: the page starts empty and says what to do.
+  function showEmpty() {
+    state.dataset = null;
+    clear();
+    if (els.outputs) { els.outputs.hidden = true; }
+    els.downloads.hidden = true;
+    if (els.dataset) { els.dataset.value = ""; }
+    say(t("choose"));
+    history.replaceState(null, "", location.pathname + location.search);
+  }
+
   function select(datasetId, viewId) {
-    state.dataset = state.datasets.filter(function (d) { return d.id === datasetId; })[0] || state.datasets[0];
+    state.dataset = state.datasets.filter(function (d) { return d.id === datasetId; })[0] || null;
+    if (!state.dataset) {
+      showEmpty();
+      return;
+    }
     state.view = viewId || state.view;
-    els.dataset.value = state.dataset.id;
+    if (els.outputs) { els.outputs.hidden = false; }
+    if (els.dataset) { els.dataset.value = state.dataset.id; }
     renderTabs();
     renderDownloads();
     if (!state.view) {
@@ -825,7 +858,7 @@
       say(t("none"));
       return;
     }
-    if (!state.dataset.uploaded) {
+    if (!state.dataset.uploaded && !FIXED) {
       history.replaceState(null, "", "#" + state.dataset.id + "/" + state.view);
     }
     render();
@@ -852,6 +885,7 @@
     state.datasets.push({ id: answer.name, files: files, uploaded: true });
     renderDatasetList();
     select(answer.name, "timeline");
+    if (els.outputs) { els.outputs.scrollIntoView({ behavior: "smooth", block: "start" }); }
   }
 
   function handleFile(file) {
@@ -1009,6 +1043,54 @@
     });
   }
 
+  // The examples of the page: counts with their dates (step 1) and AGT files (step 2).
+  function fillExamples(select, items) {
+    select.innerHTML = "<option value=''>" + escapeHtml(t("example.option")) + "</option>" +
+      items.map(function (item, i) { return "<option value='" + i + "'>" + escapeHtml(item.label) + "</option>"; }).join("");
+  }
+
+  function wireExamples(examples) {
+    var counts = document.getElementById("ca-example");
+    var agtSelect = document.getElementById("agt-example");
+    state.examples = examples;
+    if (counts) {
+      fillExamples(counts, examples.counts);
+      counts.addEventListener("change", function () {
+        var item = examples.counts[counts.value];
+        if (!item) { return; }
+        say(t("example.loading"));
+        Promise.all([load(item.counts, "text"), load(item.dates, "text")]).then(function (both) {
+          state.ca.counts = both[0];
+          document.getElementById("ca-counts-name").textContent = item.id + "_counts.csv";
+          document.getElementById("ca-dates-name").textContent = item.id + "_dates.csv";
+          document.getElementById("ca-dates").value = both[1];
+          document.getElementById("ca-name").value = item.id;
+          document.getElementById("ca-sep").value = "tab";
+          say("");
+        }).catch(function (error) { say(t("example.failed", { message: error.message }), "error"); });
+      });
+    }
+    if (agtSelect) {
+      fillExamples(agtSelect, examples.agt);
+      agtSelect.addEventListener("change", function () {
+        var item = examples.agt[agtSelect.value];
+        agtSelect.value = "";
+        if (!item) { return; }
+        say(t("example.loading"));
+        load(item.file, "text").then(function (text) {
+          handleFile(new File([text], item.id + ".agt", { type: "text/plain" }));
+        }).catch(function (error) { say(t("example.failed", { message: error.message }), "error"); });
+      });
+    }
+  }
+
+  wireExamples.refresh = function (examples) {
+    var counts = document.getElementById("ca-example");
+    var agtSelect = document.getElementById("agt-example");
+    if (counts) { var a = counts.value; fillExamples(counts, examples.counts); counts.value = a; }
+    if (agtSelect) { fillExamples(agtSelect, examples.agt); }
+  };
+
   function wireUpload() {
     wireCa();
     document.getElementById("own-toggle").addEventListener("click", function () {
@@ -1041,7 +1123,16 @@
   // the colours of the charts come from CSS variables, and vis.js and the
   // networks need them resolved: redraw when the theme or the language changes
   function watch() {
-    var again = function () { fillChoices(); if (state.dataset && state.view) { renderTabs(); renderDownloads(); renderDatasetList(); render(); } };
+    var again = function () {
+      if (!FIXED) {
+        fillChoices();
+        var picked = els.dataset.value;
+        renderDatasetList();
+        els.dataset.value = picked;
+        if (state.examples) { wireExamples.refresh(state.examples); }
+      }
+      if (state.dataset && state.view) { renderTabs(); renderDownloads(); render(); } else if (!state.dataset) { say(t("choose")); }
+    };
     new MutationObserver(again).observe(root, { attributes: true, attributeFilter: ["data-theme", "data-lang"] });
     if (window.matchMedia) {
       var query = matchMedia("(prefers-color-scheme: dark)");
@@ -1061,15 +1152,22 @@
       .then(function (index) {
         state.index = index;
         state.datasets = index.datasets.slice();
-        wireUpload();
+        if (!FIXED) {
+          wireUpload();
+          wireExamples(index.examples || { counts: [], agt: [] });
+        }
         if (!state.datasets.length) {
           say(t("nodata"));
           return;
         }
-        renderDatasetList();
-        els.dataset.addEventListener("change", function () { select(els.dataset.value, null); });
         var wanted = location.hash.replace(/^#/, "").split("/");
-        select(wanted[0], wanted[1] || "timeline");
+        if (FIXED) {
+          select(FIXED, wanted[1] || "timeline");
+        } else {
+          renderDatasetList();
+          els.dataset.addEventListener("change", function () { select(els.dataset.value, null); });
+          if (wanted[0]) { select(wanted[0], wanted[1] || "timeline"); } else { showEmpty(); }
+        }
         watch();
       })
       .catch(fail);

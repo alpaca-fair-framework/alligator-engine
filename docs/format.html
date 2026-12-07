@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGT format | alligator-engine</title>
+<meta name="description" content="The Alligator file format (*.agt): description, examples and a checker that runs in your browser.">
+<meta name="author" content="LEIZA, Florian Thiery, Allard W. Mees">
+<link rel="icon" type="image/png" href="assets/img/alligator-small.png">
+<link rel="stylesheet" href="assets/palette.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="vendor/vis/vis-timeline-graph2d.min.css">
+<link rel="stylesheet" href="vendor/codemirror/codemirror.css">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="site"><div class="in">
+<a class="brand" href="https://alpaca-fair-framework.github.io/"><img src="assets/img/alligator-small.png" alt="" width="38" height="44">Alligator</a>
+<nav>
+<a href="https://alpaca-fair-framework.github.io/">Alpaca FAIR Framework</a>
+<a href="method-test.html"><span data-l="en">Method test</span><span data-l="de">Methodentest</span></a>
+<a href="format.html"><span data-l="en">AGT format</span><span data-l="de">AGT-Format</span></a>
+<a href="https://alpaca-fair-framework.github.io/amt-engine/">AMT.engine</a>
+<a href="https://github.com/alpaca-fair-framework/amt-runner">AMT.runner</a>
+<a href="https://github.com/alpaca-fair-framework/alligator-engine">GitHub</a>
+<a href="https://github.com/alpaca-fair-framework/alligator-engine/blob/main/PRIMER.md">PRIMER</a>
+</nav>
+<button type="button" class="theme push" id="lang-toggle" aria-label="Switch language: English or German">Deutsch</button><button type="button" class="theme" id="theme-toggle" aria-label="Switch between light and dark mode">Dark mode</button>
+</div></header>
+
+<main>
+<h1>AGT format <span class="note">the Alligator file</span></h1>
+<p class="lead" data-l="en">An AGT file holds, for every event, the three coordinates of a correspondence analysis and a date range. It is what the Alligator reads; step 1 of the <a href="index.html">start page</a> writes it. This page describes the format, the one extension of this repository, and checks a file in your browser.</p>
+<p class="lead" data-l="de">Eine AGT-Datei enthält zu jedem Ereignis die drei Koordinaten einer Korrespondenzanalyse und einen Datierungsbereich. Sie ist, was der Alligator liest; Schritt 1 der <a href="index.html">Startseite</a> schreibt sie. Diese Seite beschreibt das Format, die eine Erweiterung dieses Repositorys und prüft eine Datei im Browser.</p>
+
+<section class="card">
+<h2 style="margin-top:.2rem"><span data-l="en">The format</span><span data-l="de">Das Format</span></h2>
+<pre class="agt-preview">#9999          floating value: a date that means "not known" (default 9999)
+#true          use the CA values as weights (default true)
+#1.0|1.0|1.0   weights of the dimensions x|y|z (default 1.0|1.0|1.0)
+#data
+name     TAB  x  TAB  y  TAB  z  TAB  from  TAB  to  TAB  fixed
+Neckarlimes   0.080   -0.725   0.389   117   260   fixed    (fields separated by one TAB each)</pre>
+<p data-l="en">The first three lines are the metadata, in this order, and <code>#data</code> starts the table. Fields are separated by a TAB. The header line is read but its words do not matter. Every data line has seven fields:</p>
+<p data-l="de">Die ersten drei Zeilen sind die Metadaten, in dieser Reihenfolge, und <code>#data</code> beginnt die Tabelle. Die Felder sind durch TAB getrennt. Die Kopfzeile wird gelesen, ihre Wörter spielen keine Rolle. Jede Datenzeile hat sieben Felder:</p>
+<div class="table-wrap"><table>
+<tr><th>#</th><th>field</th><th><span data-l="en">meaning</span><span data-l="de">Bedeutung</span></th></tr>
+<tr><td>1</td><td><code>name</code></td><td><span data-l="en">the event; also what the identifier is derived from</span><span data-l="de">das Ereignis; daraus wird auch die Kennung abgeleitet</span></td></tr>
+<tr><td>2–4</td><td><code>x y z</code></td><td><span data-l="en">coordinates of the correspondence analysis; the nearest fixed neighbour of a floating event is looked up here</span><span data-l="de">Koordinaten der Korrespondenzanalyse; hier wird der nächste feste Nachbar eines Floating-Ereignisses gesucht</span></td></tr>
+<tr><td>5, 6</td><td><code>from to</code></td><td><span data-l="en">start and end year (negative: BC); the floating value marks an end that is not known</span><span data-l="de">Anfangs- und Endjahr (negativ: v. Chr.); der Floating-Wert markiert ein unbekanntes Ende</span></td></tr>
+<tr><td>7</td><td><code>fixed</code></td><td><span data-l="en"><code>fixed</code> or <code>floating</code>; what counts is the metadata, this column is read but not decisive</span><span data-l="de"><code>fixed</code> oder <code>floating</code>; maßgeblich sind die Metadaten, diese Spalte wird gelesen, entscheidet aber nicht</span></td></tr>
+</table></div>
+<p class="note" data-l="en">Numbers may be padded with blanks; line endings may be LF or CR+LF. The Java reader is strictly positional: it knows no other line in the file.</p>
+<p class="note" data-l="de">Zahlen dürfen mit Leerzeichen aufgefüllt sein; Zeilenenden dürfen LF oder CR+LF sein. Der Java-Leser ist streng positionell: er kennt keine weitere Zeile in der Datei.</p>
+</section>
+
+<section class="card">
+<h2 style="margin-top:.2rem"><span data-l="en">The extension: <code>#provenance</code></span><span data-l="de">Die Erweiterung: <code>#provenance</code></span></h2>
+<p data-l="en">A file written by step 1 ends with a line <code>#provenance</code> and, below it, a JSON object. It says what the correspondence analysis did, so that this does not get lost on the way to the Alligator and the AMT: the hashes of both input tables, every setting, the eigenvalues, and everything that was left out (types and units under the minimum, points without a date, dates without a point). It holds no date or time, so the same input writes the same bytes. The engine reads it, carries it into the Turtle file as PROV-O and writes it as <code>*_ca.json</code> and <code>*_ca.ttl</code>.</p>
+<p data-l="de">Eine Datei aus Schritt 1 endet mit der Zeile <code>#provenance</code> und darunter einem JSON-Objekt. Es sagt, was die Korrespondenzanalyse getan hat, damit das auf dem Weg zum Alligator und zum AMT nicht verloren geht: die Hashes beider Eingabetabellen, jede Einstellung, die Eigenwerte und alles, was weggelassen wurde (Types und Units unter dem Minimum, Punkte ohne Datierung, Datierungen ohne Punkt). Es enthält weder Datum noch Uhrzeit, gleiche Eingabe schreibt also gleiche Bytes. Die Engine liest es, nimmt es als PROV-O in die Turtle-Datei auf und schreibt es als <code>*_ca.json</code> und <code>*_ca.ttl</code>.</p>
+<p class="note" data-l="en"><b>Compatibility:</b> the Java Alligator stops at that line. For it, write the file without the record (<code>--no-provenance</code> on the command line, or delete everything from <code>#provenance</code> on).</p>
+<p class="note" data-l="de"><b>Verträglichkeit:</b> der Java-Alligator bleibt an dieser Zeile hängen. Für ihn schreibst du die Datei ohne Protokoll (<code>--no-provenance</code> auf der Kommandozeile, oder lösche alles ab <code>#provenance</code>).</p>
+</section>
+
+<section class="card">
+<h2 style="margin-top:.2rem"><span data-l="en">Examples</span><span data-l="de">Beispiele</span></h2>
+<ul>
+<li><a href="data/examples/romanempire.agt" download>romanempire.agt</a> — <span data-l="en">twelve Roman emperors and periods (the method test)</span><span data-l="de">zwölf römische Kaiser und Zeitabschnitte (der Methodentest)</span></li>
+<li><a href="data/examples/potterlimes.agt" download>potterlimes.agt</a> — <span data-l="en">eight limes sections, dated by pottery</span><span data-l="de">acht Limesabschnitte, nach Keramik datiert</span></li>
+<li><a href="data/examples/limes_HadriansWall_NoordzeeKust.agt" download>limes_HadriansWall_NoordzeeKust.agt</a> — <span data-l="en">the limes from Hadrian's Wall to the North Sea coast</span><span data-l="de">der Limes von Hadrianswall bis zur Nordseeküste</span></li>
+<li><a href="data/examples/romanempire_counts.csv" download>romanempire_counts.csv</a>, <a href="data/examples/romanempire_dates.csv" download>romanempire_dates.csv</a> — <span data-l="en">the input of step 1 for the emperors</span><span data-l="de">die Eingabe von Schritt 1 für die Kaiser</span></li>
+</ul>
+</section>
+
+<section class="card">
+<h2 style="margin-top:.2rem"><span data-l="en">Check a file</span><span data-l="de">Eine Datei prüfen</span></h2>
+<p class="note" data-l="en">Paste an AGT file, open one or load an example. The engine reads it in your browser and shows what it makes of it; the first use loads Python (Pyodide) from cdn.jsdelivr.net.</p>
+<p class="note" data-l="de">Füge eine AGT-Datei ein, öffne eine oder lade ein Beispiel. Die Engine liest sie in deinem Browser und zeigt, was sie daraus macht; die erste Benutzung lädt Python (Pyodide) von cdn.jsdelivr.net.</p>
+<div class="sub">
+<select id="fmt-example" aria-label="Example"></select>
+<label class="btn-s" for="fmt-file"><span data-l="en">Open a file…</span><span data-l="de">Datei öffnen…</span></label>
+<input class="hidden-input" type="file" id="fmt-file" accept=".agt,.txt,text/plain">
+<button type="button" class="btn-s on" id="fmt-run"><span data-l="en">Check</span><span data-l="de">Prüfen</span></button>
+</div>
+<textarea id="fmt-text" rows="10" spellcheck="false" aria-label="AGT file"></textarea>
+<progress id="fmt-progress" max="100" hidden></progress>
+<div id="fmt-result" aria-live="polite"></div>
+</section>
+</main>
+
+
+<footer class="site">
+<p data-l="en">MIT License · Leibniz-Zentrum für Archäologie (LEIZA) · Florian Thiery, Allard W. Mees · part of the <a href="https://alpaca-fair-framework.github.io/">Alpaca FAIR Framework</a> · front end after <a href="https://github.com/leiza-rse/alligator-app">leiza-rse/alligator-app</a> · third-party files and their licences in <a href="vendor/LICENSES.md">vendor/LICENSES.md</a></p>
+<p data-l="de">MIT-Lizenz · Leibniz-Zentrum für Archäologie (LEIZA) · Florian Thiery, Allard W. Mees · Teil des <a href="https://alpaca-fair-framework.github.io/">Alpaca FAIR Framework</a> · Oberfläche nach <a href="https://github.com/leiza-rse/alligator-app">leiza-rse/alligator-app</a> · Fremddateien und ihre Lizenzen in <a href="vendor/LICENSES.md">vendor/LICENSES.md</a></p>
+</footer>
+
+<script src="assets/upload.js"></script>
+<script src="assets/format.js"></script>
+</body>
+</html>

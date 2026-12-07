@@ -113,6 +113,69 @@ def package(source: Path, target: Path) -> Path:
     return target
 
 
+#: The repository root: where the examples and the reference copies are read from.
+REPOSITORY = Path(__file__).resolve().parent.parent
+
+#: What the page may offer as a starting point. Read from `data/` and
+#: `reference/`, not from `output/`, because they are inputs, not results.
+EXAMPLE_AGT_DIRS = ("data/*/*.agt", "reference/alligator-format/example/*.agt")
+ORIGINALS = "reference/alligator-mt-data"
+
+
+def _label(identifier: str) -> str:
+    return identifier.replace("_", " ")
+
+
+def examples(data_dir: Path) -> tuple[dict, list[Path]]:
+    """Copy the examples next to the results and describe them for the index.
+
+    Counts with their dates (step 1), AGT files (step 2) and the Java originals of
+    the method test, which the *Method test* page offers for download.
+    """
+    written: list[Path] = []
+    counts = []
+    for folder in sorted((REPOSITORY / "data").glob("*/")):
+        table, dates = folder / "counts.csv", folder / "dates.csv"
+        if not (table.is_file() and dates.is_file()):
+            continue
+        for source, suffix in ((table, "counts"), (dates, "dates")):
+            target = data_dir / "examples" / f"{folder.name}_{suffix}.csv"
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, target)
+            written.append(target)
+        counts.append(
+            {
+                "id": folder.name,
+                "label": _label(folder.name),
+                "counts": f"examples/{folder.name}_counts.csv",
+                "dates": f"examples/{folder.name}_dates.csv",
+            }
+        )
+    agt = []
+    seen: set[str] = set()
+    for pattern in EXAMPLE_AGT_DIRS:
+        for source in sorted(REPOSITORY.glob(pattern)):
+            if source.stem in seen:
+                continue
+            seen.add(source.stem)
+            target = data_dir / "examples" / source.name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, target)
+            written.append(target)
+            agt.append({"id": source.stem, "label": _label(source.stem), "file": f"examples/{source.name}"})
+    originals = []
+    base = REPOSITORY / ORIGINALS
+    if base.is_dir():
+        for source in sorted(p for p in base.rglob("*") if p.is_file() and p.name != "README.md"):
+            relative = source.relative_to(base).as_posix()
+            target = data_dir / "originals" / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, target)
+            written.append(target)
+            originals.append(f"originals/{relative}")
+    return {"counts": counts, "agt": agt, "originals": originals}, written
+
+
 def datasets(output_dir: Path) -> list[str]:
     """The datasets with results under `output/`, sorted by name."""
     found = []
@@ -158,6 +221,8 @@ def run(output_dir: Path, docs_dir: Path, args) -> list[Path]:
 
     from alligator import __version__
 
+    offered, copied = examples(data_dir)
+    written += copied
     source = Path(__file__).resolve().parent / "alligator"
     written.append(package(source, data_dir / PACKAGE))
     written.append(
@@ -168,6 +233,7 @@ def run(output_dir: Path, docs_dir: Path, args) -> list[Path]:
                 "package": PACKAGE,
                 "version": __version__,
                 "datasets": index,
+                "examples": offered,
             },
         )
     )

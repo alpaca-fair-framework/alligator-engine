@@ -53,5 +53,55 @@
         "fig_matrix_dist": "romanempire/img/romanempire_matrix_dist.svg"
       }
     }
-  ]
+  ],
+  "examples": {
+    "counts": [
+      {
+        "id": "potterlimes",
+        "label": "potterlimes",
+        "counts": "examples/potterlimes_counts.csv",
+        "dates": "examples/potterlimes_dates.csv"
+      },
+      {
+        "id": "romanempire",
+        "label": "romanempire",
+        "counts": "examples/romanempire_counts.csv",
+        "dates": "examples/romanempire_dates.csv"
+      }
+    ],
+    "agt": [
+      {
+        "id": "potterlimes",
+        "label": "potterlimes",
+        "file": "examples/potterlimes.agt"
+      },
+      {
+        "id": "romanempire",
+        "label": "romanempire",
+        "file": "examples/romanempire.agt"
+      },
+      {
+        "id": "example_romanempire",
+        "label": "example romanempire",
+        "file": "examples/example_romanempire.agt"
+      },
+      {
+        "id": "limes_HadriansWall_NoordzeeKust",
+        "label": "limes HadriansWall NoordzeeKust",
+        "file": "examples/limes_HadriansWall_NoordzeeKust.agt"
+      }
+    ],
+    "originals": [
+      "originals/LICENSE",
+      "originals/v1/alligator_re_ca.csv",
+      "originals/v1/alligator_re_results_allenmatrix.json",
+      "originals/v1/alligator_re_results_amt.ttl",
+      "originals/v1/alligator_re_results_cypther.cql",
+      "originals/v1/alligator_re_results_distancesmatrix.json",
+      "originals/v1/alligator_re_results_intervalgraph.json",
+      "originals/v1/alligator_re_results_rdf.ttl",
+      "originals/v1/alligator_re_results_virtualtimeline.json",
+      "originals/v2/romanempire.agt"
+    ]
+  }
 }

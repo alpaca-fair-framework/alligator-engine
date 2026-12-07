@@ -296,3 +296,59 @@ def test_the_page_offers_both_steps_and_all_three_timelines():
 def test_the_old_package_name_is_gone():
     assert not (DOCS / "data" / "alligator-py.zip").exists()
     assert (DOCS / "data" / "alligator-engine.zip").is_file()
+
+
+PAGES = ("index.html", "method-test.html", "format.html")
+
+
+@pytest.mark.parametrize("name", PAGES)
+def test_every_page_opens_offline_and_names_only_files_that_exist(name):
+    html = (DOCS / name).read_text(encoding="utf-8")
+    for attribute in re.findall(r'<(?:script|link|img)\b[^>]*?\b(?:src|href)="([^"]+)"', html):
+        assert not re.match(r"(https?:)?//", attribute), attribute
+    for attribute in re.findall(r'(?:src|href)="([^"#:]+)"', html):
+        assert (DOCS / attribute).exists(), (name, attribute)
+
+
+def test_the_pages_link_to_each_other():
+    for name in PAGES:
+        html = (DOCS / name).read_text(encoding="utf-8")
+        assert 'href="method-test.html"' in html and 'href="format.html"' in html, name
+
+
+def test_the_start_page_starts_empty_and_offers_examples_below_the_data():
+    """No dataset is chosen at the start; the output choice comes after the data steps."""
+    page = (DOCS / "index.html").read_text(encoding="utf-8")
+    assert page.index('id="upload"') < page.index('id="outputs"') < page.index('id="stage"')
+    assert 'id="ca-example"' in page and 'id="agt-example"' in page
+    assert 'id="views"' in page and page.index('id="views"') > page.index('id="outputs"')
+    app = script("app.js")
+    assert "showEmpty" in app and 'choose.option' in app
+
+
+def test_the_method_test_page_shows_the_emperors_with_the_java_originals():
+    page = (DOCS / "method-test.html").read_text(encoding="utf-8")
+    assert 'data-dataset="romanempire"' in page and 'id="views"' in page
+    for original in re.findall(r'href="(data/originals/[^"]+)"', page):
+        assert (DOCS / original).is_file(), original
+
+
+def test_the_examples_and_originals_are_part_of_the_site_data(output, tmp_path):
+    build_docs.run(output, tmp_path, None)
+    index = json.loads((tmp_path / "data" / "index.json").read_text(encoding="utf-8"))
+    examples = index["examples"]
+    assert {item["id"] for item in examples["counts"]} >= {"romanempire", "potterlimes"}
+    assert {"limes_HadriansWall_NoordzeeKust", "romanempire"} <= {item["id"] for item in examples["agt"]}
+    for path in [i["counts"] for i in examples["counts"]] + [i["dates"] for i in examples["counts"]] + [
+        i["file"] for i in examples["agt"]
+    ] + examples["originals"]:
+        assert (tmp_path / "data" / path).is_file(), path
+
+
+def test_the_reference_copies_are_what_the_data_says():
+    """The method test data are the committed data: v2 is the AGT file, v1 the counts."""
+    mt = ROOT / "reference" / "alligator-mt-data"
+    assert (mt / "v2" / "romanempire.agt").read_bytes() == (ROOT / "data" / "romanempire" / "romanempire.agt").read_bytes()
+    assert (mt / "v1" / "alligator_re_ca.csv").read_bytes() == (ROOT / "data" / "romanempire" / "counts.csv").read_bytes()
+    for name in ("alligator-mt-data", "alligator-format"):
+        assert (ROOT / "reference" / name / "README.md").is_file()

@@ -173,3 +173,18 @@ button.btn-s[disabled] { opacity: .5; cursor: progress; }
 .vis-item.vis-point .vis-dot { border-color: var(--fixed); }
 .vis-time-axis .vis-text { color: var(--muted); }
 .vis-time-axis .vis-grid.vis-minor, .vis-time-axis .vis-grid.vis-major { border-color: var(--line); }
+
+/* the balls of the 3D plot: the shading sits on top of the coloured disc and does not catch the pointer */
+svg.chart .shade { pointer-events: none; stroke: none; }
+svg.chart.ca3d .pt { stroke: none; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .28)); }
+
+/* classic timeline: the names stand in the group column on the left */
+.vis-timeline .vis-labelset .vis-label { color: var(--fg); font-size: .85rem; }
+.vis-timeline .vis-item.vis-range { opacity: .88; }
+
+/* the format page */
+#fmt-text { width: 100%; font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .85rem; box-sizing: border-box; font: inherit; color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: .4rem .6rem; margin-top: .6rem; }
+#fmt-result.error { color: var(--error); }
+#fmt-result table, .table-wrap table { border-collapse: collapse; font-size: .85rem; }
+#fmt-result th, #fmt-result td, .table-wrap th, .table-wrap td { border: 1px solid var(--line); padding: .2rem .5rem; text-align: left; }
+.table-wrap { overflow-x: auto; max-height: 24rem; overflow-y: auto; }

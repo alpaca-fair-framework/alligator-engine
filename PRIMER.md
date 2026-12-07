@@ -1142,6 +1142,34 @@ Die Konsolidierung des LADO-Namensraums braucht Entscheidungen, die nicht im
 Code liegen (siehe A9): welche Datei Kern wird, wohin `semi_intervals.ttl` und
 `ca_provenance.ttl` ziehen, und wer die IRIs vergibt.
 
+### S4d — Patch 4: Methodentest, AGT-Format, leerer Start — erledigt 2026-12-07
+
+- **Zwei Unterseiten.** `docs/method-test.html` zeigt den Kaiser-Methodentest mit
+  den heutigen Werkzeugen (Zeitleiste in drei Modi, Graph, Matrizen, CA in 2D und
+  3D, Turtle, AMT) für das feste Datenset `romanempire` und bietet die
+  Java-Originale (v1) zum Herunterladen an. `docs/format.html` beschreibt das
+  AGT-Format, die Erweiterung `#provenance`, bietet die Beispiele an und prüft
+  eine Datei im Browser (`alligator.web.check_json`, Pyodide). Beide Seiten
+  benutzen dieselben Dateien wie die Startseite (`app.js` mit `data-dataset` am
+  `body`, `format.js`).
+- **Originale im Repo.** `reference/alligator-mt-data/` (v1: Java-Ergebnisse und
+  Zähltabelle, v2: AGT, Lizenz ODC-BY) und `reference/alligator-format/` (die
+  beiden Beispiel-AGT, `CITATION.cff`), jeweils mit einer README, die den
+  Upstream-Commit nennt. Ein Test hält fest: `v2/romanempire.agt` und
+  `v1/alligator_re_ca.csv` sind byteweise `data/romanempire/romanempire.agt` und
+  `counts.csv`.
+- **Startseite leer.** Kein Datensatz ist vorgewählt; die Auswahl hat einen
+  Platzhalter, die Karte „Ausgabe" (Ansichten) erscheint erst nach der Wahl und
+  steht **hinter** den Schritten 1 und 2. Beispiele für Schritt 1 (Zählungen mit
+  Datierungen) und Schritt 2 (AGT) sind wählbar; sie kommen aus
+  `docs/data/examples/`, das `build_docs.py` aus `data/` und `reference/` füllt.
+- **Klassische Timeline:** ein Ereignis je Zeile, der Name steht in der linken
+  Spalte statt im Balken. **3D-CA:** kugelig schattierte Punkte, grössere
+  Projektion.
+- **Offen:** die Seiten wurden in Headless-Chrome geprüft (leerer Start, Wahl,
+  Classic, 3D, Beispiel, beide Unterseiten), das Pyodide-Laden über micropip und
+  das CDN weiterhin nicht (Sandkasten).
+
 ## S6 — AMT-Anbindung
 
 **Ziel:** die erzeugte AMT-Datei tatsächlich durch AMT.engine schicken und die

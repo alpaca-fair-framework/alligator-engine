@@ -132,6 +132,22 @@
     });
   }
 
-  var Upload = { transform: transform, ca: ca, stem: stem, hooks: { install: null } };
+  // The format check: what an AGT file says about itself, `{rows, notes, provenance, ...}`.
+  function check(text, packageUrl, progress) {
+    progress = progress || function () {};
+    return ready(packageUrl, progress).then(function (pyodide) {
+      progress(4, 4);
+      pyodide.globals.set("check_text", text);
+      return new Promise(function (resolve) { setTimeout(resolve, 30); }).then(function () {
+        var answer = JSON.parse(pyodide.runPython("from alligator.web import check_json\ncheck_json(check_text)"));
+        if (answer.error) {
+          throw new Error(answer.error);
+        }
+        return answer;
+      });
+    });
+  }
+
+  var Upload = { transform: transform, ca: ca, check: check, stem: stem, hooks: { install: null } };
   root.Upload = Upload;
 })(window);

@@ -29,6 +29,7 @@ View locally (opening `index.html` as a file is blocked by the browser's
   and the graph. A hover on an event marks it in every chart on the page.
 * **Every figure** can be downloaded as SVG and as a PNG of at least 3200
   pixels, and be shown full screen.
+* **Pages**: `index.html` starts empty (choose a dataset or make your own, with examples for both steps), `method-test.html` shows the Roman emperors with the current tools (one dataset, fixed by `data-dataset` on the body) and `format.html` describes the AGT format and checks a file (`format.js`). `data/examples/` and `data/originals/` are written by `build_docs.py` from `data/` and `reference/`.
 * **Upload**: drop an `*.agt` file on the page. The same Python package as on
   the command line runs in the browser under Pyodide; nothing is sent anywhere.
   The reasoned AMT views need AMT.engine and exist only for the committed

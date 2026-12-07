@@ -157,6 +157,15 @@ Useful flags: `--verbose`, `--strict`, `--dataset NAME`, `--out DIR`, `--docs-di
 `--formats`, `--dpi`, `--max-neighbour-distance` and `--random-ids`. `all`
 takes `--with-amt`.
 
+### The web pages
+
+The site has three pages: the start page (choose a dataset, or make your own in
+two steps, with examples to start from), the **method test** (the Roman emperors
+with the current tools, and the Java originals for download) and the **AGT format**
+(description, `#provenance`, examples, and a checker that runs in the browser).
+The originals of the method test and the format description are kept under
+`reference/alligator-mt-data/` and `reference/alligator-format/`.
+
 ### Correspondence analysis (step 1) and the Alligator (step 2)
 
 ```bash
