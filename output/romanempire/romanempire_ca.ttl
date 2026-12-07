@@ -5,7 +5,7 @@
 <http://data.archaeology.link/data/ca/romanempire> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://archaeology.link/ontology#CorrespondenceAnalysis> , <http://www.w3.org/ns/prov#Activity> ;
     <http://www.w3.org/2000/01/rdf-schema#label> "Correspondence analysis romanempire" ;
     <http://www.w3.org/2000/01/rdf-schema#comment> "correspondence analysis, principal coordinates (Benzecri); after the R script of the ADP service by Allard Mees (FactoMineR CA)" ;
-    <http://www.w3.org/ns/prov#wasAssociatedWith> <https://github.com/alpaca-fair-framework/alligator-engine> ;
+    <http://www.w3.org/ns/prov#wasAssociatedWith> <https://github.com/alpaca-fair-framework/alligator-ca> ;
     <http://archaeology.link/ontology#softwareVersion> "0.1.0" ;
     <http://archaeology.link/ontology#countsSha256> "ada837279d275e4a195f0dbcd754633355517f176316096542fb4996f9a06cfb" ;
     <http://archaeology.link/ontology#datesSha256> "cdcd49aaf45f89c4fffae411bd440a111a50b957704c7a32d535a7e3d8719e03" ;

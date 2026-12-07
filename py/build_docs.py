@@ -122,23 +122,28 @@ ZIP_DATE = (1980, 1, 1, 0, 0, 0)
 
 
 def package(source: Path, target: Path) -> Path:
-    """Write `py/alligator/` as an uncompressed, reproducible ZIP.
+    """Write `py/alligator/` and `py/alligator_ca/` as an uncompressed, reproducible ZIP.
 
-    Entries are named `alligator/...`, so unpacking into a directory that is on
-    `sys.path` makes `import alligator` work.
+    Entries are named `alligator/...` and `alligator_ca/...`, so unpacking into a
+    directory that is on `sys.path` makes `import alligator` work.
     """
     source = Path(source)
+    # `alligator_ca`, the calculation of step 1 (a copy of alligator-ca), lies beside `alligator/` and goes in too
+    roots = [(source, "alligator")]
+    if (source.parent / "alligator_ca").is_dir():
+        roots.append((source.parent / "alligator_ca", "alligator_ca"))
     names = sorted(
-        path
-        for path in source.rglob("*")
+        (f"{prefix}/{path.relative_to(root).as_posix()}", path)
+        for root, prefix in roots
+        for path in root.rglob("*")
         if path.is_file()
         and path.suffix in PACKAGE_SUFFIXES
         and "__pycache__" not in path.parts
     )
     target.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(target, "w", zipfile.ZIP_STORED) as archive:
-        for path in names:
-            info = zipfile.ZipInfo(f"alligator/{path.relative_to(source).as_posix()}", ZIP_DATE)
+        for entry, path in names:
+            info = zipfile.ZipInfo(entry, ZIP_DATE)
             info.compress_type = zipfile.ZIP_STORED
             info.external_attr = 0o644 << 16
             archive.writestr(info, path.read_bytes())

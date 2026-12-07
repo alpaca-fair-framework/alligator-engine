@@ -139,7 +139,7 @@ darauf läuft.
 |---|---|---|
 | Repo-Name | `alligator-engine` (bis 2026-12-07 `alligator-py`; Python-Paket und Befehle heissen weiter `alligator`) | 2026-12-07 |
 | Einstiegspunkt | ein einziger: `python py/main.py`, phasenbewusst | 2026-08-28 |
-| Schritt 1 als Ableger | Die Korrespondenzanalyse hat ein eigenes Repository, [alligator-ca](https://github.com/alpaca-fair-framework/alligator-ca) (R, Python, JavaScript). Von hier aus wird nur **verlinkt** (README, Startseite, dieser Primer); die `ca`-Phase bleibt vorerst in `py/alligator/ca.py`. **Am Ende** wird `ca.py` aus alligator-ca übernommen: die dortige Fassung ist die *goldene* `ca.py`, hier gibt es keine abweichende Rechnung mehr (siehe Teil D, „Goldene ca.py“) | 2026-12-07 |
+| Schritt 1 als Ableger | Die Korrespondenzanalyse hat ein eigenes Repository, [alligator-ca](https://github.com/alpaca-fair-framework/alligator-ca) (R, Python, JavaScript). Von hier aus wird nur **verlinkt** (README, Startseite, dieser Primer); die Rechnung der `ca`-Phase ist seit C3 die *goldene* `ca.py` aus alligator-ca (Kopie `py/alligator_ca/` mit `ORIGIN.json`, per `py/sync_alligator_ca.py`), `py/alligator/ca.py` ist nur noch die dünne Schicht darüber (lapack, preview, report, plot_data); hier gibt es keine abweichende Rechnung mehr (siehe Teil D, „Goldene ca.py“) | 2026-12-07 |
 | Ort der portierten Logik | Paket `py/alligator/` | 2026-08-28 |
 | Ort der Ergebnisse | `output/<dataset>/`, versioniert — nicht neben dem Code | 2026-08-28 |
 | Schnittstelle v1 | nur Terminal. FastAPI ist Ausblick, kein Lieferbestandteil | 2026-08-28 |
@@ -2013,14 +2013,17 @@ sinnvoll.
 
 Nicht einem Schritt zugeordnet, aber nicht zu vergessen:
 
-- **Goldene `ca.py` (am Ende, nicht vorher).** Wenn die Arbeit hier ganz durch ist, wird die
-  Rechnung von Schritt 1 aus [alligator-ca](https://github.com/alpaca-fair-framework/alligator-ca) übernommen (`python/src/alligator_ca/`, per pip oder
-  als Kopie mit Versionsangabe), damit es nur noch **eine** Quelle gibt. Dabei zu klären: die Engine kann mehr
-  als der Ableger — `--sign-convention lapack` (braucht numpy; Vorgabe der Seite), `report()` (der ADP-Text) und
-  `plot_data()` — das muss entweder in alligator-ca nachgezogen oder in der Engine als dünne Schicht über
-  `alligator_ca` gehalten werden. Die Tests von `tests/test_ca.py` bleiben als Gegenprobe; der Name in der
-  Provenienz wechselt von `alligator-engine` zu `alligator-ca` (die Gold-Dateien der Engine mit
-  `#provenance` ändern sich dadurch). Prüfpunkt davor: gleiche AGT-Dateien für romanempire und potterlimes.
+- **Goldene `ca.py` — umgesetzt (C3, 2026-12-07).** Die Rechnung von Schritt 1 kommt aus
+  [alligator-ca](https://github.com/alpaca-fair-framework/alligator-ca): `py/alligator_ca/` ist eine Kopie von
+  `python/src/alligator_ca/` (Version, Commit und SHA-256 je Datei in `ORIGIN.json`; `py/sync_alligator_ca.py <checkout>`
+  schreibt sie, `tests/test_alligator_ca.py` prüft sie, mit `ALLIGATOR_CA_CHECKOUT` auch gegen einen Checkout). Entschieden im
+  Dialog: **Kopie mit Versionsstempel** (läuft offline und unter Pyodide; pip und Submodul wurden verworfen) und **dünne Schicht** in
+  `py/alligator/ca.py` für das, was nur die Engine kann: `--sign-convention lapack` (numpy; nimmt die Zeichen aus
+  `svd` und dreht die Achsen von `alligator_ca` mit `sign="none"`), `preview()`, `report()` (der ADP-Text), `plot_data()`, die
+  Schalter der Kommandozeile und `AlligatorError` statt `CaError`. Die Provenienz nennt `alligator-ca` (neu: `software.language`),
+  das PROV-O-Turtle `prov:wasAssociatedWith` zeigt auf dessen Repository; die sechs Dateien `output/<ds>/<ds>_ca.{agt,json,ttl}`
+  ändern sich nur dadurch, Koordinaten, Bericht und Plot nicht. **Regel:** Rechnung ändern heißt in alligator-ca ändern, dort
+  taggen, hier neu kopieren. `docs/data/alligator-engine.zip` trägt `alligator_ca/` mit.
 - **Die Golden Files müssen neu gezogen werden.** Die sechs Dateien in `v1/`
   stammen aus einem früheren Stand und aus je einem eigenen API-Aufruf, weshalb
   jede andere IDs trägt. Für S1 bis S3 genügt das, weil namensbasiert verglichen

@@ -48,7 +48,12 @@ packages = []
 
 [tool.ruff]
 line-length = 88
+# a copy of alligator-ca, written by py/sync_alligator_ca.py; its own CI lints it
+extend-exclude = ["py/alligator_ca"]
 target-version = "py310"
+
+[tool.ruff.lint.isort]
+known-first-party = ["alligator", "alligator_ca"]
 
 [tool.ruff.lint.per-file-ignores]
 # A verbatim copy of leiza-scit/CAA2026-alligator/py/wd_repro.py. Kept byte-for-

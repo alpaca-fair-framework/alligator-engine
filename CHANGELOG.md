@@ -6,7 +6,19 @@ patch version a correction or polish. `v1.0.0` is kept for the release with a
 Zenodo DOI (S7, open). Each heading names the step of `PRIMER.md`, the date and
 the commit; the tags are listed in [Tags](#tags).
 
-## Unreleased — spin-off link
+## Unreleased — C3: the calculation of step 1 comes from alligator-ca
+
+### Changed
+- **One calculation for step 1.** `py/alligator_ca/` is a byte copy of the Python version of
+  [alligator-ca](https://github.com/alpaca-fair-framework/alligator-ca) 0.1.0 (the "golden" `ca.py`), written by
+  `py/sync_alligator_ca.py` and recorded in `py/alligator_ca/ORIGIN.json` (version, commit, SHA-256 per file). `py/alligator/ca.py`
+  shrinks to a thin layer on top of it: `--sign-convention lapack`, `preview()`, `report()`, `plot_data()`, the command-line
+  switches, and `AlligatorError` instead of `CaError`. The page runs both, the ZIP for Pyodide carries `alligator_ca/` beside `alligator/`.
+- **The provenance record names `alligator-ca`** (`software.name`, new `software.language`) and the PROV-O file says
+  `prov:wasAssociatedWith <https://github.com/alpaca-fair-framework/alligator-ca>`. The six files `output/<ds>/<ds>_ca.agt`, `.json`
+  and `.ttl` change by these lines only; coordinates, report and plot are unchanged.
+- `tests/test_alligator_ca.py`: the copy matches `ORIGIN.json` (and a checkout of alligator-ca, with `ALLIGATOR_CA_CHECKOUT`), the layer writes
+  the bytes of alligator-ca for romanempire and potterlimes, the page package carries the calculation.
 
 ### Added
 - **alligator-ca as the spin-off for step 1.** The README (section *Spin-off for step 1*)

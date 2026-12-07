@@ -734,7 +734,8 @@
     "weights": "eigen"
   },
   "software": {
-    "name": "alligator-engine",
+    "language": "python",
+    "name": "alligator-ca",
     "version": "0.1.0"
   }
 }

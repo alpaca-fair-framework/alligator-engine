@@ -750,7 +750,8 @@ RätischeLimes	0.3521	9.4289	1.2608	110	260	fixed
     "weights": "eigen"
   },
   "software": {
-    "name": "alligator-engine",
+    "language": "python",
+    "name": "alligator-ca",
     "version": "0.1.0"
   }
 }

@@ -1,0 +1,11 @@
+{
+  "commit": "86057af2b0e584d115db8528796c995714029403",
+  "files": {
+    "__init__.py": "103b0bc40eb5d17a82f306e98ac0abfd9e097957c4bc4f15539bfc649aae0a35",
+    "_version.py": "a446b0956cbc9692fbfead0bf26005330ded0edd68b857906ecf4faebe7d3d85",
+    "cli.py": "69c697a5359a1177c0cea1a3e01525d66c4c507ebfa889a81b7a444b1cd07dc2",
+    "core.py": "c3867447d0b767e69208483cb721e723626af121f59952d8a7018b62ffffcc9d"
+  },
+  "repository": "https://github.com/alpaca-fair-framework/alligator-ca",
+  "version": "0.1.0"
+}

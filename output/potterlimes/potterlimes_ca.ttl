@@ -5,7 +5,7 @@
 <http://data.archaeology.link/data/ca/potterlimes> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://archaeology.link/ontology#CorrespondenceAnalysis> , <http://www.w3.org/ns/prov#Activity> ;
     <http://www.w3.org/2000/01/rdf-schema#label> "Correspondence analysis potterlimes" ;
     <http://www.w3.org/2000/01/rdf-schema#comment> "correspondence analysis, principal coordinates (Benzecri); after the R script of the ADP service by Allard Mees (FactoMineR CA)" ;
-    <http://www.w3.org/ns/prov#wasAssociatedWith> <https://github.com/alpaca-fair-framework/alligator-engine> ;
+    <http://www.w3.org/ns/prov#wasAssociatedWith> <https://github.com/alpaca-fair-framework/alligator-ca> ;
     <http://archaeology.link/ontology#softwareVersion> "0.1.0" ;
     <http://archaeology.link/ontology#countsSha256> "b0cce592cd67414d8ecd9869176b9b2046826c8aece6c04962aef2d979468733" ;
     <http://archaeology.link/ontology#datesSha256> "15a585f50d4e05ffb128c12c16c0e0360e8317d28ca4db2b3e84bdb0bb902a50" ;

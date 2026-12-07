@@ -85,7 +85,9 @@ alligator-engine/
 │   │   ├── core.py          the transformation
 │   │   ├── outputs/         one module per output format
 │   │   └── vocab/           ontology assets; freksa_axioms.ttl is generated
-│   ├── ca/ca.py             correspondence analysis
+│   ├── alligator_ca/        step 1: the calculation, a copy of alligator-ca ("golden ca.py"), not edited here
+│   ├── sync_alligator_ca.py copies it from a checkout of alligator-ca and writes ORIGIN.json
+│   ├── ca/ca.py             correspondence analysis, the command line
 │   ├── wd_repro.py          byte-reproducible matplotlib (shared, verbatim)
 │   ├── amt_phase.py         runs AMT.engine over the AMT Turtle
 │   ├── build_docs.py        assembles docs/ from output/
@@ -320,10 +322,13 @@ RStudio script, for the ADP service and later CRAN), **Python** and **JavaScript
 Step 2 is this repository, step 3 is
 [AMT.engine](https://github.com/alpaca-fair-framework/amt-engine).
 
-The `ca` phase here is still the version in `py/alligator/ca.py`. It can do more than the
-spin-off (`--sign-convention lapack` and the text and plot data of the ADP page), so the
-two are not interchangeable yet; the plan is for this repository to take the core of
-`alligator_ca` from there in the end.
+The calculation of the `ca` phase is **not written here any more**: `py/alligator_ca/` is a copy of the
+Python version of alligator-ca (the "golden" `ca.py`), written by `py/sync_alligator_ca.py` and checked against
+`ORIGIN.json` (version, commit, SHA-256 of every file) by the tests. `py/alligator/ca.py` is a thin layer on top of it that
+adds what the page of the ADP service has and the plain calculation does not: the sign convention `lapack` (needs numpy),
+the line-by-line preview, the printed report and the plot data. To change the calculation, change alligator-ca and copy
+it again: `python py/sync_alligator_ca.py ../alligator-ca`. The provenance record of an AGT file now names `alligator-ca`
+as the software.
 
 ## Relation to the Java tool
 

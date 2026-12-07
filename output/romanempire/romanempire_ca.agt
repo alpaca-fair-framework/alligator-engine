@@ -66,7 +66,8 @@ DomitianConsulate2	-0.3303	0.8416	1.0421	9999	9999	floating
     "weights": "eigen"
   },
   "software": {
-    "name": "alligator-engine",
+    "language": "python",
+    "name": "alligator-ca",
     "version": "0.1.0"
   }
 }

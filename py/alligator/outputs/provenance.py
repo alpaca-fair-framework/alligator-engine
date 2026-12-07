@@ -30,7 +30,7 @@ RDFS = "http://www.w3.org/2000/01/rdf-schema#"
 XSD = "http://www.w3.org/2001/XMLSchema#"
 EVENT = "http://data.archaeology.link/data/ae/"
 ANALYSIS = "http://data.archaeology.link/data/ca/"
-SOFTWARE = "https://github.com/alpaca-fair-framework/alligator-engine"
+SOFTWARE = "https://github.com/alpaca-fair-framework/alligator-ca"
 
 
 def _iri(base: str, local: str) -> str:
