@@ -185,6 +185,8 @@ pure Python, with the settings of the ADP page as switches (`--layout`, `--sep`,
 The same two steps run in the browser on the web page, which also shows what the
 ADP page shows: a table of the counts as the settings read them (what is used, what the
 minimum conditions drop), then the 2D and 3D plots and the printed calculations.
+Step 3 of the page runs AMT.engine over the AMT Turtle in the browser (it needs the
+`[amt]` extra when `python py/main.py docs` builds `docs/data/amt-engine.zip`).
 `--sign-convention lapack` gives the signs of the axes that R (and so the ADP page) gives;
 it needs numpy and is the default on the page, while the command line keeps `maxabs`.
 

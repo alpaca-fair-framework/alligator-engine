@@ -160,6 +160,49 @@
     });
   }
 
+  var amtReady = null;
+
+  // AMT.engine is pure Python and travels as a ZIP of its own; pyshacl (for the validation) comes from PyPI
+  // and is optional: without it the engine runs without the SHACL check and says so.
+  function loadAmt(pyodide, amtUrl, validate) {
+    var engine = amtReady || (amtReady = fetch(amtUrl)
+      .then(function (response) {
+        if (!response.ok) { throw new Error(amtUrl + ": HTTP " + response.status); }
+        return response.arrayBuffer();
+      })
+      .then(function (buffer) {
+        pyodide.unpackArchive(new Uint8Array(buffer), "zip", { extractDir: "/pkg" });
+      }));
+    engine.catch(function () { amtReady = null; });
+    return engine.then(function () {
+      if (!validate || root.__pyshaclTried) { return; }
+      root.__pyshaclTried = true;
+      return pyodide.runPythonAsync("import micropip\nawait micropip.install('pyshacl')").catch(function () {});
+    });
+  }
+
+  // Step 3: the AMT Turtle in, `{name, files, log, validated, notes}` out.
+  function amt(ttl, name, settings, packageUrl, amtUrl, progress) {
+    progress = progress || function () {};
+    return ready(packageUrl, progress).then(function (pyodide) {
+      return loadAmt(pyodide, amtUrl, settings.validate).then(function () { return pyodide; });
+    }).then(function (pyodide) {
+      progress(4, 4);
+      pyodide.globals.set("amt_ttl", ttl);
+      pyodide.globals.set("amt_name", name);
+      pyodide.globals.set("amt_settings", JSON.stringify(settings));
+      return new Promise(function (resolve) { setTimeout(resolve, 30); }).then(function () {
+        var answer = JSON.parse(pyodide.runPython(
+          "import json\nfrom alligator.web import amt_json\namt_json(amt_ttl, amt_name, json.loads(amt_settings))"
+        ));
+        if (answer.error) {
+          throw new Error(answer.error);
+        }
+        return answer;
+      });
+    });
+  }
+
   // The format check: what an AGT file says about itself, `{rows, notes, provenance, ...}`.
   function check(text, packageUrl, progress) {
     progress = progress || function () {};
@@ -176,6 +219,6 @@
     });
   }
 
-  var Upload = { transform: transform, ca: ca, caPreview: caPreview, check: check, stem: stem, hooks: { install: null } };
+  var Upload = { transform: transform, amt: amt, ca: ca, caPreview: caPreview, check: check, stem: stem, hooks: { install: null } };
   root.Upload = Upload;
 })(window);

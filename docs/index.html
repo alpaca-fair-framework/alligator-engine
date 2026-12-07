@@ -40,9 +40,10 @@
 <div class="steptabs" role="tablist" aria-label="Steps">
 <button type="button" role="tab" id="tab-step1" aria-selected="true"><span class="badge">1</span> <span data-l="en">Correspondence analysis → AGT</span><span data-l="de">Korrespondenzanalyse → AGT</span></button>
 <button type="button" role="tab" id="tab-step2" aria-selected="false"><span class="badge">2</span> <span data-l="en">AGT → Alligator and AMT</span><span data-l="de">AGT → Alligator und AMT</span></button>
+<button type="button" role="tab" id="tab-step3" aria-selected="false" hidden><span class="badge">3</span> <span data-l="en">AMT.engine (reasoning)</span><span data-l="de">AMT.engine (Schlussfolgern)</span></button>
 </div>
-<p class="note" data-l="en">Two steps, as on the ADP page: <b>1</b> turns a table of counts and the dates of its units into an AGT file with a correspondence analysis, <b>2</b> transforms an AGT file. Start with step 2 if you already have one. Everything runs in your browser, with the same Python package as the command line; nothing is sent anywhere.</p>
-<p class="note" data-l="de">Zwei Schritte wie auf der ADP-Seite: <b>1</b> macht aus einer Zähltabelle und den Datierungen ihrer Units mit einer Korrespondenzanalyse eine AGT-Datei, <b>2</b> wandelt eine AGT-Datei um. Wer schon eine hat, beginnt mit Schritt 2. Alles läuft in deinem Browser, mit demselben Python-Paket wie auf der Kommandozeile; nichts wird gesendet.</p>
+<p class="note" data-l="en">Three steps, the first two as on the ADP page: <b>1</b> turns a table of counts and the dates of its units into an AGT file with a correspondence analysis, <b>2</b> transforms an AGT file, <b>3</b> lets AMT.engine reason over its AMT Turtle. Start with step 2 if you already have an AGT file. Everything runs in your browser, with the same Python package as the command line; nothing is sent anywhere.</p>
+<p class="note" data-l="de">Drei Schritte, die ersten beiden wie auf der ADP-Seite: <b>1</b> macht aus einer Zähltabelle und den Datierungen ihrer Units mit einer Korrespondenzanalyse eine AGT-Datei, <b>2</b> wandelt eine AGT-Datei um, <b>3</b> lässt die AMT.engine über ihr AMT-Turtle schlussfolgern. Wer schon eine AGT-Datei hat, beginnt mit Schritt 2. Alles läuft in deinem Browser, mit demselben Python-Paket wie auf der Kommandozeile; nichts wird gesendet.</p>
 
 <p id="upload-status" class="note" aria-live="polite"></p>
 <div class="step" id="step1">
@@ -144,6 +145,22 @@
 <progress id="upload-progress" max="100" hidden></progress>
 <p class="note" data-l="en">The first use loads Python (Pyodide, about 10 MB) from cdn.jsdelivr.net and the library rdflib from PyPI; nothing is loaded before you use one of the two steps. The reasoned AMT views need AMT.engine and are only available for the committed datasets.</p>
 <p class="note" data-l="de">Die erste Benutzung lädt Python (Pyodide, etwa 10 MB) von cdn.jsdelivr.net und die Bibliothek rdflib von PyPI; vor dem Benutzen eines der beiden Schritte wird nichts geladen. Die AMT-Ansichten mit Schlussfolgerung brauchen die AMT.engine und gibt es nur für die eingecheckten Datensätze.</p>
+</div>
+<div class="step" id="step3" hidden>
+<p class="note" data-l="en">Runs AMT.engine over the AMT Turtle of a dataset: SHACL validation, the fuzzy reasoning over the Allen axioms, and the export as reasoned Turtle, Cypher, CSV tables and a report. Everything runs in your browser; the engine is loaded once (about 180 KB, and pyshacl from PyPI for the validation).</p>
+<p class="note" data-l="de">Lässt die AMT.engine über das AMT-Turtle eines Datensatzes laufen: SHACL-Validierung, unscharfes Schlussfolgern über die Allen-Axiome und Export als Turtle mit Schlussfolgerung, Cypher, CSV-Tabellen und Bericht. Alles läuft in deinem Browser; die Engine wird einmal geladen (etwa 180 KB, dazu pyshacl von PyPI für die Validierung).</p>
+<div class="sub">
+<label><span data-l="en">Dataset</span><span data-l="de">Datensatz</span> <select id="amt-source"></select></label>
+<label><input type="checkbox" id="amt-minimal" checked> <span data-l="en">minimal (drop an inferred edge when a finer role already relates the pair)</span><span data-l="de">minimal (abgeleitete Kante weglassen, wenn eine feinere Rolle das Paar schon verbindet)</span></label>
+<label><input type="checkbox" id="amt-validate" checked> <span data-l="en">validate with SHACL first</span><span data-l="de">zuerst mit SHACL validieren</span></label>
+</div>
+<div class="sub"><button type="button" id="amt-run" class="primary"><span data-l="en">Run AMT.engine</span><span data-l="de">AMT.engine ausführen</span></button></div>
+<div id="amt-result" hidden>
+<p id="amt-summary" class="note"></p>
+<ul id="amt-files" class="amt-files"></ul>
+<h3><span data-l="en">Run report</span><span data-l="de">Laufbericht</span></h3>
+<pre id="amt-report" class="report"></pre>
+</div>
 </div>
 </section>
 

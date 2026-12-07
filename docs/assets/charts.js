@@ -418,7 +418,10 @@
   // it is dragged. `view` ({yaw, pitch}, radians) is kept by the caller so that a
   // redraw after a change of theme or language keeps the angle; the SVG that is
   // exported is the one on the screen.
+  var ballCounter = 0;
   function ca3d(container, events, view, labels) {
+    // every plot has its own gradient: one with the same id inside a hidden or cloned copy would not paint
+    var shadeId = "ball-shade-" + (++ballCounter);
     var size = 360;
     var margin = 30;
     var reach = (Math.max.apply(null, events.map(function (e) {
@@ -448,8 +451,8 @@
       while (node.firstChild) { node.removeChild(node.firstChild); }
       if (handler) { hub.off(handler); }
       var defs = svg("defs", {}, node);
-      var shade = svg("radialGradient", { id: "ball-shade", cx: "36%", cy: "30%", r: "72%" }, defs);
-      [["0", "#fff", ".85"], ["0.3", "#fff", ".18"], ["0.75", "#000", ".08"], ["1", "#000", ".42"]].forEach(function (stop) {
+      var shade = svg("radialGradient", { id: shadeId, cx: "34%", cy: "28%", r: "75%" }, defs);
+      [["0", "#fff", ".95"], ["0.18", "#fff", ".45"], ["0.5", "#fff", "0"], ["0.78", "#000", ".18"], ["1", "#000", ".6"]].forEach(function (stop) {
         svg("stop", { offset: stop[0], "stop-color": stop[1], "stop-opacity": stop[2] }, shade);
       });
       var axis = svg("g", { "class": "axis" }, node);
@@ -477,7 +480,7 @@
         return { x: spot.x, y: spot.y, depth: spot.depth };
       }, size, margin, {
         // nearer balls are a little bigger; the farthest are about half the size of a flat dot
-        shade: "ball-shade", scale: function (depth) { return 0.45 + 0.5 * Math.max(0, Math.min(1, (depth + 1.73) / 3.46)); }
+        shade: shadeId, scale: function (depth) { return 0.45 + 0.5 * Math.max(0, Math.min(1, (depth + 1.73) / 3.46)); }
       });
 
     }

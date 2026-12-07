@@ -229,3 +229,9 @@ table.adp-table td.n { background: #fff; text-align: right; }
 table.adp-table td.plain { background: #fff; }
 
 .ca-preview-plot svg.chart { max-width: 40rem; width: 100%; }
+svg.chart.ca3d { user-select: none; -webkit-user-select: none; }
+svg.chart.ca3d text { user-select: none; -webkit-user-select: none; }
+.ca-big svg.chart { max-width: 46rem; width: 100%; display: block; margin: 0 auto; }
+table.matrix th.cross, table.matrix td.cross { outline: 2px solid var(--accent); outline-offset: -2px; }
+pre.report { max-height: 22rem; overflow: auto; font-size: .8rem; }
+ul.amt-files { columns: 2; }

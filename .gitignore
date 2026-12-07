@@ -34,3 +34,4 @@ output/*/amt/*.html
 PATCH-README.md
 *.zip
 !docs/data/alligator-engine.zip
+!docs/data/amt-engine.zip

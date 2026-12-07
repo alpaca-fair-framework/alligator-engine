@@ -302,3 +302,32 @@ def test_dates_that_are_all_floating_are_refused_with_a_clear_message():
     form = ca.dates_template(["AlbLimes", "HadriansWall", "Neckarlimes"])
     with pytest.raises(ca.AlligatorError, match="every line is floating"):
         ca.counts_to_agt(data("potterlimes", "counts"), form, ca.Options(min_types=4, min_units=2, coords="col"), name="x")
+
+
+# -- step 3: AMT.engine over the AMT Turtle ---------------------------------------
+def test_amt_engine_in_the_browser_entry_gives_the_committed_files():
+    pytest.importorskip("amt")
+    ttl = (ROOT / "output" / "romanempire" / "romanempire_amt.ttl").read_text(encoding="utf-8")
+    answer = json.loads(web.amt_json(ttl, "romanempire", {}))
+    assert answer["validated"] is True and answer["notes"] == []
+    for suffix in ("reasoned.ttl", "cypher", "nodes.csv", "edges.csv"):
+        committed = (ROOT / "output" / "romanempire" / "amt" / f"romanempire_amt.{suffix}").read_text(encoding="utf-8")
+        assert answer["files"][f"romanempire.{suffix}"] == committed, suffix
+    assert any(name.endswith(".report.md") for name in answer["files"])
+
+
+def test_amt_engine_without_pyshacl_runs_and_says_that_it_did_not_validate(monkeypatch):
+    pytest.importorskip("amt")
+    monkeypatch.setattr(web, "_stub_optional_modules", lambda: ["pyshacl"])
+    ttl = (ROOT / "output" / "romanempire" / "romanempire_amt.ttl").read_text(encoding="utf-8")
+    answer = json.loads(web.amt_json(ttl, "romanempire", {"validate": True}))
+    assert answer["validated"] is False and "SHACL validation was skipped" in answer["notes"][0]
+    assert "romanempire.reasoned.ttl" in answer["files"]
+
+
+def test_amt_engine_says_so_when_the_file_holds_no_amt_relations():
+    pytest.importorskip("amt")
+    other = "@prefix : <http://x/> . :a :b :c .\n"
+    for validate in (True, False):
+        answer = json.loads(web.amt_json(other, "x", {"validate": validate}))
+        assert "no AMT relations" in answer["notes"][0]

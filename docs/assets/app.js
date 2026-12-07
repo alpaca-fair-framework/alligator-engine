@@ -16,18 +16,18 @@
   // ------------------------------------------------------------------ text
   var TEXT = {
     en: {
-      "view.timeline": "Timeline", "view.graph": "Allen graph", "view.matrix_allen": "Allen matrix",
+      "view.timeline": "Timeline", "view.ca": "Correspondence analysis", "view.graph": "Allen graph", "view.matrix_allen": "Allen matrix",
       "view.matrix_semi": "Semi-interval matrix", "view.matrix_dist": "Distance matrix",
       "view.ttl": "Turtle", "view.amt_ttl": "AMT Turtle", "view.cypher": "Cypher",
       "view.reasoned": "Reasoned graph", "view.reasoned_ttl": "Reasoned Turtle",
       "mode.bars": "Bars", "mode.rows": "Rows with CA", "mode.classic": "Classic (zoom)",
-      "side.2d": "2D", "side.3d": "3D", "side.hint3d": "Drag the plot to turn it.",
+      "side.2d": "2D", "side.3d": "3D", "side.hint3d": "Drag the plot to turn it, scroll to zoom, double-click to reset.",
       "ca.run": "Calculating the correspondence analysis…", "ca.failed": "The analysis failed: {message}",
       "ca.summary": "{entries} entries, {kept} after the minimum conditions; {types} types, {units} units; {points} points written, eigenvalues {eig}.",
       "ca.discarded": "Left out: {types} type(s) and {units} unit(s) under the minimum, {nodate} point(s) without a date, {nopoint} date(s) without a point.",
       "ca.recorded": "The settings and what was left out travel with the file (#provenance) and as JSON and Turtle.",
       "ca.template": "No dates given: a table to fill in was written into the field. Enter from, to and fixed, then run again.",
-      "ca.nocounts": "Open a file of counts first.",
+      "ca.nocounts": "Open a file of counts first.", "amt.none": "No dataset with an AMT Turtle yet: run step 2 first.", "amt.run": "Running AMT.engine …", "amt.done": "{name}: {edges} edges after the reasoning{validated}.", "amt.validated": ", validated with SHACL", "amt.failed": "AMT.engine failed: {message}",
       "ca.analysed": "{entries} entries, {kept} after the minimum conditions; {types} types, {units} units; total inertia {inertia}.",
       "ca.axis": "{a} ({p} %)", "ca.axis2": "Dimension {n} ({p} %)", "ca.kind.type": "type", "ca.kind.unit": "unit",
       "ca.o.list": "list: type, unit, incidences", "ca.o.matrix": "matrix of types and units",
@@ -47,7 +47,7 @@
       "ca.o.eigen": "eigenvalues", "ca.o.equal": "equal, 1|1|1",
       "fig.svg": "SVG", "fig.png": "PNG (high resolution)", "fig.full": "Full screen",
       "sort.label": "Sort by", "sort.start": "start", "sort.name": "name", "sort.x": "CA x", "sort.y": "CA y", "sort.z": "CA z",
-      "layout.label": "Layout", "layout.force": "force", "layout.circle": "circle", "layout.time": "by time",
+      "graph.hint": "Click a node to show only its relations (with their labels); click the background to show all.", "msort.label": "Order", "msort.start": "by start", "msort.name": "by name", "layout.label": "Layout", "layout.force": "force", "layout.circle": "circle", "layout.time": "by time",
       "filter.label": "Show", "filter.semi": "semi-interval", "filter.inferred": "inferred edges",
       "group.before": "before / after", "group.meets": "meets", "group.overlaps": "overlaps",
       "group.borders": "starts / finishes", "group.inside": "during / contains", "group.equals": "equals", "group.any": "other",
@@ -85,18 +85,18 @@
       "dl.fig_matrix_allen": "figure: Allen matrix (SVG)", "dl.fig_matrix_dist": "figure: distance matrix (SVG)"
     },
     de: {
-      "view.timeline": "Zeitleiste", "view.graph": "Allen-Graph", "view.matrix_allen": "Allen-Matrix",
+      "view.timeline": "Zeitleiste", "view.ca": "Korrespondenzanalyse", "view.graph": "Allen-Graph", "view.matrix_allen": "Allen-Matrix",
       "view.matrix_semi": "Halbintervall-Matrix", "view.matrix_dist": "Distanzmatrix",
       "view.ttl": "Turtle", "view.amt_ttl": "AMT-Turtle", "view.cypher": "Cypher",
       "view.reasoned": "Graph mit Schlussfolgerung", "view.reasoned_ttl": "Turtle mit Schlussfolgerung",
       "mode.bars": "Balken", "mode.rows": "Zeilen mit CA", "mode.classic": "Klassisch (Zoom)",
-      "side.2d": "2D", "side.3d": "3D", "side.hint3d": "Zum Drehen den Plot ziehen.",
+      "side.2d": "2D", "side.3d": "3D", "side.hint3d": "Zum Drehen den Plot ziehen, mit dem Mausrad zoomen, Doppelklick setzt zurück.",
       "ca.run": "Die Korrespondenzanalyse wird berechnet …", "ca.failed": "Die Analyse ist fehlgeschlagen: {message}",
       "ca.summary": "{entries} Einträge, {kept} nach den Minimalbedingungen; {types} Types, {units} Units; {points} Punkte geschrieben, Eigenwerte {eig}.",
       "ca.discarded": "Weggelassen: {types} Type(s) und {units} Unit(s) unter dem Minimum, {nodate} Punkt(e) ohne Datierung, {nopoint} Datierung(en) ohne Punkt.",
       "ca.recorded": "Einstellungen und Verworfenes reisen mit der Datei (#provenance) sowie als JSON und Turtle.",
       "ca.template": "Keine Datierungen angegeben: eine Tabelle zum Ausfüllen steht jetzt im Feld. Trage from, to und fixed ein und starte erneut.",
-      "ca.nocounts": "Öffne zuerst eine Datei mit Zählungen.",
+      "ca.nocounts": "Öffne zuerst eine Datei mit Zählungen.", "amt.none": "Noch kein Datensatz mit AMT-Turtle: zuerst Schritt 2 ausführen.", "amt.run": "AMT.engine läuft …", "amt.done": "{name}: {edges} Kanten nach dem Schlussfolgern{validated}.", "amt.validated": ", mit SHACL validiert", "amt.failed": "AMT.engine fehlgeschlagen: {message}",
       "ca.analysed": "{entries} Einträge, {kept} nach den Minimalbedingungen; {types} Types, {units} Units; Gesamtträgheit {inertia}.",
       "ca.axis": "{a} ({p} %)", "ca.axis2": "Dimension {n} ({p} %)", "ca.kind.type": "Type", "ca.kind.unit": "Unit",
       "ca.o.list": "Liste: Type, Unit, Incidences", "ca.o.matrix": "Matrix aus Types und Units",
@@ -116,7 +116,7 @@
       "ca.o.eigen": "Eigenwerte", "ca.o.equal": "gleich, 1|1|1",
       "fig.svg": "SVG", "fig.png": "PNG (hochauflösend)", "fig.full": "Vollbild",
       "sort.label": "Sortieren nach", "sort.start": "Beginn", "sort.name": "Name", "sort.x": "CA x", "sort.y": "CA y", "sort.z": "CA z",
-      "layout.label": "Anordnung", "layout.force": "Kräfte", "layout.circle": "Kreis", "layout.time": "nach Zeit",
+      "graph.hint": "Auf einen Knoten klicken: nur seine Relationen (mit Beschriftung) bleiben sichtbar; Klick auf den Hintergrund zeigt wieder alle.", "msort.label": "Reihenfolge", "msort.start": "nach Beginn", "msort.name": "nach Name", "layout.label": "Anordnung", "layout.force": "Kräfte", "layout.circle": "Kreis", "layout.time": "nach Zeit",
       "filter.label": "Zeigen", "filter.semi": "Halbintervall", "filter.inferred": "abgeleitete Kanten",
       "group.before": "vor / nach", "group.meets": "trifft", "group.overlaps": "überlappt",
       "group.borders": "beginnt / endet", "group.inside": "während / enthält", "group.equals": "gleich", "group.any": "sonstige",
@@ -172,6 +172,7 @@
   // The views in the order of the tabs. A view is offered when its files exist.
   var VIEWS = [
     { id: "timeline", needs: ["timeline", "events"] },
+    { id: "ca", needs: ["events"] },
     { id: "graph", needs: ["graph"] },
     { id: "matrix_allen", needs: ["matrix_allen"] },
     { id: "matrix_semi", needs: ["matrix_semi"] },
@@ -223,7 +224,7 @@
 
   var state = {
     index: null, datasets: [], dataset: null, view: null, live: null,
-    mode: "bars", sort: "start", layout: "force", proj: "xy", dim: "2d", turn: { yaw: 0.6, pitch: 0.35 },
+    mode: "bars", sort: "start", msort: "start", layout: "force", proj: "xy", dim: "2d", turn: { yaw: 0.6, pitch: 0.35 },
     ca: null,
     hidden: {}, inferred: true
   };
@@ -410,35 +411,32 @@
     els.figbar.hidden = false;
   }
 
-  // the CA plot beside a view: two axes at a time, or all three turned by hand
-  function sidePanel(events) {
-    els.split.className = "split";
-    els.side.hidden = false;
-    els.side.innerHTML = "<h3>" + escapeHtml(t("side.ca")) + "</h3>";
-    var head = document.createElement("div");
-    head.className = "sub";
-    head.appendChild(segmented([["2d", t("side.2d")], ["3d", t("side.3d")]], state.dim, function (value) { state.dim = value; render(); }));
-    var holder = document.createElement("div");
-    holder.className = "ca-holder";
-    var suffix;
-    if (state.dim === "3d") {
-      head.appendChild(document.createTextNode(t("side.hint3d")));
-      Charts.ca3d(holder, events, state.turn);
-      suffix = "3d";
-    } else {
-      head.appendChild(labelled(t("side.axes"), segmented(
-        [["xy", "x / y"], ["xz", "x / z"], ["yz", "y / z"]], state.proj,
-        function (value) { state.proj = value; render(); }
-      )));
-      Charts.caPlot(holder, events, state.proj);
-      suffix = state.proj;
-    }
-    els.side.appendChild(head);
-    els.side.appendChild(Figure.bar(
-      holder, function () { return Figure.fromChart(holder.querySelector("svg.chart")); },
-      state.dataset.id + "_ca_" + suffix, figureLabel
-    ));
-    els.side.appendChild(holder);
+  // the correspondence analysis as a view of its own: two axes at a time, or all three turned and zoomed by hand
+  function showCa(dataset) {
+    return loadEvents(dataset).then(function (events) {
+      var nodes = [segmented([["2d", t("side.2d")], ["3d", t("side.3d")]], state.dim, function (value) { state.dim = value; render(); })];
+      if (state.dim === "3d") {
+        var hint = document.createElement("span");
+        hint.className = "note";
+        hint.textContent = t("side.hint3d");
+        nodes.push(hint);
+      } else {
+        nodes.push(labelled(t("side.axes"), segmented(
+          [["xy", "x / y"], ["xz", "x / z"], ["yz", "y / z"]], state.proj,
+          function (value) { state.proj = value; render(); }
+        )));
+      }
+      toolbar(nodes);
+      var holder = document.createElement("div");
+      holder.className = "ca-holder ca-big";
+      els.canvas.appendChild(holder);
+      if (state.dim === "3d") {
+        Charts.ca3d(holder, events, state.turn);
+      } else {
+        Charts.caPlot(holder, events, state.proj);
+      }
+      figure(function () { return Figure.fromChart(holder.querySelector("svg.chart")); }, "ca_" + (state.dim === "3d" ? "3d" : state.proj));
+    });
   }
 
   // ----------------------------------------------------------------- views
@@ -490,7 +488,6 @@
           document.body.removeChild(scratch);
         }
       }, "bars");
-      sidePanel(both[1]);
     });
   }
 
@@ -523,7 +520,6 @@
       ]);
       Charts.timeline(els.canvas, events, { strips: state.mode === "rows", sort: state.sort });
       figure(function () { return Figure.fromChart(els.canvas.querySelector("svg.chart")); }, state.mode);
-      sidePanel(events);
     });
   }
 
@@ -573,7 +569,10 @@
           [["force", t("layout.force")], ["circle", t("layout.circle")], ["time", t("layout.time")]],
           state.layout, function (value) { state.layout = value; render(); }
         );
-        toolbar([wrap, labelled(t("layout.label"), layout)]);
+        var hint = document.createElement("span");
+        hint.className = "note";
+        hint.textContent = t("graph.hint");
+        toolbar([wrap, labelled(t("layout.label"), layout), hint]);
         legend(order.map(function (group) {
           return chip(group === "semi" ? t("legend.semi") : t("group." + group), "background: color-mix(in srgb, var(--g-" + group + ") 55%, var(--card))", "");
         }));
@@ -582,9 +581,10 @@
           var group = edgeGroup(edge);
           var semi = group === "semi";
           return {
-            id: n, from: edge.from, to: edge.to, label: edge.label, arrows: "to", dashes: semi, group: group,
+            id: n, from: edge.from, to: edge.to, label: "", rel: edge.label, arrows: "to", dashes: semi, group: group,
             hidden: !!state.hidden[group],
-            color: { color: color("--g-" + group), highlight: color("--fg"), hover: color("--fg") },
+            width: 1,
+            color: { color: color("--g-" + group), highlight: color("--fg"), hover: color("--fg"), opacity: 0.4 },
             font: { color: color("--fg"), strokeWidth: 3, strokeColor: color("--card"), size: 12, face: "Roboto" },
             smooth: { type: "curvedCW", roundness: semi ? 0.35 : 0.18 }
           };
@@ -606,11 +606,22 @@
         state.live = network;
         figure(function () { return Figure.fromNetwork(network, nodeSet, edgeSet); }, state.layout);
 
+        // the focus: with a node chosen only its relations stay, with their labels; without one every edge is faint and unlabelled
+        var focused = null;
         function applyFilter() {
           edgeSet.update(edgeSet.get().map(function (edge) {
-            return { id: edge.id, hidden: !!state.hidden[edge.group] };
+            var mine = focused !== null && (edge.from === focused || edge.to === focused);
+            var color = Object.assign({}, edge.color, { opacity: focused === null ? 0.4 : 1 });
+            return {
+              id: edge.id, hidden: !!state.hidden[edge.group] || (focused !== null && !mine),
+              label: mine ? edge.rel : "", width: mine ? 2 : 1, color: color
+            };
           }));
         }
+        network.on("click", function (params) {
+          focused = params.nodes.length ? params.nodes[0] : null;
+          applyFilter();
+        });
 
         function place() {
           if (state.layout === "force") {
@@ -653,9 +664,6 @@
         });
         network.on("hoverNode", function (params) { Charts.hub.emit(params.node); });
         network.on("blurNode", function () { Charts.hub.emit(null); });
-        if (events.length) {
-          sidePanel(events);
-        }
       });
   }
 
@@ -701,7 +709,24 @@
       var rows = loaded[0];
       var events = loaded[1] || [];
       var byName = {};
-      events.forEach(function (e) { byName[e.name] = e.id; });
+      var startOf = {};
+      events.forEach(function (e) { byName[e.name] = e.id; startOf[e.name] = e.start; });
+      var order = [segmented([["start", t("msort.start")], ["name", t("msort.name")]], state.msort, function (value) { state.msort = value; render(); })];
+      toolbar([labelled(t("msort.label"), order[0])]);
+      if (state.msort === "start" && events.length) {
+        // the same order for the rows and the columns, by the start of the event, so that the diagonal reads as a time line
+        var names = rows.slice(1).map(function (row) { return row[0]; });
+        var sorted = names.map(function (name, n) { return { n: n, name: name }; }).sort(function (a, b) {
+          return (startOf[a.name] - startOf[b.name]) || (a.name < b.name ? -1 : 1);
+        });
+        var header = rows[0];
+        var lookup = {};
+        header.slice(1).forEach(function (name, n) { lookup[name] = n + 1; });
+        rows = [[header[0]].concat(sorted.map(function (item) { return item.name; }))].concat(sorted.map(function (item) {
+          var row = rows[item.n + 1];
+          return [row[0]].concat(sorted.map(function (other) { return row[lookup[other.name]]; }));
+        }));
+      }
       var ids = rows.slice(1).map(function (row) { return byName[row[0]] || null; });
       if (kind === "dist") {
         legend([
@@ -715,6 +740,19 @@
         legend([chip(t("legend.semi"), "", "g-semi")]);
       }
       Charts.heatmap(els.canvas, rows, kind, ids);
+      var table = els.canvas.querySelector("table.matrix");
+      if (table) {
+        // the row and the column under the pointer are marked, so that a cell can be followed to both of its names
+        table.addEventListener("mouseover", function (event) {
+          var cell = event.target.closest("td[data-row]");
+          Array.prototype.forEach.call(table.querySelectorAll(".cross"), function (node) { node.classList.remove("cross"); });
+          if (!cell) { return; }
+          Array.prototype.forEach.call(table.querySelectorAll("[data-row='" + cell.dataset.row + "'], [data-col='" + cell.dataset.col + "']"), function (node) { node.classList.add("cross"); });
+        });
+        table.addEventListener("mouseleave", function () {
+          Array.prototype.forEach.call(table.querySelectorAll(".cross"), function (node) { node.classList.remove("cross"); });
+        });
+      }
       figure(function () { return Figure.fromTable(els.canvas.querySelector("table")); });
     });
   }
@@ -802,6 +840,7 @@
     say(t("loading"));
     var job;
     if (view.id === "timeline") job = showTimeline(dataset);
+    else if (view.id === "ca") job = showCa(dataset);
     else if (view.id === "graph") job = showGraph(dataset);
     else if (view.id.indexOf("matrix_") === 0) job = showMatrix(dataset, view.id);
     else if (view.id === "reasoned") job = showReasoned(dataset);
@@ -1282,17 +1321,80 @@
 
   // the two steps are tabs: 1 counts and dates to an AGT file, 2 an AGT file to the views
   function showStep(n) {
-    [1, 2].forEach(function (k) {
-      document.getElementById("step" + k).hidden = k !== n;
-      document.getElementById("tab-step" + k).setAttribute("aria-selected", String(k === n));
+    [1, 2, 3].forEach(function (k) {
+      var step = document.getElementById("step" + k);
+      var tab = document.getElementById("tab-step" + k);
+      if (!step || !tab) { return; }
+      step.hidden = k !== n;
+      tab.setAttribute("aria-selected", String(k === n));
+    });
+    if (n === 3) { fillAmtSources(); }
+  }
+
+  // step 3: AMT.engine over the AMT Turtle of a dataset (committed or made in step 2)
+  function amtDatasets() {
+    return state.datasets.filter(function (d) { return d.files && d.files.amt_ttl; });
+  }
+
+  function fillAmtSources() {
+    var box = document.getElementById("amt-source");
+    var current = box.value || (state.dataset && state.dataset.id);
+    box.innerHTML = amtDatasets().map(function (d) {
+      return "<option value='" + escapeHtml(d.id) + "'>" + escapeHtml(d.id) + "</option>";
+    }).join("");
+    if (current) { box.value = current; }
+  }
+
+  function runAmt() {
+    var box = document.getElementById("amt-source");
+    var chosen = amtDatasets().filter(function (d) { return d.id === box.value; })[0];
+    if (!chosen) { say(t("amt.none"), "warn"); return; }
+    var button = document.getElementById("amt-run");
+    button.disabled = true;
+    say(t("amt.run"));
+    var settings = {
+      minimal: document.getElementById("amt-minimal").checked,
+      validate: document.getElementById("amt-validate").checked
+    };
+    load(chosen.files.amt_ttl, "text").then(function (ttl) {
+      return Upload.amt(ttl, chosen.id, settings, DATA + (state.index.package || "alligator-engine.zip"),
+        DATA + state.index.amt_package, progress);
+    }).then(function (answer) {
+      els.progress.hidden = true;
+      button.disabled = false;
+      var edges = (answer.files[answer.name + ".edges.csv"] || "").split("\n").filter(Boolean).length - 1;
+      var note = t("amt.done", { name: answer.name, edges: Math.max(edges, 0), validated: answer.validated ? t("amt.validated") : "" });
+      document.getElementById("amt-summary").textContent = note + (answer.notes.length ? " " + answer.notes.join(" ") : "");
+      var list = document.getElementById("amt-files");
+      list.innerHTML = "";
+      Object.keys(answer.files).forEach(function (file) {
+        var item = document.createElement("li");
+        var link = document.createElement("a");
+        link.textContent = file;
+        link.download = file;
+        link.href = URL.createObjectURL(new Blob([answer.files[file]], { type: "text/plain;charset=utf-8" }));
+        item.appendChild(link);
+        list.appendChild(item);
+      });
+      var report = Object.keys(answer.files).filter(function (f) { return /\.report\.md$/.test(f); })[0];
+      document.getElementById("amt-report").textContent = report ? answer.files[report] : answer.log;
+      document.getElementById("amt-result").hidden = false;
+      say(note, answer.notes.length ? "warn" : undefined);
+    }).catch(function (error) {
+      els.progress.hidden = true;
+      button.disabled = false;
+      say(t("amt.failed", { message: error.message }), "error");
     });
   }
 
   function wireUpload() {
     wireCa();
-    [1, 2].forEach(function (n) {
-      document.getElementById("tab-step" + n).addEventListener("click", function () { showStep(n); });
+    [1, 2, 3].forEach(function (n) {
+      var tab = document.getElementById("tab-step" + n);
+      if (tab) { tab.addEventListener("click", function () { showStep(n); }); }
     });
+    var run = document.getElementById("amt-run");
+    if (run) { run.addEventListener("click", runAmt); }
     if (els.file) {
       els.file.addEventListener("change", function () {
         showStep(2);
@@ -1353,6 +1455,8 @@
     load("index.json", "json")
       .then(function (index) {
         state.index = index;
+        var amtTab = document.getElementById("tab-step3");
+        if (amtTab) { amtTab.hidden = !index.amt_package; }
         state.datasets = index.datasets.slice();
         wireUpload();
         wireExamples(index.examples || { counts: [], agt: [] });

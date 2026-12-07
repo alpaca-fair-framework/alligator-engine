@@ -1241,6 +1241,30 @@ Code liegen (siehe A9): welche Datei Kern wird, wohin `semi_intervals.ttl` und
   ist hier nicht geprüft; schlägt es fehl, fällt die Analyse auf `maxabs` zurück und
   sagt es.
 
+### S4h — Patch 9: Ansichten und Schritt 3 — erledigt 2026-12-07
+
+- **Korrespondenzanalyse als eigener Tab** (2D/3D umschaltbar, 3D mit Mausrad-Zoom und
+  Doppelklick-Reset, Kugeln mit Verlauf); das Seitenfenster neben Zeitleiste, Graph
+  und Matrizen entfällt. Der Farbverlauf der Kugeln hat je Plot eine eigene id (eine
+  doppelte id in einer versteckten oder geklonten Kopie malte nicht, im Vollbild fehlte
+  die Schattierung).
+- **Allen-Graph mit Fokus.** Ohne Auswahl sind alle Kanten blass und ohne Beschriftung;
+  ein Klick auf einen Knoten zeigt nur seine Relationen, beschriftet; Klick auf den
+  Hintergrund hebt es auf.
+- **Matrizen** nach Beginn (Vorgabe) oder Name sortiert, Zeile und Spalte unter dem
+  Zeiger markiert.
+- **Schritt 3: AMT.engine im Browser.** `web.amt(_json)` führt `amt.runner.run_all` über
+  das AMT-Turtle eines Datensatzes aus (minimal oder Entailment, mit SHACL oder ohne);
+  die Engine reist als `docs/data/amt-engine.zip` (gebaut aus dem installierten `amt`,
+  nur wenn es installiert ist; der Tab erscheint nur, wenn der Index `amt_package`
+  nennt). `pyshacl` kommt per micropip; schlägt das fehl, läuft die Engine ohne SHACL und
+  sagt es. `pyvis` wird durch eine Attrappe ersetzt (kein HTML-Export). Auf der
+  Kommandozeile gegen die eingecheckten `amt/`-Dateien geprüft: `reasoned.ttl`,
+  `.cypher`, `nodes.csv`, `edges.csv` byte-gleich.
+- **Offen:** die Pyodide-Strecke (micropip, pyshacl, Engine-ZIP) ist hier nicht geprüft;
+  die Ergebnisse von Schritt 3 erscheinen noch nicht als Ansichten, nur als Downloads
+  und Bericht.
+
 ## S6 — AMT-Anbindung
 
 **Ziel:** die erzeugte AMT-Datei tatsächlich durch AMT.engine schicken und die

@@ -85,6 +85,38 @@ PACKAGE = "alligator-engine.zip"
 #: reads at run time. Not the READMEs and not the bytecode.
 PACKAGE_SUFFIXES = (".py", ".ttl")
 
+#: The AMT.engine the third step runs under Pyodide, beside `index.json`. Written only where the
+#: engine is installed (`pip install -e ".[amt]"`); a page without it leaves step 3 out.
+AMT_PACKAGE = "amt-engine.zip"
+
+
+def amt_package(target: Path) -> Path | None:
+    """The installed `amt` package (pure Python, with its two ontology files) as a reproducible ZIP, or None."""
+    try:
+        import amt
+        from amt._resources import ontology_dir
+    except ImportError:
+        return None
+    root = Path(amt.__file__).resolve().parent
+    names = sorted(
+        path for path in root.rglob("*.py") if "__pycache__" not in path.parts
+    )
+    ontology = Path(ontology_dir())
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(target, "w", zipfile.ZIP_STORED) as archive:
+        for path in names:
+            info = zipfile.ZipInfo(f"amt/{path.relative_to(root).as_posix()}", ZIP_DATE)
+            info.compress_type = zipfile.ZIP_STORED
+            info.external_attr = 0o644 << 16
+            archive.writestr(info, path.read_bytes())
+        for name in ("amt.ttl", "amt-shapes.ttl"):
+            info = zipfile.ZipInfo(f"amt/ontology/{name}", ZIP_DATE)
+            info.compress_type = zipfile.ZIP_STORED
+            info.external_attr = 0o644 << 16
+            archive.writestr(info, (ontology / name).read_bytes().replace(b"\r\n", b"\n"))
+    return target
+
+
 #: Every ZIP entry carries this date, so the bytes do not depend on the clock.
 ZIP_DATE = (1980, 1, 1, 0, 0, 0)
 
@@ -230,12 +262,16 @@ def run(output_dir: Path, docs_dir: Path, args) -> list[Path]:
     written += copied
     source = Path(__file__).resolve().parent / "alligator"
     written.append(package(source, data_dir / PACKAGE))
+    amt_zip = amt_package(data_dir / AMT_PACKAGE)
+    if amt_zip is not None:
+        written.append(amt_zip)
     written.append(
         write_json(
             data_dir / "index.json",
             {
                 "format": INDEX_FORMAT,
                 "package": PACKAGE,
+                **({"amt_package": AMT_PACKAGE} if amt_zip is not None else {}),
                 "version": __version__,
                 "datasets": index,
                 "examples": offered,

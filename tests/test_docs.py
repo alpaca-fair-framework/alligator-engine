@@ -409,3 +409,25 @@ def test_the_3d_plot_zooms_and_the_footer_has_no_primer_link():
     for name in ("index.html", "method-test.html", "format.html"):
         assert "PRIMER.md" not in (DOCS / name).read_text(encoding="utf-8"), name
     assert 'document.getElementById("ca-preview").hidden = true' in script("app.js")
+
+
+def test_the_correspondence_analysis_is_a_view_of_its_own_and_not_a_side_panel():
+    app = script("app.js")
+    assert '{ id: "ca", needs: ["events"] }' in app and "function showCa" in app
+    assert "sidePanel(" not in app and "ca-big" in script("app.css")
+
+
+def test_the_graph_can_be_focused_and_the_matrix_ordered_by_start():
+    app = script("app.js")
+    assert "graph.hint" in app and 'network.on("click"' in app
+    assert "msort" in app and "cross" in script("app.css")
+
+
+def test_step_three_runs_amt_engine_in_the_browser():
+    page = (DOCS / "index.html").read_text(encoding="utf-8")
+    for needle in ('id="tab-step3"', 'id="step3"', 'id="amt-run"', 'id="amt-source"', 'id="amt-minimal"', 'id="amt-validate"'):
+        assert needle in page, needle
+    app = script("app.js")
+    assert "runAmt" in app and "Upload.amt" in app and "index.amt_package" in app
+    upload = script("upload.js")
+    assert "amt_json" in upload and "pyshacl" in upload

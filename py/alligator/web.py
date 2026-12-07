@@ -203,3 +203,98 @@ def check_json(text: str) -> str:
         return json.dumps(check(text), ensure_ascii=False)
     except (AlligatorError, agt_module.AgtError) as error:
         return json.dumps({"error": str(error)}, ensure_ascii=False)
+
+
+# ---------------------------------------------------------------------------
+# step 3: AMT.engine over the weighted Turtle of step 2
+# ---------------------------------------------------------------------------
+def _stub_optional_modules() -> list[str]:
+    """Stand in for `pyshacl` and `pyvis` where they cannot be installed (Pyodide).
+
+    The engine imports both at module level, but needs `pyshacl` only to validate and
+    `pyvis` only for the HTML export. Returns what had to be stubbed.
+    """
+    import importlib
+    import sys
+    import types
+
+    stubbed = []
+    try:
+        importlib.import_module("pyshacl")
+    except ImportError:
+        module = types.ModuleType("pyshacl")
+        module.validate = None  # type: ignore[attr-defined]
+        sys.modules["pyshacl"] = module
+        stubbed.append("pyshacl")
+    try:
+        importlib.import_module("pyvis.network")
+    except ImportError:
+        package = types.ModuleType("pyvis")
+        network = types.ModuleType("pyvis.network")
+        network.Network = object  # type: ignore[attr-defined]
+        package.network = network  # type: ignore[attr-defined]
+        sys.modules["pyvis"] = package
+        sys.modules["pyvis.network"] = network
+        stubbed.append("pyvis")
+    return stubbed
+
+
+def amt(ttl: str, name: str = "mydata", settings: dict | None = None) -> dict:
+    """Run AMT.engine over the AMT Turtle: `{"name", "files", "log", "validated", "notes"}`.
+
+    `files` maps a file name to its text (reasoned Turtle, Cypher, nodes and edges as CSV,
+    and the run report). Settings: `minimal` (default true: an inferred edge is dropped when a
+    finer role already relates the pair) and `validate` (default true; skipped, with a note, when
+    pyshacl is not there).
+    """
+    import contextlib
+    import io
+
+    settings = settings or {}
+    stubbed = _stub_optional_modules()
+    try:
+        from amt.runner import run_all
+    except ImportError as error:
+        raise AlligatorError(f"AMT.engine is not available here: {error}") from error
+    want_validation = settings.get("validate", True)
+    can_validate = "pyshacl" not in stubbed
+    notes = []
+    if want_validation and not can_validate:
+        notes.append("pyshacl is not available here, so the SHACL validation was skipped")
+    safe = "".join(c if c.isalnum() or c in "_-" else "_" for c in name) or "mydata"
+    log = io.StringIO()
+    with tempfile.TemporaryDirectory() as scratch:
+        root = Path(scratch)
+        source = root / f"{safe}.ttl"
+        source.write_text(ttl, encoding=ENCODING)
+        out = root / "amt"
+        with contextlib.redirect_stdout(log):
+            try:
+                run_all(
+                    source, out,
+                    validate=bool(want_validation and can_validate),
+                    minimal=bool(settings.get("minimal", True)),
+                    export_html_=False,
+                )
+            except Exception as error:  # the engine's own errors carry the useful message
+                raise AlligatorError(f"AMT.engine stopped: {error}\n{log.getvalue()[-1500:]}") from error
+        files = {
+            path.name: path.read_text(encoding=ENCODING)
+            for path in sorted(out.iterdir())
+            if path.is_file() and path.suffix in (".ttl", ".cypher", ".csv", ".md")
+        }
+    edges = files.get(f"{safe}.edges.csv", "").strip().splitlines()
+    if len(edges) <= 1:
+        notes.append("the file holds no AMT relations, so there is nothing to reason over")
+    return {
+        "name": safe, "files": files, "log": log.getvalue()[:4000],
+        "validated": bool(want_validation and can_validate), "notes": notes,
+    }
+
+
+def amt_json(ttl: str, name: str = "mydata", settings: dict | None = None) -> str:
+    """`amt`, serialised, with a failure as `{"error": message}`."""
+    try:
+        return json.dumps(amt(ttl, name, settings), ensure_ascii=False)
+    except (AlligatorError, agt_module.AgtError) as error:
+        return json.dumps({"error": str(error)}, ensure_ascii=False)
