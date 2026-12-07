@@ -86,15 +86,10 @@ CA_KEYS = {
 }
 
 
-def ca(counts: str, dates: str = "", settings: dict | None = None) -> dict:
-    """Step 1: a table of counts and the dates become an AGT file.
-
-    Returns `{"agt", "dates_template", "warnings", "summary"}`. Without dates the
-    AGT text is empty and `dates_template` is a `dates.csv` to fill in.
-    """
+def _ca_options(settings: dict):
+    """The settings of the page (`sep`, `quote`, `sign`, ...) as `ca.Options`."""
     from alligator import ca as ca_module
 
-    settings = settings or {}
     options = ca_module.Options()
     for key, name in CA_KEYS.items():
         if key in settings and settings[key] is not None:
@@ -105,6 +100,46 @@ def ca(counts: str, dates: str = "", settings: dict | None = None) -> dict:
         options.quote = ca_module.QUOTES[settings["quote"]]
     if settings.get("floating_value"):
         options.floating_value = str(settings["floating_value"])
+    return options
+
+
+def ca_preview(counts: str, settings: dict | None = None) -> dict:
+    """What "apply the settings" shows on the ADP page: every line of the counts and what became of it."""
+    from alligator import ca as ca_module
+
+    options = _ca_options(settings or {})
+    answer = ca_module.preview(counts, options)
+    # the large 2D plot shown with the table, before anything else is calculated
+    try:
+        table = ca_module.read_table(counts, options)
+        analysis, warnings = ca_module.analyse(table, options.dims, options.sign)
+        answer["plot"] = ca_module.plot_data(analysis, options.precision)
+        answer["notes"] = list(answer["notes"]) + warnings
+    except AlligatorError as error:
+        answer["plot"] = None
+        answer["notes"] = list(answer["notes"]) + [str(error)]
+    return answer
+
+
+def ca_preview_json(counts: str, settings: dict | None = None) -> str:
+    """`ca_preview`, serialised, with a failure as `{"error": message}`."""
+    try:
+        return json.dumps(ca_preview(counts, settings), ensure_ascii=False)
+    except (AlligatorError, agt_module.AgtError) as error:
+        return json.dumps({"error": str(error)}, ensure_ascii=False)
+
+
+def ca(counts: str, dates: str = "", settings: dict | None = None) -> dict:
+    """Step 1: a table of counts and the dates become an AGT file.
+
+    Returns `{"agt", "dates_template", "warnings", "summary", "report", "plot"}`.
+    Without dates the AGT text is empty and `dates_template` is a `dates.csv` to
+    fill in; the report and the plot are there in both cases.
+    """
+    from alligator import ca as ca_module
+
+    settings = settings or {}
+    options = _ca_options(settings)
     separator = ca_module.SEPARATORS[settings["dates_sep"]] if settings.get("dates_sep") else None
     name = settings.get("name") or "mydata"
     answer = ca_module.counts_to_agt(counts, dates, options, dates_separator=separator, name=name)

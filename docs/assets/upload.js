@@ -112,10 +112,38 @@
     });
   }
 
-  // Step 1: counts and dates in, `{agt, dates_template, warnings, summary}` out.
+  // numpy is only needed for the sign of the axes "as in the ADP" (R's LAPACK); a failed load
+  // is not an error here: the analysis then says that it fell back to another convention
+  function withNumpy(pyodide, settings) {
+    if (!settings || settings.sign !== "lapack") { return Promise.resolve(); }
+    return pyodide.loadPackage("numpy").catch(function () {});
+  }
+
+  // "Apply the settings": every line of the counts and what became of it, `{lines, entries, kept, ...}`.
+  function caPreview(counts, settings, packageUrl, progress) {
+    progress = progress || function () {};
+    return ready(packageUrl, progress).then(function (pyodide) {
+      progress(4, 4);
+      pyodide.globals.set("ca_counts", counts);
+      pyodide.globals.set("ca_settings", JSON.stringify(settings));
+      return new Promise(function (resolve) { setTimeout(resolve, 30); }).then(function () {
+        var answer = JSON.parse(pyodide.runPython(
+          "import json\nfrom alligator.web import ca_preview_json\nca_preview_json(ca_counts, json.loads(ca_settings))"
+        ));
+        if (answer.error) {
+          throw new Error(answer.error);
+        }
+        return answer;
+      });
+    });
+  }
+
+  // Step 1: counts and dates in, `{agt, dates_template, warnings, summary, report, plot}` out.
   function ca(counts, dates, settings, packageUrl, progress) {
     progress = progress || function () {};
     return ready(packageUrl, progress).then(function (pyodide) {
+      return withNumpy(pyodide, settings).then(function () { return pyodide; });
+    }).then(function (pyodide) {
       progress(4, 4);
       pyodide.globals.set("ca_counts", counts);
       pyodide.globals.set("ca_dates", dates);
@@ -148,6 +176,6 @@
     });
   }
 
-  var Upload = { transform: transform, ca: ca, check: check, stem: stem, hooks: { install: null } };
+  var Upload = { transform: transform, ca: ca, caPreview: caPreview, check: check, stem: stem, hooks: { install: null } };
   root.Upload = Upload;
 })(window);

@@ -178,8 +178,8 @@ def test_the_report_has_the_numbers_the_adp_page_prints():
     assert "0.259616   36.5   36.5   *********" in text
     assert "Total: 0.711290 100.0" in text
     germanus = next(line for line in text.splitlines() if "| Germanus i " in line)
-    # mass, quality, inertia and the first axis: as printed by the ADP (the sign is the convention's)
-    assert germanus.split("|")[2].split() == ["53", "887", "128"]
+    # mass, quality (over the two axes the ADP shows), inertia and the first axis: as printed by the ADP (the sign is the convention's)
+    assert germanus.split("|")[2].split() == ["53", "882", "128"]
     assert germanus.split("|")[3].split()[1:] == ["799", "281"]
     assert abs(int(germanus.split("|")[3].split()[0])) == 1170
 
@@ -212,3 +212,87 @@ def test_the_browser_entry_carries_the_report_and_the_plot():
     answer = json.loads(web.ca_json(data("romanempire", "counts"), data("romanempire", "dates"), {"name": "romanempire"}))
     assert answer["report"].startswith("Correspondence analysis: romanempire")
     assert answer["plot"]["types"] and answer["plot"]["units"]
+
+
+# -- the sign "as on the ADP page", and the table of "apply the settings" ---------
+ADP_ROWS = {  # what the ADP page printed for the example (minimum 4 types, 2 units): mass qlt inr | k=1 cor ctr | k=2 cor ctr
+    "Bionis (Bio)?": "8 235 17 | -597 225 11 | 125 10 1",
+    "Germanus i": "53 882 128 | -1170 799 281 | -376 83 71",
+    "Vitalis ii": "105 303 20 | 202 299 16 | -22 3 0",
+    "Coelus ii": "11 315 30 | 466 111 9 | -632 204 41",
+    "AlbLimes": "83 63 116 | -226 51 16 | 109 12 9",
+    "Elisabethenstrasse": "313 717 97 | 29 4 1 | 397 714 466",
+    "Wetteraulimes": "240 932 183 | 649 778 389 | -289 154 189",
+}
+
+
+def point_line(report: str, name: str) -> str:
+    line = next(line for line in report.splitlines() if f"| {name} " in line and line.rstrip().endswith("|"))
+    return " | ".join(" ".join(part.split()) for part in line.split("|")[2:-1])
+
+
+def test_the_report_is_the_adp_print_when_the_signs_are_the_adp_signs():
+    pytest.importorskip("numpy")
+    result = ca.counts_to_agt(data("potterlimes", "counts"), "", ca.Options(min_types=4, min_units=2, sign="lapack"), name="potterlimes")
+    assert result["warnings"] == []
+    for name, expected in ADP_ROWS.items():
+        assert point_line(result["report"], name) == expected, name
+    lines = result["report"].splitlines()
+    assert '"Germanus i"\t"-1.1697"\t"-0.3761"\t"-0.0940"' in lines
+    assert '"AlbLimes"\t"-0.226"\t" 0.109"\t" 0.514"' in lines
+
+
+def test_the_report_names_the_types_in_the_order_of_the_file():
+    names = [line.split("|")[1].strip() for line in adp_example()["report"].split("Rows (types):")[1].split("Columns (units):")[0].splitlines() if line.count("|") >= 3 and line.split("|")[0].strip().isdigit()]
+    assert names[0] == "Bionis (Bio)?" and names[1].startswith("C. Iulius Primig-")
+    assert names.index("Coelus ii") == names.index("Vitalis ii") + 1
+
+
+def test_without_numpy_the_lapack_signs_fall_back_to_maxabs(monkeypatch):
+    monkeypatch.setattr(ca, "_lapack_reference", lambda *args: None)
+    result = ca.counts_to_agt(data("romanempire", "counts"), data("romanempire", "dates"), ca.Options(min_types=1, sign="lapack"), name="romanempire")
+    assert any("numpy is not available" in warning for warning in result["warnings"])
+    assert result["provenance"]["settings"]["sign_convention"] == "maxabs"
+    same = ca.counts_to_agt(data("romanempire", "counts"), data("romanempire", "dates"), ca.Options(min_types=1, sign="maxabs"), name="romanempire")
+    assert result["agt"].split("#provenance")[0] == same["agt"].split("#provenance")[0]
+
+
+def test_apply_the_settings_marks_every_line_as_the_adp_page_does():
+    answer = ca.preview(data("potterlimes", "counts"), ca.Options(min_types=4, min_units=2))
+    assert (answer["entries"], answer["kept"], answer["types"], answer["units"]) == (533, 180, 37, 8)
+    assert answer["total_lines"] == 534 and answer["errors"] == 0
+    status = {line["n"]: {cell[1] for cell in line["cells"]} for line in answer["lines"]}
+    assert status[1] == {"head"}
+    assert [status[n] for n in (2, 3, 4, 5, 6, 7, 8)] == [{"dropped"}] * 4 + [{"used"}, {"dropped"}, {"used"}]
+    used = sum(1 for line in answer["lines"] if line["cells"][0][1] == "used")
+    assert used == 180
+
+
+def test_apply_the_settings_marks_a_bad_cell_and_a_repeated_pair_and_does_not_stop():
+    text = "type\tunit\tcount\nA\tx\t1\nA\tx\t2\nB\ty\tmany\nC\ty\t3\n"
+    answer = ca.preview(text, ca.Options())
+    cells = {line["n"]: line["cells"] for line in answer["lines"]}
+    assert cells[2][2][1] == "repeat" and cells[3][2][1] == "used"
+    assert cells[4][2][1] == "error" and answer["errors"] == 1
+    assert answer["notes"] and "overwritten" in answer["notes"][0]
+    summed = ca.preview(text, ca.Options(duplicates="sum"))
+    assert {line["n"]: line["cells"][2][1] for line in summed["lines"]}[2] == "used"
+
+
+def test_apply_the_settings_reads_a_matrix_and_a_swap():
+    matrix = "\tu1\tu2\nA\t1\t0\nB\t0\t2\nC\t1\t1\n"
+    answer = ca.preview(matrix, ca.Options(layout="matrix", min_types=2))
+    assert (answer["entries"], answer["kept"]) == (4, 2)
+    lines = {line["n"]: line["cells"] for line in answer["lines"]}
+    assert [cell[1] for cell in lines[1]] == ["head"] * 3
+    assert lines[2][1][1] == "dropped" and lines[2][2][1] == "plain"  # A occurs in one unit only
+    assert lines[4][0][1] == "used" and lines[4][1][1] == "used"  # C occurs in both units
+    swapped = ca.preview("t\tu\tn\nA\tx\t1\n", ca.Options(swap=True))
+    assert [cell[0] for cell in swapped["lines"][1]["cells"][:2]] == ["x", "A"]
+
+
+def test_the_browser_entry_applies_the_settings():
+    answer = json.loads(web.ca_preview_json(data("romanempire", "counts"), {"sep": "tab"}))
+    assert answer["entries"] == 21 and answer["lines"]
+    assert "error" in json.loads(web.ca_preview_json("x\n", {"layout": "banana"}))
+    assert {point["name"] for point in answer["plot"]["units"]} and len(answer["plot"]["percent"]) == 3

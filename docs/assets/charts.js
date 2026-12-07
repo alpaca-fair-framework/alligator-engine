@@ -320,6 +320,11 @@
   }
 
   // dots, labels and the hover link; `place` gives the position of an event
+  // the dots get smaller as there are more of them
+  function dotRadius(count) {
+    return count > 150 ? 3 : count > 60 ? 4 : count > 25 ? 5 : 6;
+  }
+
   function scatter(node, events, place, size, margin, extra) {
     var items = events.map(function (e) {
       var spot = place(e);
@@ -332,7 +337,7 @@
       var g = svg("g", { "class": "row", "data-id": group.members[0].event.id }, node);
       svg("title", {}, g, group.members.map(function (m) { return describe(m.event); }).join("\n\n"));
       var kind = kindOf(group.members[0].event);
-      var radius = 6 * (extra && extra.scale ? extra.scale(group.depth) : 1);
+      var radius = dotRadius(events.length) * (extra && extra.scale ? extra.scale(group.depth) : 1);
       svg("circle", { "class": "pt " + kind, cx: group.x, cy: group.y, r: radius }, g);
       if (extra && extra.shade) {
         // a ball, not a disc: light from the upper left, a darker rim, a soft shadow below
@@ -470,7 +475,10 @@
       handler = scatter(node, events, function (e) {
         var spot = project(e.x, e.y, e.z);
         return { x: spot.x, y: spot.y, depth: spot.depth };
-      }, size, margin, { shade: "ball-shade", scale: function (depth) { return 1.15 + 0.4 * (depth + 1); } });
+      }, size, margin, {
+        // nearer balls are a little bigger; the farthest are about half the size of a flat dot
+        shade: "ball-shade", scale: function (depth) { return 0.45 + 0.5 * Math.max(0, Math.min(1, (depth + 1.73) / 3.46)); }
+      });
 
     }
     draw();

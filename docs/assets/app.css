@@ -209,3 +209,23 @@ svg.chart.ca3d .pt { stroke: none; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .
 .ca-legend .dot.unit { background: var(--kind-unit); }
 pre.report { max-height: 26rem; overflow: auto; font-size: .78rem; line-height: 1.35; white-space: pre; }
 .ca-figures svg.chart { max-width: 30rem; width: 100%; height: auto; }
+
+/* "apply the settings": the table of the ADP page, in the colours of its key */
+.adp-key .swatch { display: inline-block; width: 1rem; height: .8rem; margin-right: .35rem; vertical-align: -.05rem; border: 1px solid rgba(0, 0, 0, .35); }
+.adp-counts { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, max-content)); gap: .1rem 1.4rem; margin: .4rem 0 .6rem; }
+.adp-counts dt { font-weight: 600; margin: 0; }
+.adp-counts dd { margin: 0 0 .2rem; }
+.adp-scroll { max-height: 24.5rem; overflow: auto; border: 1px solid var(--line); }
+table.adp-table { border-collapse: collapse; font-size: .8rem; width: 100%; }
+table.adp-table th, table.adp-table td { border: 1px solid #555; padding: .1rem .35rem; text-align: left; color: #1b1b1b; white-space: nowrap; }
+table.adp-table th { position: sticky; top: 0; background: #e6e6e6; z-index: 1; }
+table.adp-table td.n { background: #fff; text-align: right; }
+.swatch.file, table.adp-table td.file { background: #fff176; }
+.swatch.head, table.adp-table td.head { background: #4dd0e1; }
+.swatch.used, table.adp-table td.used { background: #69f069; }
+.swatch.dropped, table.adp-table td.dropped { background: #ff9800; }
+.swatch.error, table.adp-table td.error { background: #f44336; }
+.swatch.repeat, table.adp-table td.repeat { background: #cfd8dc; }
+table.adp-table td.plain { background: #fff; }
+
+.ca-preview-plot svg.chart { max-width: 40rem; width: 100%; }

@@ -388,3 +388,16 @@ def test_step_one_shows_the_plots_and_the_calculations():
         assert needle in app, needle
     charts = script("charts.js")
     assert "event.group" in charts and "labels" in charts
+
+
+def test_step_one_can_apply_the_settings_before_it_calculates():
+    app = script("app.js")
+    for name in ("index.html", "method-test.html"):
+        page = (DOCS / name).read_text(encoding="utf-8")
+        for needle in ('id="ca-preview-run"', 'id="ca-preview"', 'id="ca-preview-table"', 'id="ca-preview-counts"', 'id="ca-preview-2d"'):
+            assert needle in page, (name, needle)
+    for needle in ("runPreview", "renderPreview", "Upload.caPreview", '"ca-sign": ["lapack"'):
+        assert needle in app, needle
+    assert "caPreview" in script("upload.js") and 'settings.sign !== "lapack"' in script("upload.js")
+    assert "dotRadius" in script("charts.js") and "drawPreviewPlot" in app
+    assert "max-height: 24.5rem" in script("app.css")

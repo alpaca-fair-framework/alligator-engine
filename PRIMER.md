@@ -1016,7 +1016,7 @@ Zähltabelle, alles Weitere optional mit Vorgaben:
 | `--dims` | `3` | Zahl der Achsen; das AGT-Format kennt genau drei |
 | `--floating-value` | `9999` | Metadatenzeile 1 |
 | `--weights {eigen,equal}` | `eigen` | Metadatenzeile 3: Eigenwerte oder `1.0\|1.0\|1.0` |
-| `--sign-convention {maxabs,none}` | `maxabs` | Vorzeichenfestlegung, siehe unten |
+| `--sign-convention {maxabs,lapack,none}` | `maxabs` | Vorzeichenfestlegung, siehe unten |
 | `--precision` | `4` | Nachkommastellen der Koordinaten |
 | `--drop-unmatched / --strict` | drop + Warnung | Punkte ohne Datumszeile |
 
@@ -1031,6 +1031,16 @@ des AGT wirkt es sich sehr wohl aus, und damit auf jeden Diff.
 `maxabs`: je Achse wird das Vorzeichen so gewählt, dass die betragsgrösste
 Koordinate positiv ist. Deterministisch, unabhängig von der LAPACK-Version,
 und in der Gegenprobe hätte es genau die beobachtete Spiegelung geheilt.
+
+`lapack` (seit Patch 7): die Vorzeichen, die R (und damit die ADP-Seite) liefert.
+R und numpy rufen dieselbe LAPACK-Routine (`dgesdd`); das Vorzeichen hängt vom
+Rechenweg ab und folgt keiner einfachen Regel (die beste Näherung, „erste Zeile
+negativ", trifft nur in 73 % der Fälle). Deshalb wird gerechnet wie bisher und nur
+das Vorzeichen jeder Achse am numpy-SVD ausgerichtet. Ohne numpy fällt der Lauf auf
+`maxabs` zurück, sagt es in den Warnungen und schreibt die tatsächlich benutzte
+Konvention ins Protokoll. Auf der Seite ist `lapack` die Vorgabe (lädt numpy),
+auf der Kommandozeile bleibt `maxabs` die Vorgabe, damit die eingecheckten Dateien
+nicht von der Umgebung abhängen.
 
 ### Metadatenzeile 3, geklärt
 
@@ -1209,6 +1219,27 @@ Code liegen (siehe A9): welche Datei Kern wird, wohin `semi_intervals.ttl` und
   JSON und Turtle (die drei anderen bleiben byteweise gleich).
 - **Offen:** die Pyodide-Strecke im Browser ist weiter nicht hier geprüft; der
   Browsertest ersetzt nur `Upload.ca` durch die echten Python-Antworten.
+
+### S4g — Patch 7: ADP als Referenz — erledigt 2026-12-07
+
+- **„Einstellungen anwenden".** Vor der Berechnung zeigt Schritt 1 die Tabelle der
+  ADP-Seite: Zeilennummer, Zeile der Datei (gelb), Zellen mit den Einstellungen
+  (Überschrift blau, verwendet grün, wegen Minimalbedingungen verworfen orange,
+  keine Zahl rot, von einer späteren Zeile überschrieben grau) und die Zähler
+  (alle Einträge, verbleibende Einträge, Types, Units, Minimum). Python:
+  `alligator.ca.preview`, `web.ca_preview(_json)`. Auf dem ADP-Beispiel (potterlimes,
+  4 / 2) 533 → 180 Einträge, 37 Types, 8 Units, Zeilen 2–5 orange, Zeile 6 grün.
+- **Bericht wie beim ADP.** Zeilen und Spalten mit den ersten zwei Achsen (qlt über
+  zwei Achsen, als gerundete Summe), Reihenfolge nach erstem Auftreten in der Datei
+  (die AGT-Dateien bleiben sortiert), Koordinaten der Types mit vier, der Units mit
+  drei Nachkommastellen. Gegen die ADP-Ausgabe geprüft: alle 37 Zeilen und 8 Spalten
+  der beiden Tabellen sind Zahl für Zahl gleich, ebenso die Eigenwerte und die
+  3D-Koordinaten. Vorzeichen: siehe `lapack` oben.
+- **Kugeln.** Radius nach Punktzahl (6 bis 3), 3D-Kugeln etwa halb so gross, nahe
+  grösser als ferne.
+- **Offen:** die Pyodide-Strecke, jetzt auch das Laden von numpy (`loadPackage`),
+  ist hier nicht geprüft; schlägt es fehl, fällt die Analyse auf `maxabs` zurück und
+  sagt es.
 
 ## S6 — AMT-Anbindung
 

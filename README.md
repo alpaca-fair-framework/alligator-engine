@@ -182,7 +182,11 @@ is shown after a run, next to the 2D and 3D plots, and can be downloaded. It is 
 pure Python, with the settings of the ADP page as switches (`--layout`, `--sep`,
 `--quote`, `--header`, `--swap`, `--min-types`, `--min-units`, `--duplicates`,
 `--coords`, `--sign-convention`, `--weights`, `--precision`, `--floating-value`).
-The same two steps run in the browser on the web page.
+The same two steps run in the browser on the web page, which also shows what the
+ADP page shows: a table of the counts as the settings read them (what is used, what the
+minimum conditions drop), then the 2D and 3D plots and the printed calculations.
+`--sign-convention lapack` gives the signs of the axes that R (and so the ADP page) gives;
+it needs numpy and is the default on the page, while the command line keeps `maxabs`.
 
 What was chosen and what was left out travels with the result: the AGT file ends
 with a `#provenance` block (JSON: hashes of the inputs, the settings, the

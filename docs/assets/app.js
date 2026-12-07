@@ -29,7 +29,7 @@
       "ca.template": "No dates given: a table to fill in was written into the field. Enter from, to and fixed, then run again.",
       "ca.nocounts": "Open a file of counts first.",
       "ca.analysed": "{entries} entries, {kept} after the minimum conditions; {types} types, {units} units; total inertia {inertia}.",
-      "ca.axis": "{a} ({p} %)", "ca.kind.type": "type", "ca.kind.unit": "unit",
+      "ca.axis": "{a} ({p} %)", "ca.axis2": "Dimension {n} ({p} %)", "ca.kind.type": "type", "ca.kind.unit": "unit",
       "ca.o.list": "list: type, unit, incidences", "ca.o.matrix": "matrix of types and units",
       "ca.o.tab": "tab", "ca.o.comma": "comma", "ca.o.semicolon": "semicolon", "ca.o.space": "space",
       "ca.o.double": "double quote", "ca.o.single": "single quote", "ca.o.none": "none",
@@ -37,6 +37,13 @@
       "ca.o.both": "units and types", "ca.o.col": "units only (as the R script)", "ca.o.row": "types only",
       "ca.o.last": "last count (as the R script)", "ca.o.sum": "add up",
       "ca.o.maxabs": "largest coordinate positive", "ca.o.asis": "as calculated",
+      "ca.o.lapack": "as on the ADP page (R, LAPACK; loads numpy)",
+      "pv.line": "Line", "pv.file": "Data from the file", "pv.applied": "Data with the settings applied",
+      "pv.all": "All entries", "pv.kept": "Remaining entries", "pv.types": "Remaining types", "pv.units": "Remaining units",
+      "pv.min": "Minimum", "pv.minvalue": "types {t}, units {u}",
+      "pv.more": "Only the first {n} of {total} lines are shown; the counts are of the whole file.",
+      "pv.errors": "{n} cell(s) are not numbers; the analysis stops at the first one.",
+      "pv.run": "Reading the settings…",
       "ca.o.eigen": "eigenvalues", "ca.o.equal": "equal, 1|1|1",
       "fig.svg": "SVG", "fig.png": "PNG (high resolution)", "fig.full": "Full screen",
       "sort.label": "Sort by", "sort.start": "start", "sort.name": "name", "sort.x": "CA x", "sort.y": "CA y", "sort.z": "CA z",
@@ -91,7 +98,7 @@
       "ca.template": "Keine Datierungen angegeben: eine Tabelle zum Ausfüllen steht jetzt im Feld. Trage from, to und fixed ein und starte erneut.",
       "ca.nocounts": "Öffne zuerst eine Datei mit Zählungen.",
       "ca.analysed": "{entries} Einträge, {kept} nach den Minimalbedingungen; {types} Types, {units} Units; Gesamtträgheit {inertia}.",
-      "ca.axis": "{a} ({p} %)", "ca.kind.type": "Type", "ca.kind.unit": "Unit",
+      "ca.axis": "{a} ({p} %)", "ca.axis2": "Dimension {n} ({p} %)", "ca.kind.type": "Type", "ca.kind.unit": "Unit",
       "ca.o.list": "Liste: Type, Unit, Incidences", "ca.o.matrix": "Matrix aus Types und Units",
       "ca.o.tab": "Tabulator", "ca.o.comma": "Komma", "ca.o.semicolon": "Semikolon", "ca.o.space": "Leerzeichen",
       "ca.o.double": "doppeltes Anführungszeichen", "ca.o.single": "einfaches Anführungszeichen", "ca.o.none": "keiner",
@@ -99,6 +106,13 @@
       "ca.o.both": "Units und Types", "ca.o.col": "nur Units (wie das R-Skript)", "ca.o.row": "nur Types",
       "ca.o.last": "letzte Zählung (wie das R-Skript)", "ca.o.sum": "addieren",
       "ca.o.maxabs": "größte Koordinate positiv", "ca.o.asis": "wie berechnet",
+      "ca.o.lapack": "wie auf der ADP-Seite (R, LAPACK; lädt numpy)",
+      "pv.line": "Zeile", "pv.file": "Daten aus Datei", "pv.applied": "Daten mit angewandten Einstellungen",
+      "pv.all": "Anzahl aller Einträge", "pv.kept": "Anzahl verbleibender Einträge", "pv.types": "Anzahl verbleibender Types", "pv.units": "Anzahl verbleibender Units",
+      "pv.min": "Minimum", "pv.minvalue": "Types {t}, Units {u}",
+      "pv.more": "Nur die ersten {n} von {total} Zeilen werden gezeigt; die Zahlen gelten für die ganze Datei.",
+      "pv.errors": "{n} Zelle(n) sind keine Zahlen; die Analyse bricht bei der ersten ab.",
+      "pv.run": "Lese die Einstellungen…",
       "ca.o.eigen": "Eigenwerte", "ca.o.equal": "gleich, 1|1|1",
       "fig.svg": "SVG", "fig.png": "PNG (hochauflösend)", "fig.full": "Vollbild",
       "sort.label": "Sortieren nach", "sort.start": "Beginn", "sort.name": "Name", "sort.x": "CA x", "sort.y": "CA y", "sort.z": "CA z",
@@ -939,7 +953,7 @@
     "ca-header": ["auto", "yes", "no"],
     "ca-coords": ["both", "col", "row"],
     "ca-duplicates": ["last", "sum"],
-    "ca-sign": ["maxabs", "asis"],
+    "ca-sign": ["lapack", "maxabs", "asis"],
     "ca-weights": ["eigen", "equal"]
   };
 
@@ -1024,6 +1038,83 @@
       });
   }
 
+  // "apply the settings": the table of the ADP page, with its colours, before anything is calculated
+  function runPreview() {
+    var counts = state.ca && state.ca.counts;
+    if (!counts) { say(t("ca.nocounts"), "warn"); return; }
+    var button = document.getElementById("ca-preview-run");
+    button.disabled = true;
+    say(t("pv.run"));
+    Upload.caPreview(counts, caSettings(), DATA + (state.index.package || "alligator-engine.zip"), progress)
+      .then(function (answer) {
+        els.progress.hidden = true;
+        button.disabled = false;
+        renderPreview(answer);
+        say("");
+      })
+      .catch(function (error) {
+        els.progress.hidden = true;
+        button.disabled = false;
+        say(t("ca.failed", { message: error.message }), "error");
+      });
+  }
+
+  function renderPreview(answer) {
+    var box = document.getElementById("ca-preview");
+    var counts = document.getElementById("ca-preview-counts");
+    var table = document.getElementById("ca-preview-table");
+    var pairs = [
+      ["pv.all", answer.entries], ["pv.kept", answer.kept], ["pv.types", answer.types], ["pv.units", answer.units],
+      ["pv.min", t("pv.minvalue", { t: answer.min_types, u: answer.min_units })]
+    ];
+    counts.innerHTML = pairs.map(function (pair) {
+      return "<div><dt>" + escapeHtml(t(pair[0])) + "</dt><dd>" + escapeHtml(String(pair[1])) + "</dd></div>";
+    }).join("");
+    var width = answer.lines.reduce(function (most, line) { return Math.max(most, line.cells.length); }, 1);
+    var rows = ["<thead><tr><th>" + escapeHtml(t("pv.line")) + "</th><th>" + escapeHtml(t("pv.file")) + "</th><th colspan='" + width + "'>" +
+      escapeHtml(t("pv.applied")) + "</th></tr></thead><tbody>"];
+    answer.lines.forEach(function (line) {
+      rows.push("<tr><td class='n'>" + line.n + "</td><td class='file'>" + escapeHtml(line.raw.replace(/\t/g, " ")) + "</td>" +
+        line.cells.map(function (cell) { return "<td class='" + cell[1] + "'>" + escapeHtml(cell[0]) + "</td>"; }).join("") + "</tr>");
+    });
+    table.innerHTML = rows.join("") + "</tbody>";
+    var more = [];
+    if (answer.total_lines > answer.lines.length) { more.push(t("pv.more", { n: answer.lines.length, total: answer.total_lines })); }
+    if (answer.errors) { more.push(t("pv.errors", { n: answer.errors })); }
+    answer.notes.forEach(function (note) { more.push(note); });
+    var old = box.querySelector(".pv-notes");
+    if (old) { old.parentNode.removeChild(old); }
+    if (more.length) {
+      var note = document.createElement("p");
+      note.className = "note pv-notes";
+      note.textContent = more.join(" ");
+      box.insertBefore(note, counts);
+    }
+    box.hidden = false;
+    state.ca.preview = answer;
+    drawPreviewPlot(answer);
+  }
+
+  // a large 2D plot of the analysis as the settings read it, shown with the table
+  function drawPreviewPlot(answer) {
+    var holder = document.getElementById("ca-preview-2d");
+    holder.innerHTML = "";
+    if (!answer.plot) { return; }
+    var events = [];
+    [["types", "type"], ["units", "unit"]].forEach(function (pair) {
+      answer.plot[pair[0]].forEach(function (point, i) {
+        events.push({ id: "pv:" + pair[1] + ":" + i, name: point.name, x: point.x, y: point.y, z: point.z, group: pair[1],
+          label: t("ca.kind." + pair[1]) });
+      });
+    });
+    var percent = answer.plot.percent || [];
+    var long = {};
+    ["x", "y", "z"].forEach(function (axis, i) {
+      long[axis] = t("ca.axis2", { n: i + 1, p: percent[i] === undefined ? "?" : percent[i] });
+    });
+    Charts.caPlot(holder, events, "xy", long);
+  }
+
   // the plots after a run: the types and the units of the analysis, in 2D and in 3D, as on the ADP page
   function showCaFigures(plot) {
     if (!plot) { return; }
@@ -1058,7 +1149,11 @@
       [["xy", "x / y"], ["xz", "x / z"], ["yz", "y / z"]], state.ca.proj,
       function (value) { state.ca.proj = value; drawCaFigures(); }
     )));
-    Charts.caPlot(holder2, events, state.ca.proj, labels);
+    var long = {};
+    ["x", "y", "z"].forEach(function (axis, i) {
+      long[axis] = t("ca.axis2", { n: i + 1, p: percent[i] === undefined ? "?" : percent[i] });
+    });
+    Charts.caPlot(holder2, events, state.ca.proj, long);
     Charts.ca3d(holder3, events, state.ca.turn, labels);
     [[holder2, "ca_2d_" + state.ca.proj], [holder3, "ca_3d"]].forEach(function (pair) {
       var holder = pair[0];
@@ -1098,6 +1193,7 @@
       document.getElementById("ca-dates").value = text;
     });
     document.getElementById("ca-run").addEventListener("click", runCa);
+    document.getElementById("ca-preview-run").addEventListener("click", runPreview);
     function save(key, extension, type) {
       document.getElementById("ca-download-" + extension).addEventListener("click", function () {
         var name = (document.getElementById("ca-name").value || "mydata").replace(/[^A-Za-z0-9_-]+/g, "_");
@@ -1233,6 +1329,7 @@
         els.dataset.value = picked;
       }
       if (state.ca && state.ca.events) { drawCaFigures(); }
+      if (state.ca && state.ca.preview) { renderPreview(state.ca.preview); }
       if (state.dataset && state.view) { renderTabs(); renderDownloads(); render(); } else if (!state.dataset) { say(t("choose")); }
     };
     new MutationObserver(again).observe(root, { attributes: true, attributeFilter: ["data-theme", "data-lang"] });

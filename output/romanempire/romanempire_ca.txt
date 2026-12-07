@@ -10,11 +10,11 @@ Settings:
 
 Data matrix (types in rows, units in columns, after the minimum conditions):
 
-                     Domitian  Galba  Nerva  Otho  Titus  Trajan  Vespasian  Vitellius
-2ndHalfFirstCentury        15      1      2     1      2       2         10          1
-DomitianConsulate2          1      0      0     0      0       0          0          0
-Usurpator                   0      1      0     1      0       0          1          1
-fruehkaiserzeitlich        15      1      2     1      2      19         10          1
+                     Vitellius  Galba  Otho  Vespasian  Titus  Domitian  Nerva  Trajan
+fruehkaiserzeitlich          1      1     1         10      2        15      2      19
+2ndHalfFirstCentury          1      1     1         10      2        15      2       2
+Usurpator                    1      1     1          1      0         0      0       0
+DomitianConsulate2           0      0     0          0      0         1      0       0
 
 Principal inertias (eigenvalues):
 
@@ -25,46 +25,47 @@ Principal inertias (eigenvalues):
         -------- -----
  Total: 0.373106 100.0
 
-Rows and columns: mass, qlt, inr and the coordinates are per mille. qlt is the quality over the axes shown,
-inr the share of the total inertia, k=n the principal coordinate on axis n, cor its squared correlation
-with the axis and ctr its contribution to the axis. The signs follow the sign convention above.
+Rows and columns, as the ADP page prints them: mass, qlt, inr and the coordinates are per mille. qlt is the
+quality over the two axes shown, inr the share of the total inertia, k=n the principal coordinate on axis n,
+cor its squared correlation with the axis and ctr its contribution to the axis. The third axis is in the
+coordinates of the 3D view below. The signs follow the sign convention above.
 
 Rows (types):
-      name                  mass  qlt  inr |  k=1  cor  ctr |  k=2  cor  ctr |  k=3  cor  ctr
-  1 | 2ndHalfFirstCentury |  378 1000  187 |    70   27    8 |   421  961  548 |   -48   12   66 |
-  2 | DomitianConsulate2  |   11 1000   57 |  -330   57    5 |   842  372   65 |  1042  571  919 |
-  3 | Usurpator           |   44 1001  583 |  2173  965  881 |  -411   35   62 |    61    1   13 |
-  4 | fruehkaiserzeitlich |  567 1000  174 |  -211  388  106 |  -265  612  326 |     7    0    2 |
+      name                  mass  qlt  inr |  k=1  cor  ctr |  k=2  cor  ctr
+  1 | fruehkaiserzeitlich |  567 1000  174 |  -211  388  106 |  -265  612  326 |
+  2 | 2ndHalfFirstCentury |  378  988  187 |    70   27    8 |   421  961  548 |
+  3 | Usurpator           |   44  999  583 |  2173  965  881 |  -411   35   62 |
+  4 | DomitianConsulate2  |   11  429   57 |  -330   57    5 |   842  372   65 |
 
 Columns (units):
-      name        mass  qlt  inr |  k=1  cor  ctr |  k=2  cor  ctr |  k=3  cor  ctr
-  1 | Domitian  |  344 1000  117 |  -161  205   38 |   294  682  244 |   119  113  374 |
-  2 | Galba     |   33 1000  178 |  1388  968  270 |  -244   30   16 |    58    2    9 |
-  3 | Nerva     |   44 1000   12 |  -144  201    4 |   223  485   18 |  -180  314  110 |
-  4 | Otho      |   33 1000  178 |  1388  968  270 |  -244   30   16 |    58    2    9 |
-  5 | Titus     |   44 1000   12 |  -144  201    4 |   223  485   18 |  -180  314  110 |
-  6 | Trajan    |  233 1000  293 |  -377  304  139 |  -571  696  624 |    13    0    3 |
-  7 | Vespasian |  233 1000   32 |    75  109    6 |   157  477   47 |  -146  414  378 |
-  8 | Vitellius |   33 1000  178 |  1388  968  270 |  -244   30   16 |    58    2    9 |
+      name        mass  qlt  inr |  k=1  cor  ctr |  k=2  cor  ctr
+  1 | Vitellius |   33  998  178 |  1388  968  270 |  -244   30   16 |
+  2 | Galba     |   33  998  178 |  1388  968  270 |  -244   30   16 |
+  3 | Otho      |   33  998  178 |  1388  968  270 |  -244   30   16 |
+  4 | Vespasian |  233  586   32 |    75  109    6 |   157  477   47 |
+  5 | Titus     |   44  686   12 |  -144  201    4 |   223  485   18 |
+  6 | Domitian  |  344  887  117 |  -161  205   38 |   294  682  244 |
+  7 | Nerva     |   44  686   12 |  -144  201    4 |   223  485   18 |
+  8 | Trajan    |  233 1000  293 |  -377  304  139 |  -571  696  624 |
 
 Coordinates for the 3D view (axes 1, 2, 3):
 
 Rows:
 4
-"2ndHalfFirstCentury"	" 0.0703"	" 0.4207"	"-0.0479"
-"DomitianConsulate2"	"-0.3303"	" 0.8416"	" 1.0421"
-"Usurpator"	" 2.1726"	"-0.4113"	" 0.0611"
 "fruehkaiserzeitlich"	"-0.2108"	"-0.2647"	" 0.0067"
+"2ndHalfFirstCentury"	" 0.0703"	" 0.4207"	"-0.0479"
+"Usurpator"	" 2.1726"	"-0.4113"	" 0.0611"
+"DomitianConsulate2"	"-0.3303"	" 0.8416"	" 1.0421"
 Columns:
 8
-"Domitian"	"-0.1612"	" 0.2939"	" 0.1194"
-"Galba"	" 1.3883"	"-0.2437"	" 0.0580"
-"Nerva"	"-0.1440"	" 0.2233"	"-0.1798"
-"Otho"	" 1.3883"	"-0.2437"	" 0.0580"
-"Titus"	"-0.1440"	" 0.2233"	"-0.1798"
-"Trajan"	"-0.3772"	"-0.5711"	" 0.0133"
-"Vespasian"	" 0.0749"	" 0.1566"	"-0.1459"
-"Vitellius"	" 1.3883"	"-0.2437"	" 0.0580"
+"Vitellius"	" 1.388"	"-0.244"	" 0.058"
+"Galba"	" 1.388"	"-0.244"	" 0.058"
+"Otho"	" 1.388"	"-0.244"	" 0.058"
+"Vespasian"	" 0.075"	" 0.157"	"-0.146"
+"Titus"	"-0.144"	" 0.223"	"-0.180"
+"Domitian"	"-0.161"	" 0.294"	" 0.119"
+"Nerva"	"-0.144"	" 0.223"	"-0.180"
+"Trajan"	"-0.377"	"-0.571"	" 0.013"
 
 Your uploaded file:
 

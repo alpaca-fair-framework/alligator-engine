@@ -12,12 +12,47 @@ Settings:
 Data matrix (types in rows, units in columns, after the minimum conditions):
 
                                           AlbLimes  DonauLimesPhase1  DonauLimesPhase2  Elisabethenstrasse
-Aemilius i                                       0                 0                 0                   1
+Amandus ii                                       1                 0                 0                   2
+Bassus iii                                       2                 0                 0                   2
+Bionis (Bio)?                                    2                 1                 1                   1
+C. Cincius Senovirus (G. Cingius)                3                 0                 0                   0
+C. Iulius Primig- (C. Iul- Primic- or...         5                 0                 2                   2
+C. Iulius Vas- (C. Iul- Vas-)                    2                 0                 2                   1
+Calvus i                                         8                 5                 7                  11
+Cat- i                                           1                 1                 0                   0
+Censor i                                         1                 0                 4                  10
+Cosius Rufinus                                   1                 0                 0                   4
+Crestio                                          1                 4                 1                   9
+Felix i                                          1                 2                 2                   9
+Flavius Germanus (L. Flavius Germanus)           2                 0                 0                  12
+Frontinus                                        1                 5                 6                   1
+Gallicanus ii                                    2                 1                 0                   0
+Germanus i                                       6                20                 6                   2
+Ingenuus ii                                      1                 4                 1                   2
+Iucundus iii                                     1                 1                 3                   5
+Iulia- Tem- (Iulius Atem-/ Iulianus i...         1                 0                 0                   0
+L. Tr- Masculus                                  1                 0                 0                   1
+M. Crestio (M- Crestio)                          1                 0                 1                   1
+Meddillus (Mesillus)                             1                 2                 0                   2
+Mercator i (Mercatoris)?                         1                 0                 1                   4
+Murranus i                                       1                 2                 0                   6
+Natalis i                                        1                 0                 0                   0
+Passenus (Passienus)                             1                10                 6                   6
+Patricius i                                      5                 3                 5                  15
+Perrus (Perus)                                   1                 2                 0                   1
+Primulus i                                       1                 3                 0                   2
+Roppus i                                         1                 0                 0                   1
+Rufinus iii                                      1                 1                 1                   4
+Severus iii                                      2                 6                 3                  13
+Silvanus i                                       1                 0                 2                   1
+Silvinus ii                                      1                 1                 2                   5
+Sulpicius                                        1                 0                 2                  10
+T. Flavius Secundus                              2                 0                 0                   0
+Tabius Virtus (Tabus-Virtus or Tabus-...         1                 0                 0                   0
+Vitalis ii                                       7                 5                12                  20
 Albanus ii                                       0                 2                 1                   1
 Albinus iii                                      0                 1                 0                   0
-Amandus ii                                       1                 0                 0                   2
 Aper i                                           0                 1                 2                   2
-Apro (Apro-)?                                    0                 0                 1                   1
 Aquitanus                                        0                20                 7                  19
 Ardanus                                          0                 1                 0                   2
 Ave (i) or Avetu or Ave tu or Ave Val...         0                 1                 0                   2
@@ -26,128 +61,128 @@ Avitus ii                                        0                 2            
 Balbus i                                         0                 1                 0                   1
 Bassus ii                                        0                16                 4                  18
 Bassus ii-Coelus                                 0                 9                 0                   7
-Bassus iii                                       2                 0                 0                   2
-Billicuro                                        0                 0                 3                   1
-Bionis (Bio)?                                    2                 1                 1                   1
-Bollus ii                                        0                 0                 0                   3
-C. Cincius Senovirus (G. Cingius)                3                 0                 0                   0
-C. Iulius Primig- (C. Iul- Primic- or...         5                 0                 2                   2
-C. Iulius Vas- (C. Iul- Vas-)                    2                 0                 2                   1
-C. S- Ruf-                                       0                 0                 0                   1
-C. Silvius Patricius                             0                 0                 1                   0
-Caicus                                           0                 0                 0                   0
-Calvinus i                                       0                 0                 0                   2
-Calvus i                                         8                 5                 7                  11
 Cantus                                           0                 5                 0                   1
-Carantus i                                       0                 0                 0                   3
 Castus i                                         0                 4                 0                   1
-Cat- i                                           1                 1                 0                   0
 Celadus                                          0                 1                 0                   3
 Celsus ii                                        0                 1                 0                   1
-Censor i                                         1                 0                 4                  10
-Cl- Gemma (Claudius Gemma)?                      0                 0                 0                   1
 Coelus ii                                        0                 1                 1                   1
-Com-                                             0                 0                 2                   1
-Cosius Iucundus (A. Co- Iuc-)?                   0                 0                 2                   2
-Cosius Rufinus                                   1                 0                 0                   4
 Cotto ii                                         0                 2                 0                   4
-Crestio                                          1                 4                 1                   9
 Crestus i                                        0                 1                 0                   9
 Crispus iii                                      0                 1                 1                   2
 Darra (Darrantus)?                               0                 1                 0                   1
-Felix i                                          1                 2                 2                   9
 Felix i-Sev-                                     0                 2                 0                   0
-Firmo i                                          0                 0                 1                   3
 Firmo ii                                         0                 1                 0                   1
-Flavius Germanus (L. Flavius Germanus)           2                 0                 0                  12
-Frontinus                                        1                 5                 6                   1
-Fuscus ii                                        0                 0                 0                   0
-Gallicanus ii                                    2                 1                 0                   0
-Germanus i                                       6                20                 6                   2
-Ingenuus ii                                      1                 4                 1                   2
 Iucundus ii                                      0                 2                 0                   2
-Iucundus iii                                     1                 1                 3                   5
-Iulia- Tem- (Iulius Atem-/ Iulianus i...         1                 0                 0                   0
 Iullinus i                                       0                 3                 2                   4
 Iustus i                                         0                 1                 1                   2
-L. Cosius                                        0                 0                 0                   1
 L. Cosius Virilis                                0                 1                 4                   3
 L. Senis (L. Seni- S-)                           0                 1                 2                   0
-L. Ter- Secundus                                 0                 0                 1                   2
-L. Tr- Masculus                                  1                 0                 0                   1
 Labio                                            0                 2                 0                   4
 Licinus                                          0                 1                 0                   7
 Logirnus                                         0                 3                 0                   2
-Lucceius i                                       0                 0                 0                   1
 Lupus ii                                         0                 1                 1                   0
-M. Crestio (M- Crestio)                          1                 0                 1                   1
 Maccarus i                                       0                 3                 2                   8
 Manduilus                                        0                 2                 0                   1
-Masclinus                                        0                 0                 0                   1
-Masclus i (Masculus)                             0                 0                 0                   8
 Matugenus ii                                     0                 1                 1                   3
-Meddillus (Mesillus)                             1                 2                 0                   2
 Memor                                            0                 2                 0                   4
-Mercator i (Mercatoris)?                         1                 0                 1                   4
 Modestus i                                       0                 3                 2                  10
 Mommo                                            0                 6                 3                   4
-Mon- i                                           0                 0                 1                   1
 Mona-                                            0                 1                 2                   1
 Monic-?                                          0                 1                 1                   1
 Mont- Cres- (Montius Cres)                       0                 1                 0                   0
-Montanus i                                       0                 0                 0                   5
-Murranus i                                       1                 2                 0                   6
-Natalis i                                        1                 0                 0                   0
 Niger ii                                         0                 5                 0                  10
 Niger ii-And-                                    0                 1                 0                   2
-Ocel- (Oces-)?                                   0                 0                 1                   1
-Paestor                                          0                 0                 1                   1
-Passenus (Passienus)                             1                10                 6                   6
-Patricius i                                      5                 3                 5                  15
 Paullus i (Paulus)                               0                 3                 0                   4
-Paullus iii                                      0                 0                 1                   0
 Peregrinus i                                     0                 1                 0                   0
-Perrus (Perus)                                   1                 2                 0                   1
-Ponteius                                         0                 0                 1                   1
 Pontus (Pontius)?                                0                 1                 2                   4
-Primulus i                                       1                 3                 0                   2
 Primus iii                                       0                 8                 2                  11
 Quintanus                                        0                 1                 0                   1
 Regenus                                          0                 2                 0                   1
-Roppus i                                         1                 0                 0                   1
 Rufinus ii                                       0                 1                 1                   1
-Rufinus iii                                      1                 1                 1                   4
 Rufus iii                                        0                 1                 1                   1
 Sabinus iii                                      0                 3                 1                   3
 Salvetus i (Salve tu - Salve)?                   0                 4                 1                   1
 Sarrutus                                         0                 2                 1                   2
 Scottius i                                       0                 3                 0                   3
-Secundinus i                                     0                 0                 0                   2
 Secundus i                                       0                 5                 1                   4
 Secundus ii                                      0                 2                 2                   3
 Senicio                                          0                 7                 0                   2
-Severus iii                                      2                 6                 3                  13
-Sextius Can- (Sex- Can-)                         0                 0                 3                   2
-Silvanus i                                       1                 0                 2                   1
-Silvinus ii                                      1                 1                 2                   5
 Silvius i                                        0                 3                 0                   5
-Sulpicius                                        1                 0                 2                  10
-T. Flavius Secundus                              2                 0                 0                   0
-Tabius Virtus (Tabus-Virtus or Tabus-...         1                 0                 0                   0
 Vapuso (Vapusus)                                 0                 2                 0                   6
+Vitalis i                                        0                 2                 0                   4
+Apro (Apro-)?                                    0                 0                 1                   1
+Billicuro                                        0                 0                 3                   1
+C. Silvius Patricius                             0                 0                 1                   0
+Com-                                             0                 0                 2                   1
+Cosius Iucundus (A. Co- Iuc-)?                   0                 0                 2                   2
+Firmo i                                          0                 0                 1                   3
+L. Ter- Secundus                                 0                 0                 1                   2
+Mon- i                                           0                 0                 1                   1
+Ocel- (Oces-)?                                   0                 0                 1                   1
+Paestor                                          0                 0                 1                   1
+Paullus iii                                      0                 0                 1                   0
+Ponteius                                         0                 0                 1                   1
+Sextius Can- (Sex- Can-)                         0                 0                 3                   2
+Vitalis ii-P-                                    0                 0                 1                   0
+Aemilius i                                       0                 0                 0                   1
+Bollus ii                                        0                 0                 0                   3
+C. S- Ruf-                                       0                 0                 0                   1
+Calvinus i                                       0                 0                 0                   2
+Carantus i                                       0                 0                 0                   3
+Cl- Gemma (Claudius Gemma)?                      0                 0                 0                   1
+L. Cosius                                        0                 0                 0                   1
+Lucceius i                                       0                 0                 0                   1
+Masclinus                                        0                 0                 0                   1
+Masclus i (Masculus)                             0                 0                 0                   8
+Montanus i                                       0                 0                 0                   5
+Secundinus i                                     0                 0                 0                   2
 Verecundus ii                                    0                 0                 0                   2
 Virilis ii                                       0                 0                 0                   6
-Vitalis i                                        0                 2                 0                   4
-Vitalis ii                                       7                 5                12                  20
-Vitalis ii-P-                                    0                 0                 1                   0
+Caicus                                           0                 0                 0                   0
+Fuscus ii                                        0                 0                 0                   0
 
                                           HadriansWall  Neckarlimes  NoordzeeKust  Odenwaldlimes
-Aemilius i                                           0            0             0              0
+Amandus ii                                           0            0             0              0
+Bassus iii                                           0            0             0              0
+Bionis (Bio)?                                        0            0             0              0
+C. Cincius Senovirus (G. Cingius)                    2            0             0              0
+C. Iulius Primig- (C. Iul- Primic- or...             0            0             1              0
+C. Iulius Vas- (C. Iul- Vas-)                        0            0             0              0
+Calvus i                                             0            2             0              0
+Cat- i                                               0            0             0              0
+Censor i                                             0            0             1              0
+Cosius Rufinus                                       0            0             0              0
+Crestio                                              0            0             0              0
+Felix i                                              0            0             1              0
+Flavius Germanus (L. Flavius Germanus)               1            0             0              1
+Frontinus                                            0            1             1              0
+Gallicanus ii                                        0            0             0              0
+Germanus i                                           0            0             0              0
+Ingenuus ii                                          0            0             1              0
+Iucundus iii                                         0            0             2              0
+Iulia- Tem- (Iulius Atem-/ Iulianus i...             0            0             0              0
+L. Tr- Masculus                                      0            0             1              0
+M. Crestio (M- Crestio)                              0            0             0              0
+Meddillus (Mesillus)                                 0            0             0              0
+Mercator i (Mercatoris)?                             1            1             0              0
+Murranus i                                           0            0             0              0
+Natalis i                                            0            0             0              0
+Passenus (Passienus)                                 0            0             0              0
+Patricius i                                          2            0             1              0
+Perrus (Perus)                                       0            0             0              0
+Primulus i                                           0            0             0              0
+Roppus i                                             0            0             0              0
+Rufinus iii                                          0            0             0              0
+Severus iii                                          0            1             2              0
+Silvanus i                                           0            0             0              0
+Silvinus ii                                          0            0             0              0
+Sulpicius                                            0            0             0              0
+T. Flavius Secundus                                  0            0             1              0
+Tabius Virtus (Tabus-Virtus or Tabus-...             1            0             0              0
+Vitalis ii                                           0            0             1              0
 Albanus ii                                           0            0             0              0
 Albinus iii                                          0            0             1              0
-Amandus ii                                           0            0             0              0
 Aper i                                               0            0             0              0
-Apro (Apro-)?                                        0            0             0              0
 Aquitanus                                            0            0             0              0
 Ardanus                                              0            0             0              0
 Ave (i) or Avetu or Ave tu or Ave Val...             0            0             0              0
@@ -156,128 +191,128 @@ Avitus ii                                            0            0             
 Balbus i                                             0            0             0              0
 Bassus ii                                            0            0             0              0
 Bassus ii-Coelus                                     0            0             0              0
-Bassus iii                                           0            0             0              0
-Billicuro                                            0            0             0              0
-Bionis (Bio)?                                        0            0             0              0
-Bollus ii                                            0            0             0              0
-C. Cincius Senovirus (G. Cingius)                    2            0             0              0
-C. Iulius Primig- (C. Iul- Primic- or...             0            0             1              0
-C. Iulius Vas- (C. Iul- Vas-)                        0            0             0              0
-C. S- Ruf-                                           0            0             0              0
-C. Silvius Patricius                                 0            0             0              0
-Caicus                                               1            0             1              0
-Calvinus i                                           0            1             0              0
-Calvus i                                             0            2             0              0
 Cantus                                               0            0             0              0
-Carantus i                                           0            0             0              0
 Castus i                                             0            0             0              0
-Cat- i                                               0            0             0              0
 Celadus                                              0            0             0              0
 Celsus ii                                            0            0             0              0
-Censor i                                             0            0             1              0
-Cl- Gemma (Claudius Gemma)?                          0            0             0              0
 Coelus ii                                            1            0             0              0
-Com-                                                 0            0             0              0
-Cosius Iucundus (A. Co- Iuc-)?                       0            0             0              0
-Cosius Rufinus                                       0            0             0              0
 Cotto ii                                             0            0             0              0
-Crestio                                              0            0             0              0
 Crestus i                                            0            0             0              0
 Crispus iii                                          0            0             0              0
 Darra (Darrantus)?                                   0            0             0              0
-Felix i                                              0            0             1              0
 Felix i-Sev-                                         0            0             0              0
-Firmo i                                              0            0             0              0
 Firmo ii                                             0            0             0              0
-Flavius Germanus (L. Flavius Germanus)               1            0             0              1
-Frontinus                                            0            1             1              0
-Fuscus ii                                            0            0             2              1
-Gallicanus ii                                        0            0             0              0
-Germanus i                                           0            0             0              0
-Ingenuus ii                                          0            0             1              0
 Iucundus ii                                          0            0             0              0
-Iucundus iii                                         0            0             2              0
-Iulia- Tem- (Iulius Atem-/ Iulianus i...             0            0             0              0
 Iullinus i                                           0            1             0              0
 Iustus i                                             1            0             0              0
-L. Cosius                                            0            0             0              0
 L. Cosius Virilis                                    1            1             1              0
 L. Senis (L. Seni- S-)                               0            0             0              0
-L. Ter- Secundus                                     0            0             0              0
-L. Tr- Masculus                                      0            0             1              0
 Labio                                                0            0             0              0
 Licinus                                              0            0             0              0
 Logirnus                                             0            0             0              0
-Lucceius i                                           0            0             1              0
 Lupus ii                                             0            0             0              0
-M. Crestio (M- Crestio)                              0            0             0              0
 Maccarus i                                           0            0             0              0
 Manduilus                                            0            0             0              0
-Masclinus                                            0            0             0              0
-Masclus i (Masculus)                                 0            0             1              0
 Matugenus ii                                         0            0             0              0
-Meddillus (Mesillus)                                 0            0             0              0
 Memor                                                0            0             3              0
-Mercator i (Mercatoris)?                             1            1             0              0
 Modestus i                                           0            0             0              0
 Mommo                                                0            0             0              0
-Mon- i                                               0            0             0              0
 Mona-                                                0            0             0              0
 Monic-?                                              0            0             0              0
 Mont- Cres- (Montius Cres)                           0            0             1              0
-Montanus i                                           0            0             1              0
-Murranus i                                           0            0             0              0
-Natalis i                                            0            0             0              0
 Niger ii                                             0            0             1              0
 Niger ii-And-                                        0            0             0              0
-Ocel- (Oces-)?                                       0            0             0              0
-Paestor                                              0            0             0              0
-Passenus (Passienus)                                 0            0             0              0
-Patricius i                                          2            0             1              0
 Paullus i (Paulus)                                   0            0             0              0
-Paullus iii                                          0            1             0              0
 Peregrinus i                                         0            0             0              0
-Perrus (Perus)                                       0            0             0              0
-Ponteius                                             0            0             0              0
 Pontus (Pontius)?                                    0            0             0              0
-Primulus i                                           0            0             0              0
 Primus iii                                           0            0             0              0
 Quintanus                                            0            0             0              0
 Regenus                                              0            0             0              0
-Roppus i                                             0            0             0              0
 Rufinus ii                                           0            0             0              0
-Rufinus iii                                          0            0             0              0
 Rufus iii                                            0            1             0              0
 Sabinus iii                                          0            1             0              0
 Salvetus i (Salve tu - Salve)?                       0            0             0              0
 Sarrutus                                             0            1             0              0
 Scottius i                                           0            0             0              0
-Secundinus i                                         0            0             0              0
 Secundus i                                           0            0             0              0
 Secundus ii                                          0            0             0              0
 Senicio                                              0            1             0              0
-Severus iii                                          0            1             2              0
-Sextius Can- (Sex- Can-)                             0            0             0              0
-Silvanus i                                           0            0             0              0
-Silvinus ii                                          0            0             0              0
 Silvius i                                            0            0             0              0
-Sulpicius                                            0            0             0              0
-T. Flavius Secundus                                  0            0             1              0
-Tabius Virtus (Tabus-Virtus or Tabus-...             1            0             0              0
 Vapuso (Vapusus)                                     0            0             0              0
+Vitalis i                                            0            0             0              0
+Apro (Apro-)?                                        0            0             0              0
+Billicuro                                            0            0             0              0
+C. Silvius Patricius                                 0            0             0              0
+Com-                                                 0            0             0              0
+Cosius Iucundus (A. Co- Iuc-)?                       0            0             0              0
+Firmo i                                              0            0             0              0
+L. Ter- Secundus                                     0            0             0              0
+Mon- i                                               0            0             0              0
+Ocel- (Oces-)?                                       0            0             0              0
+Paestor                                              0            0             0              0
+Paullus iii                                          0            1             0              0
+Ponteius                                             0            0             0              0
+Sextius Can- (Sex- Can-)                             0            0             0              0
+Vitalis ii-P-                                        0            0             0              0
+Aemilius i                                           0            0             0              0
+Bollus ii                                            0            0             0              0
+C. S- Ruf-                                           0            0             0              0
+Calvinus i                                           0            1             0              0
+Carantus i                                           0            0             0              0
+Cl- Gemma (Claudius Gemma)?                          0            0             0              0
+L. Cosius                                            0            0             0              0
+Lucceius i                                           0            0             1              0
+Masclinus                                            0            0             0              0
+Masclus i (Masculus)                                 0            0             1              0
+Montanus i                                           0            0             1              0
+Secundinus i                                         0            0             0              0
 Verecundus ii                                        0            0             0              0
 Virilis ii                                           0            1             4              0
-Vitalis i                                            0            0             0              0
-Vitalis ii                                           0            0             1              0
-Vitalis ii-P-                                        0            0             0              0
+Caicus                                               1            0             1              0
+Fuscus ii                                            0            0             2              1
 
                                           RätischeLimes  Wetteraulimes
-Aemilius i                                            0              1
+Amandus ii                                            0              0
+Bassus iii                                            0              4
+Bionis (Bio)?                                         0              0
+C. Cincius Senovirus (G. Cingius)                     0              1
+C. Iulius Primig- (C. Iul- Primic- or...              0              4
+C. Iulius Vas- (C. Iul- Vas-)                         0              2
+Calvus i                                              0              5
+Cat- i                                                0              0
+Censor i                                              0              5
+Cosius Rufinus                                        0              0
+Crestio                                               0              0
+Felix i                                               0              2
+Flavius Germanus (L. Flavius Germanus)                0             13
+Frontinus                                             0              6
+Gallicanus ii                                         0              0
+Germanus i                                            0              0
+Ingenuus ii                                           0              0
+Iucundus iii                                          0              1
+Iulia- Tem- (Iulius Atem-/ Iulianus i...              0              1
+L. Tr- Masculus                                       0              3
+M. Crestio (M- Crestio)                               0              0
+Meddillus (Mesillus)                                  0              0
+Mercator i (Mercatoris)?                              0              3
+Murranus i                                            0              1
+Natalis i                                             0              1
+Passenus (Passienus)                                  0              2
+Patricius i                                           0              7
+Perrus (Perus)                                        0              0
+Primulus i                                            0              1
+Roppus i                                              0              0
+Rufinus iii                                           0              0
+Severus iii                                           0             13
+Silvanus i                                            0              0
+Silvinus ii                                           0              2
+Sulpicius                                             0              6
+T. Flavius Secundus                                   0              0
+Tabius Virtus (Tabus-Virtus or Tabus-...              0              4
+Vitalis ii                                            1             22
 Albanus ii                                            0              0
 Albinus iii                                           0              0
-Amandus ii                                            0              0
 Aper i                                                0              0
-Apro (Apro-)?                                         0              0
 Aquitanus                                             0              0
 Ardanus                                               0              0
 Ave (i) or Avetu or Ave tu or Ave Val...              0              0
@@ -286,120 +321,85 @@ Avitus ii                                             0              0
 Balbus i                                              0              0
 Bassus ii                                             0              0
 Bassus ii-Coelus                                      0              0
-Bassus iii                                            0              4
-Billicuro                                             0              0
-Bionis (Bio)?                                         0              0
-Bollus ii                                             0              1
-C. Cincius Senovirus (G. Cingius)                     0              1
-C. Iulius Primig- (C. Iul- Primic- or...              0              4
-C. Iulius Vas- (C. Iul- Vas-)                         0              2
-C. S- Ruf-                                            0              1
-C. Silvius Patricius                                  0              1
-Caicus                                                0              1
-Calvinus i                                            0              0
-Calvus i                                              0              5
 Cantus                                                0              0
-Carantus i                                            0              4
 Castus i                                              0              0
-Cat- i                                                0              0
 Celadus                                               0              0
 Celsus ii                                             0              3
-Censor i                                              0              5
-Cl- Gemma (Claudius Gemma)?                           0              2
 Coelus ii                                             0              3
-Com-                                                  0              0
-Cosius Iucundus (A. Co- Iuc-)?                        0              0
-Cosius Rufinus                                        0              0
 Cotto ii                                              0              0
-Crestio                                               0              0
 Crestus i                                             0              3
 Crispus iii                                           0              0
 Darra (Darrantus)?                                    0              0
-Felix i                                               0              2
 Felix i-Sev-                                          0              1
-Firmo i                                               0              0
 Firmo ii                                              0              0
-Flavius Germanus (L. Flavius Germanus)                0             13
-Frontinus                                             0              6
-Fuscus ii                                             0             18
-Gallicanus ii                                         0              0
-Germanus i                                            0              0
-Ingenuus ii                                           0              0
 Iucundus ii                                           0              0
-Iucundus iii                                          0              1
-Iulia- Tem- (Iulius Atem-/ Iulianus i...              0              1
 Iullinus i                                            0              2
 Iustus i                                              0              1
-L. Cosius                                             0              1
 L. Cosius Virilis                                     0             26
 L. Senis (L. Seni- S-)                                0              0
-L. Ter- Secundus                                      0              4
-L. Tr- Masculus                                       0              3
 Labio                                                 0              0
 Licinus                                               0              0
 Logirnus                                              0              0
-Lucceius i                                            0              0
 Lupus ii                                              0              0
-M. Crestio (M- Crestio)                               0              0
 Maccarus i                                            0              0
 Manduilus                                             0              0
-Masclinus                                             0              1
-Masclus i (Masculus)                                  0              1
 Matugenus ii                                          0              0
-Meddillus (Mesillus)                                  0              0
 Memor                                                 0              2
-Mercator i (Mercatoris)?                              0              3
 Modestus i                                            0              0
 Mommo                                                 0              3
-Mon- i                                                0              0
 Mona-                                                 0              1
 Monic-?                                               0              0
 Mont- Cres- (Montius Cres)                            0              0
-Montanus i                                            0              0
-Murranus i                                            0              1
-Natalis i                                             0              1
 Niger ii                                              0              0
 Niger ii-And-                                         0              0
-Ocel- (Oces-)?                                        0              1
-Paestor                                               0              0
-Passenus (Passienus)                                  0              2
-Patricius i                                           0              7
 Paullus i (Paulus)                                    0              0
-Paullus iii                                           0              1
 Peregrinus i                                          1              0
-Perrus (Perus)                                        0              0
-Ponteius                                              0              0
 Pontus (Pontius)?                                     0              2
-Primulus i                                            0              1
 Primus iii                                            0              1
 Quintanus                                             0              0
 Regenus                                               0              0
-Roppus i                                              0              0
 Rufinus ii                                            0              0
-Rufinus iii                                           0              0
 Rufus iii                                             0              1
 Sabinus iii                                           0              0
 Salvetus i (Salve tu - Salve)?                        0              0
 Sarrutus                                              0              1
 Scottius i                                            0              0
-Secundinus i                                          1              2
 Secundus i                                            0              0
 Secundus ii                                           0              2
 Senicio                                               0              0
-Severus iii                                           0             13
-Sextius Can- (Sex- Can-)                              0              8
-Silvanus i                                            0              0
-Silvinus ii                                           0              2
 Silvius i                                             0              0
-Sulpicius                                             0              6
-T. Flavius Secundus                                   0              0
-Tabius Virtus (Tabus-Virtus or Tabus-...              0              4
 Vapuso (Vapusus)                                      0              0
+Vitalis i                                             0              0
+Apro (Apro-)?                                         0              0
+Billicuro                                             0              0
+C. Silvius Patricius                                  0              1
+Com-                                                  0              0
+Cosius Iucundus (A. Co- Iuc-)?                        0              0
+Firmo i                                               0              0
+L. Ter- Secundus                                      0              4
+Mon- i                                                0              0
+Ocel- (Oces-)?                                        0              1
+Paestor                                               0              0
+Paullus iii                                           0              1
+Ponteius                                              0              0
+Sextius Can- (Sex- Can-)                              0              8
+Vitalis ii-P-                                         0              2
+Aemilius i                                            0              1
+Bollus ii                                             0              1
+C. S- Ruf-                                            0              1
+Calvinus i                                            0              0
+Carantus i                                            0              4
+Cl- Gemma (Claudius Gemma)?                           0              2
+L. Cosius                                             0              1
+Lucceius i                                            0              0
+Masclinus                                             0              1
+Masclus i (Masculus)                                  0              1
+Montanus i                                            0              0
+Secundinus i                                          1              2
 Verecundus ii                                         0              1
 Virilis ii                                            0             10
-Vitalis i                                             0              0
-Vitalis ii                                            1             22
-Vitalis ii-P-                                         0              2
+Caicus                                                0              1
+Fuscus ii                                             0             18
 
 Principal inertias (eigenvalues):
 
@@ -416,164 +416,200 @@ Principal inertias (eigenvalues):
         -------- -----
  Total: 1.522135 100.0
 
-Rows and columns: mass, qlt, inr and the coordinates are per mille. qlt is the quality over the axes shown,
-inr the share of the total inertia, k=n the principal coordinate on axis n, cor its squared correlation
-with the axis and ctr its contribution to the axis. The signs follow the sign convention above.
+Rows and columns, as the ADP page prints them: mass, qlt, inr and the coordinates are per mille. qlt is the
+quality over the two axes shown, inr the share of the total inertia, k=n the principal coordinate on axis n,
+cor its squared correlation with the axis and ctr its contribution to the axis. The third axis is in the
+coordinates of the 3D view below. The signs follow the sign convention above.
 
 Rows (types):
-      name                                       mass  qlt  inr |  k=1  cor  ctr |  k=2  cor  ctr |  k=3  cor  ctr
-  1 | Aemilius i                               |    2  695    1 |   627  394    2 |    34    1    0 |  -548  300    3 |
-  2 | Albanus ii                               |    3  605    2 |  -726  602    4 |    -9    0    0 |    52    3    0 |
-  3 | Albinus iii                              |    2   14   11 |   -91    1    0 |  -127    2    0 |  -323   11    1 |
-  4 | Amandus ii                               |    3  297    3 |   -76    3    0 |  -206   21    0 |   738  273    7 |
-  5 | Aper i                                   |    4  196    3 |  -430  191    2 |   -69    5    0 |     5    0    0 |
-  6 | Apro (Apro-)?                            |    2   37    2 |  -233   30    0 |  -110    7    0 |   -26    0    0 |
-  7 | Aquitanus                                |   40  899   14 |  -703  887   48 |    -5    0    0 |   -80   12    1 |
-  8 | Ardanus                                  |    3  700    1 |  -667  591    3 |     1    0    0 |  -286  109    1 |
-  9 | Ave (i) or Avetu or Ave tu or Ave Val... |    3  700    1 |  -667  591    3 |     1    0    0 |  -286  109    1 |
- 10 | Aveus ii/Avevus?                         |    2  783    1 |  -805  744    3 |    24    1    0 |  -182   38    0 |
- 11 | Avitus ii                                |    4  166    5 |  -436  112    2 |   -50    1    0 |  -301   53    2 |
- 12 | Balbus i                                 |    2  783    1 |  -805  744    3 |    24    1    0 |  -182   38    0 |
- 13 | Bassus ii                                |   33  940   12 |  -706  908   40 |    -1    0    0 |  -133   32    3 |
- 14 | Bassus ii-Coelus                         |   14  739    9 |  -857  718   25 |    32    1    0 |  -143   20    1 |
- 15 | Bassus iii                               |    7  605    7 |   862  504   13 |   -87    5    0 |   376   96    5 |
- 16 | Billicuro                                |    3   22    9 |  -154    6    0 |  -142    5    0 |   208   11    1 |
- 17 | Bionis (Bio)?                            |    4  802    6 |  -117    6    0 |  -237   26    1 |  1296  770   36 |
- 18 | Bollus ii                                |    3  324    2 |   119   16    0 |    -6    0    0 |  -520  308    5 |
- 19 | C. Cincius Senovirus (G. Cingius)        |    5  626   50 |  1292  112   21 |  -537   19    6 |  2712  495  188 |
- 20 | C. Iulius Primig- (C. Iul- Primic- or... |   12  706   15 |   674  242   13 |  -213   24    2 |   909  440   49 |
- 21 | C. Iulius Vas- (C. Iul- Vas-)            |    6  662    6 |   550  206    4 |  -175   21    1 |   798  435   19 |
- 22 | C. S- Ruf-                               |    2  695    1 |   627  394    2 |    34    1    0 |  -548  300    3 |
- 23 | C. Silvius Patricius                     |    2  259    3 |   784  256    3 |   -31    0    0 |   -80    3    0 |
- 24 | Caicus                                   |    3  219   26 |  1637  173   17 |  -369    9    1 |   753   37    7 |
- 25 | Calvinus i                               |    3   25   16 |  -136    2    0 |  -119    1    0 |  -460   22    3 |
- 26 | Calvus i                                 |   33  490   13 |    65    7    0 |  -143   33    3 |   530  450   45 |
- 27 | Cantus                                   |    5  498    8 | -1082  496   15 |    69    2    0 |    26    0    0 |
- 28 | Carantus i                               |    6  746    5 |   772  490    9 |    45    2    0 |  -555  254    9 |
- 29 | Castus i                                 |    4  523    6 | -1054  521   12 |    65    2    0 |     5    0    0 |
- 30 | Cat- i                                   |    2  705    5 |  -335   27    0 |  -218   11    0 |  1665  667   24 |
- 31 | Celadus                                  |    3  556    2 |  -597  421    3 |   -11    0    0 |  -338  135    2 |
- 32 | Celsus ii                                |    4  537    3 |   664  373    5 |    77    5    0 |  -434  159    4 |
- 33 | Censor i                                 |   18  312    4 |   267  206    3 |   -69   14    0 |  -179   92    3 |
- 34 | Cl- Gemma (Claudius Gemma)?              |    3  769    3 |   966  571    6 |    60    2    0 |  -566  196    4 |
- 35 | Coelus ii                                |    6  285   10 |   782  251    9 |   -95    4    0 |   273   30    2 |
- 36 | Com-                                     |    3   23    5 |  -180   11    0 |  -131    6    0 |   130    6    0 |
- 37 | Cosius Iucundus (A. Co- Iuc-)?           |    3   37    4 |  -233   30    0 |  -110    7    0 |   -26    0    0 |
- 38 | Cosius Rufinus                           |    4   86    4 |  -202   29    0 |  -142   14    0 |   246   43    1 |
- 39 | Cotto ii                                 |    5  700    3 |  -667  591    6 |     1    0    0 |  -286  109    2 |
- 40 | Crestio                                  |   13  643    4 |  -527  636    9 |   -49    6    0 |   -19    1    0 |
- 41 | Crestus i                                |   11  352    5 |    16    0    0 |     2    0    0 |  -471  352   12 |
- 42 | Crispus iii                              |    3  555    1 |  -519  530    2 |   -43    4    0 |  -104   21    0 |
- 43 | Darra (Darrantus)?                       |    2  783    1 |  -805  744    3 |    24    1    0 |  -182   38    0 |
- 44 | Felix i                                  |   15  118    2 |   -72   24    0 |   -72   24    0 |  -122   70    1 |
- 45 | Felix i-Sev-                             |    3   56    3 |  -266   42    0 |    99    6    0 |  -114    8    0 |
- 46 | Firmo i                                  |    3  159    2 |  -311   90    1 |   -77    6    0 |  -260   63    1 |
- 47 | Firmo ii                                 |    2  783    1 |  -805  744    3 |    24    1    0 |  -182   38    0 |
- 48 | Flavius Germanus (L. Flavius Germanus)   |   25  476   23 |   794  445   39 |   -32    1    0 |  -205   30    5 |
- 49 | Frontinus                                |   18   87    8 |   232   78    2 |   -52    4    0 |    58    5    0 |
- 50 | Fuscus ii                                |   18  715   53 |  1651  606  121 |    67    1    0 |  -696  108   43 |
- 51 | Gallicanus ii                            |    3  734   11 |   -39    0    0 |  -322   16    1 |  2177  718   61 |
- 52 | Germanus i                               |   29  652   27 |  -657  308   31 |   -72    4    1 |   690  340   69 |
- 53 | Ingenuus ii                              |    8  349    4 |  -461  255    4 |   -86    9    0 |   267   85    3 |
- 54 | Iucundus ii                              |    3  783    2 |  -805  744    5 |    24    1    0 |  -182   38    1 |
- 55 | Iucundus iii                             |   11   26    7 |    67    5    0 |  -136   21    1 |     3    0    0 |
- 56 | Iulia- Tem- (Iulius Atem-/ Iulianus i... |    2  685    5 |  1097  281    5 |  -208   10    0 |  1300  394   14 |
- 57 | Iullinus i                               |   10  104    4 |  -143   37    1 |   -24    1    0 |  -192   66    2 |
- 58 | Iustus i                                 |    5  111    9 |   299   33    1 |  -155    9    1 |   436   69    5 |
- 59 | L. Cosius                                |    2  695    1 |   627  394    2 |    34    1    0 |  -548  300    3 |
- 60 | L. Cosius Virilis                        |   32  810   39 |  1181  746  109 |    19    0    0 |  -345   64   19 |
- 61 | L. Senis (L. Seni- S-)                   |    3  101    5 |  -457   64    1 |   -85    2    0 |   338   35    1 |
- 62 | L. Ter- Secundus                         |    6  766    4 |   817  604   10 |    27    1    0 |  -422  161    5 |
- 63 | L. Tr- Masculus                          |    5  564    6 |  1022  559   13 |   -97    5    0 |    21    0    0 |
- 64 | Labio                                    |    5  700    3 |  -667  591    6 |     1    0    0 |  -286  109    2 |
- 65 | Licinus                                  |    7  351    5 |  -494  205    4 |   -28    1    0 |  -416  145    6 |
- 66 | Logirnus                                 |    4  704    3 |  -888  690    8 |    37    1    0 |  -120   13    0 |
- 67 | Lucceius i                               |    2   60   10 |   324   12    0 |  -195    4    0 |  -634   44    3 |
- 68 | Lupus ii                                 |    2  222    3 |  -648  185    2 |   -41    1    0 |   285   36    1 |
- 69 | M. Crestio (M- Crestio)                  |    3  581    3 |    29    0    0 |  -249   31    1 |  1050  550   14 |
- 70 | Maccarus i                               |   11  662    4 |  -533  574    8 |   -33    2    0 |  -206   86    2 |
- 71 | Manduilus                                |    3  639    2 |  -943  633    6 |    46    2    0 |   -78    4    0 |
- 72 | Masclinus                                |    2  695    1 |   627  394    2 |    34    1    0 |  -548  300    3 |
- 73 | Masclus i (Masculus)                     |    9  242    7 |   -44    2    0 |   -59    3    0 |  -532  237   12 |
- 74 | Matugenus ii                             |    4  538    1 |  -493  470    3 |   -43    4    0 |  -182   64    1 |
- 75 | Meddillus (Mesillus)                     |    4  644    2 |  -534  342    3 |   -87    9    0 |   495  293    5 |
- 76 | Memor                                    |    9  112   15 |   218   19    1 |   -73    2    0 |  -477   91   11 |
- 77 | Mercator i (Mercatoris)?                 |    9  295    9 |   586  227    8 |  -153   15    1 |   282   53    4 |
- 78 | Modestus i                               |   13  576    5 |  -514  468    8 |   -35    2    0 |  -244  106    4 |
- 79 | Mommo                                    |   14  251    3 |  -261  216    2 |    12    0    0 |  -105   35    1 |
- 80 | Mon- i                                   |    2   37    2 |  -233   30    0 |  -110    7    0 |   -26    0    0 |
- 81 | Mona-                                    |    4    3    2 |   -23    1    0 |   -38    2    0 |   -17    0    0 |
- 82 | Monic-?                                  |    3  418    1 |  -562  415    2 |   -42    2    0 |    26    1    0 |
- 83 | Mont- Cres- (Montius Cres)               |    2   14   11 |   -91    1    0 |  -127    2    0 |  -323   11    1 |
- 84 | Montanus i                               |    5  166    7 |  -152   12    0 |   -95    5    0 |  -540  149    7 |
- 85 | Murranus i                               |    9  175    2 |  -258  169    1 |   -50    6    0 |   -10    0    0 |
- 86 | Natalis i                                |    2  685    5 |  1097  281    5 |  -208   10    0 |  1300  394   14 |
- 87 | Niger ii                                 |   14  604    6 |  -560  457   11 |   -21    1    0 |  -316  146    7 |
- 88 | Niger ii-And-                            |    3  700    1 |  -667  591    3 |     1    0    0 |  -286  109    1 |
- 89 | Ocel- (Oces-)?                           |    3  249    1 |   393  189    1 |   -35    2    0 |  -218   58    1 |
- 90 | Paestor                                  |    2   37    2 |  -233   30    0 |  -110    7    0 |   -26    0    0 |
- 91 | Passenus (Passienus)                     |   22  470    6 |  -446  437   11 |   -28    2    0 |   119   31    2 |
- 92 | Patricius i                              |   33  564    8 |   260  179    5 |  -137   50    3 |   355  335   20 |
- 93 | Paullus i (Paulus)                       |    6  790    3 |  -746  723    8 |    14    0    0 |  -227   67    2 |
- 94 | Paullus iii                              |    3   48   17 |   647   43    3 |  -109    1    0 |  -185    4    0 |
- 95 | Peregrinus i                             |    2  993  110 |  -334    1    0 |  9700  970  679 |  1468   22   18 |
- 96 | Perrus (Perus)                           |    3  656    3 |  -570  241    3 |   -97    7    0 |   742  408    9 |
- 97 | Ponteius                                 |    2   37    2 |  -233   30    0 |  -110    7    0 |   -26    0    0 |
- 98 | Pontus (Pontius)?                        |    8  218    1 |    40    6    0 |   -23    2    0 |  -241  210    2 |
- 99 | Primulus i                               |    6  354    2 |  -321  196    2 |   -33    2    0 |   286  156    2 |
-100 | Primus iii                               |   19  915    5 |  -571  826   15 |     0    0    0 |  -187   89    3 |
-101 | Quintanus                                |    2  783    1 |  -805  744    3 |    24    1    0 |  -182   38    0 |
-102 | Regenus                                  |    3  639    2 |  -943  633    6 |    46    2    0 |   -78    4    0 |
-103 | Roppus i                                 |    2  524    4 |    81    2    0 |  -287   22    1 |  1354  500   16 |
-104 | Rufinus ii                               |    3  418    1 |  -562  415    2 |   -42    2    0 |    26    1    0 |
-105 | Rufinus iii                              |    6  380    2 |  -329  220    2 |  -113   26    0 |   257  134    2 |
-106 | Rufus iii                                |    4   13    9 |    66    1    0 |   -56    1    0 |  -184   11    1 |
-107 | Sabinus iii                              |    7  230    7 |  -567  217    5 |   -37    1    0 |  -131   12    1 |
-108 | Salvetus i (Salve tu - Salve)?           |    5  568    5 |  -891  564   10 |    25    0    0 |    78    4    0 |
-109 | Sarrutus                                 |    6   43    6 |  -183   21    0 |   -33    1    0 |  -183   21    1 |
-110 | Scottius i                               |    5  783    3 |  -805  744    8 |    24    1    0 |  -182   38    1 |
-111 | Secundinus i                             |    4  984   45 |   612   24    4 |  3889  959  273 |   123    1    0 |
-112 | Secundus i                               |    9  858    4 |  -774  847   13 |    11    0    0 |   -89   11    0 |
-113 | Secundus ii                              |    8  152    1 |   -53   13    0 |    -8    0    0 |  -171  139    1 |
-114 | Senicio                                  |    9  356   13 |  -895  355   17 |    29    0    0 |   -48    1    0 |
-115 | Severus iii                              |   34  722    4 |   308  517    8 |   -28    4    0 |  -192  201    6 |
-116 | Sextius Can- (Sex- Can-)                 |   11  664   11 |   934  585   24 |    22    0    0 |  -344   79    7 |
-117 | Silvanus i                               |    3  381    5 |     3    0    0 |  -231   24    1 |   898  357   14 |
-118 | Silvinus ii                              |    9   52    1 |    47   12    0 |   -71   27    0 |    49   13    0 |
-119 | Silvius i                                |    7  753    3 |  -701  662    8 |     6    0    0 |  -260   91    2 |
-120 | Sulpicius                                |   16  398    5 |   335  265    5 |   -34    3    0 |  -235  130    4 |
-121 | T. Flavius Secundus                      |    3  415   17 |   713   50    3 |  -468   21    2 |  1876  344   45 |
-122 | Tabius Virtus (Tabus-Virtus or Tabus-... |    5  638   16 |  1559  517   31 |  -159    5    1 |   738  116   14 |
-123 | Vapuso (Vapusus)                         |    7  556    4 |  -597  421    6 |   -11    0    0 |  -338  135    4 |
-124 | Verecundus ii                            |    3  450    1 |   288  103    1 |     8    0    0 |  -530  347    4 |
-125 | Virilis ii                               |   18  582   23 |   887  401   35 |   -38    1    0 |  -594  180   32 |
-126 | Vitalis i                                |    5  700    3 |  -667  591    6 |     1    0    0 |  -286  109    2 |
-127 | Vitalis ii                               |   59  651   13 |   394  467   22 |   224  150   12 |   107   34    3 |
-128 | Vitalis ii-P-                            |    3  537    4 |  1071  508    7 |    17    0    0 |  -254   29    1 |
+      name                                       mass  qlt  inr |  k=1  cor  ctr |  k=2  cor  ctr
+  1 | Amandus ii                               |    3   24    3 |   -76    3    0 |  -206   21    0 |
+  2 | Bassus iii                               |    7  509    7 |   862  504   13 |   -87    5    0 |
+  3 | Bionis (Bio)?                            |    4   32    6 |  -117    6    0 |  -237   26    1 |
+  4 | C. Cincius Senovirus (G. Cingius)        |    5  132   50 |  1292  112   21 |  -537   19    6 |
+  5 | C. Iulius Primig- (C. Iul- Primic- or... |   12  266   15 |   674  242   13 |  -213   24    2 |
+  6 | C. Iulius Vas- (C. Iul- Vas-)            |    6  227    6 |   550  206    4 |  -175   21    1 |
+  7 | Calvus i                                 |   33   40   13 |    65    7    0 |  -143   33    3 |
+  8 | Cat- i                                   |    2   38    5 |  -335   27    0 |  -218   11    0 |
+  9 | Censor i                                 |   18  219    4 |   267  206    3 |   -69   14    0 |
+ 10 | Cosius Rufinus                           |    4   43    4 |  -202   29    0 |  -142   14    0 |
+ 11 | Crestio                                  |   13  642    4 |  -527  636    9 |   -49    6    0 |
+ 12 | Felix i                                  |   15   49    2 |   -72   24    0 |   -72   24    0 |
+ 13 | Flavius Germanus (L. Flavius Germanus)   |   25  446   23 |   794  445   39 |   -32    1    0 |
+ 14 | Frontinus                                |   18   82    8 |   232   78    2 |   -52    4    0 |
+ 15 | Gallicanus ii                            |    3   16   11 |   -39    0    0 |  -322   16    1 |
+ 16 | Germanus i                               |   29  312   27 |  -657  308   31 |   -72    4    1 |
+ 17 | Ingenuus ii                              |    8  264    4 |  -461  255    4 |   -86    9    0 |
+ 18 | Iucundus iii                             |   11   26    7 |    67    5    0 |  -136   21    1 |
+ 19 | Iulia- Tem- (Iulius Atem-/ Iulianus i... |    2  291    5 |  1097  281    5 |  -208   10    0 |
+ 20 | L. Tr- Masculus                          |    5  564    6 |  1022  559   13 |   -97    5    0 |
+ 21 | M. Crestio (M- Crestio)                  |    3   31    3 |    29    0    0 |  -249   31    1 |
+ 22 | Meddillus (Mesillus)                     |    4  351    2 |  -534  342    3 |   -87    9    0 |
+ 23 | Mercator i (Mercatoris)?                 |    9  242    9 |   586  227    8 |  -153   15    1 |
+ 24 | Murranus i                               |    9  176    2 |  -258  169    1 |   -50    6    0 |
+ 25 | Natalis i                                |    2  291    5 |  1097  281    5 |  -208   10    0 |
+ 26 | Passenus (Passienus)                     |   22  439    6 |  -446  437   11 |   -28    2    0 |
+ 27 | Patricius i                              |   33  230    8 |   260  179    5 |  -137   50    3 |
+ 28 | Perrus (Perus)                           |    3  248    3 |  -570  241    3 |   -97    7    0 |
+ 29 | Primulus i                               |    6  198    2 |  -321  196    2 |   -33    2    0 |
+ 30 | Roppus i                                 |    2   24    4 |    81    2    0 |  -287   22    1 |
+ 31 | Rufinus iii                              |    6  245    2 |  -329  220    2 |  -113   26    0 |
+ 32 | Severus iii                              |   34  521    4 |   308  517    8 |   -28    4    0 |
+ 33 | Silvanus i                               |    3   24    5 |     3    0    0 |  -231   24    1 |
+ 34 | Silvinus ii                              |    9   38    1 |    47   12    0 |   -71   27    0 |
+ 35 | Sulpicius                                |   16  268    5 |   335  265    5 |   -34    3    0 |
+ 36 | T. Flavius Secundus                      |    3   71   17 |   713   50    3 |  -468   21    2 |
+ 37 | Tabius Virtus (Tabus-Virtus or Tabus-... |    5  522   16 |  1559  517   31 |  -159    5    1 |
+ 38 | Vitalis ii                               |   59  617   13 |   394  467   22 |   224  150   12 |
+ 39 | Albanus ii                               |    3  602    2 |  -726  602    4 |    -9    0    0 |
+ 40 | Albinus iii                              |    2    3   11 |   -91    1    0 |  -127    2    0 |
+ 41 | Aper i                                   |    4  196    3 |  -430  191    2 |   -69    5    0 |
+ 42 | Aquitanus                                |   40  887   14 |  -703  887   48 |    -5    0    0 |
+ 43 | Ardanus                                  |    3  591    1 |  -667  591    3 |     1    0    0 |
+ 44 | Ave (i) or Avetu or Ave tu or Ave Val... |    3  591    1 |  -667  591    3 |     1    0    0 |
+ 45 | Aveus ii/Avevus?                         |    2  745    1 |  -805  744    3 |    24    1    0 |
+ 46 | Avitus ii                                |    4  114    5 |  -436  112    2 |   -50    1    0 |
+ 47 | Balbus i                                 |    2  745    1 |  -805  744    3 |    24    1    0 |
+ 48 | Bassus ii                                |   33  908   12 |  -706  908   40 |    -1    0    0 |
+ 49 | Bassus ii-Coelus                         |   14  719    9 |  -857  718   25 |    32    1    0 |
+ 50 | Cantus                                   |    5  499    8 | -1082  496   15 |    69    2    0 |
+ 51 | Castus i                                 |    4  523    6 | -1054  521   12 |    65    2    0 |
+ 52 | Celadus                                  |    3  421    2 |  -597  421    3 |   -11    0    0 |
+ 53 | Celsus ii                                |    4  378    3 |   664  373    5 |    77    5    0 |
+ 54 | Coelus ii                                |    6  254   10 |   782  251    9 |   -95    4    0 |
+ 55 | Cotto ii                                 |    5  591    3 |  -667  591    6 |     1    0    0 |
+ 56 | Crestus i                                |   11    0    5 |    16    0    0 |     2    0    0 |
+ 57 | Crispus iii                              |    3  534    1 |  -519  530    2 |   -43    4    0 |
+ 58 | Darra (Darrantus)?                       |    2  745    1 |  -805  744    3 |    24    1    0 |
+ 59 | Felix i-Sev-                             |    3   48    3 |  -266   42    0 |    99    6    0 |
+ 60 | Firmo ii                                 |    2  745    1 |  -805  744    3 |    24    1    0 |
+ 61 | Iucundus ii                              |    3  745    2 |  -805  744    5 |    24    1    0 |
+ 62 | Iullinus i                               |   10   38    4 |  -143   37    1 |   -24    1    0 |
+ 63 | Iustus i                                 |    5   41    9 |   299   33    1 |  -155    9    1 |
+ 64 | L. Cosius Virilis                        |   32  746   39 |  1181  746  109 |    19    0    0 |
+ 65 | L. Senis (L. Seni- S-)                   |    3   67    5 |  -457   64    1 |   -85    2    0 |
+ 66 | Labio                                    |    5  591    3 |  -667  591    6 |     1    0    0 |
+ 67 | Licinus                                  |    7  206    5 |  -494  205    4 |   -28    1    0 |
+ 68 | Logirnus                                 |    4  692    3 |  -888  690    8 |    37    1    0 |
+ 69 | Lupus ii                                 |    2  186    3 |  -648  185    2 |   -41    1    0 |
+ 70 | Maccarus i                               |   11  577    4 |  -533  574    8 |   -33    2    0 |
+ 71 | Manduilus                                |    3  634    2 |  -943  633    6 |    46    2    0 |
+ 72 | Matugenus ii                             |    4  474    1 |  -493  470    3 |   -43    4    0 |
+ 73 | Memor                                    |    9   21   15 |   218   19    1 |   -73    2    0 |
+ 74 | Modestus i                               |   13  470    5 |  -514  468    8 |   -35    2    0 |
+ 75 | Mommo                                    |   14  217    3 |  -261  216    2 |    12    0    0 |
+ 76 | Mona-                                    |    4    2    2 |   -23    1    0 |   -38    2    0 |
+ 77 | Monic-?                                  |    3  417    1 |  -562  415    2 |   -42    2    0 |
+ 78 | Mont- Cres- (Montius Cres)               |    2    3   11 |   -91    1    0 |  -127    2    0 |
+ 79 | Niger ii                                 |   14  458    6 |  -560  457   11 |   -21    1    0 |
+ 80 | Niger ii-And-                            |    3  591    1 |  -667  591    3 |     1    0    0 |
+ 81 | Paullus i (Paulus)                       |    6  723    3 |  -746  723    8 |    14    0    0 |
+ 82 | Peregrinus i                             |    2  971  110 |  -334    1    0 |  9700  970  679 |
+ 83 | Pontus (Pontius)?                        |    8    8    1 |    40    6    0 |   -23    2    0 |
+ 84 | Primus iii                               |   19  826    5 |  -571  826   15 |     0    0    0 |
+ 85 | Quintanus                                |    2  745    1 |  -805  744    3 |    24    1    0 |
+ 86 | Regenus                                  |    3  634    2 |  -943  633    6 |    46    2    0 |
+ 87 | Rufinus ii                               |    3  417    1 |  -562  415    2 |   -42    2    0 |
+ 88 | Rufus iii                                |    4    2    9 |    66    1    0 |   -56    1    0 |
+ 89 | Sabinus iii                              |    7  218    7 |  -567  217    5 |   -37    1    0 |
+ 90 | Salvetus i (Salve tu - Salve)?           |    5  564    5 |  -891  564   10 |    25    0    0 |
+ 91 | Sarrutus                                 |    6   22    6 |  -183   21    0 |   -33    1    0 |
+ 92 | Scottius i                               |    5  745    3 |  -805  744    8 |    24    1    0 |
+ 93 | Secundus i                               |    9  848    4 |  -774  847   13 |    11    0    0 |
+ 94 | Secundus ii                              |    8   13    1 |   -53   13    0 |    -8    0    0 |
+ 95 | Senicio                                  |    9  355   13 |  -895  355   17 |    29    0    0 |
+ 96 | Silvius i                                |    7  662    3 |  -701  662    8 |     6    0    0 |
+ 97 | Vapuso (Vapusus)                         |    7  421    4 |  -597  421    6 |   -11    0    0 |
+ 98 | Vitalis i                                |    5  591    3 |  -667  591    6 |     1    0    0 |
+ 99 | Apro (Apro-)?                            |    2   37    2 |  -233   30    0 |  -110    7    0 |
+100 | Billicuro                                |    3   11    9 |  -154    6    0 |  -142    5    0 |
+101 | C. Silvius Patricius                     |    2  257    3 |   784  256    3 |   -31    0    0 |
+102 | Com-                                     |    3   16    5 |  -180   11    0 |  -131    6    0 |
+103 | Cosius Iucundus (A. Co- Iuc-)?           |    3   37    4 |  -233   30    0 |  -110    7    0 |
+104 | Firmo i                                  |    3   96    2 |  -311   90    1 |   -77    6    0 |
+105 | L. Ter- Secundus                         |    6  605    4 |   817  604   10 |    27    1    0 |
+106 | Mon- i                                   |    2   37    2 |  -233   30    0 |  -110    7    0 |
+107 | Ocel- (Oces-)?                           |    3  190    1 |   393  189    1 |   -35    2    0 |
+108 | Paestor                                  |    2   37    2 |  -233   30    0 |  -110    7    0 |
+109 | Paullus iii                              |    3   44   17 |   647   43    3 |  -109    1    0 |
+110 | Ponteius                                 |    2   37    2 |  -233   30    0 |  -110    7    0 |
+111 | Sextius Can- (Sex- Can-)                 |   11  585   11 |   934  585   24 |    22    0    0 |
+112 | Vitalis ii-P-                            |    3  508    4 |  1071  508    7 |    17    0    0 |
+113 | Aemilius i                               |    2  395    1 |   627  394    2 |    34    1    0 |
+114 | Bollus ii                                |    3   16    2 |   119   16    0 |    -6    0    0 |
+115 | C. S- Ruf-                               |    2  395    1 |   627  394    2 |    34    1    0 |
+116 | Calvinus i                               |    3    3   16 |  -136    2    0 |  -119    1    0 |
+117 | Carantus i                               |    6  492    5 |   772  490    9 |    45    2    0 |
+118 | Cl- Gemma (Claudius Gemma)?              |    3  574    3 |   966  571    6 |    60    2    0 |
+119 | L. Cosius                                |    2  395    1 |   627  394    2 |    34    1    0 |
+120 | Lucceius i                               |    2   16   10 |   324   12    0 |  -195    4    0 |
+121 | Masclinus                                |    2  395    1 |   627  394    2 |    34    1    0 |
+122 | Masclus i (Masculus)                     |    9    5    7 |   -44    2    0 |   -59    3    0 |
+123 | Montanus i                               |    5   16    7 |  -152   12    0 |   -95    5    0 |
+124 | Secundinus i                             |    4  983   45 |   612   24    4 |  3889  959  273 |
+125 | Verecundus ii                            |    3  103    1 |   288  103    1 |     8    0    0 |
+126 | Virilis ii                               |   18  402   23 |   887  401   35 |   -38    1    0 |
+127 | Caicus                                   |    3  182   26 |  1637  173   17 |  -369    9    1 |
+128 | Fuscus ii                                |   18  607   53 |  1651  606  121 |    67    1    0 |
 
 Columns (units):
-      name                 mass  qlt  inr |  k=1  cor  ctr |  k=2  cor  ctr |  k=3  cor  ctr
-  1 | AlbLimes           |   63  823  113 |   351   45   19 |  -258   24   18 |  1438  754  644 |
-  2 | DonauLimesPhase1   |  212  664  128 |  -777  658  315 |    45    2    2 |    58    4    4 |
-  3 | DonauLimesPhase2   |  120   49   78 |   -48    2    1 |   -85    7    4 |   198   40   23 |
-  4 | Elisabethenstrasse |  362  364   73 |  -248  201   55 |   -22    2    1 |  -222  161   88 |
-  5 | HadriansWall       |    9  311   97 |  1419  129   47 |  -427   12    7 |  1633  170  125 |
-  6 | Neckarlimes        |   12   12   70 |   237    6    2 |  -130    2    1 |  -177    4    2 |
-  7 | NoordzeeKust       |   27  105   98 |   661   78   29 |  -169    5    3 |  -348   22   16 |
-  8 | Odenwaldlimes      |    2  205   26 |  1920  161   16 |    36    0    0 | -1003   44    9 |
-  9 | RätischeLimes      |    3  992  155 |   352    1    1 |  9429  974  963 |  1261   17   20 |
- 10 | Wetteraulimes      |  191  902  163 |  1047  844  516 |    55    2    2 |  -270   56   69 |
+      name                 mass  qlt  inr |  k=1  cor  ctr |  k=2  cor  ctr
+  1 | AlbLimes           |   63   69  113 |   351   45   19 |  -258   24   18 |
+  2 | DonauLimesPhase1   |  212  660  128 |  -777  658  315 |    45    2    2 |
+  3 | DonauLimesPhase2   |  120   10   78 |   -48    2    1 |   -85    7    4 |
+  4 | Elisabethenstrasse |  362  203   73 |  -248  201   55 |   -22    2    1 |
+  5 | HadriansWall       |    9  140   97 |  1419  129   47 |  -427   12    7 |
+  6 | Neckarlimes        |   12    8   70 |   237    6    2 |  -130    2    1 |
+  7 | NoordzeeKust       |   27   83   98 |   661   78   29 |  -169    5    3 |
+  8 | Odenwaldlimes      |    2  161   26 |  1920  161   16 |    36    0    0 |
+  9 | RätischeLimes      |    3  975  155 |   352    1    1 |  9429  974  963 |
+ 10 | Wetteraulimes      |  191  846  163 |  1047  844  516 |    55    2    2 |
 
 Coordinates for the 3D view (axes 1, 2, 3):
 
 Rows:
 128
-"Aemilius i"	" 0.6270"	" 0.0339"	"-0.5476"
+"Amandus ii"	"-0.0761"	"-0.2064"	" 0.7381"
+"Bassus iii"	" 0.8622"	"-0.0871"	" 0.3761"
+"Bionis (Bio)?"	"-0.1167"	"-0.2370"	" 1.2960"
+"C. Cincius Senovirus (G. Cingius)"	" 1.2922"	"-0.5370"	" 2.7123"
+"C. Iulius Primig- (C. Iul- Primic- or G. Iul- Prim- etc.)"	" 0.6741"	"-0.2127"	" 0.9086"
+"C. Iulius Vas- (C. Iul- Vas-)"	" 0.5498"	"-0.1751"	" 0.7984"
+"Calvus i"	" 0.0646"	"-0.1435"	" 0.5296"
+"Cat- i"	"-0.3346"	"-0.2184"	" 1.6653"
+"Censor i"	" 0.2671"	"-0.0694"	"-0.1786"
+"Cosius Rufinus"	"-0.2015"	"-0.1419"	" 0.2455"
+"Crestio"	"-0.5275"	"-0.0493"	"-0.0187"
+"Felix i"	"-0.0719"	"-0.0717"	"-0.1221"
+"Flavius Germanus (L. Flavius Germanus)"	" 0.7944"	"-0.0321"	"-0.2048"
+"Frontinus"	" 0.2324"	"-0.0519"	" 0.0583"
+"Gallicanus ii"	"-0.0394"	"-0.3220"	" 2.1772"
+"Germanus i"	"-0.6568"	"-0.0724"	" 0.6899"
+"Ingenuus ii"	"-0.4607"	"-0.0856"	" 0.2665"
+"Iucundus iii"	" 0.0674"	"-0.1356"	" 0.0029"
+"Iulia- Tem- (Iulius Atem-/ Iulianus i- Tem-)"	" 1.0974"	"-0.2081"	" 1.2997"
+"L. Tr- Masculus"	" 1.0218"	"-0.0969"	" 0.0213"
+"M. Crestio (M- Crestio)"	" 0.0286"	"-0.2494"	" 1.0498"
+"Meddillus (Mesillus)"	"-0.5337"	"-0.0869"	" 0.4946"
+"Mercator i (Mercatoris)?"	" 0.5862"	"-0.1531"	" 0.2824"
+"Murranus i"	"-0.2584"	"-0.0502"	"-0.0102"
+"Natalis i"	" 1.0974"	"-0.2081"	" 1.2997"
+"Passenus (Passienus)"	"-0.4462"	"-0.0278"	" 0.1192"
+"Patricius i"	" 0.2598"	"-0.1373"	" 0.3549"
+"Perrus (Perus)"	"-0.5697"	"-0.0974"	" 0.7416"
+"Primulus i"	"-0.3207"	"-0.0328"	" 0.2858"
+"Roppus i"	" 0.0807"	"-0.2871"	" 1.3539"
+"Rufinus iii"	"-0.3291"	"-0.1130"	" 0.2569"
+"Severus iii"	" 0.3076"	"-0.0275"	"-0.1919"
+"Silvanus i"	" 0.0026"	"-0.2306"	" 0.8978"
+"Silvinus ii"	" 0.0472"	"-0.0713"	" 0.0494"
+"Sulpicius"	" 0.3350"	"-0.0342"	"-0.2348"
+"T. Flavius Secundus"	" 0.7134"	"-0.4680"	" 1.8759"
+"Tabius Virtus (Tabus-Virtus or Tabus-Virutis)?"	" 1.5590"	"-0.1585"	" 0.7383"
+"Vitalis ii"	" 0.3943"	" 0.2238"	" 0.1071"
 "Albanus ii"	"-0.7264"	"-0.0086"	" 0.0517"
 "Albinus iii"	"-0.0911"	"-0.1268"	"-0.3226"
-"Amandus ii"	"-0.0761"	"-0.2064"	" 0.7381"
 "Aper i"	"-0.4301"	"-0.0692"	" 0.0052"
-"Apro (Apro-)?"	"-0.2326"	"-0.1096"	"-0.0259"
 "Aquitanus"	"-0.7030"	"-0.0050"	"-0.0804"
 "Ardanus"	"-0.6665"	" 0.0007"	"-0.2858"
 "Ave (i) or Avetu or Ave tu or Ave Vale etc."	"-0.6665"	" 0.0007"	"-0.2858"
@@ -582,132 +618,97 @@ Rows:
 "Balbus i"	"-0.8049"	" 0.0236"	"-0.1820"
 "Bassus ii"	"-0.7063"	"-0.0008"	"-0.1328"
 "Bassus ii-Coelus"	"-0.8568"	" 0.0322"	"-0.1431"
-"Bassus iii"	" 0.8622"	"-0.0871"	" 0.3761"
-"Billicuro"	"-0.1541"	"-0.1418"	" 0.2078"
-"Bionis (Bio)?"	"-0.1167"	"-0.2370"	" 1.2960"
-"Bollus ii"	" 0.1187"	"-0.0056"	"-0.5205"
-"C. Cincius Senovirus (G. Cingius)"	" 1.2922"	"-0.5370"	" 2.7123"
-"C. Iulius Primig- (C. Iul- Primic- or G. Iul- Prim- etc.)"	" 0.6741"	"-0.2127"	" 0.9086"
-"C. Iulius Vas- (C. Iul- Vas-)"	" 0.5498"	"-0.1751"	" 0.7984"
-"C. S- Ruf-"	" 0.6270"	" 0.0339"	"-0.5476"
-"C. Silvius Patricius"	" 0.7841"	"-0.0305"	"-0.0801"
-"Caicus"	" 1.6367"	"-0.3689"	" 0.7532"
-"Calvinus i"	"-0.1358"	"-0.1187"	"-0.4602"
-"Calvus i"	" 0.0646"	"-0.1435"	" 0.5296"
 "Cantus"	"-1.0818"	" 0.0694"	" 0.0256"
-"Carantus i"	" 0.7723"	" 0.0452"	"-0.5553"
 "Castus i"	"-1.0541"	" 0.0648"	" 0.0048"
-"Cat- i"	"-0.3346"	"-0.2184"	" 1.6653"
 "Celadus"	"-0.5973"	"-0.0108"	"-0.3377"
 "Celsus ii"	" 0.6643"	" 0.0772"	"-0.4339"
-"Censor i"	" 0.2671"	"-0.0694"	"-0.1786"
-"Cl- Gemma (Claudius Gemma)?"	" 0.9659"	" 0.0603"	"-0.5657"
 "Coelus ii"	" 0.7820"	"-0.0945"	" 0.2726"
-"Com-"	"-0.1802"	"-0.1310"	" 0.1299"
-"Cosius Iucundus (A. Co- Iuc-)?"	"-0.2326"	"-0.1096"	"-0.0259"
-"Cosius Rufinus"	"-0.2015"	"-0.1419"	" 0.2455"
 "Cotto ii"	"-0.6665"	" 0.0007"	"-0.2858"
-"Crestio"	"-0.5275"	"-0.0493"	"-0.0187"
 "Crestus i"	" 0.0157"	" 0.0019"	"-0.4705"
 "Crispus iii"	"-0.5188"	"-0.0430"	"-0.1040"
 "Darra (Darrantus)?"	"-0.8049"	" 0.0236"	"-0.1820"
-"Felix i"	"-0.0719"	"-0.0717"	"-0.1221"
 "Felix i-Sev-"	"-0.2655"	" 0.0992"	"-0.1144"
-"Firmo i"	"-0.3111"	"-0.0773"	"-0.2596"
 "Firmo ii"	"-0.8049"	" 0.0236"	"-0.1820"
-"Flavius Germanus (L. Flavius Germanus)"	" 0.7944"	"-0.0321"	"-0.2048"
-"Frontinus"	" 0.2324"	"-0.0519"	" 0.0583"
-"Fuscus ii"	" 1.6513"	" 0.0674"	"-0.6959"
-"Gallicanus ii"	"-0.0394"	"-0.3220"	" 2.1772"
-"Germanus i"	"-0.6568"	"-0.0724"	" 0.6899"
-"Ingenuus ii"	"-0.4607"	"-0.0856"	" 0.2665"
 "Iucundus ii"	"-0.8049"	" 0.0236"	"-0.1820"
-"Iucundus iii"	" 0.0674"	"-0.1356"	" 0.0029"
-"Iulia- Tem- (Iulius Atem-/ Iulianus i- Tem-)"	" 1.0974"	"-0.2081"	" 1.2997"
 "Iullinus i"	"-0.1426"	"-0.0243"	"-0.1917"
 "Iustus i"	" 0.2995"	"-0.1555"	" 0.4364"
-"L. Cosius"	" 0.6270"	" 0.0339"	"-0.5476"
 "L. Cosius Virilis"	" 1.1806"	" 0.0192"	"-0.3450"
 "L. Senis (L. Seni- S-)"	"-0.4571"	"-0.0852"	" 0.3375"
-"L. Ter- Secundus"	" 0.8171"	" 0.0268"	"-0.4218"
-"L. Tr- Masculus"	" 1.0218"	"-0.0969"	" 0.0213"
 "Labio"	"-0.6665"	" 0.0007"	"-0.2858"
 "Licinus"	"-0.4935"	"-0.0279"	"-0.4155"
 "Logirnus"	"-0.8880"	" 0.0373"	"-0.1197"
-"Lucceius i"	" 0.3242"	"-0.1954"	"-0.6340"
 "Lupus ii"	"-0.6478"	"-0.0409"	" 0.2855"
-"M. Crestio (M- Crestio)"	" 0.0286"	"-0.2494"	" 1.0498"
 "Maccarus i"	"-0.5330"	"-0.0332"	"-0.2058"
 "Manduilus"	"-0.9433"	" 0.0465"	"-0.0782"
-"Masclinus"	" 0.6270"	" 0.0339"	"-0.5476"
-"Masclus i (Masculus)"	"-0.0436"	"-0.0594"	"-0.5323"
 "Matugenus ii"	"-0.4930"	"-0.0434"	"-0.1818"
-"Meddillus (Mesillus)"	"-0.5337"	"-0.0869"	" 0.4946"
 "Memor"	" 0.2184"	"-0.0734"	"-0.4766"
-"Mercator i (Mercatoris)?"	" 0.5862"	"-0.1531"	" 0.2824"
 "Modestus i"	"-0.5139"	"-0.0348"	"-0.2442"
 "Mommo"	"-0.2610"	" 0.0119"	"-0.1049"
-"Mon- i"	"-0.2326"	"-0.1096"	"-0.0259"
 "Mona-"	"-0.0234"	"-0.0376"	"-0.0165"
 "Monic-?"	"-0.5618"	"-0.0423"	" 0.0259"
 "Mont- Cres- (Montius Cres)"	"-0.0911"	"-0.1268"	"-0.3226"
-"Montanus i"	"-0.1517"	"-0.0952"	"-0.5402"
-"Murranus i"	"-0.2584"	"-0.0502"	"-0.0102"
-"Natalis i"	" 1.0974"	"-0.2081"	" 1.2997"
 "Niger ii"	"-0.5600"	"-0.0210"	"-0.3164"
 "Niger ii-And-"	"-0.6665"	" 0.0007"	"-0.2858"
-"Ocel- (Oces-)?"	" 0.3928"	"-0.0354"	"-0.2179"
-"Paestor"	"-0.2326"	"-0.1096"	"-0.0259"
-"Passenus (Passienus)"	"-0.4462"	"-0.0278"	" 0.1192"
-"Patricius i"	" 0.2598"	"-0.1373"	" 0.3549"
 "Paullus i (Paulus)"	"-0.7456"	" 0.0138"	"-0.2265"
-"Paullus iii"	" 0.6468"	"-0.1089"	"-0.1847"
 "Peregrinus i"	"-0.3337"	" 9.7005"	" 1.4683"
-"Perrus (Perus)"	"-0.5697"	"-0.0974"	" 0.7416"
-"Ponteius"	"-0.2326"	"-0.1096"	"-0.0259"
 "Pontus (Pontius)?"	" 0.0397"	"-0.0234"	"-0.2405"
-"Primulus i"	"-0.3207"	"-0.0328"	" 0.2858"
 "Primus iii"	"-0.5707"	" 0.0003"	"-0.1869"
 "Quintanus"	"-0.8049"	" 0.0236"	"-0.1820"
 "Regenus"	"-0.9433"	" 0.0465"	"-0.0782"
-"Roppus i"	" 0.0807"	"-0.2871"	" 1.3539"
 "Rufinus ii"	"-0.5618"	"-0.0423"	" 0.0259"
-"Rufinus iii"	"-0.3291"	"-0.1130"	" 0.2569"
 "Rufus iii"	" 0.0661"	"-0.0559"	"-0.1836"
 "Sabinus iii"	"-0.5666"	"-0.0373"	"-0.1306"
 "Salvetus i (Salve tu - Salve)?"	"-0.8910"	" 0.0250"	" 0.0776"
 "Sarrutus"	"-0.1828"	"-0.0332"	"-0.1832"
 "Scottius i"	"-0.8049"	" 0.0236"	"-0.1820"
-"Secundinus i"	" 0.6122"	" 3.8889"	" 0.1234"
 "Secundus i"	"-0.7735"	" 0.0107"	"-0.0885"
 "Secundus ii"	"-0.0526"	"-0.0081"	"-0.1713"
 "Senicio"	"-0.8949"	" 0.0290"	"-0.0475"
-"Severus iii"	" 0.3076"	"-0.0275"	"-0.1919"
-"Sextius Can- (Sex- Can-)"	" 0.9341"	" 0.0224"	"-0.3443"
-"Silvanus i"	" 0.0026"	"-0.2306"	" 0.8978"
-"Silvinus ii"	" 0.0472"	"-0.0713"	" 0.0494"
 "Silvius i"	"-0.7011"	" 0.0064"	"-0.2599"
-"Sulpicius"	" 0.3350"	"-0.0342"	"-0.2348"
-"T. Flavius Secundus"	" 0.7134"	"-0.4680"	" 1.8759"
-"Tabius Virtus (Tabus-Virtus or Tabus-Virutis)?"	" 1.5590"	"-0.1585"	" 0.7383"
 "Vapuso (Vapusus)"	"-0.5973"	"-0.0108"	"-0.3377"
+"Vitalis i"	"-0.6665"	" 0.0007"	"-0.2858"
+"Apro (Apro-)?"	"-0.2326"	"-0.1096"	"-0.0259"
+"Billicuro"	"-0.1541"	"-0.1418"	" 0.2078"
+"C. Silvius Patricius"	" 0.7841"	"-0.0305"	"-0.0801"
+"Com-"	"-0.1802"	"-0.1310"	" 0.1299"
+"Cosius Iucundus (A. Co- Iuc-)?"	"-0.2326"	"-0.1096"	"-0.0259"
+"Firmo i"	"-0.3111"	"-0.0773"	"-0.2596"
+"L. Ter- Secundus"	" 0.8171"	" 0.0268"	"-0.4218"
+"Mon- i"	"-0.2326"	"-0.1096"	"-0.0259"
+"Ocel- (Oces-)?"	" 0.3928"	"-0.0354"	"-0.2179"
+"Paestor"	"-0.2326"	"-0.1096"	"-0.0259"
+"Paullus iii"	" 0.6468"	"-0.1089"	"-0.1847"
+"Ponteius"	"-0.2326"	"-0.1096"	"-0.0259"
+"Sextius Can- (Sex- Can-)"	" 0.9341"	" 0.0224"	"-0.3443"
+"Vitalis ii-P-"	" 1.0706"	" 0.0173"	"-0.2540"
+"Aemilius i"	" 0.6270"	" 0.0339"	"-0.5476"
+"Bollus ii"	" 0.1187"	"-0.0056"	"-0.5205"
+"C. S- Ruf-"	" 0.6270"	" 0.0339"	"-0.5476"
+"Calvinus i"	"-0.1358"	"-0.1187"	"-0.4602"
+"Carantus i"	" 0.7723"	" 0.0452"	"-0.5553"
+"Cl- Gemma (Claudius Gemma)?"	" 0.9659"	" 0.0603"	"-0.5657"
+"L. Cosius"	" 0.6270"	" 0.0339"	"-0.5476"
+"Lucceius i"	" 0.3242"	"-0.1954"	"-0.6340"
+"Masclinus"	" 0.6270"	" 0.0339"	"-0.5476"
+"Masclus i (Masculus)"	"-0.0436"	"-0.0594"	"-0.5323"
+"Montanus i"	"-0.1517"	"-0.0952"	"-0.5402"
+"Secundinus i"	" 0.6122"	" 3.8889"	" 0.1234"
 "Verecundus ii"	" 0.2881"	" 0.0076"	"-0.5295"
 "Virilis ii"	" 0.8868"	"-0.0376"	"-0.5938"
-"Vitalis i"	"-0.6665"	" 0.0007"	"-0.2858"
-"Vitalis ii"	" 0.3943"	" 0.2238"	" 0.1071"
-"Vitalis ii-P-"	" 1.0706"	" 0.0173"	"-0.2540"
+"Caicus"	" 1.6367"	"-0.3689"	" 0.7532"
+"Fuscus ii"	" 1.6513"	" 0.0674"	"-0.6959"
 Columns:
 10
-"AlbLimes"	" 0.3510"	"-0.2584"	" 1.4377"
-"DonauLimesPhase1"	"-0.7771"	" 0.0451"	" 0.0581"
-"DonauLimesPhase2"	"-0.0481"	"-0.0850"	" 0.1983"
-"Elisabethenstrasse"	"-0.2482"	"-0.0220"	"-0.2216"
-"HadriansWall"	" 1.4192"	"-0.4267"	" 1.6330"
-"Neckarlimes"	" 0.2370"	"-0.1298"	"-0.1769"
-"NoordzeeKust"	" 0.6611"	"-0.1689"	"-0.3479"
-"Odenwaldlimes"	" 1.9200"	" 0.0361"	"-1.0027"
-"RätischeLimes"	" 0.3521"	" 9.4289"	" 1.2608"
-"Wetteraulimes"	" 1.0469"	" 0.0552"	"-0.2703"
+"AlbLimes"	" 0.351"	"-0.258"	" 1.438"
+"DonauLimesPhase1"	"-0.777"	" 0.045"	" 0.058"
+"DonauLimesPhase2"	"-0.048"	"-0.085"	" 0.198"
+"Elisabethenstrasse"	"-0.248"	"-0.022"	"-0.222"
+"HadriansWall"	" 1.419"	"-0.427"	" 1.633"
+"Neckarlimes"	" 0.237"	"-0.130"	"-0.177"
+"NoordzeeKust"	" 0.661"	"-0.169"	"-0.348"
+"Odenwaldlimes"	" 1.920"	" 0.036"	"-1.003"
+"RätischeLimes"	" 0.352"	" 9.429"	" 1.261"
+"Wetteraulimes"	" 1.047"	" 0.055"	"-0.270"
 
 Your uploaded file:
 

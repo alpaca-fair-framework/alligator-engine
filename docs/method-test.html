@@ -105,7 +105,23 @@
 <textarea id="ca-dates" rows="6" spellcheck="false" aria-label="Dates"></textarea>
 <div class="sub">
 <label><span data-l="en">Name of the dataset</span><span data-l="de">Name des Datensatzes</span> <input type="text" id="ca-name" value="mydata" size="14"></label>
-<button type="button" class="btn-s on" id="ca-run"><span data-l="en">Run the correspondence analysis</span><span data-l="de">Korrespondenzanalyse starten</span></button>
+<button type="button" class="btn-s" id="ca-preview-run"><span data-l="en">Apply the settings</span><span data-l="de">Einstellungen anwenden</span></button>
+<button type="button" class="btn-s on" id="ca-run"><span data-l="en">Apply the settings and run the correspondence analysis</span><span data-l="de">Einstellungen übernehmen, Korrespondenzanalyse durchführen</span></button>
+</div>
+<div id="ca-preview" hidden>
+<h3><span data-l="en">The counts as the settings read them</span><span data-l="de">Die Zählungen, wie die Einstellungen sie lesen</span></h3>
+<div class="ca-legend adp-key" aria-hidden="true">
+<span><span class="swatch file"></span><span data-l="en">file content</span><span data-l="de">Dateiinhalt</span></span>
+<span><span class="swatch head"></span><span data-l="en">headings</span><span data-l="de">Überschriften</span></span>
+<span><span class="swatch used"></span><span data-l="en">records used</span><span data-l="de">Datensätze zur Verwendung</span></span>
+<span><span class="swatch dropped"></span><span data-l="en">dropped by the minimum conditions</span><span data-l="de">wegen Minimalbedingungen verworfen</span></span>
+<span><span class="swatch error"></span><span data-l="en">not a number</span><span data-l="de">nicht numerischer Wert bei Auftreten</span></span>
+<span><span class="swatch repeat"></span><span data-l="en">overwritten by a later line</span><span data-l="de">von einer späteren Zeile überschrieben</span></span>
+</div>
+<dl class="adp-counts" id="ca-preview-counts"></dl>
+<div class="adp-scroll"><table class="adp-table" id="ca-preview-table"></table></div>
+<h3><span data-l="en">Preview: 2D view of the correspondence analysis</span><span data-l="de">Vorschau: 2D-Ansicht der Korrespondenzanalyse</span></h3>
+<div id="ca-preview-2d" class="ca-holder ca-preview-plot"></div>
 </div>
 <div id="ca-result" hidden>
 <p id="ca-summary" class="note"></p>
