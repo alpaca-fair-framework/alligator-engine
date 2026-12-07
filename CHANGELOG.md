@@ -6,6 +6,36 @@ patch version a correction or polish. `v1.0.0` is kept for the release with a
 Zenodo DOI (S7, open). Each heading names the step of `PRIMER.md`, the date and
 the commit; the tags are listed in [Tags](#tags).
 
+## v0.15.0 — S9d, Patch 20 — 2026-12-07 — `(hash follows with the next patch)`
+
+### Added
+- **German versions of the generated pages.** `vocab/`, `vocab/triceratops/`, `ontology/` and `freksa/` each have
+  an `index.de.html` next to the English file, written by the same function with `lang="de"`. The text is
+  `t("English", "Deutsch")` where it stands (`py/site_i18n.py`), so a sentence and its translation are on
+  neighbouring lines. Figures keep their English labels (terms of the vocabularies); their captions, the
+  headings, tables and term-card labels are German. Labels and comments of the terms are data of the
+  vocabulary and stay English; the page says so.
+- **A language link in the header of every page.** A generated page links to its other language
+  (`Deutsch` / `English`); where a page has no German file the link is shown greyed out and not clickable
+  (`menu.language_link`, set `GERMAN` in `py/site_menu.py`). The menu of a German page points to the German
+  pages; the viewer pages (start page, method test, AGT format), which carry both languages in one file,
+  switch their menu links with the language button, and visiting a German page makes German the language
+  of the viewer pages as well (`docs/assets/site.js`).
+- **More links.** Terms in the prose of the data-model and Allen-and-Freksa pages link to their card in the
+  vocabulary, the OWL-Time properties to the W3C definition, the references to their DOI, the vocabulary
+  page to the Allen-and-Freksa page and the data model, AMT.engine to its pages.
+- `tests/test_site_i18n.py`: every generated page has a German file, the language links in both directions, the
+  greyed-out link, German chrome, the menu of a German page, SVG and PNG button side by side, one width, and
+  every relative link and `#fragment` of all eight pages leads somewhere; both languages have the same anchors.
+
+### Changed
+- **The menu names the current edition**: "Allosaurus Edition" instead of "Vocabulary", and the heading of the
+  vocabulary page carries the name like the Triceratops page does.
+- **The SVG download is a button** like the PNG one, next to it, in the same style.
+- **One content width on every page** (`--page-width: 76rem` for header, menu, content and footer, also on the
+  viewer pages, which had 78rem); running text in the generated pages is held to 62rem.
+- Version 0.15.0.
+
 ## v0.14.0 — S9c, Patch 18 — 2026-12-07 — `19c5f0c`
 
 ### Added

@@ -24,7 +24,7 @@
 :root[data-theme="dark"] { --fixed: var(--pal-green-teal); --floating: var(--pal-gold); --error: #ff7b7b; --kind-type: var(--pal-steel-light); --kind-unit: var(--pal-gold); }
 
 header.site .brand img { height: 44px; }
-main, header.site .in, footer.site { max-width: 78rem; }
+main, header.site .in, footer.site, nav.menu { max-width: var(--page-width, 76rem); }
 h1 { margin-top: 0; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: .8rem 1rem; margin: 1rem 0; }
 .card h2 { margin-top: .2rem; }

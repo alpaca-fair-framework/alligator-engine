@@ -41,6 +41,7 @@ from rdflib.compare import isomorphic
 from rdflib.namespace import OWL, RDF, RDFS
 
 import site_freksa as freksa
+from site_i18n import DE_SUFFIX, LANGS
 import site_menu as menu
 import site_redirects as redirects
 import site_vocab as vocab
@@ -52,13 +53,21 @@ DOCS = ROOT / "docs"
 ALLEN_ONTOLOGY = URIRef("http://archaeology.link/ontology/allen")
 
 
-def shell(*, title: str, body: str, current: str, description: str = "", depth: int = 1) -> str:
-    """A page ``depth`` folders below docs/ (one by default), in the frame of the viewer's other pages."""
+def shell(*, title: str, body: str, current: str, description: str = "", depth: int = 1, lang: str = "en") -> str:
+    """A page ``depth`` folders below docs/ (one by default), in the frame of the viewer's other pages.
+
+    ``lang`` is the language of the page ("en" or "de"); the header links to the other one.
+    """
     up = "../" * depth
-    nav = menu.menu(depth=depth, current=current)
+    nav = menu.menu(depth=depth, current=current, lang=lang)
+    other = menu.language_link(key=current, lang=lang)
+    de = lang == "de"
     desc = f'<meta name="description" content="{escape(description, quote=True)}">\n' if description else ""
+    dark = "Dunkler Modus" if de else "Dark mode"
+    toggle = "Zwischen hellem und dunklem Modus wechseln" if de else "Switch between light and dark mode"
+    pages_note = "Die Seiten dieses Ordners gibt es auf Englisch und auf Deutsch." if de else "The pages of this folder are in English and German."
     return f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="{lang}" data-fixed-lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -74,7 +83,8 @@ def shell(*, title: str, body: str, current: str, description: str = "", depth: 
 <header class="site"><div class="in">
 <a class="brand" href="{up}index.html"><img src="{up}assets/img/alligator-small.png" alt="" width="38" height="44">ALLIGATOR.ENGINE</a>
 <a class="theme push" href="https://alpaca-fair-framework.github.io/">Alpaka FAIR Framework</a>
-<button type="button" class="theme" id="theme-toggle" aria-label="Switch between light and dark mode">Dark mode</button>
+{other}
+<button type="button" class="theme" id="theme-toggle" aria-label="{toggle}">{dark}</button>
 </div></header>
 {nav}
 
@@ -83,7 +93,7 @@ def shell(*, title: str, body: str, current: str, description: str = "", depth: 
 </main>
 
 <footer class="site">
-<p>MIT License (code), CC BY 4.0 (vocabulary) &middot; Leibniz-Zentrum f&uuml;r Arch&auml;ologie (LEIZA) &middot; Florian Thiery, Allard W. Mees &middot; part of the <a href="https://alpaca-fair-framework.github.io/">Alpaca FAIR Framework</a> &middot; <a href="https://github.com/alpaca-fair-framework/alligator-engine">GitHub</a> &middot; <a href="https://alpaca-fair-framework.github.io/amt-engine/">AMT.engine</a>. The pages of this folder are in English.</p>
+<p>MIT License (code), CC BY 4.0 (vocabulary) &middot; Leibniz-Zentrum f&uuml;r Arch&auml;ologie (LEIZA) &middot; Florian Thiery, Allard W. Mees &middot; part of the <a href="https://alpaca-fair-framework.github.io/">Alpaca FAIR Framework</a> &middot; <a href="https://github.com/alpaca-fair-framework/alligator-engine">GitHub</a> &middot; <a href="https://alpaca-fair-framework.github.io/amt-engine/">AMT.engine</a>. {pages_note}</p>
 </footer>
 </body>
 </html>
@@ -171,13 +181,15 @@ def pages() -> dict[Path, str]:
     where = vocab.origin()
     roles = vocab.allen_roles()
     found = {
-        DOCS / "vocab" / "index.html": vocab.vocab_page(graph, roles, where, shell),
         DOCS / "vocab" / "alligator-overview.svg": vocab.overview_svg(),
-        DOCS / "vocab" / "triceratops" / "index.html": vocab.triceratops_page(shell),
         DOCS / "vocab" / "triceratops" / "alligator.ttl": vocab.triceratops_text(),
-        DOCS / "ontology" / "index.html": vocab.ontology_page(shell),
-        DOCS / "freksa" / "index.html": freksa.freksa_page(shell),
     }
+    for lang in LANGS:
+        name = "index.html" if lang == "en" else "index" + DE_SUFFIX
+        found[DOCS / "vocab" / name] = vocab.vocab_page(graph, roles, where, shell, lang=lang)
+        found[DOCS / "vocab" / "triceratops" / name] = vocab.triceratops_page(shell, lang=lang)
+        found[DOCS / "ontology" / name] = vocab.ontology_page(shell, lang=lang)
+        found[DOCS / "freksa" / name] = freksa.freksa_page(shell, lang=lang)
     for name in vocab.figures.MODEL_FIGURES:
         found[DOCS / "ontology" / f"{name}.svg"] = vocab.model_svg(name)
     for name, key in (("index", "start"), ("method-test", "method"), ("format", "format")):

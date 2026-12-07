@@ -176,7 +176,7 @@ The **vocabulary** (`vocab/`) and the **data model** (`ontology/`) have pages of
 `python py/main.py site` from `py/alligator/vocab/`: every term, the Allen roles of the AMT file, the vocabulary
 as Turtle, RDF/XML and JSON-LD, with the changelog from the Triceratops Edition of 2024 (kept as a page of its own,
 `vocab/triceratops/`) to the current Allosaurus Edition. Their figures can be downloaded as SVG and PNG. A third page (`freksa/`) explains Allen's relations and Freksa's semi-intervals
-with figures drawn from the same data. The redirect files for the persistent addresses (`deploy/`) come from
+with figures drawn from the same data. All four pages are also in German (`index.de.html` next to each). The redirect files for the persistent addresses (`deploy/`) come from
 `deploy/redirects.json` in the same step.
 
 ### Correspondence analysis (step 1) and the Alligator (step 2)

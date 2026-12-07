@@ -1301,15 +1301,37 @@ Code liegen (siehe A9): welche Datei Kern wird, wohin `semi_intervals.ttl` und
 - **Weiterleitungen:** `deploy/redirects.json` (statt YAML: keine neue Abhängigkeit) → `.htaccess` für `archaeology.link/ontology/allen`, w3id-Eintrag `alligator/` samt README; `py/site_redirects.py`.
 - **Offen, durch den Autor:** `.htaccess` auf archaeology.link ausspielen; Pull Request für `w3id.org/alligator/`; die Namensraum-IRI `http://archaeology.link/ontology#` selbst gehört LADO (S9) und wird nicht von hier bedient.
 
+### S9d — Patch 20: deutsche Seiten, Sprachlink, Links, einheitliche Breite — erledigt 2026-12-07
+
+- **Beschluss des Autors:** „Allosaurus ist ok" (der Name bleibt) und soll auch im Menü und in der Überschrift der
+  Vokabularseite stehen; die deutsche Fassung der erzeugten Seiten wird übersetzt; Links sind immer gut; neben
+  dem PNG-Knopf ein SVG-Knopf; in der Kopfleiste jeder Seite ein Sprachlink, ausgegraut, wo es (noch) keine
+  Seite in der Sprache gibt; die Breite der Inhaltsfläche soll auf allen Seiten gleich sein.
+- **Deutsche Seiten:** `index.de.html` neben jeder erzeugten Seite (`vocab/`, `vocab/triceratops/`, `ontology/`,
+  `freksa/`), von derselben Funktion mit `lang="de"` geschrieben; der Text steht als `t("English", "Deutsch")` an
+  seiner Stelle (`py/site_i18n.py`). **Nicht übersetzt:** Abbildungen (Beschriftungen sind Terme der Vokabulare,
+  Regel „Abbildungen englisch"), Labels und Kommentare der Terme (Daten des Vokabulars). Beides sagen die Seiten.
+- **Sprachlink:** `menu.language_link`; `GERMAN` in `py/site_menu.py` nennt die Seiten mit deutscher Datei. Ein
+  neuer Schlüssel ohne deutsche Datei zeigt „Deutsch" grau (`aria-disabled`). Die Viewer-Seiten haben beide Sprachen
+  in einer Datei; ihr Menü schaltet mit dem Sprachknopf auf die deutschen Seiten um (`site.js`), und der Besuch
+  einer deutschen Seite stellt den Viewer auf Deutsch.
+- **Breite:** `--page-width: 76rem` für Kopf, Menü, Inhalt, Fuß auf allen Seiten (vorher 62rem/78rem gemischt);
+  Fließtext der erzeugten Seiten höchstens 62rem.
+- **Links:** Terme der Prosa → Karte im Vokabular, OWL-Time → W3C, Literatur → DOI; ein Test prüft jeden
+  relativen Link und jedes `#fragment` der acht Seiten.
+- **Offen:** Verweis aus der Startseite und dem Pages-Repository; die Inhalte der Viewer-Seiten sind schon
+  zweisprachig; ob die Beschreibungstexte der Terme (`rdfs:comment`) deutsch ergänzt werden sollen (als
+  `@de`-Literale im Vokabular, würde die Dateien ändern); Kopf der drei Viewer-Seiten noch von Hand.
+
 ### S9c — Patch 18: Triceratops bleibt, Allosaurus Edition, Grafiken, Menü — erledigt 2026-12-07
 
 - **Beschluss des Autors:** Die Ontologie dieses Repositories ist nicht mehr die Triceratops Edition des
   Java-Repositories, sondern eine Ausgabe weiter; sie braucht einen eigenen Dino als Namensträger. Die
   Triceratops Edition bleibt als **eigene Seite** (`docs/vocab/triceratops/`, HTML, Turtle, RDF/XML,
   JSON-LD) erhalten; die neue Ausgabe bekommt ein **Changelog** auf der Vokabularseite.
-- **Name: „Allosaurus Edition"** (Arbeitsname, Vorschlag von Claude: A wie Allen und Alligator; TiGeR ist die
+- **Name: „Allosaurus Edition"** (Vorschlag von Claude: A wie Allen und Alligator; TiGeR ist die
   Stegosaurus Edition). Eine Konstante, `EDITION` in `py/site_vocab.py`; wer einen anderen Dino will,
-  ändert eine Zeile und führt `python py/main.py site` aus. **[OFFEN]**, ob der Name so bleibt.
+  ändert eine Zeile und führt `python py/main.py site` aus. **Vom Autor angenommen (S9d).**
 - **Ontologie-Kopf der neuen Ausgabe:** `owl:versionInfo` = Allosaurus Edition, `owl:priorVersion` =
   Turtle-Datei der Triceratops Edition auf den Pages, `rdfs:isDefinedBy` = Vokabularseite. Die Datei
   `py/alligator/vocab/alligator.ttl` bleibt **unverändert** die Triceratops Edition (byte-gleich mit

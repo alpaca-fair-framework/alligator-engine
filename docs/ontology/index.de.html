@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="de" data-fixed-lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datenmodell | alligator-engine</title>
+<meta name="description" content="Wie die beiden Turtle-Dateien eines Alligator-Laufs aufgebaut sind.">
+<meta name="author" content="LEIZA, Florian Thiery, Allard W. Mees">
+<link rel="icon" type="image/png" href="../assets/img/alligator-small.png">
+<link rel="stylesheet" href="../assets/palette.css">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js"></script>
+<script src="../assets/figures.js" defer></script>
+</head>
+<body>
+<header class="site"><div class="in">
+<a class="brand" href="../index.html"><img src="../assets/img/alligator-small.png" alt="" width="38" height="44">ALLIGATOR.ENGINE</a>
+<a class="theme push" href="https://alpaca-fair-framework.github.io/">Alpaka FAIR Framework</a>
+<a class="theme lang" href="index.html" hreflang="en" lang="en" title="This page in English">English</a>
+<button type="button" class="theme" id="theme-toggle" aria-label="Zwischen hellem und dunklem Modus wechseln">Dunkler Modus</button>
+</div></header>
+<nav class="menu" aria-label="Seiten"><div class="box"><div class="row r1"><span class="cat">Werkzeug</span><a href="../index.html">Startseite</a><a href="../method-test.html">Methodentest</a><a href="../format.html">AGT-Format</a></div><div class="row r2"><span class="cat">Vokabular</span><a href="../vocab/index.de.html">Allosaurus Edition</a><a href="../vocab/triceratops/index.de.html">Triceratops Edition</a><a href="../ontology/index.de.html" aria-current="page">Datenmodell</a></div><div class="row r3"><span class="cat">Hintergrund</span><a href="../freksa/index.de.html">Allen &amp; Freksa</a></div></div></nav>
+
+<main>
+<h1>Datenmodell <span class="note">wie ein Lauf aufgeschrieben wird</span></h1>
+<p class="lead">Ein Lauf des Alligators schreibt zwei Turtle-Dateien, die dieselben Ereignisse benennen: die <em>Alligator-Datei</em> sagt, was die Ereignisse sind und wie sie in der Zeit liegen, die <em>AMT-Datei</em> sagt dasselbe als Aussagen des Academic Meta Tool, die ein Gewicht und eine Quelle tragen. Beide verwenden die Terme des <a href="../vocab/index.de.html">Vokabulars</a>.</p>
+<figure class="fig" data-file="run-files"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="900" height="440" role="img" aria-labelledby="t d" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="13">
+<title id="t">The files of a run</title><desc id="d">An AGT file gives the Alligator file and the AMT file; both name the same events; AMT.engine reads the AMT file.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#475569"/></marker></defs>
+<rect width="900" height="440" fill="#ffffff"/>
+<path d="M220 169.2 L260 169.2 L260 56 L300 56" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M220 194.8 L260 194.8 L260 302 L300 302" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M425 88 L425 160" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<path d="M425 270 L425 208" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<path d="M550 302 L640 302" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M745 334 L745 366" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="30" y="150" width="190" height="64" rx="8" fill="#166534" stroke="#000000" stroke-width="1.2"/><text x="125" y="176" text-anchor="middle" fill="#ffffff" font-weight="500">AGT file</text><text x="125" y="193" text-anchor="middle" font-size="11" fill="#ffffff" fill-opacity=".85">events, dates, coordinates</text>
+<rect x="300" y="24" width="250" height="64" rx="8" fill="#166534" stroke="#000000" stroke-width="1.2"/><text x="425" y="42" text-anchor="middle" fill="#ffffff" font-weight="500">Alligator file</text><text x="425" y="59" text-anchor="middle" font-size="11" fill="#ffffff" fill-opacity=".85">&lt;name&gt;.ttl</text><text x="425" y="75" text-anchor="middle" font-size="11" fill="#ffffff" fill-opacity=".85">what the events are</text>
+<ellipse cx="425" cy="184" rx="95" ry="24" fill="#e2e8f0" stroke="#000000" stroke-width="1.2"/><text x="425" y="189" text-anchor="middle" fill="#000000" font-weight="500">the same events: ae:…</text>
+<rect x="300" y="270" width="250" height="64" rx="8" fill="#166534" stroke="#000000" stroke-width="1.2"/><text x="425" y="288" text-anchor="middle" fill="#ffffff" font-weight="500">AMT file</text><text x="425" y="305" text-anchor="middle" font-size="11" fill="#ffffff" fill-opacity=".85">&lt;name&gt;_amt.ttl</text><text x="425" y="321" text-anchor="middle" font-size="11" fill="#ffffff" fill-opacity=".85">statements with weight and source</text>
+<rect x="640" y="270" width="210" height="64" rx="8" fill="#ffffff" stroke="#000000" stroke-width="1.2"/><text x="745" y="296" text-anchor="middle" fill="#000000" font-weight="500">AMT.engine</text><text x="745" y="313" text-anchor="middle" font-size="11" fill="#000000" fill-opacity=".85">reasoner and checks</text>
+<rect x="640" y="366" width="210" height="56" rx="8" fill="#166534" stroke="#000000" stroke-width="1.2"/><text x="745" y="388" text-anchor="middle" fill="#ffffff" font-weight="500">reasoned graph</text><text x="745" y="405" text-anchor="middle" font-size="11" fill="#ffffff" fill-opacity=".85">Turtle, Cypher, CSV</text>
+</svg><figcaption>Die Dateien eines Laufs: Die AGT-Datei ergibt zwei Turtle-Dateien, die dieselben Ereignisse benennen; AMT.engine liest die zweite (Beschriftungen bleiben englisch). <span class="dl"><a class="btn-s" role="button" href="run-files.svg" download title="Abbildung als SVG herunterladen">SVG</a><button type="button" class="btn-s" data-png="run-files" title="Abbildung in Druckauflösung zeichnen">PNG</button></span></figcaption></figure>
+<h2 id="namespaces">Namensräume</h2>
+<table><thead><tr><th>Präfix</th><th>IRI</th><th>Verwendet für</th></tr></thead><tbody><tr><td><code>alligator:</code></td><td><code>http://archaeology.link/ontology#</code></td><td>der gemeinsame Namensraum der Terme (LADO): Ereignisse, ihre Daten und Koordinaten, Nachbarschaften, Provenienz</td></tr><tr><td><code>allen:</code></td><td><code>http://archaeology.link/ontology/allen#</code></td><td>die Rollen von Allen und Freksa und ihre Axiome in der AMT-Datei (vor 0.12.0: <code>rgzm:</code>)</td></tr><tr><td><code>ae:</code></td><td><code>http://data.archaeology.link/data/ae/</code></td><td>die Ereignisse selbst, in beiden Turtle-Dateien eines Laufs</td></tr><tr><td><code>time:</code></td><td><code>http://www.w3.org/2006/time#</code></td><td>OWL-Time: die Klasse <code>time:Interval</code> und die 13 Allen-Properties</td></tr><tr><td><code>amt:</code></td><td><code>http://academic-meta-tool.xyz/vocab#</code></td><td>das Academic Meta Tool, extern; von AMT.engine geladen, nicht von uns geschrieben</td></tr><tr><td><code>fw:</code></td><td><code>http://w3id.org/fw_ontology/</code></td><td>Typ und Methode einer Aussage (Hextupel)</td></tr></tbody></table>
+<p>Die Ereignisse liegen in beiden Dateien in <code>ae:</code>. Instanzen und Vokabular sind getrennt: nichts in <code>alligator:</code> oder <code>allen:</code> ist ein Ereignis, und ein Ereignis erkennt man an seinem Typ, nie an der Form seiner IRI.</p>
+<h2 id="event">Ein Ereignis</h2>
+<p>Jedes Ereignis ist ein <a href="../vocab/index.de.html#Alligator_Event"><code>alligator:Alligator_Event</code></a> und ein <a href="https://www.w3.org/TR/owl-time/#time:Interval"><code>time:Interval</code></a>. Seine Daten sind der geschätzte Beginn und das geschätzte Ende (<a href="../vocab/index.de.html#estimatedstart"><code>alligator:estimatedstart</code></a>, <a href="../vocab/index.de.html#estimatedend"><code>alligator:estimatedend</code></a>; Jahre, negativ vor unserer Zeitrechnung), seine Koordinaten stammen aus der Korrespondenzanalyse (<a href="../vocab/index.de.html#cax"><code>alligator:cax</code></a>, <a href="../vocab/index.de.html#cay"><code>alligator:cay</code></a>, <a href="../vocab/index.de.html#caz"><code>alligator:caz</code></a>), und zwei Marker (<a href="../vocab/index.de.html#startfixed"><code>alligator:startfixed</code></a>, <a href="../vocab/index.de.html#endfixed"><code>alligator:endfixed</code></a>) sagen, ob Beginn und Ende feststehen oder geschätzt wurden.</p>
+<pre><code>ae:eWCE2JZ2E a alligator:Alligator_Event , time:Interval ;
+    dc:identifier &quot;eWCE2JZ2E&quot; ;
+    rdfs:label &quot;fruehkaiserzeitlich&quot; ;
+    alligator:estimatedstart &quot;1.0&quot;^^xsd:double ;
+    alligator:estimatedend &quot;150.0&quot;^^xsd:double ;
+    alligator:cax &quot;-0.266&quot;^^xsd:double ;
+    alligator:cay &quot;0.253&quot;^^xsd:double ;
+    alligator:caz &quot;0.0072&quot;^^xsd:double ;
+    alligator:startfixed &quot;true&quot;^^xsd:boolean ;
+    alligator:endfixed &quot;true&quot;^^xsd:boolean .</code></pre>
+<figure class="fig" data-file="event-pair"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="920" height="420" role="img" aria-labelledby="t d" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="13">
+<title id="t">Two events in the Alligator file</title><desc id="d">Each event is an Alligator_Event, which is a time:Interval; the file states the Allen relation between two of them.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#475569"/></marker></defs>
+<rect width="920" height="420" fill="#ffffff"/>
+<path d="M460 104 L460 64" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M195 230 L195 175 L358 175 L358 148" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M725 230 L725 175 L562 175 L562 148" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M360 282 L560 282" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M560 336 L360 336" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="290" y="20" width="340" height="44" rx="8" fill="#ffffff" stroke="#000000" stroke-width="1.2"/><text x="460" y="47" text-anchor="middle" fill="#000000" font-weight="500">time:Interval</text>
+<rect x="290" y="104" width="340" height="44" rx="8" fill="#9a3412" stroke="#000000" stroke-width="1.2"/><text x="460" y="131" text-anchor="middle" fill="#ffffff" font-weight="500">:Alligator_Event</text>
+<rect x="30" y="230" width="330" height="140" rx="8" fill="#ffffff" stroke="#000000" stroke-width="1.2"/><path d="M30 270 V238 a8 8 0 0 1 8 -8 H352 a8 8 0 0 1 8 8 V270 z" fill="#e2e8f0" stroke="#000000" stroke-width="1.2"/><text x="195" y="255" text-anchor="middle" fill="#000000" font-weight="500">ae:eWCE2JZ2E</text><text x="44" y="287" font-size="12" font-family="Roboto Mono, Consolas, Menlo, monospace" fill="#000000">:estimatedstart</text><text x="346" y="287" font-size="12" text-anchor="end" fill="#475569">1.0</text><text x="44" y="305" font-size="12" font-family="Roboto Mono, Consolas, Menlo, monospace" fill="#000000">:estimatedend</text><text x="346" y="305" font-size="12" text-anchor="end" fill="#475569">150.0</text><text x="44" y="323" font-size="12" font-family="Roboto Mono, Consolas, Menlo, monospace" fill="#000000">:cax</text><text x="346" y="323" font-size="12" text-anchor="end" fill="#475569">-0.266</text><text x="44" y="341" font-size="12" font-family="Roboto Mono, Consolas, Menlo, monospace" fill="#000000">:startfixed</text><text x="346" y="341" font-size="12" text-anchor="end" fill="#475569">true</text><text x="44" y="359" font-size="12" font-family="Roboto Mono, Consolas, Menlo, monospace" fill="#000000">rdfs:label</text><text x="346" y="359" font-size="12" text-anchor="end" fill="#475569">fruehkaiserzeitlich</text>
+<rect x="560" y="230" width="330" height="140" rx="8" fill="#ffffff" stroke="#000000" stroke-width="1.2"/><path d="M560 270 V238 a8 8 0 0 1 8 -8 H882 a8 8 0 0 1 8 8 V270 z" fill="#e2e8f0" stroke="#000000" stroke-width="1.2"/><text x="725" y="255" text-anchor="middle" fill="#000000" font-weight="500">ae:eQXCN5T3V</text><text x="574" y="287" font-size="12" font-family="Roboto Mono, Consolas, Menlo, monospace" fill="#000000">:estimatedstart</text><text x="876" y="287" font-size="12" text-anchor="end" fill="#475569">50.0</text><text x="574" y="305" font-size="12" font-family="Roboto Mono, Consolas, Menlo, monospace" fill="#000000">:estimatedend</text><text x="876" y="305" font-size="12" text-anchor="end" fill="#475569">100.0</text><text x="574" y="323" font-size="12" font-family="Roboto Mono, Consolas, Menlo, monospace" fill="#000000">:cax</text><text x="876" y="323" font-size="12" text-anchor="end" fill="#475569">…</text><text x="574" y="341" font-size="12" font-family="Roboto Mono, Consolas, Menlo, monospace" fill="#000000">:startfixed</text><text x="876" y="341" font-size="12" text-anchor="end" fill="#475569">true</text><text x="574" y="359" font-size="12" font-family="Roboto Mono, Consolas, Menlo, monospace" fill="#000000">rdfs:label</text><text x="876" y="359" font-size="12" text-anchor="end" fill="#475569">2ndHalfFirstCentury</text>
+<rect x="395.5" y="73" width="129" height="22" rx="5" fill="#fbbf24" stroke="#92400e" stroke-width="1"/><text x="460" y="88" text-anchor="middle" fill="#000000">rdfs:subClassOf</text>
+<rect x="223.9" y="164" width="77.2" height="22" rx="5" fill="#fbbf24" stroke="#92400e" stroke-width="1"/><text x="262.5" y="179" text-anchor="middle" fill="#000000">rdf:type</text>
+<rect x="618.9" y="164" width="77.2" height="22" rx="5" fill="#fbbf24" stroke="#92400e" stroke-width="1"/><text x="657.5" y="179" text-anchor="middle" fill="#000000">rdf:type</text>
+<rect x="373.3" y="271" width="173.4" height="22" rx="5" fill="#fbbf24" stroke="#92400e" stroke-width="1"/><text x="460" y="286" text-anchor="middle" fill="#000000">time:intervalContains</text>
+<rect x="380.7" y="325" width="158.6" height="22" rx="5" fill="#fbbf24" stroke="#92400e" stroke-width="1"/><text x="460" y="340" text-anchor="middle" fill="#000000">time:intervalDuring</text>
+</svg><figcaption>Zwei Ereignisse der Alligator-Datei mit ihren Daten, ihrer Klasse und der Relation zwischen ihnen (Beschriftungen bleiben englisch). <span class="dl"><a class="btn-s" role="button" href="event-pair.svg" download title="Abbildung als SVG herunterladen">SVG</a><button type="button" class="btn-s" data-png="event-pair" title="Abbildung in Druckauflösung zeichnen">PNG</button></span></figcaption></figure>
+<h2 id="relations">Relationen zwischen Ereignissen</h2>
+<p>Die Alligator-Datei hält die Allen-Relation eines geordneten Paares mit der Property von OWL-Time fest, und zu jeder Relation ihre Inverse. Ein offenes Ende oder ein offener Beginn wird durch den nächsten festen Nachbarn überbrückt (<a href="../vocab/index.de.html#nfenE"><code>alligator:nfenE</code></a>, <a href="../vocab/index.de.html#nfsnE"><code>alligator:nfsnE</code></a>). Freksas Nachbarschaften werden als Properties des Vokabulars geschrieben (siehe <a href="../freksa/index.de.html">Allen &amp; Freksa</a>) und haben kein eigenes Gewicht.</p>
+<pre><code>ae:eWCE2JZ2E time:intervalContains ae:eQXCN5T3V .
+ae:eQXCN5T3V time:intervalDuring ae:eWCE2JZ2E .</code></pre>
+<pre><code>ae:eQXCN5T3V alligator:olderThan ae:eVFHT5DGC .
+ae:eVFHT5DGC alligator:youngerThan ae:eQXCN5T3V .</code></pre>
+<h2 id="amt">Die AMT-Datei</h2>
+<p>Die AMT-Datei typisiert jedes Ereignis als <code>allen:Event</code>, ein Konzept von AMT, und hält jede Relation als reifizierte Aussage fest. Die Rolle ist eine aus <code>allen:</code> (hier <a href="../vocab/index.de.html#allen-di"><code>allen:di</code></a>); das Gewicht sagt, in welchem Grad die Relation gilt. <code>fw:hasType</code> und <code>fw:hasMethod</code> sagen, wie sicher die Aussage ist und wie sie zustande kam; zusammen mit Subjekt, Prädikat, Objekt und Gewicht ergeben sie das Hextupel einer Aussage. Die Methode ist hier <a href="../vocab/index.de.html#GivenInFile"><code>alligator:GivenInFile</code></a>.</p>
+<pre><code>ae:eWCE2JZ2E amt:instanceOf allen:Event ;
+    rdfs:label &quot;fruehkaiserzeitlich&quot; .</code></pre>
+<pre><code>[] rdf:subject   ae:eWCE2JZ2E ;
+   rdf:predicate allen:di ;
+   rdf:object    ae:eQXCN5T3V ;
+   amt:weight    &quot;1.0&quot;^^xsd:decimal ;
+   fw:hasType    fw:Certainty ;
+   fw:hasMethod  alligator:GivenInFile .</code></pre>
+<figure class="fig" data-file="amt-statement"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" role="img" aria-labelledby="t d" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="13">
+<title id="t">A statement in the AMT file</title><desc id="d">A reified statement names two events and a role, and carries a weight, a type and a method.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#475569"/></marker></defs>
+<rect width="900" height="520" fill="#ffffff"/>
+<path d="M190 150 L374 68" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M710 150 L526 68" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M360 285 L190 198" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M450 285 L450 194" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M540 285 L710 198" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M360 341 L190 430" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M450 341 L450 430" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M540 341 L710 430" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="350" y="24" width="200" height="44" rx="8" fill="#4c1d95" stroke="#000000" stroke-width="1.2"/><text x="450" y="51" text-anchor="middle" fill="#ffffff" font-weight="500">allen:Event</text>
+<ellipse cx="190" cy="174" rx="100" ry="24" fill="#e2e8f0" stroke="#000000" stroke-width="1.2"/><text x="190" y="179" text-anchor="middle" fill="#000000" font-weight="500">ae:eWCE2JZ2E</text>
+<rect x="350" y="150" width="200" height="44" rx="8" fill="#4c1d95" stroke="#000000" stroke-width="1.2"/><text x="450" y="177" text-anchor="middle" fill="#ffffff" font-weight="500">allen:di</text>
+<ellipse cx="710" cy="174" rx="100" ry="24" fill="#e2e8f0" stroke="#000000" stroke-width="1.2"/><text x="710" y="179" text-anchor="middle" fill="#000000" font-weight="500">ae:eQXCN5T3V</text>
+<rect x="300" y="285" width="300" height="56" rx="8" fill="#e2e8f0" stroke="#000000" stroke-width="1.2"/><text x="450" y="307" text-anchor="middle" fill="#000000" font-weight="500">[ ] statement</text><text x="450" y="324" text-anchor="middle" font-size="11" fill="#000000" fill-opacity=".85">a blank node</text>
+<rect x="90" y="430" width="200" height="44" rx="3" fill="#ffffff" stroke="#64748b" stroke-width="1.2"/><text x="190" y="457" text-anchor="middle" fill="#000000" font-weight="500">&quot;1.0&quot;^^xsd:decimal</text>
+<rect x="350" y="430" width="200" height="44" rx="8" fill="#4c1d95" stroke="#000000" stroke-width="1.2"/><text x="450" y="457" text-anchor="middle" fill="#ffffff" font-weight="500">fw:Certainty</text>
+<rect x="610" y="430" width="200" height="44" rx="8" fill="#4c1d95" stroke="#000000" stroke-width="1.2"/><text x="710" y="457" text-anchor="middle" fill="#ffffff" font-weight="500">alligator:GivenInFile</text>
+<rect x="221.2" y="98" width="121.6" height="22" rx="5" fill="#fbbf24" stroke="#92400e" stroke-width="1"/><text x="282" y="113" text-anchor="middle" fill="#000000">amt:instanceOf</text>
+<rect x="557.2" y="98" width="121.6" height="22" rx="5" fill="#fbbf24" stroke="#92400e" stroke-width="1"/><text x="618" y="113" text-anchor="middle" fill="#000000">amt:instanceOf</text>
+<rect x="225.3" y="230.5" width="99.4" height="22" rx="5" fill="#fbbf24" stroke="#92400e" stroke-width="1"/><text x="275" y="245.5" text-anchor="middle" fill="#000000">rdf:subject</text>
+<rect x="392.9" y="228.5" width="114.2" height="22" rx="5" fill="#fbbf24" stroke="#92400e" stroke-width="1"/><text x="450" y="243.5" text-anchor="middle" fill="#000000">rdf:predicate</text>
+<rect x="579" y="230.5" width="92" height="22" rx="5" fill="#fbbf24" stroke="#92400e" stroke-width="1"/><text x="625" y="245.5" text-anchor="middle" fill="#000000">rdf:object</text>
+<rect x="229" y="374.5" width="92" height="22" rx="5" fill="#fbbf24" stroke="#92400e" stroke-width="1"/><text x="275" y="389.5" text-anchor="middle" fill="#000000">amt:weight</text>
+<rect x="404" y="374.5" width="92" height="22" rx="5" fill="#fbbf24" stroke="#92400e" stroke-width="1"/><text x="450" y="389.5" text-anchor="middle" fill="#000000">fw:hasType</text>
+<rect x="571.6" y="374.5" width="106.8" height="22" rx="5" fill="#fbbf24" stroke="#92400e" stroke-width="1"/><text x="625" y="389.5" text-anchor="middle" fill="#000000">fw:hasMethod</text>
+</svg><figcaption>Eine Relation der AMT-Datei als Aussage: zwei Ereignisse, eine Rolle, ein Gewicht, ein Typ und eine Methode (Beschriftungen bleiben englisch). <span class="dl"><a class="btn-s" role="button" href="amt-statement.svg" download title="Abbildung als SVG herunterladen">SVG</a><button type="button" class="btn-s" data-png="amt-statement" title="Abbildung in Druckauflösung zeichnen">PNG</button></span></figcaption></figure>
+<p>Die Rollen und ihre Axiome (Inverse, Rollenkette, Disjunktheit, Subsumtion) werden einmal deklariert, in <code>allen:</code>, und an die Datei angehängt, damit AMT.engine alles Nötige darin findet. Sie sind mit ihren Inversen im <a href="../vocab/index.de.html#allen-roles">Vokabular</a> aufgeführt.</p>
+<pre><code>allen:di a amt:Role ;
+    rdfs:label &quot;di&quot; ;
+    rdfs:domain allen:Event ;
+    rdfs:range  allen:Event .</code></pre>
+<h2 id="provenance">Provenienz der Korrespondenzanalyse</h2>
+<p>Trägt die <code>.agt</code>-Datei einen <code>#provenance</code>-Nachweis, beschreibt die Alligator-Datei mit <a href="../vocab/index.de.html#CorrespondenceAnalysis"><code>alligator:CorrespondenceAnalysis</code></a>, was die Analyse getan hat: die Einstellungen, die Eigenwerte, die Hashes der Eingabedateien und die ausgelassenen Einträge.</p>
+<pre><code>[] a alligator:CorrespondenceAnalysis ;
+    alligator:softwareVersion &quot;0.12.0&quot; .</code></pre>
+</main>
+
+<footer class="site">
+<p>MIT License (code), CC BY 4.0 (vocabulary) &middot; Leibniz-Zentrum f&uuml;r Arch&auml;ologie (LEIZA) &middot; Florian Thiery, Allard W. Mees &middot; part of the <a href="https://alpaca-fair-framework.github.io/">Alpaca FAIR Framework</a> &middot; <a href="https://github.com/alpaca-fair-framework/alligator-engine">GitHub</a> &middot; <a href="https://alpaca-fair-framework.github.io/amt-engine/">AMT.engine</a>. Die Seiten dieses Ordners gibt es auf Englisch und auf Deutsch.</p>
+</footer>
+</body>
+</html>

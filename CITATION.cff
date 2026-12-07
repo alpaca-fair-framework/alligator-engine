@@ -17,7 +17,7 @@ authors:
     given-names: Allard W.
     orcid: "https://orcid.org/0000-0002-7634-5342"
 license: MIT
-version: "0.14.0"
+version: "0.15.0"
 date-released: "2026-08-28"  # TODO: confirm on release
 repository-code: "https://github.com/alpaca-fair-framework/alligator-engine"
 # doi: "10.5281/zenodo.XXXXXXX"  # TODO: add Zenodo DOI once minted

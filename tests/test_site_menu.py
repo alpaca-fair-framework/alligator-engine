@@ -66,7 +66,8 @@ def test_the_header_bar_no_longer_holds_the_pages():
     for page in PAGES:
         html = (DOCS / page).read_text(encoding="utf-8")
         header = html[html.index("<header"):html.index("</header>")]
-        assert header.count("<a ") == 2, page  # the brand and the Alpaka FAIR Framework
+        # the brand and the Alpaka FAIR Framework; a generated page adds the link to its other language
+        assert header.count("<a ") == (2 if page in ("index.html", "method-test.html", "format.html") else 3), page
         assert "theme-toggle" in header
 
 

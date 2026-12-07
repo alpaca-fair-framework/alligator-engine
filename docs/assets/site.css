@@ -191,3 +191,16 @@ nav.menu .r4 .cat { background: var(--pal-grey); }
 nav.menu a { color: var(--muted); text-decoration: none; }
 nav.menu a:hover { color: var(--fg); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
 nav.menu a[aria-current="page"] { color: var(--accent-strong); font-weight: 600; }
+
+/* one width for every page: header, menu, content and footer share the same column */
+:root { --page-width: 76rem; }
+header.site .in, nav.menu, main, footer.site { max-width: var(--page-width); }
+@media (min-width: 62rem) { main > p, main > ul, main > ol { max-width: 62rem; } }
+
+/* the download buttons of a figure: SVG (a link that downloads) and PNG look the same */
+figure.fig .dl a.btn-s, figure.fig .dl button.btn-s { display: inline-block; font: inherit; font-size: .85em; line-height: 1.5; color: var(--fg); background: transparent; border: 1px solid var(--line); border-radius: 99px; padding: 0 .75em; margin-right: .4rem; cursor: pointer; text-decoration: none; }
+figure.fig .dl a.btn-s:hover, figure.fig .dl button.btn-s:hover { border-color: var(--accent-strong); }
+
+/* the language link of the header; greyed out where there is no page in that language */
+span.theme { font: inherit; font-size: .85rem; color: var(--bar-fg); border: 1px solid #555; border-radius: 99px; padding: .1rem .6rem; display: inline-block; white-space: nowrap; }
+header.site span.lang[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }

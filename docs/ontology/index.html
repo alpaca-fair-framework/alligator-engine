@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-fixed-lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,9 +16,10 @@
 <header class="site"><div class="in">
 <a class="brand" href="../index.html"><img src="../assets/img/alligator-small.png" alt="" width="38" height="44">ALLIGATOR.ENGINE</a>
 <a class="theme push" href="https://alpaca-fair-framework.github.io/">Alpaka FAIR Framework</a>
+<a class="theme lang" href="index.de.html" hreflang="de" lang="de" title="Diese Seite auf Deutsch">Deutsch</a>
 <button type="button" class="theme" id="theme-toggle" aria-label="Switch between light and dark mode">Dark mode</button>
 </div></header>
-<nav class="menu" aria-label="Pages"><div class="box"><div class="row r1"><span class="cat">Tool</span><a href="../index.html">Start page</a><a href="../method-test.html">Method test</a><a href="../format.html">AGT format</a></div><div class="row r2"><span class="cat">Vocabulary</span><a href="../vocab/">Vocabulary</a><a href="../vocab/triceratops/">Triceratops Edition</a><a href="../ontology/" aria-current="page">Data model</a></div><div class="row r3"><span class="cat">Background</span><a href="../freksa/">Allen &amp; Freksa</a></div></div></nav>
+<nav class="menu" aria-label="Pages"><div class="box"><div class="row r1"><span class="cat">Tool</span><a href="../index.html">Start page</a><a href="../method-test.html">Method test</a><a href="../format.html">AGT format</a></div><div class="row r2"><span class="cat">Vocabulary</span><a href="../vocab/">Allosaurus Edition</a><a href="../vocab/triceratops/">Triceratops Edition</a><a href="../ontology/" aria-current="page">Data model</a></div><div class="row r3"><span class="cat">Background</span><a href="../freksa/">Allen &amp; Freksa</a></div></div></nav>
 
 <main>
 <h1>Data model <span class="note">how a run is written down</span></h1>
@@ -39,12 +40,12 @@
 <rect x="300" y="270" width="250" height="64" rx="8" fill="#166534" stroke="#000000" stroke-width="1.2"/><text x="425" y="288" text-anchor="middle" fill="#ffffff" font-weight="500">AMT file</text><text x="425" y="305" text-anchor="middle" font-size="11" fill="#ffffff" fill-opacity=".85">&lt;name&gt;_amt.ttl</text><text x="425" y="321" text-anchor="middle" font-size="11" fill="#ffffff" fill-opacity=".85">statements with weight and source</text>
 <rect x="640" y="270" width="210" height="64" rx="8" fill="#ffffff" stroke="#000000" stroke-width="1.2"/><text x="745" y="296" text-anchor="middle" fill="#000000" font-weight="500">AMT.engine</text><text x="745" y="313" text-anchor="middle" font-size="11" fill="#000000" fill-opacity=".85">reasoner and checks</text>
 <rect x="640" y="366" width="210" height="56" rx="8" fill="#166534" stroke="#000000" stroke-width="1.2"/><text x="745" y="388" text-anchor="middle" fill="#ffffff" font-weight="500">reasoned graph</text><text x="745" y="405" text-anchor="middle" font-size="11" fill="#ffffff" fill-opacity=".85">Turtle, Cypher, CSV</text>
-</svg><figcaption>The files of a run: the AGT file gives two Turtle files that name the same events; AMT.engine reads the second. <span class="dl"><a href="run-files.svg" download>SVG</a><button type="button" class="btn-s" data-png="run-files" title="Draw the figure at print resolution">PNG</button></span></figcaption></figure>
+</svg><figcaption>The files of a run: the AGT file gives two Turtle files that name the same events; AMT.engine reads the second. <span class="dl"><a class="btn-s" role="button" href="run-files.svg" download title="Download the figure as SVG">SVG</a><button type="button" class="btn-s" data-png="run-files" title="Draw the figure at print resolution">PNG</button></span></figcaption></figure>
 <h2 id="namespaces">Namespaces</h2>
 <table><thead><tr><th>Prefix</th><th>IRI</th><th>Used for</th></tr></thead><tbody><tr><td><code>alligator:</code></td><td><code>http://archaeology.link/ontology#</code></td><td>the shared term namespace (LADO): events, their dates and coordinates, neighbourhoods, provenance</td></tr><tr><td><code>allen:</code></td><td><code>http://archaeology.link/ontology/allen#</code></td><td>the Allen and Freksa roles and their axioms in the AMT file (before 0.12.0: <code>rgzm:</code>)</td></tr><tr><td><code>ae:</code></td><td><code>http://data.archaeology.link/data/ae/</code></td><td>the events themselves, in both Turtle files of a run</td></tr><tr><td><code>time:</code></td><td><code>http://www.w3.org/2006/time#</code></td><td>OWL-Time: the class <code>time:Interval</code> and the 13 Allen properties</td></tr><tr><td><code>amt:</code></td><td><code>http://academic-meta-tool.xyz/vocab#</code></td><td>the Academic Meta Tool, external; loaded by AMT.engine, not written by us</td></tr><tr><td><code>fw:</code></td><td><code>http://w3id.org/fw_ontology/</code></td><td>type and method of a statement (hextuple)</td></tr></tbody></table>
 <p>The events live in <code>ae:</code> in both files. Instances and vocabulary are kept apart: nothing in <code>alligator:</code> or <code>allen:</code> is an event, and an event is recognised by its type, never by the shape of its IRI.</p>
 <h2 id="event">An event</h2>
-<p>Every event is an <code>alligator:Alligator_Event</code> and a <code>time:Interval</code>. Its dates are the estimated start and end (years, negative before the common era), its coordinates are those of the correspondence analysis, and two flags say whether start and end are fixed or were estimated.</p>
+<p>Every event is an <a href="../vocab/#Alligator_Event"><code>alligator:Alligator_Event</code></a> and a <a href="https://www.w3.org/TR/owl-time/#time:Interval"><code>time:Interval</code></a>. Its dates are the estimated start and end (<a href="../vocab/#estimatedstart"><code>alligator:estimatedstart</code></a>, <a href="../vocab/#estimatedend"><code>alligator:estimatedend</code></a>; years, negative before the common era), its coordinates are those of the correspondence analysis (<a href="../vocab/#cax"><code>alligator:cax</code></a>, <a href="../vocab/#cay"><code>alligator:cay</code></a>, <a href="../vocab/#caz"><code>alligator:caz</code></a>), and two flags (<a href="../vocab/#startfixed"><code>alligator:startfixed</code></a>, <a href="../vocab/#endfixed"><code>alligator:endfixed</code></a>) say whether start and end are fixed or were estimated.</p>
 <pre><code>ae:eWCE2JZ2E a alligator:Alligator_Event , time:Interval ;
     dc:identifier &quot;eWCE2JZ2E&quot; ;
     rdfs:label &quot;fruehkaiserzeitlich&quot; ;
@@ -73,15 +74,15 @@
 <rect x="618.9" y="164" width="77.2" height="22" rx="5" fill="#fbbf24" stroke="#92400e" stroke-width="1"/><text x="657.5" y="179" text-anchor="middle" fill="#000000">rdf:type</text>
 <rect x="373.3" y="271" width="173.4" height="22" rx="5" fill="#fbbf24" stroke="#92400e" stroke-width="1"/><text x="460" y="286" text-anchor="middle" fill="#000000">time:intervalContains</text>
 <rect x="380.7" y="325" width="158.6" height="22" rx="5" fill="#fbbf24" stroke="#92400e" stroke-width="1"/><text x="460" y="340" text-anchor="middle" fill="#000000">time:intervalDuring</text>
-</svg><figcaption>Two events of the Alligator file with their dates, their class and the relation between them. <span class="dl"><a href="event-pair.svg" download>SVG</a><button type="button" class="btn-s" data-png="event-pair" title="Draw the figure at print resolution">PNG</button></span></figcaption></figure>
+</svg><figcaption>Two events of the Alligator file with their dates, their class and the relation between them. <span class="dl"><a class="btn-s" role="button" href="event-pair.svg" download title="Download the figure as SVG">SVG</a><button type="button" class="btn-s" data-png="event-pair" title="Draw the figure at print resolution">PNG</button></span></figcaption></figure>
 <h2 id="relations">Relations between events</h2>
-<p>The Alligator file states the Allen relation of an ordered pair with the property of OWL-Time, and for every relation its inverse. A floating end or start is bridged by the nearest fixed neighbour (<code>alligator:nfenE</code>, <code>alligator:nfsnE</code>). Freksa's neighbourhoods are written as properties of the vocabulary and carry no weight of their own.</p>
+<p>The Alligator file states the Allen relation of an ordered pair with the property of OWL-Time, and for every relation its inverse. A floating end or start is bridged by the nearest fixed neighbour (<a href="../vocab/#nfenE"><code>alligator:nfenE</code></a>, <a href="../vocab/#nfsnE"><code>alligator:nfsnE</code></a>). Freksa's neighbourhoods are written as properties of the vocabulary (see <a href="../freksa/">Allen &amp; Freksa</a>) and carry no weight of their own.</p>
 <pre><code>ae:eWCE2JZ2E time:intervalContains ae:eQXCN5T3V .
 ae:eQXCN5T3V time:intervalDuring ae:eWCE2JZ2E .</code></pre>
 <pre><code>ae:eQXCN5T3V alligator:olderThan ae:eVFHT5DGC .
 ae:eVFHT5DGC alligator:youngerThan ae:eQXCN5T3V .</code></pre>
 <h2 id="amt">The AMT file</h2>
-<p>The AMT file types each event as <code>allen:Event</code>, a concept of AMT, and states every relation as a reified statement. The role is one of <code>allen:</code>; the weight says to what degree the relation holds. <code>fw:hasType</code> and <code>fw:hasMethod</code> say how certain the statement is and how it came about; together with subject, predicate, object and weight they make the hextuple of a statement.</p>
+<p>The AMT file types each event as <code>allen:Event</code>, a concept of AMT, and states every relation as a reified statement. The role is one of <code>allen:</code> (here <a href="../vocab/#allen-di"><code>allen:di</code></a>); the weight says to what degree the relation holds. <code>fw:hasType</code> and <code>fw:hasMethod</code> say how certain the statement is and how it came about; together with subject, predicate, object and weight they make the hextuple of a statement. The method here is <a href="../vocab/#GivenInFile"><code>alligator:GivenInFile</code></a>.</p>
 <pre><code>ae:eWCE2JZ2E amt:instanceOf allen:Event ;
     rdfs:label &quot;fruehkaiserzeitlich&quot; .</code></pre>
 <pre><code>[] rdf:subject   ae:eWCE2JZ2E ;
@@ -118,20 +119,20 @@ ae:eVFHT5DGC alligator:youngerThan ae:eQXCN5T3V .</code></pre>
 <rect x="229" y="374.5" width="92" height="22" rx="5" fill="#fbbf24" stroke="#92400e" stroke-width="1"/><text x="275" y="389.5" text-anchor="middle" fill="#000000">amt:weight</text>
 <rect x="404" y="374.5" width="92" height="22" rx="5" fill="#fbbf24" stroke="#92400e" stroke-width="1"/><text x="450" y="389.5" text-anchor="middle" fill="#000000">fw:hasType</text>
 <rect x="571.6" y="374.5" width="106.8" height="22" rx="5" fill="#fbbf24" stroke="#92400e" stroke-width="1"/><text x="625" y="389.5" text-anchor="middle" fill="#000000">fw:hasMethod</text>
-</svg><figcaption>One relation of the AMT file as a statement: two events, a role, a weight, a type and a method. <span class="dl"><a href="amt-statement.svg" download>SVG</a><button type="button" class="btn-s" data-png="amt-statement" title="Draw the figure at print resolution">PNG</button></span></figcaption></figure>
+</svg><figcaption>One relation of the AMT file as a statement: two events, a role, a weight, a type and a method. <span class="dl"><a class="btn-s" role="button" href="amt-statement.svg" download title="Download the figure as SVG">SVG</a><button type="button" class="btn-s" data-png="amt-statement" title="Draw the figure at print resolution">PNG</button></span></figcaption></figure>
 <p>The roles and their axioms (inverse, role chain, disjointness, subsumption) are declared once, in <code>allen:</code>, and are appended to the file so that AMT.engine finds everything it needs in it. They are listed with their inverses in the <a href="../vocab/#allen-roles">vocabulary</a>.</p>
 <pre><code>allen:di a amt:Role ;
     rdfs:label &quot;di&quot; ;
     rdfs:domain allen:Event ;
     rdfs:range  allen:Event .</code></pre>
 <h2 id="provenance">Provenance of the correspondence analysis</h2>
-<p>When the <code>.agt</code> file carries a <code>#provenance</code> record, the Alligator file describes what the analysis did with <code>alligator:CorrespondenceAnalysis</code>: the settings, the eigenvalues, the hashes of the input files and the entries that were left out.</p>
+<p>When the <code>.agt</code> file carries a <code>#provenance</code> record, the Alligator file describes what the analysis did with <a href="../vocab/#CorrespondenceAnalysis"><code>alligator:CorrespondenceAnalysis</code></a>: the settings, the eigenvalues, the hashes of the input files and the entries that were left out.</p>
 <pre><code>[] a alligator:CorrespondenceAnalysis ;
     alligator:softwareVersion &quot;0.12.0&quot; .</code></pre>
 </main>
 
 <footer class="site">
-<p>MIT License (code), CC BY 4.0 (vocabulary) &middot; Leibniz-Zentrum f&uuml;r Arch&auml;ologie (LEIZA) &middot; Florian Thiery, Allard W. Mees &middot; part of the <a href="https://alpaca-fair-framework.github.io/">Alpaca FAIR Framework</a> &middot; <a href="https://github.com/alpaca-fair-framework/alligator-engine">GitHub</a> &middot; <a href="https://alpaca-fair-framework.github.io/amt-engine/">AMT.engine</a>. The pages of this folder are in English.</p>
+<p>MIT License (code), CC BY 4.0 (vocabulary) &middot; Leibniz-Zentrum f&uuml;r Arch&auml;ologie (LEIZA) &middot; Florian Thiery, Allard W. Mees &middot; part of the <a href="https://alpaca-fair-framework.github.io/">Alpaca FAIR Framework</a> &middot; <a href="https://github.com/alpaca-fair-framework/alligator-engine">GitHub</a> &middot; <a href="https://alpaca-fair-framework.github.io/amt-engine/">AMT.engine</a>. The pages of this folder are in English and German.</p>
 </footer>
 </body>
 </html>
