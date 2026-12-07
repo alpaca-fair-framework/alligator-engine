@@ -1170,6 +1170,25 @@ Code liegen (siehe A9): welche Datei Kern wird, wohin `semi_intervals.ttl` und
   Classic, 3D, Beispiel, beide Unterseiten), das Pyodide-Laden über micropip und
   das CDN weiterhin nicht (Sandkasten).
 
+### S4e — Patch 5: Kopfzeile, Schritte als Tabs, ALLEN_GROUP — erledigt 2026-12-07
+
+- **Fehler behoben.** Patch 3 hatte in `charts.js` die Definition `ALLEN_GROUP`
+  verloren; Allen-Graph und Semi-Intervall-Matrix zeigten „ALLEN_GROUP is not
+  defined" (Startseite und Methodentest). Wieder eingesetzt; ein Test prüft, dass
+  die Namen definiert sind, die `charts.js` benutzt. Lehre: die Browserprüfung
+  muss **jede** Ansicht öffnen, nicht nur Zeitleiste und CA.
+- **Kopfzeile.** Marke „ALLIGATOR.ENGINE" in Grossbuchstaben; Alpaka FAIR
+  Framework, Methodentest und AGT-Format als Schaltflächen wie Sprache und Modus.
+  GitHub, PRIMER und AMT.engine stehen in der Fusszeile.
+- **Zwei Schritte als Tabs** („1 Korrespondenzanalyse → AGT", „2 AGT → Alligator
+  und AMT"); die Karte ist auf Startseite und Methodentest immer sichtbar. Der
+  Methodentest startet mit Zählungen und Datierungen der Kaiser; ein eigener Lauf
+  trägt bei gleichem Namen das Suffix `_mine`, ein Knopf führt zurück zu den
+  eingecheckten Kaisern.
+- **Beispieldateien** in `docs/data/examples/` haben immer LF.
+- **Offen:** der CA-Lauf im Browser (Pyodide über CDN/micropip) ist hier weiter
+  nicht geprüft.
+
 ## S6 — AMT-Anbindung
 
 **Ziel:** die erzeugte AMT-Datei tatsächlich durch AMT.engine schicken und die

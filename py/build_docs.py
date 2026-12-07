@@ -122,6 +122,11 @@ EXAMPLE_AGT_DIRS = ("data/*/*.agt", "reference/alligator-format/example/*.agt")
 ORIGINALS = "reference/alligator-mt-data"
 
 
+def _copy_text(source: Path, target: Path) -> None:
+    """Copy a text file with LF endings, whatever the checkout has (Windows gives CRLF)."""
+    target.write_bytes(source.read_bytes().replace(b"\r\n", b"\n"))
+
+
 def _label(identifier: str) -> str:
     return identifier.replace("_", " ")
 
@@ -141,7 +146,7 @@ def examples(data_dir: Path) -> tuple[dict, list[Path]]:
         for source, suffix in ((table, "counts"), (dates, "dates")):
             target = data_dir / "examples" / f"{folder.name}_{suffix}.csv"
             target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(source, target)
+            _copy_text(source, target)
             written.append(target)
         counts.append(
             {
@@ -160,7 +165,7 @@ def examples(data_dir: Path) -> tuple[dict, list[Path]]:
             seen.add(source.stem)
             target = data_dir / "examples" / source.name
             target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(source, target)
+            _copy_text(source, target)
             written.append(target)
             agt.append({"id": source.stem, "label": _label(source.stem), "file": f"examples/{source.name}"})
     originals = []
@@ -170,7 +175,7 @@ def examples(data_dir: Path) -> tuple[dict, list[Path]]:
             relative = source.relative_to(base).as_posix()
             target = data_dir / "originals" / relative
             target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(source, target)
+            _copy_text(source, target)
             written.append(target)
             originals.append(f"originals/{relative}")
     return {"counts": counts, "agt": agt, "originals": originals}, written

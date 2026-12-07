@@ -53,7 +53,8 @@
       "tip.end": "end estimated from {name} (CA distance {d})",
       "tip.reversed": "the end lies before the start",
       "aria.timeline": "Timeline of the events", "aria.ca": "Events in CA space, axes {axes}",
-      "choose": "Choose a dataset above, or make your own: pick an example or open files under “Your own data…”.",
+      "back.fixed": "← the committed emperors",
+      "choose": "Choose a dataset above, or make your own: pick an example or open files in the two steps below.",
       "choose.option": "— choose a dataset —", "example.option": "— load an example —",
       "example.loading": "Loading the example…", "example.failed": "The example could not be loaded: {message}",
       "loading": "Loading…", "none": "No view is available for this dataset.",
@@ -112,7 +113,8 @@
       "tip.end": "Ende geschätzt nach {name} (CA-Distanz {d})",
       "tip.reversed": "das Ende liegt vor dem Beginn",
       "aria.timeline": "Zeitleiste der Ereignisse", "aria.ca": "Ereignisse im CA-Raum, Achsen {axes}",
-      "choose": "Wähle oben einen Datensatz, oder mache einen eigenen: nimm ein Beispiel oder öffne unter „Eigene Daten…“ Dateien.",
+      "back.fixed": "← die eingecheckten Kaiser",
+      "choose": "Wähle oben einen Datensatz, oder mache einen eigenen: nimm ein Beispiel oder öffne in den zwei Schritten unten Dateien.",
       "choose.option": "— Datensatz wählen —", "example.option": "— Beispiel laden —",
       "example.loading": "Lade das Beispiel …", "example.failed": "Das Beispiel ließ sich nicht laden: {message}",
       "loading": "Lade …", "none": "Für diesen Datensatz gibt es keine Ansicht.",
@@ -798,6 +800,14 @@
       state.view = available.length ? available[0].id : null;
     }
     els.views.innerHTML = "";
+    if (FIXED && state.dataset.uploaded) {
+      var back = document.createElement("button");
+      back.type = "button";
+      back.className = "btn-s";
+      back.textContent = t("back.fixed");
+      back.addEventListener("click", function () { select(FIXED, "timeline"); });
+      els.views.appendChild(back);
+    }
     available.forEach(function (view) {
       var button = document.createElement("button");
       button.type = "button";
@@ -890,6 +900,11 @@
 
   function handleFile(file) {
     if (!file) { return; }
+    // a file that carries the name of a committed dataset must not replace it
+    var stem = Upload.stem(file.name);
+    if (state.datasets.some(function (d) { return d.id === stem && !d.uploaded; })) {
+      file = new File([file], stem + "_mine.agt", { type: "text/plain" });
+    }
     els.upload.hidden = false;
     els.drop.classList.remove("over");
     progress(0, 4);
@@ -1038,6 +1053,7 @@
     save("json", "json", "application/json");
     save("ttl", "ttl", "text/turtle");
     document.getElementById("ca-use").addEventListener("click", function () {
+      showStep(2);
       var name = (document.getElementById("ca-name").value || "mydata").replace(/[^A-Za-z0-9_-]+/g, "_");
       handleFile(new File([state.ca.agt], name + ".agt", { type: "text/plain" }));
     });
@@ -1084,6 +1100,20 @@
     }
   }
 
+  // a fixed page starts step 1 with the counts and dates of its own dataset
+  function preload(id) {
+    var item = ((state.examples && state.examples.counts) || []).filter(function (e) { return e.id === id; })[0];
+    if (!item) { return; }
+    Promise.all([load(item.counts, "text"), load(item.dates, "text")]).then(function (both) {
+      state.ca.counts = both[0];
+      document.getElementById("ca-counts-name").textContent = item.id + "_counts.csv";
+      document.getElementById("ca-dates-name").textContent = item.id + "_dates.csv";
+      document.getElementById("ca-dates").value = both[1];
+      document.getElementById("ca-name").value = item.id;
+      document.getElementById("ca-sep").value = "tab";
+    });
+  }
+
   wireExamples.refresh = function (examples) {
     var counts = document.getElementById("ca-example");
     var agtSelect = document.getElementById("agt-example");
@@ -1091,16 +1121,26 @@
     if (agtSelect) { fillExamples(agtSelect, examples.agt); }
   };
 
+  // the two steps are tabs: 1 counts and dates to an AGT file, 2 an AGT file to the views
+  function showStep(n) {
+    [1, 2].forEach(function (k) {
+      document.getElementById("step" + k).hidden = k !== n;
+      document.getElementById("tab-step" + k).setAttribute("aria-selected", String(k === n));
+    });
+  }
+
   function wireUpload() {
     wireCa();
-    document.getElementById("own-toggle").addEventListener("click", function () {
-      els.upload.hidden = !els.upload.hidden;
-      if (!els.upload.hidden) { els.upload.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    [1, 2].forEach(function (n) {
+      document.getElementById("tab-step" + n).addEventListener("click", function () { showStep(n); });
     });
-    els.file.addEventListener("change", function () {
-      handleFile(els.file.files[0]);
-      els.file.value = "";
-    });
+    if (els.file) {
+      els.file.addEventListener("change", function () {
+        showStep(2);
+        handleFile(els.file.files[0]);
+        els.file.value = "";
+      });
+    }
     ["dragenter", "dragover"].forEach(function (name) {
       document.addEventListener(name, function (event) {
         event.preventDefault();
@@ -1115,6 +1155,7 @@
     });
     document.addEventListener("drop", function (event) {
       event.preventDefault();
+      showStep(2);
       handleFile(event.dataTransfer && event.dataTransfer.files[0]);
     });
   }
@@ -1124,12 +1165,12 @@
   // networks need them resolved: redraw when the theme or the language changes
   function watch() {
     var again = function () {
+      fillChoices();
+      if (state.examples) { wireExamples.refresh(state.examples); }
       if (!FIXED) {
-        fillChoices();
         var picked = els.dataset.value;
         renderDatasetList();
         els.dataset.value = picked;
-        if (state.examples) { wireExamples.refresh(state.examples); }
       }
       if (state.dataset && state.view) { renderTabs(); renderDownloads(); render(); } else if (!state.dataset) { say(t("choose")); }
     };
@@ -1152,10 +1193,9 @@
       .then(function (index) {
         state.index = index;
         state.datasets = index.datasets.slice();
-        if (!FIXED) {
-          wireUpload();
-          wireExamples(index.examples || { counts: [], agt: [] });
-        }
+        wireUpload();
+        wireExamples(index.examples || { counts: [], agt: [] });
+        if (FIXED) { preload(FIXED); }
         if (!state.datasets.length) {
           say(t("nodata"));
           return;

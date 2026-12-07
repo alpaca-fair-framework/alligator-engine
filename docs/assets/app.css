@@ -188,3 +188,10 @@ svg.chart.ca3d .pt { stroke: none; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .
 #fmt-result table, .table-wrap table { border-collapse: collapse; font-size: .85rem; }
 #fmt-result th, #fmt-result td, .table-wrap th, .table-wrap td { border: 1px solid var(--line); padding: .2rem .5rem; text-align: left; }
 .table-wrap { overflow-x: auto; max-height: 24rem; overflow-y: auto; }
+
+/* the two steps as tabs */
+.steptabs { display: flex; flex-wrap: wrap; gap: .3rem; margin: .4rem 0 .8rem; border-bottom: 1px solid var(--line); }
+.steptabs button { font: inherit; color: var(--fg); background: transparent; border: 0; border-bottom: 3px solid transparent; padding: .45rem .9rem; cursor: pointer; }
+.steptabs button:hover { border-bottom-color: var(--line); }
+.steptabs button[aria-selected="true"] { border-bottom-color: var(--accent); font-weight: 600; }
+.step[hidden] { display: none; }

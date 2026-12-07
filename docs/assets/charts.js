@@ -493,6 +493,13 @@
     container.appendChild(node);
   }
 
+  // --------------------------------------------------------------- matrices
+  var ALLEN_GROUP = {
+    "<": "before", ">": "before", m: "meets", mi: "meets", o: "overlaps", oi: "overlaps",
+    s: "borders", si: "borders", f: "borders", fi: "borders", d: "inside", di: "inside",
+    "=": "equals"
+  };
+
   function html(value) {
     return String(value).replace(/[&<>"]/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];

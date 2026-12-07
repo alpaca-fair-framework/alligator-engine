@@ -16,17 +16,11 @@
 </head>
 <body>
 <header class="site"><div class="in">
-<a class="brand" href="https://alpaca-fair-framework.github.io/"><img src="assets/img/alligator-small.png" alt="" width="38" height="44">Alligator</a>
-<nav>
-<a href="https://alpaca-fair-framework.github.io/">Alpaca FAIR Framework</a>
-<a href="method-test.html"><span data-l="en">Method test</span><span data-l="de">Methodentest</span></a>
-<a href="format.html"><span data-l="en">AGT format</span><span data-l="de">AGT-Format</span></a>
-<a href="https://alpaca-fair-framework.github.io/amt-engine/">AMT.engine</a>
-<a href="https://github.com/alpaca-fair-framework/amt-runner">AMT.runner</a>
-<a href="https://github.com/alpaca-fair-framework/alligator-engine">GitHub</a>
-<a href="https://github.com/alpaca-fair-framework/alligator-engine/blob/main/PRIMER.md">PRIMER</a>
-</nav>
-<button type="button" class="theme push" id="lang-toggle" aria-label="Switch language: English or German">Deutsch</button><button type="button" class="theme" id="theme-toggle" aria-label="Switch between light and dark mode">Dark mode</button>
+<a class="brand" href="index.html"><img src="assets/img/alligator-small.png" alt="" width="38" height="44">ALLIGATOR.ENGINE</a>
+<a class="theme push" href="https://alpaca-fair-framework.github.io/">Alpaka FAIR Framework</a>
+<a class="theme" href="method-test.html"><span data-l="en">Method test</span><span data-l="de">Methodentest</span></a>
+<a class="theme" href="format.html"><span data-l="en">AGT format</span><span data-l="de">AGT-Format</span></a>
+<button type="button" class="theme" id="lang-toggle" aria-label="Switch language: English or German">Deutsch</button><button type="button" class="theme" id="theme-toggle" aria-label="Switch between light and dark mode">Dark mode</button>
 </div></header>
 
 <main>
@@ -39,17 +33,19 @@
 <select id="dataset" aria-label="Dataset"></select>
 <label class="btn-s" for="agt-file"><span data-l="en">Open an .agt file…</span><span data-l="de">.agt-Datei öffnen…</span></label>
 <input class="hidden-input" type="file" id="agt-file" accept=".agt,.txt,text/plain">
-<button type="button" class="btn-s" id="own-toggle"><span data-l="en">Your own data…</span><span data-l="de">Eigene Daten…</span></button>
 </section>
 
-<section id="upload" class="card" hidden>
-<h2 style="margin-top:.2rem"><span data-l="en">Your own data</span><span data-l="de">Deine eigenen Daten</span></h2>
+<section id="upload" class="card">
+<h2 style="margin-top:.2rem"><span data-l="en">Make your own</span><span data-l="de">Eigene Daten</span></h2>
+<div class="steptabs" role="tablist" aria-label="Steps">
+<button type="button" role="tab" id="tab-step1" aria-selected="true"><span class="badge">1</span> <span data-l="en">Correspondence analysis → AGT</span><span data-l="de">Korrespondenzanalyse → AGT</span></button>
+<button type="button" role="tab" id="tab-step2" aria-selected="false"><span class="badge">2</span> <span data-l="en">AGT → Alligator and AMT</span><span data-l="de">AGT → Alligator und AMT</span></button>
+</div>
 <p class="note" data-l="en">Two steps, as on the ADP page: <b>1</b> turns a table of counts and the dates of its units into an AGT file with a correspondence analysis, <b>2</b> transforms an AGT file. Start with step 2 if you already have one. Everything runs in your browser, with the same Python package as the command line; nothing is sent anywhere.</p>
 <p class="note" data-l="de">Zwei Schritte wie auf der ADP-Seite: <b>1</b> macht aus einer Zähltabelle und den Datierungen ihrer Units mit einer Korrespondenzanalyse eine AGT-Datei, <b>2</b> wandelt eine AGT-Datei um. Wer schon eine hat, beginnt mit Schritt 2. Alles läuft in deinem Browser, mit demselben Python-Paket wie auf der Kommandozeile; nichts wird gesendet.</p>
 
 <p id="upload-status" class="note" aria-live="polite"></p>
 <div class="step" id="step1">
-<h3><span class="badge">1</span> <span data-l="en">Correspondence analysis: counts and dates → AGT</span><span data-l="de">Korrespondenzanalyse: Zählungen und Datierungen → AGT</span></h3>
 <div class="sub">
 <select id="ca-example" aria-label="Example"></select>
 <label class="btn-s" for="ca-counts-file"><span data-l="en">Open counts…</span><span data-l="de">Zählungen öffnen…</span></label>
@@ -106,8 +102,7 @@
 </div>
 </div>
 
-<div class="step" id="step2">
-<h3><span class="badge">2</span> <span data-l="en">Transform an AGT file</span><span data-l="de">AGT-Datei umwandeln</span></h3>
+<div class="step" id="step2" hidden>
 <div class="sub"><select id="agt-example" aria-label="Example"></select></div>
 <div class="drop" id="drop">
 <span data-l="en">Drop an <code>*.agt</code> file here, or use “Open an .agt file…” above.</span>
@@ -151,8 +146,8 @@
 </main>
 
 <footer class="site">
-<p data-l="en">MIT License · Leibniz-Zentrum für Archäologie (LEIZA) · Florian Thiery, Allard W. Mees · part of the <a href="https://alpaca-fair-framework.github.io/">Alpaca FAIR Framework</a> · front end after <a href="https://github.com/leiza-rse/alligator-app">leiza-rse/alligator-app</a> · third-party files and their licences in <a href="vendor/LICENSES.md">vendor/LICENSES.md</a></p>
-<p data-l="de">MIT-Lizenz · Leibniz-Zentrum für Archäologie (LEIZA) · Florian Thiery, Allard W. Mees · Teil des <a href="https://alpaca-fair-framework.github.io/">Alpaca FAIR Framework</a> · Oberfläche nach <a href="https://github.com/leiza-rse/alligator-app">leiza-rse/alligator-app</a> · Fremddateien und ihre Lizenzen in <a href="vendor/LICENSES.md">vendor/LICENSES.md</a></p>
+<p data-l="en">MIT License · Leibniz-Zentrum für Archäologie (LEIZA) · Florian Thiery, Allard W. Mees · part of the <a href="https://alpaca-fair-framework.github.io/">Alpaca FAIR Framework</a> · front end after <a href="https://github.com/leiza-rse/alligator-app">leiza-rse/alligator-app</a> · <a href="https://github.com/alpaca-fair-framework/alligator-engine">GitHub</a> · <a href="https://github.com/alpaca-fair-framework/alligator-engine/blob/main/PRIMER.md">PRIMER</a> · <a href="https://alpaca-fair-framework.github.io/amt-engine/">AMT.engine</a> · third-party files and their licences in <a href="vendor/LICENSES.md">vendor/LICENSES.md</a></p>
+<p data-l="de">MIT-Lizenz · Leibniz-Zentrum für Archäologie (LEIZA) · Florian Thiery, Allard W. Mees · Teil des <a href="https://alpaca-fair-framework.github.io/">Alpaca FAIR Framework</a> · Oberfläche nach <a href="https://github.com/leiza-rse/alligator-app">leiza-rse/alligator-app</a> · <a href="https://github.com/alpaca-fair-framework/alligator-engine">GitHub</a> · <a href="https://github.com/alpaca-fair-framework/alligator-engine/blob/main/PRIMER.md">PRIMER</a> · <a href="https://alpaca-fair-framework.github.io/amt-engine/">AMT.engine</a> · Fremddateien und ihre Lizenzen in <a href="vendor/LICENSES.md">vendor/LICENSES.md</a></p>
 </footer>
 
 <script src="vendor/vis/vis.js"></script>

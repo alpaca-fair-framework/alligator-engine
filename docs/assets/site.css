@@ -110,3 +110,10 @@ footer.site .logos img { width: auto; }
 .members .term p { flex: 1; }
 .members .links { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin: .4rem 0 0; }
 .term.soon { border-left-color: var(--pal-grey); }
+
+header.site .brand { text-transform: none; letter-spacing: .06em; }
+a.theme { font: inherit; font-size: .85rem; color: var(--bar-fg); background: transparent; border: 1px solid #555; border-radius: 99px; padding: .1rem .7rem; text-decoration: none; display: inline-block; }
+a.theme.push { margin-left: auto; }
+a.theme:hover, a.theme[aria-current="page"] { border-color: var(--accent); }
+header.site .in { align-items: center; gap: .4rem .5rem; }
+header.site .in .brand { margin-right: .8rem; }

@@ -352,3 +352,27 @@ def test_the_reference_copies_are_what_the_data_says():
     assert (mt / "v1" / "alligator_re_ca.csv").read_bytes() == (ROOT / "data" / "romanempire" / "counts.csv").read_bytes()
     for name in ("alligator-mt-data", "alligator-format"):
         assert (ROOT / "reference" / name / "README.md").is_file()
+
+
+def test_every_name_the_charts_use_is_defined():
+    """A name that went missing in an edit only shows in the browser: `ALLEN_GROUP` did."""
+    charts = script("charts.js")
+    for name in ("ALLEN_GROUP", "SPOTS"):
+        assert re.search(rf"\bvar {name}\b", charts), name
+    for name in re.findall(r"\b(ALLEN_GROUP|SPOTS)\b\[", charts):
+        assert re.search(rf"\bvar {name}\b", charts)
+
+
+def test_the_header_is_a_row_of_buttons_and_the_steps_are_tabs():
+    for name in PAGES:
+        page = (DOCS / name).read_text(encoding="utf-8")
+        assert "ALLIGATOR.ENGINE" in page, name
+        header = page[page.index("<header"):page.index("</header>")]
+        assert 'href="method-test.html"' in header and 'href="format.html"' in header, name
+        assert "PRIMER" not in header and "AMT.runner" not in header, name
+    for name in ("index.html", "method-test.html"):
+        page = (DOCS / name).read_text(encoding="utf-8")
+        assert 'id="tab-step1"' in page and 'id="tab-step2"' in page, name
+        assert 'id="ca-run"' in page and 'id="step2" hidden' in page, name
+    method = (DOCS / "method-test.html").read_text(encoding="utf-8")
+    assert method.index('id="upload"') < method.index('id="outputs"')
