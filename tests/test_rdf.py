@@ -125,6 +125,16 @@ def parse(text: str) -> Graph:
     return graph
 
 
+#: The namespace of the Allen roles in the Java reference (RGZM). The port
+#: writes them under `allen:` (PRIMER D-28); the reference is restated here.
+GOLDEN_ALLEN_NAMESPACE = "http://rgzm.de/datingmechanism#"
+
+
+def parse_reference_amt(text: str) -> Graph:
+    """The AMT reference, with its roles and axioms in the namespace written now."""
+    return parse(text.replace(GOLDEN_ALLEN_NAMESPACE, str(amt_module.ALLEN)))
+
+
 def labels_to_iris(graph: Graph, namespaces: tuple[str, ...]) -> dict[str, URIRef]:
     """Event label -> the IRI the reference gave it."""
     found: dict[str, URIRef] = {}
@@ -297,7 +307,7 @@ def without_weight(found: set[tuple]) -> set[tuple]:
 
 def test_the_amt_relations_match_the_reference(golden, written_amt):
     ours = parse(written_amt)
-    theirs = parse(golden["amt"])
+    theirs = parse_reference_amt(golden["amt"])
     assert without_weight(statements(ours, amt_names(ours))) == without_weight(statements(theirs, amt_names(theirs)))
 
 
@@ -305,7 +315,7 @@ def test_the_potterlimes_amt_relations_match_the_reference(
     potterlimes, golden_potterlimes
 ):
     ours = parse(amt_module.amt(potterlimes))
-    theirs = parse(golden_potterlimes["amt"])
+    theirs = parse_reference_amt(golden_potterlimes["amt"])
     assert without_weight(statements(ours, amt_names(ours))) == without_weight(statements(theirs, amt_names(theirs)))
 
 
@@ -379,7 +389,7 @@ def axioms_of(graph: Graph, *, layer: bool = False) -> set[tuple]:
     return {
         (subject, predicate, obj)
         for subject, predicate, obj in graph
-        if str(subject).startswith(str(amt_module.RGZM))
+        if str(subject).startswith(str(amt_module.ALLEN))
         and subject not in instances
         and (layer or not str(subject).rsplit("#", 1)[-1].startswith(LAYER_PREFIXES))
     }
@@ -393,43 +403,43 @@ def test_the_axioms_are_the_ones_the_reference_carries(golden, written_amt):
     difference can appear unnoticed.
     """
     ours = axioms_of(parse(written_amt))
-    theirs = axioms_of(parse(golden["amt"]))
+    theirs = axioms_of(parse_reference_amt(golden["amt"]))
 
     for axiom, (reference, ported) in D_20_FLIPPED_CONSEQUENTS.items():
         theirs.discard(
-            (amt_module.RGZM[axiom], amt_module.AMT.consequent, amt_module.RGZM[reference])
+            (amt_module.ALLEN[axiom], amt_module.AMT.consequent, amt_module.ALLEN[reference])
         )
         ours.discard(
-            (amt_module.RGZM[axiom], amt_module.AMT.consequent, amt_module.RGZM[ported])
+            (amt_module.ALLEN[axiom], amt_module.AMT.consequent, amt_module.ALLEN[ported])
         )
     for axiom, (reference, ported) in D_22_SELF_INVERSE.items():
         theirs.discard(
-            (amt_module.RGZM[axiom], amt_module.AMT.inverse, amt_module.RGZM[reference])
+            (amt_module.ALLEN[axiom], amt_module.AMT.inverse, amt_module.ALLEN[reference])
         )
         ours.discard(
-            (amt_module.RGZM[axiom], amt_module.AMT.inverse, amt_module.RGZM[ported])
+            (amt_module.ALLEN[axiom], amt_module.AMT.inverse, amt_module.ALLEN[ported])
         )
     for axiom, role in {**D_19_DROPPED_SELF_DISJOINT, **D_21_DROPPED_SELF_DISJOINT}.items():
-        theirs.discard((amt_module.RGZM[axiom], RDF.type, amt_module.AMT.SelfDisjointAxiom))
-        theirs.discard((amt_module.RGZM[axiom], amt_module.AMT.role, amt_module.RGZM[role]))
+        theirs.discard((amt_module.ALLEN[axiom], RDF.type, amt_module.AMT.SelfDisjointAxiom))
+        theirs.discard((amt_module.ALLEN[axiom], amt_module.AMT.role, amt_module.ALLEN[role]))
 
     # D-23 and D-24 add to the reference; take them off ours and compare.
     for axiom, (first, second, result) in D_23_ADDED.items():
         for predicate, value in (
             (RDF.type, amt_module.AMT.RoleChainAxiom),
-            (amt_module.AMT.antecedent1, amt_module.RGZM[first]),
-            (amt_module.AMT.antecedent2, amt_module.RGZM[second]),
-            (amt_module.AMT.consequent, amt_module.RGZM[result]),
+            (amt_module.AMT.antecedent1, amt_module.ALLEN[first]),
+            (amt_module.AMT.antecedent2, amt_module.ALLEN[second]),
+            (amt_module.AMT.consequent, amt_module.ALLEN[result]),
             (amt_module.AMT.logic, amt_module.AMT.ProductLogic),
         ):
-            ours.remove((amt_module.RGZM[axiom], predicate, value))
+            ours.remove((amt_module.ALLEN[axiom], predicate, value))
     for axiom, role in D_24_ADDED.items():
         for predicate, value in (
             (RDF.type, amt_module.AMT.InverseAxiom),
-            (amt_module.AMT.antecedent, amt_module.RGZM[role]),
-            (amt_module.AMT.inverse, amt_module.RGZM[role]),
+            (amt_module.AMT.antecedent, amt_module.ALLEN[role]),
+            (amt_module.AMT.inverse, amt_module.ALLEN[role]),
         ):
-            ours.remove((amt_module.RGZM[axiom], predicate, value))
+            ours.remove((amt_module.ALLEN[axiom], predicate, value))
 
     assert ours == theirs
     vocabulary = Namespace(D_11_AMT_NAMESPACE)
@@ -448,7 +458,7 @@ def test_every_deviation_from_the_reference_block_is_a_registered_one(golden, wr
     three (fourteen).
     """
     ours = axioms_of(parse(written_amt))
-    theirs = axioms_of(parse(golden["amt"]))
+    theirs = axioms_of(parse_reference_amt(golden["amt"]))
     dropped = len(D_19_DROPPED_SELF_DISJOINT) + len(D_21_DROPPED_SELF_DISJOINT)
     replaced = len(D_20_FLIPPED_CONSEQUENTS) + len(D_22_SELF_INVERSE)
     added = 5 * len(D_23_ADDED) + 3 * len(D_24_ADDED)

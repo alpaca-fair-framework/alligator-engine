@@ -1,0 +1,51 @@
+# https://w3id.org/alligator/ — permanent identifiers for the
+# Alligator vocabulary and its Allen roles.
+#
+# Addresses in use:
+#
+#   /alligator/          the start page of the Alligator engine
+#   /alligator/vocab     the vocabulary (negotiated on Accept: Turtle, RDF/XML,
+#                          JSON-LD, otherwise the HTML page)
+#   /alligator/allen     the Allen roles of the AMT file (negotiated like the
+#                          vocabulary; HTML: the list of roles)
+#   /alligator/ontology  the data model page
+#   /alligator/engine    the source code of alligator-engine
+#
+# The namespace of the Alligator vocabulary, http://archaeology.link/ontology#,
+# is shared with LADO and is not served from here. This entry gives the
+# vocabulary, the data model page and the code an address that does not depend
+# on a domain or a host; the pages live on GitHub Pages.
+#
+# ## Contact
+# This space is administered by:
+#
+# Florian Thiery
+# GitHub username: @florianthiery
+# email: florian.thiery@leiza.de
+
+RewriteEngine On
+RewriteBase /alligator/
+
+RewriteRule ^$ https://alpaca-fair-framework.github.io/alligator-engine/ [R=302,L]
+
+# The alligator vocabulary: content negotiation on the Accept header
+RewriteCond %{HTTP_ACCEPT} text/turtle|application/x-turtle
+RewriteRule ^vocab/?$ https://alpaca-fair-framework.github.io/alligator-engine/vocab/alligator.ttl [R=302,L]
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^vocab/?$ https://alpaca-fair-framework.github.io/alligator-engine/vocab/alligator.rdf [R=302,L]
+RewriteCond %{HTTP_ACCEPT} application/(ld\+)?json
+RewriteRule ^vocab/?$ https://alpaca-fair-framework.github.io/alligator-engine/vocab/alligator.jsonld [R=302,L]
+RewriteRule ^vocab/?$ https://alpaca-fair-framework.github.io/alligator-engine/vocab/ [R=302,L]
+
+# The allen vocabulary: content negotiation on the Accept header
+RewriteCond %{HTTP_ACCEPT} text/turtle|application/x-turtle
+RewriteRule ^allen/?$ https://alpaca-fair-framework.github.io/alligator-engine/vocab/allen.ttl [R=302,L]
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^allen/?$ https://alpaca-fair-framework.github.io/alligator-engine/vocab/allen.rdf [R=302,L]
+RewriteCond %{HTTP_ACCEPT} application/(ld\+)?json
+RewriteRule ^allen/?$ https://alpaca-fair-framework.github.io/alligator-engine/vocab/allen.jsonld [R=302,L]
+RewriteRule ^allen/?$ https://alpaca-fair-framework.github.io/alligator-engine/vocab/ [R=302,L]
+
+RewriteRule ^ontology/?$ https://alpaca-fair-framework.github.io/alligator-engine/ontology/ [R=302,L]
+
+RewriteRule ^engine/?$ https://github.com/alpaca-fair-framework/alligator-engine [R=302,L]

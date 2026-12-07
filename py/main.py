@@ -6,6 +6,7 @@ Run from the repository root:
     python py/main.py ca         --dataset romanempire
     python py/main.py alligator  --dataset romanempire
     python py/main.py docs
+    python py/main.py site
     python py/main.py amt        --dataset romanempire
     python py/main.py all        --dataset romanempire
 
@@ -78,6 +79,13 @@ def phase_docs(args: argparse.Namespace) -> list[Path]:
     )
 
 
+def phase_site(args: argparse.Namespace) -> list[Path]:
+    """Vocabulary and data-model pages, vocabulary files, redirect files."""
+    from build_site import run
+
+    return run(args=args)
+
+
 def phase_amt(args: argparse.Namespace) -> list[Path]:
     """Hand the AMT Turtle file to AMT.engine for reasoning."""
     from amt_phase import run
@@ -97,13 +105,14 @@ PHASES: dict[str, tuple[str, str, object]] = {
         phase_alligator,
     ),
     "docs": ("output/ -> docs/ (static GitHub Pages site)", "S4", phase_docs),
+    "site": ("vocabulary files -> docs/vocab, docs/ontology, deploy/", "S9a", phase_site),
     "amt": ("AMT ttl -> AMT.engine (validate, reason, export)", "S6", phase_amt),
 }
 
 # Order used by `all`. The AMT phase is opt-in, because it needs an optional
 # dependency that a plain `pip install -r requirements.txt` does not bring:
 # `all` runs it only when `--with-amt` is given.
-DEFAULT_ORDER = ["ca", "alligator", "docs"]
+DEFAULT_ORDER = ["ca", "alligator", "docs", "site"]
 
 
 # --------------------------------------------------------------------------

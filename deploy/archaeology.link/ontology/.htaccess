@@ -1,0 +1,11 @@
+# Generated from deploy/redirects.json by py/site_redirects.py. Do not edit.
+RewriteEngine On
+
+# The allen vocabulary: content negotiation on the Accept header
+RewriteCond %{HTTP_ACCEPT} text/turtle|application/x-turtle
+RewriteRule ^allen/?$ https://alpaca-fair-framework.github.io/alligator-engine/vocab/allen.ttl [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^allen/?$ https://alpaca-fair-framework.github.io/alligator-engine/vocab/allen.rdf [R=303,L]
+RewriteCond %{HTTP_ACCEPT} application/(ld\+)?json
+RewriteRule ^allen/?$ https://alpaca-fair-framework.github.io/alligator-engine/vocab/allen.jsonld [R=303,L]
+RewriteRule ^allen/?$ https://alpaca-fair-framework.github.io/alligator-engine/vocab/ [R=303,L]

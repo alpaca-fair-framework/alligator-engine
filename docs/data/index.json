@@ -2,7 +2,7 @@
   "format": 2,
   "package": "alligator-engine.zip",
   "amt_package": "amt-engine.zip",
-  "version": "0.11.1",
+  "version": "0.12.0",
   "datasets": [
     {
       "id": "potterlimes",

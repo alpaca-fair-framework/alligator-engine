@@ -6,7 +6,7 @@ PRIMER.md, part C, step S3.
 This file is the interface to AMT.engine, so it follows what the engine reads
 rather than what the Java method concatenates. Three parts, in this order:
 
-1. the events, one `amt:instanceOf rgzm:Event` and one label each;
+1. the events, one `amt:instanceOf allen:Event` and one label each;
 2. every kept Allen relation as a reified statement -- subject, predicate,
    object -- carrying an `amt:weight`;
 3. the Allen roles and axioms, appended verbatim from
@@ -24,11 +24,11 @@ inferred. That is the Java rule, kept as it stands.
 Two things differ from the reference file, both registered in PRIMER A8:
 
 * the events are `ae:` IRIs, the same ones the Alligator Turtle uses, instead
-  of sitting in `rgzm:` next to the roles and axioms. `rgzm:` then holds
+  of sitting in `allen:` next to the roles and axioms. `allen:` then holds
   vocabulary only, and the two Turtle files of one run describe the same
   events instead of two disjoint sets that merely happen to share labels
   (D-17). The engine is unaffected: it reaches an event through
-  `amt:instanceOf rgzm:Event`, never through the shape of its IRI;
+  `amt:instanceOf allen:Event`, never through the shape of its IRI;
 * blank node labels are derived from the statement they reify rather than
   drawn at random (D-12), and `amt:weight` is an `xsd:decimal` rather than a
   string (D-06, PRIMER A4).
@@ -55,14 +55,14 @@ AMT = Namespace("http://academic-meta-tool.xyz/vocab#")
 
 #: The Allen roles, the axioms over them and the `Event` concept. Vocabulary
 #: only -- the events live in `ae:` (D-17).
-RGZM = Namespace("http://rgzm.de/datingmechanism#")
+ALLEN = Namespace("http://archaeology.link/ontology/allen#")
 
 #: Prefix block of the written file, in this order.
 PREFIXES: dict[str, str] = {
     "rdf": str(RDF),
     "rdfs": str(RDFS),
     "amt": str(AMT),
-    "rgzm": str(RGZM),
+    "allen": str(ALLEN),
     "ae": str(EVENT),
     "fw": "http://w3id.org/fw_ontology/",
     "alligator": "http://archaeology.link/ontology#",
@@ -78,7 +78,7 @@ METHOD_GIVEN = ALLIGATOR.GivenInFile
 METHOD_NEIGHBOUR = ALLIGATOR.NearestFixedNeighbour
 
 #: The concept every event is an instance of.
-EVENT_CONCEPT = RGZM.Event
+EVENT_CONCEPT = ALLEN.Event
 
 #: Allen sign -> AMT role name. The three signs that are not letters get one:
 #: `<` before, `>` after, `=` equals. The other ten are already role names.
@@ -123,7 +123,7 @@ WEIGHT_SEMI = WEIGHT_FIXED
 def role(sign: str):
     """The AMT role of an Allen sign."""
     try:
-        return RGZM[ROLES[sign]]
+        return ALLEN[ROLES[sign]]
     except KeyError:  # pragma: no cover - message is the point
         raise KeyError(f"not an Allen relation sign: {sign!r}") from None
 
@@ -138,11 +138,11 @@ def axioms() -> str:
 _LAYER_SECTIONS = ("# DisjointAxioms", "# SubsumptionAxioms", "# RoleChainAxioms")
 
 _CHAIN = re.compile(
-    r"rgzm:(\w+) rdf:type amt:RoleChainAxiom \.\n"
-    r"rgzm:\1 amt:antecedent1 rgzm:(\w+) \.\n"
-    r"rgzm:\1 amt:antecedent2 rgzm:(\w+) \.\n"
-    r"rgzm:\1 amt:consequent rgzm:(\w+) \.\n"
-    r"rgzm:\1 amt:logic amt:ProductLogic \."
+    r"allen:(\w+) rdf:type amt:RoleChainAxiom \.\n"
+    r"allen:\1 amt:antecedent1 allen:(\w+) \.\n"
+    r"allen:\1 amt:antecedent2 allen:(\w+) \.\n"
+    r"allen:\1 amt:consequent allen:(\w+) \.\n"
+    r"allen:\1 amt:logic amt:ProductLogic \."
 )
 
 
@@ -217,7 +217,7 @@ def document(result: Result) -> turtle.Document:
             statement = BNode(turtle.label(one.id, semi, other.id))
             doc.add(statement, RDF.subject, iri(one.id))
             doc.add(statement, RDF.object, iri(other.id))
-            doc.add(statement, RDF.predicate, RGZM[semi])
+            doc.add(statement, RDF.predicate, ALLEN[semi])
             doc.add(statement, AMT.weight, WEIGHT_SEMI)
 
     doc.append(axioms())

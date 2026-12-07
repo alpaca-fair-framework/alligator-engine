@@ -1,0 +1,450 @@
+@prefix alligator: <http://archaeology.link/ontology#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix vs: <http://www.w3.org/2003/06/sw-vocab-status/ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+alligator: a owl:Ontology ;
+    dc:created "2024-03-26" ;
+    dc:creator "Florian Thiery (Leibniz-Zentrum für Archäologie)" ;
+    dc:description "The Alligator Vocabulary"@en ;
+    dc:licence "http://creativecommons.org/licenses/by/4.0/" ;
+    dc:title "The Alligator Vocabulary"@en ;
+    rdfs:isDefinedBy "http://leiza-rse.github.io/alligator/vocab/" ;
+    owl:versionInfo "Triceratops Edition"@en .
+
+alligator:CorrespondenceAnalysis a owl:Class ;
+    rdfs:label "CorrespondenceAnalysis" ;
+    rdfs:comment "The correspondence analysis that turned a table of counts into the coordinates of an AGT file." ;
+    rdfs:subClassOf prov:Activity .
+
+alligator:DiscardedItem a owl:Class ;
+    rdfs:label "DiscardedItem" ;
+    rdfs:comment "Something the analysis left out: a type or unit under the minimum, a point without a date, a date without a point." .
+
+alligator:GivenInFile a <http://w3id.org/fw_ontology/PropagationMethod> ;
+    rdfs:label "given in file" ;
+    rdfs:comment "Both events are dated in the AGT file; the relation is read from those dates." .
+
+alligator:NearestFixedNeighbour a <http://w3id.org/fw_ontology/PropagationMethod> ;
+    rdfs:label "nearest fixed neighbour" ;
+    rdfs:comment "At least one end of an event was floating and taken from its nearest fixed neighbour (Java original)." .
+
+alligator:axisTurned a owl:DatatypeProperty ;
+    rdfs:label "axisTurned" ;
+    rdfs:comment "an axis whose sign was turned by the sign convention" .
+
+alligator:cax a owl:DatatypeProperty ;
+    rdfs:label "ca x"@en ;
+    rdfs:comment "x-value of the CA (double)."@en ;
+    rdfs:domain alligator:Alligator_Event ;
+    rdfs:isDefinedBy <http://leiza-rse.github.io/alligator/vocab/> ;
+    rdfs:range xsd:double ;
+    vs:term_status "stable" .
+
+alligator:cay a owl:DatatypeProperty ;
+    rdfs:label "ca y"@en ;
+    rdfs:comment "y-value of the CA (double)."@en ;
+    rdfs:domain alligator:Alligator_Event ;
+    rdfs:isDefinedBy <http://leiza-rse.github.io/alligator/vocab/> ;
+    rdfs:range xsd:double ;
+    vs:term_status "stable" .
+
+alligator:caz a owl:DatatypeProperty ;
+    rdfs:label "ca z"@en ;
+    rdfs:comment "z-value of the CA (double)."@en ;
+    rdfs:domain alligator:Alligator_Event ;
+    rdfs:isDefinedBy <http://leiza-rse.github.io/alligator/vocab/> ;
+    rdfs:range xsd:double ;
+    vs:term_status "stable" .
+
+alligator:countsSha256 a owl:DatatypeProperty ;
+    rdfs:label "countsSha256" ;
+    rdfs:comment "SHA-256 of the table of counts as read" .
+
+alligator:datesSha256 a owl:DatatypeProperty ;
+    rdfs:label "datesSha256" ;
+    rdfs:comment "SHA-256 of the table of dates as read" .
+
+alligator:discarded a owl:ObjectProperty ;
+    rdfs:label "discarded" ;
+    rdfs:comment "something the analysis left out" .
+
+alligator:discardedKind a owl:DatatypeProperty ;
+    rdfs:label "discardedKind" ;
+    rdfs:comment "what was left out: type, unit, point or date" .
+
+alligator:discardedReason a owl:DatatypeProperty ;
+    rdfs:label "discardedReason" ;
+    rdfs:comment "why it was left out" .
+
+alligator:eigenvalueX a owl:DatatypeProperty ;
+    rdfs:label "eigenvalueX" ;
+    rdfs:comment "eigenvalue of the first axis" .
+
+alligator:eigenvalueY a owl:DatatypeProperty ;
+    rdfs:label "eigenvalueY" ;
+    rdfs:comment "eigenvalue of the second axis" .
+
+alligator:eigenvalueZ a owl:DatatypeProperty ;
+    rdfs:label "eigenvalueZ" ;
+    rdfs:comment "eigenvalue of the third axis" .
+
+alligator:endfixed a owl:DatatypeProperty ;
+    rdfs:label "end fixed"@en ;
+    rdfs:comment "Shows if the end date value is fixed (boolean)."@en ;
+    rdfs:domain alligator:Alligator_Event ;
+    rdfs:isDefinedBy <http://leiza-rse.github.io/alligator/vocab/> ;
+    rdfs:range xsd:boolean ;
+    vs:term_status "stable" .
+
+alligator:entriesKept a owl:DatatypeProperty ;
+    rdfs:label "entriesKept" ;
+    rdfs:comment "pairs left after the minimum conditions" .
+
+alligator:entriesRead a owl:DatatypeProperty ;
+    rdfs:label "entriesRead" ;
+    rdfs:comment "type/unit pairs in the table of counts" .
+
+alligator:estimatedend a owl:DatatypeProperty ;
+    rdfs:label "estimated end date"@en ;
+    rdfs:comment "Estimated Event End Date (double)."@en ;
+    rdfs:domain alligator:Alligator_Event ;
+    rdfs:isDefinedBy <http://leiza-rse.github.io/alligator/vocab/> ;
+    rdfs:range xsd:double ;
+    vs:term_status "stable" .
+
+alligator:estimatedstart a owl:DatatypeProperty ;
+    rdfs:label "estimated start date"@en ;
+    rdfs:comment "Estimated Event Start Date (double)."@en ;
+    rdfs:domain alligator:Alligator_Event ;
+    rdfs:isDefinedBy <http://leiza-rse.github.io/alligator/vocab/> ;
+    rdfs:range xsd:double ;
+    vs:term_status "stable" .
+
+alligator:eventname a owl:DatatypeProperty ;
+    rdfs:label "event name"@en ;
+    rdfs:comment "Name of the event (string)."@en ;
+    rdfs:domain alligator:Alligator_Event ;
+    rdfs:isDefinedBy <http://leiza-rse.github.io/alligator/vocab/> ;
+    rdfs:range xsd:string ;
+    vs:term_status "stable" .
+
+alligator:explainedPercentX a owl:DatatypeProperty ;
+    rdfs:label "explainedPercentX" ;
+    rdfs:comment "percentage of the inertia on the first axis" .
+
+alligator:explainedPercentY a owl:DatatypeProperty ;
+    rdfs:label "explainedPercentY" ;
+    rdfs:comment "percentage of the inertia on the second axis" .
+
+alligator:explainedPercentZ a owl:DatatypeProperty ;
+    rdfs:label "explainedPercentZ" ;
+    rdfs:comment "percentage of the inertia on the third axis" .
+
+alligator:headToHeadWith a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "Head to head with"@en ;
+    rdfs:comment "Freksa (1992) semi-interval relation hh: x0 = y0. Allen relations {si, =, s}."@en ;
+    rdfs:domain time:TemporalEntity ;
+    rdfs:range time:TemporalEntity ;
+    rdfs:subPropertyOf alligator:contemporaryOf .
+
+alligator:inertia a owl:DatatypeProperty ;
+    rdfs:label "inertia" ;
+    rdfs:comment "total inertia of the table, the sum of all eigenvalues" .
+
+alligator:nfen a owl:DatatypeProperty ;
+    rdfs:label "next fixed end neighbour"@en ;
+    rdfs:comment "If the end value is not fixed, the next fixed start neighbour is shown (string)."@en ;
+    rdfs:domain alligator:Alligator_Event ;
+    rdfs:isDefinedBy <http://leiza-rse.github.io/alligator/vocab/> ;
+    rdfs:range xsd:string ;
+    vs:term_status "stable" .
+
+alligator:nfenE a owl:ObjectProperty ;
+    rdfs:label "next fixed start neighbour event"@en ;
+    rdfs:comment "If the start value is not fixed, the next fixed start neighbour is shown."@en ;
+    rdfs:domain alligator:Alligator_Event ;
+    rdfs:isDefinedBy <http://leiza-rse.github.io/alligator/vocab/> ;
+    rdfs:range alligator:Alligator_Event ;
+    vs:term_status "stable" .
+
+alligator:nfsn a owl:DatatypeProperty ;
+    rdfs:label "next fixed start neighbour"@en ;
+    rdfs:comment "If the start value is not fixed, the next fixed start neighbour is shown (string)."@en ;
+    rdfs:domain alligator:Alligator_Event ;
+    rdfs:isDefinedBy <http://leiza-rse.github.io/alligator/vocab/> ;
+    rdfs:range xsd:string ;
+    vs:term_status "stable" .
+
+alligator:nfsnE a owl:ObjectProperty ;
+    rdfs:label "next fixed end neighbour event"@en ;
+    rdfs:comment "If the end value is not fixed, the next fixed start neighbour is shown."@en ;
+    rdfs:domain alligator:Alligator_Event ;
+    rdfs:isDefinedBy <http://leiza-rse.github.io/alligator/vocab/> ;
+    rdfs:range alligator:Alligator_Event ;
+    vs:term_status "stable" .
+
+alligator:pointsWritten a owl:DatatypeProperty ;
+    rdfs:label "pointsWritten" ;
+    rdfs:comment "points written into the AGT file" .
+
+alligator:setting a owl:ObjectProperty ;
+    rdfs:label "setting" ;
+    rdfs:comment "a setting of the analysis, as a name and a value" .
+
+alligator:settingName a owl:DatatypeProperty ;
+    rdfs:label "settingName" ;
+    rdfs:comment "name of a setting" .
+
+alligator:settingValue a owl:DatatypeProperty ;
+    rdfs:label "settingValue" ;
+    rdfs:comment "value of a setting, as text" .
+
+alligator:softwareVersion a owl:DatatypeProperty ;
+    rdfs:label "softwareVersion" ;
+    rdfs:comment "version of the software that ran the analysis" .
+
+alligator:startfixed a owl:DatatypeProperty ;
+    rdfs:label "start fixed"@en ;
+    rdfs:comment "Shows if the start date value is fixed (boolean)."@en ;
+    rdfs:domain alligator:Alligator_Event ;
+    rdfs:isDefinedBy <http://leiza-rse.github.io/alligator/vocab/> ;
+    rdfs:range xsd:boolean ;
+    vs:term_status "stable" .
+
+alligator:tailToTailWith a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "Tail to tail with"@en ;
+    rdfs:comment "Freksa (1992) semi-interval relation tt: x1 = y1. Allen relations {fi, =, f}."@en ;
+    rdfs:domain time:TemporalEntity ;
+    rdfs:range time:TemporalEntity ;
+    rdfs:subPropertyOf alligator:contemporaryOf .
+
+alligator:typesKept a owl:DatatypeProperty ;
+    rdfs:label "typesKept" ;
+    rdfs:comment "types left after the minimum conditions" .
+
+alligator:unitsKept a owl:DatatypeProperty ;
+    rdfs:label "unitsKept" ;
+    rdfs:comment "units left after the minimum conditions" .
+
+dc:created a owl:AnnotationProperty .
+
+dc:creator a owl:AnnotationProperty .
+
+dc:description a owl:AnnotationProperty .
+
+dc:licence a owl:AnnotationProperty .
+
+dc:title a owl:AnnotationProperty .
+
+vs:term_status a owl:AnnotationProperty .
+
+time:intervalAfter a owl:ObjectProperty ;
+    rdfs:label "a" ;
+    rdfs:comment "If a proper interval T1 is intervalAfter another proper interval T2, then the beginning of T1 is after the end of T2." ;
+    rdfs:domain alligator:Alligator_Event ;
+    rdfs:range alligator:Alligator_Event .
+
+time:intervalBefore a owl:ObjectProperty ;
+    rdfs:label "b" ;
+    rdfs:comment "If a proper interval T1 is intervalBefore another proper interval T2, then the end of T1 is before the beginning of T2." ;
+    rdfs:domain alligator:Alligator_Event ;
+    rdfs:range alligator:Alligator_Event .
+
+time:intervalContains a owl:ObjectProperty ;
+    rdfs:label "di" ;
+    rdfs:comment "If a proper interval T1 is intervalContains another proper interval T2, then the beginning of T1 is before the beginning of T2, and the end of T1 is after the end of T2." ;
+    rdfs:domain alligator:Alligator_Event ;
+    rdfs:range alligator:Alligator_Event .
+
+time:intervalDuring a owl:ObjectProperty ;
+    rdfs:label "d" ;
+    rdfs:comment "If a proper interval T1 is intervalDuring another proper interval T2, then the beginning of T1 is after the beginning of T2, and the end of T1 is before the end of T2." ;
+    rdfs:domain alligator:Alligator_Event ;
+    rdfs:range alligator:Alligator_Event .
+
+time:intervalEquals a owl:ObjectProperty ;
+    rdfs:label "e" ;
+    rdfs:comment "If a proper interval T1 is intervalEquals another proper interval T2, then the beginning of T1 is coincident with the beginning of T2, and the end of T1 is coincident with the end of T2." ;
+    rdfs:domain alligator:Alligator_Event ;
+    rdfs:range alligator:Alligator_Event .
+
+time:intervalFinishedBy a owl:ObjectProperty ;
+    rdfs:label "fi" ;
+    rdfs:comment "If a proper interval T1 is intervalFinishedBy another proper interval T2, then the beginning of T1 is before the beginning of T2, and the end of T1 is coincident with the end of T2." ;
+    rdfs:domain alligator:Alligator_Event ;
+    rdfs:range alligator:Alligator_Event .
+
+time:intervalFinishes a owl:ObjectProperty ;
+    rdfs:label "f" ;
+    rdfs:comment "If a proper interval T1 is intervalFinishes another proper interval T2, then the beginning of T1 is after the beginning of T2, and the end of T1 is coincident with the end of T2." ;
+    rdfs:domain alligator:Alligator_Event ;
+    rdfs:range alligator:Alligator_Event .
+
+time:intervalMeets a owl:ObjectProperty ;
+    rdfs:label "m" ;
+    rdfs:comment "If a proper interval T1 is intervalMeets another proper interval T2, then the end of T1 is coincident with the beginning of T2." ;
+    rdfs:domain alligator:Alligator_Event ;
+    rdfs:range alligator:Alligator_Event .
+
+time:intervalMetBy a owl:ObjectProperty ;
+    rdfs:label "mi" ;
+    rdfs:comment "If a proper interval T1 is intervalMetBy another proper interval T2, then the beginning of T1 is coincident with the end of T2." ;
+    rdfs:domain alligator:Alligator_Event ;
+    rdfs:range alligator:Alligator_Event .
+
+time:intervalOverlappedBy a owl:ObjectProperty ;
+    rdfs:label "oi" ;
+    rdfs:comment "If a proper interval T1 is intervalOverlappedBy another proper interval T2, then the beginning of T1 is after the beginning of T2, the beginning of T1 is before the end of T2, and the end of T1 is after the end of T2." ;
+    rdfs:domain alligator:Alligator_Event ;
+    rdfs:range alligator:Alligator_Event .
+
+time:intervalOverlaps a owl:ObjectProperty ;
+    rdfs:label "o" ;
+    rdfs:comment "If a proper interval T1 is intervalOverlaps another proper interval T2, then the beginning of T1 is before the beginning of T2, the end of T1 is after the beginning of T2, and the end of T1 is before the end of T2." ;
+    rdfs:domain alligator:Alligator_Event ;
+    rdfs:range alligator:Alligator_Event .
+
+time:intervalStartedBy a owl:ObjectProperty ;
+    rdfs:label "si" ;
+    rdfs:comment "If a proper interval T1 is intervalStarted another proper interval T2, then the beginning of T1 is coincident with the beginning of T2, and the end of T1 is after the end of T2." ;
+    rdfs:domain alligator:Alligator_Event ;
+    rdfs:range alligator:Alligator_Event .
+
+time:intervalStarts a owl:ObjectProperty ;
+    rdfs:label "s" ;
+    rdfs:comment "If a proper interval T1 is intervalStarts another proper interval T2, then the beginning of T1 is coincident with the beginning of T2, and the end of T1 is before the end of T2." ;
+    rdfs:domain alligator:Alligator_Event ;
+    rdfs:range alligator:Alligator_Event .
+
+alligator:olderAndSurvivedBy a owl:ObjectProperty ;
+    rdfs:label "Older & survived by"@en ;
+    rdfs:comment "Freksa (1992) semi-interval relation ob: x0 < y0, x1 < y1. Allen relations {<, m, o}."@en ;
+    rdfs:domain time:TemporalEntity ;
+    rdfs:range time:TemporalEntity ;
+    rdfs:subPropertyOf alligator:olderThan,
+        alligator:survivedBy ;
+    owl:inverseOf alligator:youngerAndSurvives .
+
+alligator:olderContemporaryOf a owl:ObjectProperty ;
+    rdfs:label "Older contemporary of"@en ;
+    rdfs:comment "Freksa (1992) semi-interval relation oc: x0 < y0, x1 > y0. Allen relations {o, fi, di}."@en ;
+    rdfs:domain time:TemporalEntity ;
+    rdfs:range time:TemporalEntity ;
+    rdfs:subPropertyOf alligator:contemporaryOf,
+        alligator:olderThan ;
+    owl:inverseOf alligator:youngerContemporaryOf .
+
+alligator:survivedByContemporaryOf a owl:ObjectProperty ;
+    rdfs:label "Survived by contemporary of"@en ;
+    rdfs:comment "Freksa (1992) semi-interval relation bc: x1 > y0, x1 < y1. Allen relations {o, s, d}."@en ;
+    rdfs:domain time:TemporalEntity ;
+    rdfs:range time:TemporalEntity ;
+    rdfs:subPropertyOf alligator:contemporaryOf,
+        alligator:survivedBy ;
+    owl:inverseOf alligator:survivingContemporaryOf .
+
+alligator:survivingContemporaryOf a owl:ObjectProperty ;
+    rdfs:label "Surviving contemporary of"@en ;
+    rdfs:comment "Freksa (1992) semi-interval relation sc: x0 < y1, x1 > y1. Allen relations {di, si, oi}."@en ;
+    rdfs:domain time:TemporalEntity ;
+    rdfs:range time:TemporalEntity ;
+    rdfs:subPropertyOf alligator:contemporaryOf,
+        alligator:survives ;
+    owl:inverseOf alligator:survivedByContemporaryOf .
+
+alligator:youngerAndSurvives a owl:ObjectProperty ;
+    rdfs:label "Younger & survives"@en ;
+    rdfs:comment "Freksa (1992) semi-interval relation ys: x0 > y0, x1 > y1. Allen relations {oi, mi, >}."@en ;
+    rdfs:domain time:TemporalEntity ;
+    rdfs:range time:TemporalEntity ;
+    rdfs:subPropertyOf alligator:survives,
+        alligator:youngerThan ;
+    owl:inverseOf alligator:olderAndSurvivedBy .
+
+alligator:youngerContemporaryOf a owl:ObjectProperty ;
+    rdfs:label "Younger contemporary of"@en ;
+    rdfs:comment "Freksa (1992) semi-interval relation yc: x0 > y0, x0 < y1. Allen relations {d, f, oi}."@en ;
+    rdfs:domain time:TemporalEntity ;
+    rdfs:range time:TemporalEntity ;
+    rdfs:subPropertyOf alligator:contemporaryOf,
+        alligator:youngerThan ;
+    owl:inverseOf alligator:olderContemporaryOf .
+
+time:Interval a owl:Class ;
+    rdfs:label "Time interval"@en ;
+    rdfs:comment "A temporal entity with an extent or duration"@en ;
+    rdfs:subClassOf time:TemporalEntity .
+
+alligator:olderThan a owl:ObjectProperty ;
+    rdfs:label "Older"@en ;
+    rdfs:comment "Freksa (1992) semi-interval relation ol: x0 < y0. Allen relations {<, m, o, fi, di}."@en ;
+    rdfs:domain time:TemporalEntity ;
+    rdfs:range time:TemporalEntity ;
+    rdfs:subPropertyOf alligator:bornBeforeDeathOf ;
+    owl:inverseOf alligator:youngerThan .
+
+alligator:survivedBy a owl:ObjectProperty ;
+    rdfs:label "Survived by"@en ;
+    rdfs:comment "Freksa (1992) semi-interval relation sb: x1 < y1. Allen relations {<, m, o, s, d}."@en ;
+    rdfs:domain time:TemporalEntity ;
+    rdfs:range time:TemporalEntity ;
+    rdfs:subPropertyOf alligator:bornBeforeDeathOf ;
+    owl:inverseOf alligator:survives .
+
+alligator:survives a owl:ObjectProperty ;
+    rdfs:label "Survives"@en ;
+    rdfs:comment "Freksa (1992) semi-interval relation sv: x1 > y1. Allen relations {di, si, oi, mi, >}."@en ;
+    rdfs:domain time:TemporalEntity ;
+    rdfs:range time:TemporalEntity ;
+    rdfs:subPropertyOf alligator:diedAfterBirthOf ;
+    owl:inverseOf alligator:survivedBy .
+
+alligator:youngerThan a owl:ObjectProperty ;
+    rdfs:label "Younger"@en ;
+    rdfs:comment "Freksa (1992) semi-interval relation yo: x0 > y0. Allen relations {d, f, oi, mi, >}."@en ;
+    rdfs:domain time:TemporalEntity ;
+    rdfs:range time:TemporalEntity ;
+    rdfs:subPropertyOf alligator:diedAfterBirthOf ;
+    owl:inverseOf alligator:olderThan .
+
+alligator:bornBeforeDeathOf a owl:ObjectProperty ;
+    rdfs:label "Born before death of"@en ;
+    rdfs:comment "Freksa (1992) semi-interval relation bd: x0 < y1. Allen relations {<, m, o, fi, di, si, =, s, d, f, oi}."@en ;
+    rdfs:domain time:TemporalEntity ;
+    rdfs:range time:TemporalEntity ;
+    owl:inverseOf alligator:diedAfterBirthOf .
+
+alligator:diedAfterBirthOf a owl:ObjectProperty ;
+    rdfs:label "Died after birth of"@en ;
+    rdfs:comment "Freksa (1992) semi-interval relation db: x1 > y0. Allen relations {o, fi, di, si, =, s, d, f, oi, mi, >}."@en ;
+    rdfs:domain time:TemporalEntity ;
+    rdfs:range time:TemporalEntity ;
+    owl:inverseOf alligator:bornBeforeDeathOf .
+
+alligator:contemporaryOf a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "Contemporary of"@en ;
+    rdfs:comment "Freksa (1992) semi-interval relation ct: x0 < y1, x1 > y0. Allen relations {o, fi, di, si, =, s, d, f, oi}."@en ;
+    rdfs:domain time:TemporalEntity ;
+    rdfs:range time:TemporalEntity ;
+    rdfs:subPropertyOf alligator:bornBeforeDeathOf,
+        alligator:diedAfterBirthOf .
+
+time:TemporalEntity a owl:Class ;
+    rdfs:label "Temporal entity"@en ;
+    rdfs:comment "A temporal interval or instant"@en .
+
+alligator:Alligator_Event a owl:Class ;
+    rdfs:label "Alligator Event"@en ;
+    rdfs:comment "A temporal interval or instant."@en ;
+    rdfs:isDefinedBy <http://leiza-rse.github.io/alligator/vocab/> ;
+    rdfs:subClassOf time:Interval ;
+    vs:term_status "stable" .
+

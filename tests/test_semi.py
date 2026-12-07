@@ -248,7 +248,7 @@ def test_block_and_layer_together_are_what_freksa_derives():
     """The Allen block plus the layer carry every axiom of `freksa_axioms.ttl`."""
     model = bf.derive()
     text = amt_module.axioms() + amt_module.semi_layer()
-    graph = Graph().parse(data="@prefix rgzm: <http://rgzm.de/datingmechanism#> .\n"
+    graph = Graph().parse(data="@prefix allen: <http://archaeology.link/ontology/allen#> .\n"
                           "@prefix amt: <http://academic-meta-tool.xyz/vocab#> .\n"
                           "@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n"
                           "@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n" + text,

@@ -1,0 +1,203 @@
+@prefix allen: <http://archaeology.link/ontology/allen#> .
+@prefix amt: <http://academic-meta-tool.xyz/vocab#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<http://archaeology.link/ontology/allen> a owl:Ontology ;
+    dc:creator "Florian Thiery (Leibniz-Zentrum für Archäologie)" ;
+    dc:description "Roles of Allen's interval algebra and Freksa's semi-interval relations as Academic Meta Tool terms, and the concept of an event. Before 0.12.0 of alligator-engine they were published as http://rgzm.de/datingmechanism#."@en ;
+    dc:licence "http://creativecommons.org/licenses/by/4.0/" ;
+    dc:title "The Allen roles of the Alligator AMT file"@en ;
+    rdfs:seeAlso <https://alpaca-fair-framework.github.io/alligator-engine/vocab/#allen-roles> .
+
+allen:a a amt:Role ;
+    rdfs:label "after" ;
+    rdfs:comment "Allen relations {>}" ;
+    rdfs:domain allen:Event ;
+    rdfs:range allen:Event .
+
+allen:b a amt:Role ;
+    rdfs:label "before" ;
+    rdfs:comment "Allen relations {<}" ;
+    rdfs:domain allen:Event ;
+    rdfs:range allen:Event .
+
+allen:bc a amt:Role ;
+    rdfs:label "survived by contemporary of" ;
+    rdfs:comment "Allen relations {o, s, d}" ;
+    rdfs:domain allen:Event ;
+    rdfs:range allen:Event .
+
+allen:bd a amt:Role ;
+    rdfs:label "born before death of" ;
+    rdfs:comment "Allen relations {<, m, o, fi, di, si, =, s, d, f, oi}" ;
+    rdfs:domain allen:Event ;
+    rdfs:range allen:Event .
+
+allen:ct a amt:Role ;
+    rdfs:label "contemporary of" ;
+    rdfs:comment "Allen relations {o, fi, di, si, =, s, d, f, oi}" ;
+    rdfs:domain allen:Event ;
+    rdfs:range allen:Event .
+
+allen:d a amt:Role ;
+    rdfs:label "during" ;
+    rdfs:comment "Allen relations {d}" ;
+    rdfs:domain allen:Event ;
+    rdfs:range allen:Event .
+
+allen:db a amt:Role ;
+    rdfs:label "died after birth of" ;
+    rdfs:comment "Allen relations {o, fi, di, si, =, s, d, f, oi, mi, >}" ;
+    rdfs:domain allen:Event ;
+    rdfs:range allen:Event .
+
+allen:di a amt:Role ;
+    rdfs:label "contains" ;
+    rdfs:comment "Allen relations {di}" ;
+    rdfs:domain allen:Event ;
+    rdfs:range allen:Event .
+
+allen:e a amt:Role ;
+    rdfs:label "equals" ;
+    rdfs:comment "Allen relations {=}" ;
+    rdfs:domain allen:Event ;
+    rdfs:range allen:Event .
+
+allen:f a amt:Role ;
+    rdfs:label "finishes" ;
+    rdfs:comment "Allen relations {f}" ;
+    rdfs:domain allen:Event ;
+    rdfs:range allen:Event .
+
+allen:fi a amt:Role ;
+    rdfs:label "finished-by" ;
+    rdfs:comment "Allen relations {fi}" ;
+    rdfs:domain allen:Event ;
+    rdfs:range allen:Event .
+
+allen:hh a amt:Role ;
+    rdfs:label "head to head with" ;
+    rdfs:comment "Allen relations {si, =, s}" ;
+    rdfs:domain allen:Event ;
+    rdfs:range allen:Event .
+
+allen:m a amt:Role ;
+    rdfs:label "meets" ;
+    rdfs:comment "Allen relations {m}" ;
+    rdfs:domain allen:Event ;
+    rdfs:range allen:Event .
+
+allen:mi a amt:Role ;
+    rdfs:label "met-by" ;
+    rdfs:comment "Allen relations {mi}" ;
+    rdfs:domain allen:Event ;
+    rdfs:range allen:Event .
+
+allen:o a amt:Role ;
+    rdfs:label "overlaps" ;
+    rdfs:comment "Allen relations {o}" ;
+    rdfs:domain allen:Event ;
+    rdfs:range allen:Event .
+
+allen:ob a amt:Role ;
+    rdfs:label "older & survived by" ;
+    rdfs:comment "Allen relations {<, m, o}" ;
+    rdfs:domain allen:Event ;
+    rdfs:range allen:Event .
+
+allen:oc a amt:Role ;
+    rdfs:label "older contemporary of" ;
+    rdfs:comment "Allen relations {o, fi, di}" ;
+    rdfs:domain allen:Event ;
+    rdfs:range allen:Event .
+
+allen:oi a amt:Role ;
+    rdfs:label "overlapped-by" ;
+    rdfs:comment "Allen relations {oi}" ;
+    rdfs:domain allen:Event ;
+    rdfs:range allen:Event .
+
+allen:ol a amt:Role ;
+    rdfs:label "older" ;
+    rdfs:comment "Allen relations {<, m, o, fi, di}" ;
+    rdfs:domain allen:Event ;
+    rdfs:range allen:Event .
+
+allen:pr a amt:Role ;
+    rdfs:label "precedes" ;
+    rdfs:comment "Allen relations {<, m}" ;
+    rdfs:domain allen:Event ;
+    rdfs:range allen:Event .
+
+allen:q a amt:Role ;
+    rdfs:label "questionmark" ;
+    rdfs:comment "Allen relations {<, m, o, fi, di, si, =, s, d, f, oi, mi, >}" ;
+    rdfs:domain allen:Event ;
+    rdfs:range allen:Event .
+
+allen:s a amt:Role ;
+    rdfs:label "starts" ;
+    rdfs:comment "Allen relations {s}" ;
+    rdfs:domain allen:Event ;
+    rdfs:range allen:Event .
+
+allen:sb a amt:Role ;
+    rdfs:label "survived by" ;
+    rdfs:comment "Allen relations {<, m, o, s, d}" ;
+    rdfs:domain allen:Event ;
+    rdfs:range allen:Event .
+
+allen:sc a amt:Role ;
+    rdfs:label "surviving contemporary of" ;
+    rdfs:comment "Allen relations {di, si, oi}" ;
+    rdfs:domain allen:Event ;
+    rdfs:range allen:Event .
+
+allen:sd a amt:Role ;
+    rdfs:label "succeeds" ;
+    rdfs:comment "Allen relations {mi, >}" ;
+    rdfs:domain allen:Event ;
+    rdfs:range allen:Event .
+
+allen:si a amt:Role ;
+    rdfs:label "started-by" ;
+    rdfs:comment "Allen relations {si}" ;
+    rdfs:domain allen:Event ;
+    rdfs:range allen:Event .
+
+allen:sv a amt:Role ;
+    rdfs:label "survives" ;
+    rdfs:comment "Allen relations {di, si, oi, mi, >}" ;
+    rdfs:domain allen:Event ;
+    rdfs:range allen:Event .
+
+allen:tt a amt:Role ;
+    rdfs:label "tail to tail with" ;
+    rdfs:comment "Allen relations {fi, =, f}" ;
+    rdfs:domain allen:Event ;
+    rdfs:range allen:Event .
+
+allen:yc a amt:Role ;
+    rdfs:label "younger contemporary of" ;
+    rdfs:comment "Allen relations {d, f, oi}" ;
+    rdfs:domain allen:Event ;
+    rdfs:range allen:Event .
+
+allen:yo a amt:Role ;
+    rdfs:label "younger" ;
+    rdfs:comment "Allen relations {d, f, oi, mi, >}" ;
+    rdfs:domain allen:Event ;
+    rdfs:range allen:Event .
+
+allen:ys a amt:Role ;
+    rdfs:label "younger & survives" ;
+    rdfs:comment "Allen relations {oi, mi, >}" ;
+    rdfs:domain allen:Event ;
+    rdfs:range allen:Event .
+
+allen:Event a amt:Concept ;
+    rdfs:label "Event" ;
+    amt:placeholder "name of event" .
+

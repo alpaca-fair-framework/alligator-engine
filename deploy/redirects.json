@@ -1,0 +1,77 @@
+{
+  "pages": "https://alpaca-fair-framework.github.io/alligator-engine/",
+  "vocabs": {
+    "alligator": {
+      "turtle": "vocab/alligator.ttl",
+      "rdfxml": "vocab/alligator.rdf",
+      "jsonld": "vocab/alligator.jsonld",
+      "html": "vocab/"
+    },
+    "allen": {
+      "turtle": "vocab/allen.ttl",
+      "rdfxml": "vocab/allen.rdf",
+      "jsonld": "vocab/allen.jsonld",
+      "html": "vocab/"
+    }
+  },
+  "sites": {
+    "archaeology.link": {
+      "file": "deploy/archaeology.link/ontology/.htaccess",
+      "base_url": "http://archaeology.link/ontology/",
+      "vocab_status": 303,
+      "status": 302,
+      "routes": [
+        {
+          "path": "allen",
+          "vocab": "allen"
+        }
+      ]
+    },
+    "w3id": {
+      "file": "deploy/w3id/ids/alligator/.htaccess",
+      "readme": "deploy/w3id/ids/alligator/README.md",
+      "header": true,
+      "base_url": "https://w3id.org/alligator/",
+      "rewrite_base": "/alligator/",
+      "vocab_status": 302,
+      "status": 302,
+      "routes": [
+        {
+          "path": "",
+          "to": "",
+          "about": "the start page of the Alligator engine"
+        },
+        {
+          "path": "vocab",
+          "vocab": "alligator",
+          "about": "the vocabulary (negotiated on Accept: Turtle, RDF/XML, JSON-LD, otherwise the HTML page)"
+        },
+        {
+          "path": "allen",
+          "vocab": "allen",
+          "about": "the Allen roles of the AMT file (negotiated like the vocabulary; HTML: the list of roles)"
+        },
+        {
+          "path": "ontology",
+          "to": "ontology/",
+          "about": "the data model page"
+        },
+        {
+          "path": "engine",
+          "to": "https://github.com/alpaca-fair-framework/alligator-engine",
+          "about": "the source code of alligator-engine"
+        }
+      ]
+    }
+  },
+  "contact": {
+    "name": "Florian Thiery",
+    "github": "florianthiery",
+    "email": "florian.thiery@leiza.de"
+  },
+  "w3id_header": "The namespace of the Alligator vocabulary, http://archaeology.link/ontology#, is shared with LADO and is not served from here. This entry gives the vocabulary, the data model page and the code an address that does not depend on a domain or a host; the pages live on GitHub Pages.",
+  "w3id_readme": {
+    "title": "alligator",
+    "text": "Persistent addresses of the Alligator engine, its vocabulary and the Allen roles of the Academic Meta Tool file. The pages are served from GitHub Pages; this entry only points there, so a move of the repository means changing the target here and nothing else."
+  }
+}

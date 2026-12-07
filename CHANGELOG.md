@@ -6,7 +6,33 @@ patch version a correction or polish. `v1.0.0` is kept for the release with a
 Zenodo DOI (S7, open). Each heading names the step of `PRIMER.md`, the date and
 the commit; the tags are listed in [Tags](#tags).
 
-## v0.11.1 — S4k, Patch 14 — 2026-12-07 — this patch
+## v0.12.0 — S9a, Patch 15 — 2026-12-07 — this patch
+
+### Added
+- Vocabulary page `docs/vocab/` and data-model page `docs/ontology/`, as for
+  AMT: every term of the vocabulary with label, comment, domain and range, the
+  13 Allen relations, Freksa's 15 neighbourhoods, the provenance terms, the 31
+  Allen roles of the AMT file, an overview figure, and the two Turtle files of
+  a run explained with examples. Linked from the header of every page.
+- The vocabulary as files: `docs/vocab/alligator.ttl|rdf|jsonld` (core and both
+  fragments merged) and `docs/vocab/allen.ttl|rdf|jsonld` (the roles).
+- Phase `site` (`python py/main.py site`, also part of `all`), writing the
+  pages and, from `deploy/redirects.json`, the redirect files in `deploy/`:
+  `.htaccess` for the namespace of the roles at archaeology.link and an entry
+  for `https://w3id.org/alligator/` with its README, with content negotiation
+  as for AMT. They still have to be deployed (web server, pull request at
+  `perma-id/w3id.org`).
+
+### Changed
+- **The Allen roles leave the namespace of the RGZM.** Roles, axioms and the
+  concept of an event move from `rgzm:` (`http://rgzm.de/datingmechanism#`) to
+  `allen:` (`http://archaeology.link/ontology/allen#`), without an alias. The
+  AMT file of a run, `amt_allen_axioms.ttl`, `freksa_axioms.ttl` and the
+  generator change; the Java reference files stay as they are and are restated
+  in the tests. Files written by earlier versions or by the Java tool still use
+  the old namespace and do not meet the axioms of this version (PRIMER D-28).
+
+## v0.11.1 — S4k, Patch 14 — 2026-12-07 — `837825d`
 
 ### Fixed
 - Allen chain: events with the same midpoint (Galba, Otho, Vitellius and
@@ -263,4 +289,5 @@ Annotated tags, one per version, on the commit that completes it. The step ids a
 | `v0.10.1` | `c590dda` | S4j: buttons like step 1, changelog |
 | `v0.10.2` | `d14af13` | S4j: versions and tags |
 | `v0.11.0` | `ade4098` | S4k: Allen chain, reasoned graph fed by step 3 |
-| `v0.11.1` | the commit of this patch | S4k: chain joins equal midpoints, button at the right |
+| `v0.11.1` | `837825d` | S4k: chain joins equal midpoints, button at the right |
+| `v0.12.0` | the commit of this patch | S9a: vocabulary and data-model pages, Allen roles leave `rgzm:` |

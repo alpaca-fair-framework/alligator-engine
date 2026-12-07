@@ -226,7 +226,7 @@ nicht mit — sie werden vor Ort neu gebaut.
 | `ae` | `http://data.archaeology.link/data/ae/` | Instanzdaten: die Ereignisse, in beiden Turtle-Dateien | beschlossen in S3 |
 | `time` | `http://www.w3.org/2006/time#` | die 13 Allen-Relationen | aktiv |
 | `amt` | `http://academic-meta-tool.xyz/vocab#` | AMT-Vokabular | aktiv, extern |
-| `rgzm` | `http://rgzm.de/datingmechanism#` | AMT-Rollen und -Axiome der Allen-Algebra, **nur Vokabular** | beschlossen in S3 |
+| `allen` | `http://archaeology.link/ontology/allen#` | AMT-Rollen und -Axiome der Allen- und Freksa-Algebra, der Begriff `allen:Event`, **nur Vokabular** | beschlossen in S9a, vorher `rgzm:` (D-28) |
 | `rdf`, `rdfs`, `dc`, `xsd` | Standard | | aktiv |
 
 **Geklärt in S3.** Der `rgzm:`-Namensraum trug in der Java-AMT-Ausgabe zwei
@@ -320,6 +320,7 @@ Jede beabsichtigte Abweichung steht hier. Alle Befunde sind an
 | D-22 | `IA015` und `IA016` erklären `hh` und `tt` zueinander invers | beide sind ihr eigenes Inverses: `IA015` → `hh`, `IA016` → `tt` | `hh` = `si = s` und `tt` = `fi = f` ändern sich nicht, wenn X und Y vertauscht werden (Freksa, Figure 2 führt die Inverse von `hh` als `hh` und die von `tt` als `tt`). Wirkung: keine, aus demselben Grund wie bei D-21 |
 | D-23 | Der Allen-Block hat von den 97 eindeutigen Einträgen der Kompositionstafel 96 | `RCA0197` ergänzt: `fi ∘ o → o` | Gefunden in S8a, entschieden in S8b. Wirkung: keine auf den beiden Datensätzen |
 | D-24 | Der Allen-Block hat zu 28 der 31 Rollen eine Inverse, `q`, `e` und `ct` fehlen | `IA029`, `IA030`, `IA031` ergänzt, je selbstinvers | Eine Kante `x ct y` erzwang vorher nicht `y ct x`. Wirkung: keine auf den beiden Datensätzen |
+| D-28 | die Allen-Rollen und -Axiome der AMT-Datei stehen im Namensraum des RGZM, `rgzm:` = `http://rgzm.de/datingmechanism#` | Neuer Namensraum `allen:` = `http://archaeology.link/ontology/allen#`, **ohne Alias** | Beschluss des Autors (S9a). AMT.engine hängt nicht an der IRI (kein Treffer in `amt-engine`). Folge: Dateien aus Java-Zeiten und aus Läufen vor 0.12.0 tragen noch `rgzm:` und passen nicht zu den Axiomen dieser Fassung; die Java-Goldfiles bleiben unverändert und werden im Test übersetzt (`parse_reference_amt`). Der Namensraum bei AMT blieb dagegen unverändert, weil er in Daten und Artikeln steht |
 | D-25 | Ein Punktereignis (`69–69`) hat nach Allens Algebra keine Relation, der Java-Alligator schreibt trotzdem `=` | Die Allen-Seite bleibt, wie sie ist. Für die **Halbintervall-Seite** gibt es zu einem Punktereignis keine Relation: sie verlangt `α < ω` | Freksas Mengen sind über echten Intervallen gerechnet; für einen Punkt wären die Aussagen teils leer, teils falsch. Auf `romanempire` betrifft das 76 der 132 geordneten Paare — dort entsteht deshalb keine einzige Halbintervall-Kante |
 
 **Folgen von D-13, gemessen an `romanempire`:** die Allen-Matrix behält ihre
@@ -1293,6 +1294,13 @@ Code liegen (siehe A9): welche Datei Kern wird, wohin `semi_intervals.ttl` und
   setzt der Mensch. Paketversion (`pyproject.toml`, `CITATION.cff`, `alligator.__version__`)
   steht auf `0.10.2` und wird mit jedem Tag mitgezogen.
 
+### S9a — Patch 15: Vokabular-Seiten und neuer Namensraum — erledigt 2026-12-07
+
+- **Namensraum:** `rgzm:` → `allen:` (D-28), in `amt_allen_axioms.ttl`, `build_freksa.py` (→ `freksa_axioms.ttl`), `outputs/amt.py` (`ALLEN`), den Tests und den erzeugten Dateien. Kopfkommentar der Axiomdatei nennt die Herkunft.
+- **Seiten:** `py/site_vocab.py` und `py/build_site.py` erzeugen `docs/vocab/` (Seite, `alligator.*`, `allen.*`, Übersichtsabbildung) und `docs/ontology/` (Datenmodell mit Beispielen, die ein Test parst und gegen das Vokabular prüft); Phase `site`. Nach dem Vorbild von amt-engine, aber nur Englisch.
+- **Weiterleitungen:** `deploy/redirects.json` (statt YAML: keine neue Abhängigkeit) → `.htaccess` für `archaeology.link/ontology/allen`, w3id-Eintrag `alligator/` samt README; `py/site_redirects.py`.
+- **Offen, durch den Autor:** `.htaccess` auf archaeology.link ausspielen; Pull Request für `w3id.org/alligator/`; die Namensraum-IRI `http://archaeology.link/ontology#` selbst gehört LADO (S9) und wird nicht von hier bedient.
+
 ### S4k — Patch 13: Allen-Kette und Graph mit Schlussfolgerung — erledigt 2026-12-07
 
 - **Allen-Kette** (`Charts.chain`, Ansicht `chain`): nach `plot_allen_chain` aus CAA2026-alligator.
@@ -1307,6 +1315,14 @@ Code liegen (siehe A9): welche Datei Kern wird, wohin `semi_intervals.ttl` und
   `memory["amt/…"]` ab und trägt sie als `reasoned_*` in die Dateien des Datensatzes ein; die Schaltfläche
   „Ergebnis im Viewer zeigen" öffnet die Ansicht. Damit gibt es die Ansicht auch für eigene Datensätze.
 - Nicht übernommen aus CAA2026: die Cluster-Timeline.
+
+### S4l — Patch 14: Kette mit gleichen Mittelpunkten und Schaltfläche — erledigt 2026-12-07
+
+- **Befund:** Die Allen-Kette wählte den nächsten früheren und späteren Nachbarn mit strengem `<` und `>` auf den Mittelpunkten. Ereignisse mit gleichem Mittelpunkt (in `romanempire` Galba, Otho, Vitellius und Usurpator, alle 69, Relation `=`) hatten dadurch keinen Nachbarn und standen ohne Linien da.
+- **Beschluss des Autors:** Sie werden in der Reihenfolge der Liste verkettet, mit der Relation als Chip. Die Liste ist nach Mittelpunkt und dann nach Name sortiert; der nächste frühere Nachbar ist deshalb der nächste Eintrag davor, der nächste spätere der nächste dahinter, jeweils unter den Ereignissen, zwischen denen eine Relation besteht (`Charts.chain`).
+- **Schaltfläche** „Weiter zu Schritt 3" unter der Ausgabe von Schritt 2 (`#to-amt`) steht rechtsbündig.
+- Version 0.11.1, Tag `v0.11.1` (`837825d`). Ein Test hält beides fest (`test_the_allen_chain_and_the_reasoned_graph_are_views_that_a_run_of_step_three_feeds`).
+- **Lehre aus Patch 15:** `requires-python` ist 3.10. Ein f-String mit Backslash im Ausdruck läuft unter 3.12 und höher, unter 3.10 und 3.11 ist er ein `SyntaxError`. Neue Dateien vor der Lieferung auch mit einem älteren Python übersetzen (`python3.11 -m py_compile`).
 
 ## S6 — AMT-Anbindung
 

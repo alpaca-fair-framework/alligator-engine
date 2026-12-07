@@ -27,7 +27,7 @@ sys.path.insert(0, str(VOCAB))
 import build_freksa as bf  # noqa: E402
 
 AMT = Namespace("http://academic-meta-tool.xyz/vocab#")
-RGZM = Namespace("http://rgzm.de/datingmechanism#")
+ALLEN = Namespace("http://archaeology.link/ontology/allen#")
 ENGINE_INSTALLED = importlib.util.find_spec("amt") is not None
 needs_engine = pytest.mark.skipif(
     not ENGINE_INSTALLED, reason='AMT.engine is optional: pip install -e ".[amt]"'
@@ -217,7 +217,7 @@ def test_the_file_counts(freksa_graph):
 
 def test_every_role_says_which_allen_relations_it_is(freksa_graph, model):
     for role in bf.ROLE_ORDER:
-        comment = str(freksa_graph.value(RGZM[role], RDFS.comment))
+        comment = str(freksa_graph.value(ALLEN[role], RDFS.comment))
         assert comment == "Allen relations " + bf._set_text(role, model)
 
 
@@ -227,9 +227,9 @@ def test_shared_roles_are_identical_triples_to_the_allen_block(freksa_graph):
     allen.parse(VOCAB / "amt_allen_axioms.ttl", format="turtle")
     for predicate in (RDF.type, RDFS.label, RDFS.domain, RDFS.range):
         mine = {(s, o) for s, _, o in freksa_graph.triples((None, predicate, None))
-                if str(s).startswith(str(RGZM)) and local(s) in bf.ROLE_ORDER}
+                if str(s).startswith(str(ALLEN)) and local(s) in bf.ROLE_ORDER}
         theirs = {(s, o) for s, _, o in allen.triples((None, predicate, None))
-                  if str(s).startswith(str(RGZM)) and local(s) in bf.ROLE_ORDER}
+                  if str(s).startswith(str(ALLEN)) and local(s) in bf.ROLE_ORDER}
         assert mine == theirs, predicate
 
 

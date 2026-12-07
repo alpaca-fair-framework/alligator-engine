@@ -41,10 +41,10 @@ Notation
 --------
 The paper writes alpha, omega for the beginning and ending of X and the capital
 Greek letters for those of Y. Here: `x0`, `x1` for X and `y0`, `y1` for Y.
-`?` -- "no information" -- is the role `rgzm:q` that the Allen block already
+`?` -- "no information" -- is the role `allen:q` that the Allen block already
 carries under the label `questionmark`.
 
-Roles and IRIs are those of `amt_allen_axioms.ttl` (`rgzm:`), so that the two
+Roles and IRIs are those of `amt_allen_axioms.ttl` (`allen:`), so that the two
 files can be loaded together. The axiom identifiers differ (`FIA`, `FSDA`,
 `FRCA`, `FSUB`), so they never collide.
 
@@ -438,49 +438,49 @@ def render(model: Model) -> str:
     add(HEADER)
     add("")
     add("# Concepts")
-    add("rgzm:Event rdf:type amt:Concept .")
-    add("rgzm:Event rdfs:label 'Event' .")
-    add("rgzm:Event amt:placeholder 'name of event' .")
+    add("allen:Event rdf:type amt:Concept .")
+    add("allen:Event rdfs:label 'Event' .")
+    add("allen:Event amt:placeholder 'name of event' .")
     add("")
     add("# Roles")
     for role in ROLE_ORDER:
-        add(f"rgzm:{role} rdf:type amt:Role .")
-        add(f"rgzm:{role} rdfs:label {_quote(LABELS[role])} .")
-        add(f"rgzm:{role} rdfs:domain rgzm:Event .")
-        add(f"rgzm:{role} rdfs:range rgzm:Event .")
-        add(f"rgzm:{role} rdfs:comment {_quote('Allen relations ' + _set_text(role, model))} .")
+        add(f"allen:{role} rdf:type amt:Role .")
+        add(f"allen:{role} rdfs:label {_quote(LABELS[role])} .")
+        add(f"allen:{role} rdfs:domain allen:Event .")
+        add(f"allen:{role} rdfs:range allen:Event .")
+        add(f"allen:{role} rdfs:comment {_quote('Allen relations ' + _set_text(role, model))} .")
     add("")
     add("# InverseAxioms")
     for number, role in enumerate(ROLE_ORDER, start=1):
-        add(f"rgzm:FIA{number:03d} rdf:type amt:InverseAxiom .")
-        add(f"rgzm:FIA{number:03d} amt:antecedent rgzm:{role} .")
-        add(f"rgzm:FIA{number:03d} amt:inverse rgzm:{model.inverse[role]} .")
+        add(f"allen:FIA{number:03d} rdf:type amt:InverseAxiom .")
+        add(f"allen:FIA{number:03d} amt:antecedent allen:{role} .")
+        add(f"allen:FIA{number:03d} amt:inverse allen:{model.inverse[role]} .")
     add("")
     add("# SelfDisjointAxioms")
     for number, role in enumerate(model.self_disjoint, start=1):
-        add(f"rgzm:FSDA{number:03d} rdf:type amt:SelfDisjointAxiom .")
-        add(f"rgzm:FSDA{number:03d} amt:role rgzm:{role} .")
+        add(f"allen:FSDA{number:03d} rdf:type amt:SelfDisjointAxiom .")
+        add(f"allen:FSDA{number:03d} amt:role allen:{role} .")
     add("")
     add("# DisjointAxioms")
     for number, (one, two) in enumerate(model.disjoint, start=1):
-        add(f"rgzm:FDA{number:03d} rdf:type amt:DisjointAxiom .")
-        add(f"rgzm:FDA{number:03d} amt:role1 rgzm:{one} .")
-        add(f"rgzm:FDA{number:03d} amt:role2 rgzm:{two} .")
+        add(f"allen:FDA{number:03d} rdf:type amt:DisjointAxiom .")
+        add(f"allen:FDA{number:03d} amt:role1 allen:{one} .")
+        add(f"allen:FDA{number:03d} amt:role2 allen:{two} .")
     add("")
     add("# SubsumptionAxioms")
     for number, (sub, sup) in enumerate(model.subsumptions, start=1):
-        add(f"rgzm:FSUB{number:03d} rdf:type amt:SubsumptionAxiom .")
-        add(f"rgzm:FSUB{number:03d} amt:subRole rgzm:{sub} .")
-        add(f"rgzm:FSUB{number:03d} amt:superRole rgzm:{sup} .")
+        add(f"allen:FSUB{number:03d} rdf:type amt:SubsumptionAxiom .")
+        add(f"allen:FSUB{number:03d} amt:subRole allen:{sub} .")
+        add(f"allen:FSUB{number:03d} amt:superRole allen:{sup} .")
     add("")
     add("# RoleChainAxioms")
     add("")
     for number, (first, second, result) in enumerate(model.chains, start=1):
-        add(f"rgzm:FRCA{number:04d} rdf:type amt:RoleChainAxiom .")
-        add(f"rgzm:FRCA{number:04d} amt:antecedent1 rgzm:{first} .")
-        add(f"rgzm:FRCA{number:04d} amt:antecedent2 rgzm:{second} .")
-        add(f"rgzm:FRCA{number:04d} amt:consequent rgzm:{result} .")
-        add(f"rgzm:FRCA{number:04d} amt:logic amt:ProductLogic .")
+        add(f"allen:FRCA{number:04d} rdf:type amt:RoleChainAxiom .")
+        add(f"allen:FRCA{number:04d} amt:antecedent1 allen:{first} .")
+        add(f"allen:FRCA{number:04d} amt:antecedent2 allen:{second} .")
+        add(f"allen:FRCA{number:04d} amt:consequent allen:{result} .")
+        add(f"allen:FRCA{number:04d} amt:logic amt:ProductLogic .")
     return "\n".join(out) + "\n"
 
 
@@ -511,7 +511,7 @@ HEADER = """\
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix amt: <http://academic-meta-tool.xyz/vocab#> .
-@prefix rgzm: <http://rgzm.de/datingmechanism#> ."""
+@prefix allen: <http://archaeology.link/ontology/allen#> ."""
 
 
 # ---------------------------------------------------------------------------

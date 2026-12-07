@@ -1,0 +1,857 @@
+[
+  {
+    "@id": "http://archaeology.link/ontology/allen#m",
+    "@type": [
+      "http://academic-meta-tool.xyz/vocab#Role"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Allen relations {m}"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "meets"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ]
+  },
+  {
+    "@id": "http://archaeology.link/ontology/allen",
+    "@type": [
+      "http://www.w3.org/2002/07/owl#Ontology"
+    ],
+    "http://purl.org/dc/elements/1.1/creator": [
+      {
+        "@value": "Florian Thiery (Leibniz-Zentrum für Archäologie)"
+      }
+    ],
+    "http://purl.org/dc/elements/1.1/description": [
+      {
+        "@language": "en",
+        "@value": "Roles of Allen's interval algebra and Freksa's semi-interval relations as Academic Meta Tool terms, and the concept of an event. Before 0.12.0 of alligator-engine they were published as http://rgzm.de/datingmechanism#."
+      }
+    ],
+    "http://purl.org/dc/elements/1.1/licence": [
+      {
+        "@value": "http://creativecommons.org/licenses/by/4.0/"
+      }
+    ],
+    "http://purl.org/dc/elements/1.1/title": [
+      {
+        "@language": "en",
+        "@value": "The Allen roles of the Alligator AMT file"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
+      {
+        "@id": "https://alpaca-fair-framework.github.io/alligator-engine/vocab/#allen-roles"
+      }
+    ]
+  },
+  {
+    "@id": "http://archaeology.link/ontology/allen#ct",
+    "@type": [
+      "http://academic-meta-tool.xyz/vocab#Role"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Allen relations {o, fi, di, si, =, s, d, f, oi}"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "contemporary of"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ]
+  },
+  {
+    "@id": "http://archaeology.link/ontology/allen#fi",
+    "@type": [
+      "http://academic-meta-tool.xyz/vocab#Role"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Allen relations {fi}"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "finished-by"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ]
+  },
+  {
+    "@id": "http://archaeology.link/ontology/allen#d",
+    "@type": [
+      "http://academic-meta-tool.xyz/vocab#Role"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Allen relations {d}"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "during"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ]
+  },
+  {
+    "@id": "http://archaeology.link/ontology/allen#e",
+    "@type": [
+      "http://academic-meta-tool.xyz/vocab#Role"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Allen relations {=}"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "equals"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ]
+  },
+  {
+    "@id": "http://archaeology.link/ontology/allen#sb",
+    "@type": [
+      "http://academic-meta-tool.xyz/vocab#Role"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Allen relations {<, m, o, s, d}"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "survived by"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ]
+  },
+  {
+    "@id": "http://archaeology.link/ontology/allen#b",
+    "@type": [
+      "http://academic-meta-tool.xyz/vocab#Role"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Allen relations {<}"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "before"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ]
+  },
+  {
+    "@id": "http://archaeology.link/ontology/allen#di",
+    "@type": [
+      "http://academic-meta-tool.xyz/vocab#Role"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Allen relations {di}"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "contains"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ]
+  },
+  {
+    "@id": "http://archaeology.link/ontology/allen#yo",
+    "@type": [
+      "http://academic-meta-tool.xyz/vocab#Role"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Allen relations {d, f, oi, mi, >}"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "younger"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ]
+  },
+  {
+    "@id": "http://archaeology.link/ontology/allen#ob",
+    "@type": [
+      "http://academic-meta-tool.xyz/vocab#Role"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Allen relations {<, m, o}"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "older & survived by"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ]
+  },
+  {
+    "@id": "http://archaeology.link/ontology/allen#sd",
+    "@type": [
+      "http://academic-meta-tool.xyz/vocab#Role"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Allen relations {mi, >}"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "succeeds"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ]
+  },
+  {
+    "@id": "http://archaeology.link/ontology/allen#yc",
+    "@type": [
+      "http://academic-meta-tool.xyz/vocab#Role"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Allen relations {d, f, oi}"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "younger contemporary of"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ]
+  },
+  {
+    "@id": "http://archaeology.link/ontology/allen#o",
+    "@type": [
+      "http://academic-meta-tool.xyz/vocab#Role"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Allen relations {o}"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "overlaps"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ]
+  },
+  {
+    "@id": "http://archaeology.link/ontology/allen#a",
+    "@type": [
+      "http://academic-meta-tool.xyz/vocab#Role"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Allen relations {>}"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "after"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ]
+  },
+  {
+    "@id": "http://archaeology.link/ontology/allen#Event",
+    "@type": [
+      "http://academic-meta-tool.xyz/vocab#Concept"
+    ],
+    "http://academic-meta-tool.xyz/vocab#placeholder": [
+      {
+        "@value": "name of event"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "Event"
+      }
+    ]
+  },
+  {
+    "@id": "http://archaeology.link/ontology/allen#bd",
+    "@type": [
+      "http://academic-meta-tool.xyz/vocab#Role"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Allen relations {<, m, o, fi, di, si, =, s, d, f, oi}"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "born before death of"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ]
+  },
+  {
+    "@id": "http://archaeology.link/ontology/allen#bc",
+    "@type": [
+      "http://academic-meta-tool.xyz/vocab#Role"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Allen relations {o, s, d}"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "survived by contemporary of"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ]
+  },
+  {
+    "@id": "http://archaeology.link/ontology/allen#q",
+    "@type": [
+      "http://academic-meta-tool.xyz/vocab#Role"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Allen relations {<, m, o, fi, di, si, =, s, d, f, oi, mi, >}"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "questionmark"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ]
+  },
+  {
+    "@id": "http://archaeology.link/ontology/allen#mi",
+    "@type": [
+      "http://academic-meta-tool.xyz/vocab#Role"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Allen relations {mi}"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "met-by"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ]
+  },
+  {
+    "@id": "http://archaeology.link/ontology/allen#oc",
+    "@type": [
+      "http://academic-meta-tool.xyz/vocab#Role"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Allen relations {o, fi, di}"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "older contemporary of"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ]
+  },
+  {
+    "@id": "http://archaeology.link/ontology/allen#tt",
+    "@type": [
+      "http://academic-meta-tool.xyz/vocab#Role"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Allen relations {fi, =, f}"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "tail to tail with"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ]
+  },
+  {
+    "@id": "http://archaeology.link/ontology/allen#ys",
+    "@type": [
+      "http://academic-meta-tool.xyz/vocab#Role"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Allen relations {oi, mi, >}"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "younger & survives"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ]
+  },
+  {
+    "@id": "http://archaeology.link/ontology/allen#s",
+    "@type": [
+      "http://academic-meta-tool.xyz/vocab#Role"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Allen relations {s}"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "starts"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ]
+  },
+  {
+    "@id": "http://archaeology.link/ontology/allen#ol",
+    "@type": [
+      "http://academic-meta-tool.xyz/vocab#Role"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Allen relations {<, m, o, fi, di}"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "older"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ]
+  },
+  {
+    "@id": "http://archaeology.link/ontology/allen#f",
+    "@type": [
+      "http://academic-meta-tool.xyz/vocab#Role"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Allen relations {f}"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "finishes"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ]
+  },
+  {
+    "@id": "http://archaeology.link/ontology/allen#pr",
+    "@type": [
+      "http://academic-meta-tool.xyz/vocab#Role"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Allen relations {<, m}"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "precedes"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ]
+  },
+  {
+    "@id": "http://archaeology.link/ontology/allen#sv",
+    "@type": [
+      "http://academic-meta-tool.xyz/vocab#Role"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Allen relations {di, si, oi, mi, >}"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "survives"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ]
+  },
+  {
+    "@id": "http://archaeology.link/ontology/allen#si",
+    "@type": [
+      "http://academic-meta-tool.xyz/vocab#Role"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Allen relations {si}"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "started-by"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ]
+  },
+  {
+    "@id": "http://archaeology.link/ontology/allen#oi",
+    "@type": [
+      "http://academic-meta-tool.xyz/vocab#Role"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Allen relations {oi}"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "overlapped-by"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ]
+  },
+  {
+    "@id": "http://archaeology.link/ontology/allen#sc",
+    "@type": [
+      "http://academic-meta-tool.xyz/vocab#Role"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Allen relations {di, si, oi}"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "surviving contemporary of"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ]
+  },
+  {
+    "@id": "http://archaeology.link/ontology/allen#db",
+    "@type": [
+      "http://academic-meta-tool.xyz/vocab#Role"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Allen relations {o, fi, di, si, =, s, d, f, oi, mi, >}"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "died after birth of"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ]
+  },
+  {
+    "@id": "http://archaeology.link/ontology/allen#hh",
+    "@type": [
+      "http://academic-meta-tool.xyz/vocab#Role"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@value": "Allen relations {si, =, s}"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@value": "head to head with"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "http://archaeology.link/ontology/allen#Event"
+      }
+    ]
+  }
+]

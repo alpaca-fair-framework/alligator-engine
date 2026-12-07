@@ -1,0 +1,526 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+   xmlns:vs="http://www.w3.org/2003/06/sw-vocab-status/ns#"
+>
+  <rdf:Description rdf:about="http://www.w3.org/2006/time#intervalDuring">
+    <rdfs:range rdf:resource="http://archaeology.link/ontology#Alligator_Event"/>
+    <rdfs:domain rdf:resource="http://archaeology.link/ontology#Alligator_Event"/>
+    <rdfs:label>d</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:comment>If a proper interval T1 is intervalDuring another proper interval T2, then the beginning of T1 is after the beginning of T2, and the end of T1 is before the end of T2.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#settingName">
+    <rdfs:comment>name of a setting</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>settingName</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#survivedBy">
+    <rdfs:comment xml:lang="en">Freksa (1992) semi-interval relation sb: x1 &lt; y1. Allen relations {&lt;, m, o, s, d}.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/2006/time#TemporalEntity"/>
+    <rdfs:subPropertyOf rdf:resource="http://archaeology.link/ontology#bornBeforeDeathOf"/>
+    <rdfs:label xml:lang="en">Survived by</rdfs:label>
+    <owl:inverseOf rdf:resource="http://archaeology.link/ontology#survives"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2006/time#TemporalEntity"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#headToHeadWith">
+    <rdfs:subPropertyOf rdf:resource="http://archaeology.link/ontology#contemporaryOf"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2006/time#TemporalEntity"/>
+    <rdfs:label xml:lang="en">Head to head with</rdfs:label>
+    <rdfs:comment xml:lang="en">Freksa (1992) semi-interval relation hh: x0 = y0. Allen relations {si, =, s}.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/2006/time#TemporalEntity"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2006/time#intervalFinishes">
+    <rdfs:range rdf:resource="http://archaeology.link/ontology#Alligator_Event"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:comment>If a proper interval T1 is intervalFinishes another proper interval T2, then the beginning of T1 is after the beginning of T2, and the end of T1 is coincident with the end of T2.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://archaeology.link/ontology#Alligator_Event"/>
+    <rdfs:label>f</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#youngerThan">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:comment xml:lang="en">Freksa (1992) semi-interval relation yo: x0 &gt; y0. Allen relations {d, f, oi, mi, &gt;}.</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2006/time#TemporalEntity"/>
+    <rdfs:label xml:lang="en">Younger</rdfs:label>
+    <rdfs:subPropertyOf rdf:resource="http://archaeology.link/ontology#diedAfterBirthOf"/>
+    <owl:inverseOf rdf:resource="http://archaeology.link/ontology#olderThan"/>
+    <rdfs:domain rdf:resource="http://www.w3.org/2006/time#TemporalEntity"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#Alligator_Event">
+    <vs:term_status>stable</vs:term_status>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/2006/time#Interval"/>
+    <rdfs:isDefinedBy rdf:resource="http://leiza-rse.github.io/alligator/vocab/"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label xml:lang="en">Alligator Event</rdfs:label>
+    <rdfs:comment xml:lang="en">A temporal interval or instant.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#nfen">
+    <rdfs:label xml:lang="en">next fixed end neighbour</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <vs:term_status>stable</vs:term_status>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:isDefinedBy rdf:resource="http://leiza-rse.github.io/alligator/vocab/"/>
+    <rdfs:comment xml:lang="en">If the end value is not fixed, the next fixed start neighbour is shown (string).</rdfs:comment>
+    <rdfs:domain rdf:resource="http://archaeology.link/ontology#Alligator_Event"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2006/time#intervalMetBy">
+    <rdfs:label>mi</rdfs:label>
+    <rdfs:comment>If a proper interval T1 is intervalMetBy another proper interval T2, then the beginning of T1 is coincident with the end of T2.</rdfs:comment>
+    <rdfs:range rdf:resource="http://archaeology.link/ontology#Alligator_Event"/>
+    <rdfs:domain rdf:resource="http://archaeology.link/ontology#Alligator_Event"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#olderContemporaryOf">
+    <rdfs:subPropertyOf rdf:resource="http://archaeology.link/ontology#olderThan"/>
+    <rdfs:subPropertyOf rdf:resource="http://archaeology.link/ontology#contemporaryOf"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:comment xml:lang="en">Freksa (1992) semi-interval relation oc: x0 &lt; y0, x1 &gt; y0. Allen relations {o, fi, di}.</rdfs:comment>
+    <rdfs:label xml:lang="en">Older contemporary of</rdfs:label>
+    <rdfs:domain rdf:resource="http://www.w3.org/2006/time#TemporalEntity"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2006/time#TemporalEntity"/>
+    <owl:inverseOf rdf:resource="http://archaeology.link/ontology#youngerContemporaryOf"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#">
+    <rdfs:isDefinedBy>http://leiza-rse.github.io/alligator/vocab/</rdfs:isDefinedBy>
+    <dc:title xml:lang="en">The Alligator Vocabulary</dc:title>
+    <dc:licence>http://creativecommons.org/licenses/by/4.0/</dc:licence>
+    <dc:created>2024-03-26</dc:created>
+    <owl:versionInfo xml:lang="en">Triceratops Edition</owl:versionInfo>
+    <dc:description xml:lang="en">The Alligator Vocabulary</dc:description>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <dc:creator>Florian Thiery (Leibniz-Zentrum für Archäologie)</dc:creator>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2006/time#intervalBefore">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:comment>If a proper interval T1 is intervalBefore another proper interval T2, then the end of T1 is before the beginning of T2.</rdfs:comment>
+    <rdfs:label>b</rdfs:label>
+    <rdfs:domain rdf:resource="http://archaeology.link/ontology#Alligator_Event"/>
+    <rdfs:range rdf:resource="http://archaeology.link/ontology#Alligator_Event"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2006/time#intervalStartedBy">
+    <rdfs:label>si</rdfs:label>
+    <rdfs:range rdf:resource="http://archaeology.link/ontology#Alligator_Event"/>
+    <rdfs:domain rdf:resource="http://archaeology.link/ontology#Alligator_Event"/>
+    <rdfs:comment>If a proper interval T1 is intervalStarted another proper interval T2, then the beginning of T1 is coincident with the beginning of T2, and the end of T1 is after the end of T2.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2006/time#intervalFinishedBy">
+    <rdfs:domain rdf:resource="http://archaeology.link/ontology#Alligator_Event"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>fi</rdfs:label>
+    <rdfs:comment>If a proper interval T1 is intervalFinishedBy another proper interval T2, then the beginning of T1 is before the beginning of T2, and the end of T1 is coincident with the end of T2.</rdfs:comment>
+    <rdfs:range rdf:resource="http://archaeology.link/ontology#Alligator_Event"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#endfixed">
+    <rdfs:label xml:lang="en">end fixed</rdfs:label>
+    <rdfs:comment xml:lang="en">Shows if the end date value is fixed (boolean).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+    <vs:term_status>stable</vs:term_status>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:isDefinedBy rdf:resource="http://leiza-rse.github.io/alligator/vocab/"/>
+    <rdfs:domain rdf:resource="http://archaeology.link/ontology#Alligator_Event"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#youngerContemporaryOf">
+    <rdfs:domain rdf:resource="http://www.w3.org/2006/time#TemporalEntity"/>
+    <rdfs:subPropertyOf rdf:resource="http://archaeology.link/ontology#contemporaryOf"/>
+    <rdfs:subPropertyOf rdf:resource="http://archaeology.link/ontology#youngerThan"/>
+    <rdfs:comment xml:lang="en">Freksa (1992) semi-interval relation yc: x0 &gt; y0, x0 &lt; y1. Allen relations {d, f, oi}.</rdfs:comment>
+    <owl:inverseOf rdf:resource="http://archaeology.link/ontology#olderContemporaryOf"/>
+    <rdfs:label xml:lang="en">Younger contemporary of</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2006/time#TemporalEntity"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#olderThan">
+    <owl:inverseOf rdf:resource="http://archaeology.link/ontology#youngerThan"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:subPropertyOf rdf:resource="http://archaeology.link/ontology#bornBeforeDeathOf"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2006/time#TemporalEntity"/>
+    <rdfs:comment xml:lang="en">Freksa (1992) semi-interval relation ol: x0 &lt; y0. Allen relations {&lt;, m, o, fi, di}.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/2006/time#TemporalEntity"/>
+    <rdfs:label xml:lang="en">Older</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#eigenvalueZ">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>eigenvalueZ</rdfs:label>
+    <rdfs:comment>eigenvalue of the third axis</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#tailToTailWith">
+    <rdfs:domain rdf:resource="http://www.w3.org/2006/time#TemporalEntity"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+    <rdfs:subPropertyOf rdf:resource="http://archaeology.link/ontology#contemporaryOf"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2006/time#TemporalEntity"/>
+    <rdfs:comment xml:lang="en">Freksa (1992) semi-interval relation tt: x1 = y1. Allen relations {fi, =, f}.</rdfs:comment>
+    <rdfs:label xml:lang="en">Tail to tail with</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#nfsn">
+    <rdfs:domain rdf:resource="http://archaeology.link/ontology#Alligator_Event"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label xml:lang="en">next fixed start neighbour</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://leiza-rse.github.io/alligator/vocab/"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <vs:term_status>stable</vs:term_status>
+    <rdfs:comment xml:lang="en">If the start value is not fixed, the next fixed start neighbour is shown (string).</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#youngerAndSurvives">
+    <rdfs:comment xml:lang="en">Freksa (1992) semi-interval relation ys: x0 &gt; y0, x1 &gt; y1. Allen relations {oi, mi, &gt;}.</rdfs:comment>
+    <rdfs:subPropertyOf rdf:resource="http://archaeology.link/ontology#survives"/>
+    <rdfs:subPropertyOf rdf:resource="http://archaeology.link/ontology#youngerThan"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2006/time#TemporalEntity"/>
+    <rdfs:label xml:lang="en">Younger &amp; survives</rdfs:label>
+    <rdfs:domain rdf:resource="http://www.w3.org/2006/time#TemporalEntity"/>
+    <owl:inverseOf rdf:resource="http://archaeology.link/ontology#olderAndSurvivedBy"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#discarded">
+    <rdfs:label>discarded</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:comment>something the analysis left out</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#survives">
+    <rdfs:subPropertyOf rdf:resource="http://archaeology.link/ontology#diedAfterBirthOf"/>
+    <rdfs:domain rdf:resource="http://www.w3.org/2006/time#TemporalEntity"/>
+    <rdfs:label xml:lang="en">Survives</rdfs:label>
+    <owl:inverseOf rdf:resource="http://archaeology.link/ontology#survivedBy"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2006/time#TemporalEntity"/>
+    <rdfs:comment xml:lang="en">Freksa (1992) semi-interval relation sv: x1 &gt; y1. Allen relations {di, si, oi, mi, &gt;}.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#explainedPercentX">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>explainedPercentX</rdfs:label>
+    <rdfs:comment>percentage of the inertia on the first axis</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#olderAndSurvivedBy">
+    <owl:inverseOf rdf:resource="http://archaeology.link/ontology#youngerAndSurvives"/>
+    <rdfs:domain rdf:resource="http://www.w3.org/2006/time#TemporalEntity"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:subPropertyOf rdf:resource="http://archaeology.link/ontology#survivedBy"/>
+    <rdfs:subPropertyOf rdf:resource="http://archaeology.link/ontology#olderThan"/>
+    <rdfs:label xml:lang="en">Older &amp; survived by</rdfs:label>
+    <rdfs:comment xml:lang="en">Freksa (1992) semi-interval relation ob: x0 &lt; y0, x1 &lt; y1. Allen relations {&lt;, m, o}.</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2006/time#TemporalEntity"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/elements/1.1/description">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#DiscardedItem">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:comment>Something the analysis left out: a type or unit under the minimum, a point without a date, a date without a point.</rdfs:comment>
+    <rdfs:label>DiscardedItem</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#setting">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:comment>a setting of the analysis, as a name and a value</rdfs:comment>
+    <rdfs:label>setting</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#caz">
+    <rdfs:label xml:lang="en">ca z</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:isDefinedBy rdf:resource="http://leiza-rse.github.io/alligator/vocab/"/>
+    <vs:term_status>stable</vs:term_status>
+    <rdfs:domain rdf:resource="http://archaeology.link/ontology#Alligator_Event"/>
+    <rdfs:comment xml:lang="en">z-value of the CA (double).</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2006/time#intervalStarts">
+    <rdfs:range rdf:resource="http://archaeology.link/ontology#Alligator_Event"/>
+    <rdfs:domain rdf:resource="http://archaeology.link/ontology#Alligator_Event"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label>s</rdfs:label>
+    <rdfs:comment>If a proper interval T1 is intervalStarts another proper interval T2, then the beginning of T1 is coincident with the beginning of T2, and the end of T1 is before the end of T2.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#contemporaryOf">
+    <rdfs:label xml:lang="en">Contemporary of</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:subPropertyOf rdf:resource="http://archaeology.link/ontology#diedAfterBirthOf"/>
+    <rdfs:subPropertyOf rdf:resource="http://archaeology.link/ontology#bornBeforeDeathOf"/>
+    <rdfs:comment xml:lang="en">Freksa (1992) semi-interval relation ct: x0 &lt; y1, x1 &gt; y0. Allen relations {o, fi, di, si, =, s, d, f, oi}.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/2006/time#TemporalEntity"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2006/time#TemporalEntity"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2006/time#intervalOverlaps">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:comment>If a proper interval T1 is intervalOverlaps another proper interval T2, then the beginning of T1 is before the beginning of T2, the end of T1 is after the beginning of T2, and the end of T1 is before the end of T2.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://archaeology.link/ontology#Alligator_Event"/>
+    <rdfs:range rdf:resource="http://archaeology.link/ontology#Alligator_Event"/>
+    <rdfs:label>o</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#axisTurned">
+    <rdfs:label>axisTurned</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:comment>an axis whose sign was turned by the sign convention</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#unitsKept">
+    <rdfs:comment>units left after the minimum conditions</rdfs:comment>
+    <rdfs:label>unitsKept</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2006/time#intervalEquals">
+    <rdfs:comment>If a proper interval T1 is intervalEquals another proper interval T2, then the beginning of T1 is coincident with the beginning of T2, and the end of T1 is coincident with the end of T2.</rdfs:comment>
+    <rdfs:range rdf:resource="http://archaeology.link/ontology#Alligator_Event"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://archaeology.link/ontology#Alligator_Event"/>
+    <rdfs:label>e</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#nfsnE">
+    <rdfs:comment xml:lang="en">If the end value is not fixed, the next fixed start neighbour is shown.</rdfs:comment>
+    <rdfs:label xml:lang="en">next fixed end neighbour event</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://leiza-rse.github.io/alligator/vocab/"/>
+    <rdfs:range rdf:resource="http://archaeology.link/ontology#Alligator_Event"/>
+    <vs:term_status>stable</vs:term_status>
+    <rdfs:domain rdf:resource="http://archaeology.link/ontology#Alligator_Event"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2006/time#TemporalEntity">
+    <rdfs:label xml:lang="en">Temporal entity</rdfs:label>
+    <rdfs:comment xml:lang="en">A temporal interval or instant</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#explainedPercentY">
+    <rdfs:label>explainedPercentY</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:comment>percentage of the inertia on the second axis</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#CorrespondenceAnalysis">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:comment>The correspondence analysis that turned a table of counts into the coordinates of an AGT file.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Activity"/>
+    <rdfs:label>CorrespondenceAnalysis</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#nfenE">
+    <vs:term_status>stable</vs:term_status>
+    <rdfs:domain rdf:resource="http://archaeology.link/ontology#Alligator_Event"/>
+    <rdfs:label xml:lang="en">next fixed start neighbour event</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:comment xml:lang="en">If the start value is not fixed, the next fixed start neighbour is shown.</rdfs:comment>
+    <rdfs:isDefinedBy rdf:resource="http://leiza-rse.github.io/alligator/vocab/"/>
+    <rdfs:range rdf:resource="http://archaeology.link/ontology#Alligator_Event"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#softwareVersion">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:comment>version of the software that ran the analysis</rdfs:comment>
+    <rdfs:label>softwareVersion</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2006/time#Interval">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:subClassOf rdf:resource="http://www.w3.org/2006/time#TemporalEntity"/>
+    <rdfs:comment xml:lang="en">A temporal entity with an extent or duration</rdfs:comment>
+    <rdfs:label xml:lang="en">Time interval</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2006/time#intervalAfter">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:comment>If a proper interval T1 is intervalAfter another proper interval T2, then the beginning of T1 is after the end of T2.</rdfs:comment>
+    <rdfs:range rdf:resource="http://archaeology.link/ontology#Alligator_Event"/>
+    <rdfs:domain rdf:resource="http://archaeology.link/ontology#Alligator_Event"/>
+    <rdfs:label>a</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#bornBeforeDeathOf">
+    <owl:inverseOf rdf:resource="http://archaeology.link/ontology#diedAfterBirthOf"/>
+    <rdfs:domain rdf:resource="http://www.w3.org/2006/time#TemporalEntity"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:label xml:lang="en">Born before death of</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2006/time#TemporalEntity"/>
+    <rdfs:comment xml:lang="en">Freksa (1992) semi-interval relation bd: x0 &lt; y1. Allen relations {&lt;, m, o, fi, di, si, =, s, d, f, oi}.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#settingValue">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:comment>value of a setting, as text</rdfs:comment>
+    <rdfs:label>settingValue</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/elements/1.1/title">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#survivedByContemporaryOf">
+    <rdfs:range rdf:resource="http://www.w3.org/2006/time#TemporalEntity"/>
+    <rdfs:comment xml:lang="en">Freksa (1992) semi-interval relation bc: x1 &gt; y0, x1 &lt; y1. Allen relations {o, s, d}.</rdfs:comment>
+    <rdfs:domain rdf:resource="http://www.w3.org/2006/time#TemporalEntity"/>
+    <owl:inverseOf rdf:resource="http://archaeology.link/ontology#survivingContemporaryOf"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:subPropertyOf rdf:resource="http://archaeology.link/ontology#survivedBy"/>
+    <rdfs:subPropertyOf rdf:resource="http://archaeology.link/ontology#contemporaryOf"/>
+    <rdfs:label xml:lang="en">Survived by contemporary of</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#datesSha256">
+    <rdfs:label>datesSha256</rdfs:label>
+    <rdfs:comment>SHA-256 of the table of dates as read</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#eigenvalueY">
+    <rdfs:comment>eigenvalue of the second axis</rdfs:comment>
+    <rdfs:label>eigenvalueY</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#discardedReason">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>discardedReason</rdfs:label>
+    <rdfs:comment>why it was left out</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#explainedPercentZ">
+    <rdfs:comment>percentage of the inertia on the third axis</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>explainedPercentZ</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#survivingContemporaryOf">
+    <rdfs:label xml:lang="en">Surviving contemporary of</rdfs:label>
+    <owl:inverseOf rdf:resource="http://archaeology.link/ontology#survivedByContemporaryOf"/>
+    <rdfs:subPropertyOf rdf:resource="http://archaeology.link/ontology#survives"/>
+    <rdfs:subPropertyOf rdf:resource="http://archaeology.link/ontology#contemporaryOf"/>
+    <rdfs:domain rdf:resource="http://www.w3.org/2006/time#TemporalEntity"/>
+    <rdfs:comment xml:lang="en">Freksa (1992) semi-interval relation sc: x0 &lt; y1, x1 &gt; y1. Allen relations {di, si, oi}.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2006/time#TemporalEntity"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#startfixed">
+    <rdfs:isDefinedBy rdf:resource="http://leiza-rse.github.io/alligator/vocab/"/>
+    <rdfs:comment xml:lang="en">Shows if the start date value is fixed (boolean).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+    <rdfs:label xml:lang="en">start fixed</rdfs:label>
+    <vs:term_status>stable</vs:term_status>
+    <rdfs:domain rdf:resource="http://archaeology.link/ontology#Alligator_Event"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#typesKept">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>typesKept</rdfs:label>
+    <rdfs:comment>types left after the minimum conditions</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#NearestFixedNeighbour">
+    <rdf:type rdf:resource="http://w3id.org/fw_ontology/PropagationMethod"/>
+    <rdfs:label>nearest fixed neighbour</rdfs:label>
+    <rdfs:comment>At least one end of an event was floating and taken from its nearest fixed neighbour (Java original).</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#estimatedend">
+    <rdfs:comment xml:lang="en">Estimated Event End Date (double).</rdfs:comment>
+    <rdfs:label xml:lang="en">estimated end date</rdfs:label>
+    <vs:term_status>stable</vs:term_status>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:isDefinedBy rdf:resource="http://leiza-rse.github.io/alligator/vocab/"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+    <rdfs:domain rdf:resource="http://archaeology.link/ontology#Alligator_Event"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#estimatedstart">
+    <rdfs:isDefinedBy rdf:resource="http://leiza-rse.github.io/alligator/vocab/"/>
+    <rdfs:label xml:lang="en">estimated start date</rdfs:label>
+    <rdfs:domain rdf:resource="http://archaeology.link/ontology#Alligator_Event"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:comment xml:lang="en">Estimated Event Start Date (double).</rdfs:comment>
+    <vs:term_status>stable</vs:term_status>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#diedAfterBirthOf">
+    <rdfs:domain rdf:resource="http://www.w3.org/2006/time#TemporalEntity"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2006/time#TemporalEntity"/>
+    <owl:inverseOf rdf:resource="http://archaeology.link/ontology#bornBeforeDeathOf"/>
+    <rdfs:comment xml:lang="en">Freksa (1992) semi-interval relation db: x1 &gt; y0. Allen relations {o, fi, di, si, =, s, d, f, oi, mi, &gt;}.</rdfs:comment>
+    <rdfs:label xml:lang="en">Died after birth of</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#countsSha256">
+    <rdfs:comment>SHA-256 of the table of counts as read</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>countsSha256</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2006/time#intervalOverlappedBy">
+    <rdfs:label>oi</rdfs:label>
+    <rdfs:range rdf:resource="http://archaeology.link/ontology#Alligator_Event"/>
+    <rdfs:domain rdf:resource="http://archaeology.link/ontology#Alligator_Event"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:comment>If a proper interval T1 is intervalOverlappedBy another proper interval T2, then the beginning of T1 is after the beginning of T2, the beginning of T1 is before the end of T2, and the end of T1 is after the end of T2.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#cax">
+    <rdfs:isDefinedBy rdf:resource="http://leiza-rse.github.io/alligator/vocab/"/>
+    <rdfs:label xml:lang="en">ca x</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+    <vs:term_status>stable</vs:term_status>
+    <rdfs:domain rdf:resource="http://archaeology.link/ontology#Alligator_Event"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:comment xml:lang="en">x-value of the CA (double).</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#cay">
+    <rdfs:label xml:lang="en">ca y</rdfs:label>
+    <rdfs:comment xml:lang="en">y-value of the CA (double).</rdfs:comment>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+    <vs:term_status>stable</vs:term_status>
+    <rdfs:domain rdf:resource="http://archaeology.link/ontology#Alligator_Event"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:isDefinedBy rdf:resource="http://leiza-rse.github.io/alligator/vocab/"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#inertia">
+    <rdfs:label>inertia</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:comment>total inertia of the table, the sum of all eigenvalues</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#eventname">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <vs:term_status>stable</vs:term_status>
+    <rdfs:domain rdf:resource="http://archaeology.link/ontology#Alligator_Event"/>
+    <rdfs:label xml:lang="en">event name</rdfs:label>
+    <rdfs:isDefinedBy rdf:resource="http://leiza-rse.github.io/alligator/vocab/"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:comment xml:lang="en">Name of the event (string).</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#entriesRead">
+    <rdfs:comment>type/unit pairs in the table of counts</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>entriesRead</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#GivenInFile">
+    <rdf:type rdf:resource="http://w3id.org/fw_ontology/PropagationMethod"/>
+    <rdfs:comment>Both events are dated in the AGT file; the relation is read from those dates.</rdfs:comment>
+    <rdfs:label>given in file</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2006/time#intervalContains">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:comment>If a proper interval T1 is intervalContains another proper interval T2, then the beginning of T1 is before the beginning of T2, and the end of T1 is after the end of T2.</rdfs:comment>
+    <rdfs:range rdf:resource="http://archaeology.link/ontology#Alligator_Event"/>
+    <rdfs:label>di</rdfs:label>
+    <rdfs:domain rdf:resource="http://archaeology.link/ontology#Alligator_Event"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#discardedKind">
+    <rdfs:label>discardedKind</rdfs:label>
+    <rdfs:comment>what was left out: type, unit, point or date</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2006/time#intervalMeets">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="http://archaeology.link/ontology#Alligator_Event"/>
+    <rdfs:comment>If a proper interval T1 is intervalMeets another proper interval T2, then the end of T1 is coincident with the beginning of T2.</rdfs:comment>
+    <rdfs:range rdf:resource="http://archaeology.link/ontology#Alligator_Event"/>
+    <rdfs:label>m</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#pointsWritten">
+    <rdfs:comment>points written into the AGT file</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>pointsWritten</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://www.w3.org/2003/06/sw-vocab-status/ns#term_status">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#eigenvalueX">
+    <rdfs:comment>eigenvalue of the first axis</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>eigenvalueX</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/elements/1.1/created">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/elements/1.1/licence">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://archaeology.link/ontology#entriesKept">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:comment>pairs left after the minimum conditions</rdfs:comment>
+    <rdfs:label>entriesKept</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/elements/1.1/creator">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+</rdf:RDF>
