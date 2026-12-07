@@ -21,6 +21,7 @@ import subprocess
 import sys
 
 import pytest
+from alligator import freksa as freksa_module
 from alligator.outputs import amt as amt_module
 from alligator.outputs import rdf as rdf_module
 from alligator.outputs import turtle
@@ -63,6 +64,21 @@ D_06_TYPES: dict[str, URIRef] = {
 #: D-16: written by this port and absent from the reference file, because the
 #: web tool calls the one Java method that leaves them out.
 D_16_EXTRA_PREDICATES = (rdf_module.ALLIGATOR.nfsnE, rdf_module.ALLIGATOR.nfenE)
+
+#: The safe semi-interval relations of step S8b, which the reference does not
+#: have: the properties in the Alligator file, the roles in the AMT file.
+SEMI_PREDICATES = tuple(
+    rdf_module.ALLIGATOR[name] for name in freksa_module.PROPERTY_OF_ROLE.values()
+)
+SEMI_ROLES = frozenset(freksa_module.PROPERTY_OF_ROLE)
+
+#: D-23: a chain the reference lacks. D-24: three self-inverse axioms it lacks.
+#: Each is added in full, so the difference from the reference is these triples.
+D_23_ADDED = {"RCA0197": ("fi", "o", "o")}
+D_24_ADDED = {"IA029": "q", "IA030": "e", "IA031": "ct"}
+
+#: What `semi_layer` appends after the Allen block (step S8b), by axiom prefix.
+LAYER_PREFIXES = ("FRCA", "FSUB", "FDA")
 
 #: The AMT vocabulary block the reference repeats in every file and this port
 #: does not write, because AMT.engine loads it itself (PRIMER A4, D-11).
@@ -152,15 +168,19 @@ def translate_alligator(golden: Graph, result) -> set[tuple]:
     return translated
 
 
-def statements(graph: Graph, names: dict[URIRef, str]) -> set[tuple]:
-    """Every reified AMT relation as (subject name, role, object name, weight)."""
+def statements(graph: Graph, names: dict[URIRef, str], *, semi: bool = False) -> set[tuple]:
+    """Every reified AMT relation as (subject name, role, object name, weight).
+
+    Only the Allen relations unless `semi`, which asks for the others.
+    """
     found = set()
     for node in set(graph.subjects(RDF.subject, None)):
         subject = graph.value(node, RDF.subject)
         obj = graph.value(node, RDF.object)
         role = str(graph.value(node, RDF.predicate)).rsplit("#", 1)[-1]
         weight = str(graph.value(node, amt_module.AMT.weight))
-        found.add((names[subject], role, names[obj], weight))
+        if (role in SEMI_ROLES) == semi:
+            found.add((names[subject], role, names[obj], weight))
     return found
 
 
@@ -193,14 +213,22 @@ def test_the_turtle_matches_the_reference_triple_for_triple(
 ):
     ours = set(parse(written_ttl))
     theirs = translate_alligator(parse(golden["ttl"]), romanempire)
-    extra = {triple for triple in ours if triple[1] in D_16_EXTRA_PREDICATES}
+    extra = {
+        triple
+        for triple in ours
+        if triple[1] in (*D_16_EXTRA_PREDICATES, *SEMI_PREDICATES)
+    }
     assert ours - extra == theirs
 
 
 def test_the_potterlimes_turtle_matches_its_reference(potterlimes, golden_potterlimes):
     ours = set(parse(rdf_module.rdf(potterlimes)))
     theirs = translate_alligator(parse(golden_potterlimes["ttl"]), potterlimes)
-    extra = {triple for triple in ours if triple[1] in D_16_EXTRA_PREDICATES}
+    extra = {
+        triple
+        for triple in ours
+        if triple[1] in (*D_16_EXTRA_PREDICATES, *SEMI_PREDICATES)
+    }
     assert ours - extra == theirs
 
 
@@ -310,13 +338,19 @@ def test_the_events_are_the_same_iris_as_in_the_alligator_file(
     assert all(str(subject).startswith(str(rdf_module.EVENT)) for subject in engine)
 
 
-def axioms_of(graph: Graph) -> set[tuple]:
-    """The vocabulary triples: in the reference the events sit here too (D-17)."""
+def axioms_of(graph: Graph, *, layer: bool = False) -> set[tuple]:
+    """The vocabulary triples: in the reference the events sit here too (D-17).
+
+    Without `layer` the Freksa axioms of step S8b are left out, which is what the
+    reference can be compared with.
+    """
     instances = set(graph.subjects(amt_module.AMT.instanceOf, None))
     return {
         (subject, predicate, obj)
         for subject, predicate, obj in graph
-        if str(subject).startswith(str(amt_module.RGZM)) and subject not in instances
+        if str(subject).startswith(str(amt_module.RGZM))
+        and subject not in instances
+        and (layer or not str(subject).rsplit("#", 1)[-1].startswith(LAYER_PREFIXES))
     }
 
 
@@ -348,6 +382,24 @@ def test_the_axioms_are_the_ones_the_reference_carries(golden, written_amt):
         theirs.discard((amt_module.RGZM[axiom], RDF.type, amt_module.AMT.SelfDisjointAxiom))
         theirs.discard((amt_module.RGZM[axiom], amt_module.AMT.role, amt_module.RGZM[role]))
 
+    # D-23 and D-24 add to the reference; take them off ours and compare.
+    for axiom, (first, second, result) in D_23_ADDED.items():
+        for predicate, value in (
+            (RDF.type, amt_module.AMT.RoleChainAxiom),
+            (amt_module.AMT.antecedent1, amt_module.RGZM[first]),
+            (amt_module.AMT.antecedent2, amt_module.RGZM[second]),
+            (amt_module.AMT.consequent, amt_module.RGZM[result]),
+            (amt_module.AMT.logic, amt_module.AMT.ProductLogic),
+        ):
+            ours.remove((amt_module.RGZM[axiom], predicate, value))
+    for axiom, role in D_24_ADDED.items():
+        for predicate, value in (
+            (RDF.type, amt_module.AMT.InverseAxiom),
+            (amt_module.AMT.antecedent, amt_module.RGZM[role]),
+            (amt_module.AMT.inverse, amt_module.RGZM[role]),
+        ):
+            ours.remove((amt_module.RGZM[axiom], predicate, value))
+
     assert ours == theirs
     vocabulary = Namespace(D_11_AMT_NAMESPACE)
     parsed = parse(written_amt)
@@ -355,19 +407,22 @@ def test_the_axioms_are_the_ones_the_reference_carries(golden, written_amt):
 
 
 def test_every_deviation_from_the_reference_block_is_a_registered_one(golden, written_amt):
-    """The other half: the exceptions above hide nineteen triples and add five.
+    """The other half: the exceptions above hide nineteen triples and add nineteen.
 
     Nineteen: each of the seven dropped SelfDisjointAxioms takes both of its
     triples, the `rdf:type` and the `amt:role` (fourteen), and a replaced
     object loses one triple for each of the three flipped consequents and the
-    two inverses. Five, because those replacements are one triple each.
+    two inverses. Nineteen, because the replacements are one triple each (five)
+    and D-23 and D-24 add one chain of five triples and three inverse axioms of
+    three (fourteen).
     """
     ours = axioms_of(parse(written_amt))
     theirs = axioms_of(parse(golden["amt"]))
     dropped = len(D_19_DROPPED_SELF_DISJOINT) + len(D_21_DROPPED_SELF_DISJOINT)
     replaced = len(D_20_FLIPPED_CONSEQUENTS) + len(D_22_SELF_INVERSE)
+    added = 5 * len(D_23_ADDED) + 3 * len(D_24_ADDED)
     assert len(theirs - ours) == 2 * dropped + replaced == 19
-    assert len(ours - theirs) == replaced == 5
+    assert len(ours - theirs) == replaced + added == 19
 
 
 def test_the_axiom_file_holds_what_the_engine_expects():
@@ -381,12 +436,12 @@ def test_the_axiom_file_holds_what_the_engine_expects():
     assert counted == {
         "Concept": 1,
         "Role": 31,
-        "InverseAxiom": 28,
+        "InverseAxiom": 31,
         "SelfDisjointAxiom": 24,
         "DisjointAxiom": 6,
-        "RoleChainAxiom": 126,
+        "RoleChainAxiom": 127,
     }
-    assert len(graph) == 907
+    assert len(graph) == 907 + 5 + 9
 
 
 # --------------------------------------------------------------------------

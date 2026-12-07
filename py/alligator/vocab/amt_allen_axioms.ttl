@@ -3,9 +3,9 @@
 # Extracted in step S3 from the Turtle block hard-coded twice in
 # de.rgzm.alligator.functions.AMTEvents (PRIMER A8, D-11). Both copies in that
 # file are identical and both agree, triple for triple, with the block in the
-# published reference outputs -- except for four corrections, the first two made
+# published reference outputs -- except for six corrections, the first two made
 # in step S6b once running the file through AMT.engine had shown what they do,
-# the others in step S8a:
+# the others in steps S8a and S8b:
 #
 # 1. RCA0105, RCA0119 and RCA0133 carried the inverse role where composing
 #    with `equals` must yield the identity, so `s o e` now gives `s`, `d o e`
@@ -17,11 +17,16 @@
 #    (Freksa 1992, Figure 7), and are gone (PRIMER D-21);
 # 4. IA015 and IA016 declared `hh` and `tt` the inverse of each other. Both
 #    are their own inverse: `hh` = {si, =, s} and `tt` = {fi, =, f} are
-#    unchanged when X and Y are swapped (PRIMER D-22).
+#    unchanged when X and Y are swapped (PRIMER D-22);
+# 5. RCA0197 is new: `fi o o` is `o`, one of the 97 entries of Allen's table that
+#    have a single result, and the only one this file lacked (PRIMER D-23);
+# 6. IA029, IA030 and IA031 are new: `q`, `e` and `ct` are their own inverse,
+#    which the file left out although it has the other 25 such axioms and the
+#    inverse of every other role (PRIMER D-24).
 #
-# Items 3 and 4 were found by deriving Freksa's relations from Figure 7 and
+# Items 3 to 6 were found by deriving Freksa's relations from Figure 7 and
 # comparing (py/alligator/vocab/build_freksa.py, tests/test_freksa.py). The same
-# comparison finds all 126 role chains of this file in agreement.
+# comparison finds all 126 original role chains of this file in agreement.
 #
 # The general AMT vocabulary that precedes this block in the Java source is
 # deliberately not carried over: `amt:Concept rdfs:subClassOf rdfs:Class` and
@@ -256,6 +261,15 @@ rgzm:IA027 amt:inverse rgzm:yc .
 rgzm:IA028 rdf:type amt:InverseAxiom .
 rgzm:IA028 amt:antecedent rgzm:yc .
 rgzm:IA028 amt:inverse rgzm:oc .
+rgzm:IA029 rdf:type amt:InverseAxiom .
+rgzm:IA029 amt:antecedent rgzm:q .
+rgzm:IA029 amt:inverse rgzm:q .
+rgzm:IA030 rdf:type amt:InverseAxiom .
+rgzm:IA030 amt:antecedent rgzm:e .
+rgzm:IA030 amt:inverse rgzm:e .
+rgzm:IA031 rdf:type amt:InverseAxiom .
+rgzm:IA031 amt:antecedent rgzm:ct .
+rgzm:IA031 amt:inverse rgzm:ct .
 
 # SelfDisjointAxioms
 rgzm:SDA003 rdf:type amt:SelfDisjointAxiom .
@@ -959,3 +973,8 @@ rgzm:RCA0196 amt:antecedent1 rgzm:q .
 rgzm:RCA0196 amt:antecedent2 rgzm:q .
 rgzm:RCA0196 amt:consequent rgzm:q .
 rgzm:RCA0196 amt:logic amt:ProductLogic .
+rgzm:RCA0197 rdf:type amt:RoleChainAxiom .
+rgzm:RCA0197 amt:antecedent1 rgzm:fi .
+rgzm:RCA0197 amt:antecedent2 rgzm:o .
+rgzm:RCA0197 amt:consequent rgzm:o .
+rgzm:RCA0197 amt:logic amt:ProductLogic .

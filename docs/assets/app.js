@@ -18,6 +18,7 @@
     { id: "timeline", label: "Timeline", needs: ["timeline"] },
     { id: "graph", label: "Allen graph", needs: ["graph"] },
     { id: "matrix_allen", label: "Allen matrix", needs: ["matrix_allen"] },
+    { id: "matrix_semi", label: "Semi-interval matrix", needs: ["matrix_semi"] },
     { id: "matrix_dist", label: "Distance matrix", needs: ["matrix_dist"] },
     { id: "ttl", label: "Turtle", needs: ["ttl"], text: { key: "ttl", mode: "text/turtle" } },
     { id: "amt_ttl", label: "AMT Turtle", needs: ["amt_ttl"], text: { key: "amt_ttl", mode: "text/turtle" } },
@@ -31,6 +32,8 @@
     graph: "graph (JSON)",
     matrix_allen: "Allen matrix (JSON)",
     matrix_dist: "distance matrix (JSON)",
+    matrix_semi: "semi-interval matrix (JSON)",
+    matrix_semi_csv: "semi-interval matrix (CSV)",
     matrix_allen_csv: "Allen matrix (CSV)",
     matrix_dist_csv: "distance matrix (CSV)",
     ttl: "Alligator Turtle",
@@ -166,15 +169,19 @@
   function showGraph(dataset) {
     return load(dataset.files.graph, "json").then(function (graph) {
       els.canvas.className = "network";
+      // An edge with kind "semi" is a safe semi-interval relation (Freksa):
+      // dashed and in another colour, so it reads apart from the Allen ones.
       var edges = graph.edges.map(function (edge) {
+        var semi = edge.kind === "semi";
         return {
           from: edge.from,
           to: edge.to,
           label: edge.label,
           arrows: "to",
-          color: { color: "#9fd3d3", highlight: "#ffffff" },
+          dashes: semi,
+          color: { color: semi ? "#f4b183" : "#9fd3d3", highlight: "#ffffff" },
           font: { color: "#ffffff", strokeWidth: 0, size: 12 },
-          smooth: { type: "curvedCW", roundness: 0.18 }
+          smooth: { type: "curvedCW", roundness: semi ? 0.35 : 0.18 }
         };
       });
       var nodes = graph.nodes.map(function (node) {
@@ -312,7 +319,7 @@
     var job;
     if (view.id === "timeline") job = showTimeline(dataset);
     else if (view.id === "graph") job = showGraph(dataset);
-    else if (view.id === "matrix_allen" || view.id === "matrix_dist") job = showMatrix(dataset, view.id);
+    else if (view.id.indexOf("matrix_") === 0) job = showMatrix(dataset, view.id);
     else if (view.id === "reasoned") job = showReasoned(dataset);
     else job = showText(dataset, view.text);
     job.then(function () {

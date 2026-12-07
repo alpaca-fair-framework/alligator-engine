@@ -209,6 +209,7 @@ def test_the_file_counts(freksa_graph):
         "Role": 31,
         "InverseAxiom": 31,
         "SelfDisjointAxiom": 24,
+        "DisjointAxiom": 149,
         "SubsumptionAxiom": 52,
         "RoleChainAxiom": 841,
     }
@@ -252,7 +253,7 @@ def allen_graph():
 
 
 def test_every_chain_of_the_allen_block_is_what_freksa_derives(allen_graph, model):
-    """126 of 126, since S6b. The computation vouches for the corrected table."""
+    """127 of 127, since S8b. The computation vouches for the corrected table."""
     derived = {(a, b): c for a, b, c in model.chains}
     chains = [
         (local(g.value(s, AMT.antecedent1)), local(g.value(s, AMT.antecedent2)),
@@ -260,17 +261,17 @@ def test_every_chain_of_the_allen_block_is_what_freksa_derives(allen_graph, mode
         for g in (allen_graph,)
         for s in g.subjects(RDF.type, AMT.RoleChainAxiom)
     ]
-    assert len(chains) == 126
+    assert len(chains) == 127
     assert [c for c in chains if derived[c[0], c[1]] != c[2]] == []
 
 
-def test_the_allen_block_carries_99_of_the_169_fine_compositions(allen_graph, model):
+def test_the_allen_block_carries_100_of_the_169_fine_compositions(allen_graph, model):
     """What it leaves out, stated so that a change to it is a decision.
 
     Of Allen's 169 entries 97 are unique and 3 are the full disjunction, which
-    the block writes as `q`. It carries 96 of the unique ones and all 3 of the
-    full ones; the 70 ambiguous entries are absent, which a formalism without
-    disjunction cannot do otherwise. One unique entry is missing, `fi o -> o`.
+    the block writes as `q`. It carries all 97 unique ones (the last, `fi o`,
+    since D-23) and all 3 of the full ones; the 69 ambiguous entries are absent,
+    which a formalism without disjunction cannot do otherwise.
     """
     table = bf.allen_composition()
     have = {
@@ -279,9 +280,10 @@ def test_the_allen_block_carries_99_of_the_169_fine_compositions(allen_graph, mo
         for s in allen_graph.subjects(RDF.type, AMT.RoleChainAxiom)
     }
     fine = {k: v for k, v in have.items() if k[0] in bf.FINE and k[1] in bf.FINE}
-    assert len(fine) == 99
+    assert len(fine) == 100
     assert sorted(k for k, v in fine.items() if v == "q") == [("a", "b"), ("b", "a"), ("d", "di")]
-    assert [k for k, v in table.items() if len(v) == 1 and k not in fine] == [("fi", "o")]
+    assert [k for k, v in table.items() if len(v) == 1 and k not in fine] == []
+    assert fine["fi", "o"] == "o"
 
 
 def test_the_allen_block_declares_no_inverse_that_freksa_contradicts(allen_graph, model):

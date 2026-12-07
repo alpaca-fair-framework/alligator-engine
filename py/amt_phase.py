@@ -40,13 +40,17 @@ else (`output/<dataset>/amt/`). `*.report.md` (timestamp, absolute input path)
 and `*.html` (a finished pyvis page of a few hundred kilobytes) are not; see
 `.gitignore`.
 
-`--minimal`
------------
-Passed through to the engine. Without an `amt:SubsumptionAxiom` in the input it
-changes nothing, which is the case for the Allen axioms; it is there for the
-Freksa vocabulary of step S8a, where both semantics -- entailment (default) and
-suppression of what a finer role already implies -- can then be compared on the
-same data.
+Minimal or entailment
+---------------------
+The engine knows two readings of an `amt:SubsumptionAxiom`. Entailment spells
+the hierarchy out: every fine edge also yields every coarser one above it.
+Minimal suppresses an inferred edge when a finer role already relates the same
+pair. With the Freksa axioms in the input (step S8b) that is the difference
+between about 600 edges and about 100 for twelve events, so the phase runs
+**minimal** by default (PRIMER A4) and `--entailment` asks for the complete
+closure. The consistency check runs on the graph that is exported; asserted
+edges are never suppressed, so a contradiction between an asserted Allen and an
+asserted semi-interval relation is found either way.
 
 Consistency violations
 ----------------------
@@ -99,9 +103,11 @@ OUTPUT_SUFFIXES = (
     ".report.md",
 )
 
-#: Text outputs that the engine writes with CRLF. Rewritten to LF so the files
-#: match the rest of the repository (PRIMER A3, `outputs/files.py`).
-CRLF_SUFFIXES = (".nodes.csv", ".edges.csv")
+#: The four data files, which the engine writes with CRLF on Windows (the two
+#: CSVs on every platform, the Turtle and the Cypher file because it opens them
+#: in text mode). Rewritten to LF so the working tree matches the repository
+#: (PRIMER A3, `outputs/files.py`).
+CRLF_SUFFIXES = (".nodes.csv", ".edges.csv", ".reasoned.ttl", ".cypher")
 
 #: A violation that would follow from the axiom block rather than from our
 #: data. Every self-loop does: it means the block derives reflexivity for a
@@ -120,7 +126,7 @@ def run(ttl: Path, out_dir: Path, args) -> list[Path]:
     out_dir = Path(out_dir)
     strict = getattr(args, "strict", False)
     verbose = getattr(args, "verbose", False)
-    minimal = getattr(args, "minimal", False)
+    minimal = not getattr(args, "entailment", False)
 
     if not ttl.is_file():
         raise AlligatorError(
@@ -164,7 +170,7 @@ def engine_version() -> str | None:
 
 
 def invoke(
-    ttl: Path, out_dir: Path, *, verbose: bool, minimal: bool = False
+    ttl: Path, out_dir: Path, *, verbose: bool, minimal: bool = True
 ) -> list[str]:
     """Run the engine in a subprocess and return its output, line by line.
 
@@ -237,8 +243,8 @@ def review(lines: list[str], *, strict: bool) -> None:
 def normalise_newlines(paths: list[Path]) -> None:
     """Rewrite the engine's CRLF exports to LF, in place.
 
-    Only the two CSV files are affected; `csv.writer` on the engine's side
-    writes `\\r\\n` on every platform. Git would normalise them on commit
+    All four data files, because a Windows run writes CRLF into each of them
+    (`csv.writer` does so on every platform). Git normalises them on commit
     anyway (`.gitattributes`), but the promise of part A3 is about the working
     tree, not about the index.
     """

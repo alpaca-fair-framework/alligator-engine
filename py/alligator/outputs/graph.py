@@ -38,6 +38,15 @@ def edges(result: Result) -> list[dict]:
             sign = result.relation(one.id, other.id)
             if sign is not None:
                 out.append({"from": one.id, "to": other.id, "label": sign})
+    # Then the safe semi-interval relations (step S8c). The Allen edges keep
+    # the Java shape, so the page can tell the two apart by `kind`.
+    for one in result.events:
+        for other in result.events:
+            role = result.semi_relation(one.id, other.id)
+            if role is not None:
+                out.append(
+                    {"from": one.id, "to": other.id, "label": role, "kind": "semi"}
+                )
     return out
 
 

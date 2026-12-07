@@ -48,9 +48,28 @@ Roles and IRIs are those of `amt_allen_axioms.ttl` (`rgzm:`), so that the two
 files can be loaded together. The axiom identifiers differ (`FIA`, `FSDA`,
 `FRCA`, `FSUB`), so they never collide.
 
-Not written: `amt:DisjointAxiom`. Pairs of fine relations are disjoint, and so
-are many pairs of neighbourhoods; which of them deserve an axiom is a question
-about what the consistency check should catch, not about what Freksa derives.
+Disjointness (step S8b)
+-----------------------
+Two of the 29 relations are disjoint exactly when their Allen sets are, and an
+edge pair that carries two disjoint roles is a contradiction the engine's
+consistency check can report. That is what makes the estimated Allen relation
+and the safe Freksa relation of one pair checkable against each other. The file
+declares one `amt:DisjointAxiom` per unordered pair of disjoint relations, 149
+of them: every pair between a fine relation and a neighbourhood and every pair
+of neighbourhoods. Pairs of two fine relations are not written, because the
+Allen block has an opinion of its own on them (it declares six pairs, the Java
+original's choice); completing those 74 is a decision about the Allen block,
+not about Freksa (PRIMER, part D).
+
+Second output (step S8c)
+------------------------
+`semi_intervals.ttl` declares the 15 neighbourhoods as OWL properties in the
+Alligator namespace, for the Alligator Turtle: `:olderThan`, `:survivedBy`, and
+so on. OWL-Time has no counterpart, since it knows intervals and not
+semi-intervals. Each carries its Allen set and constraints in `rdfs:comment`,
+its inverse (or `owl:SymmetricProperty`), and `rdfs:subPropertyOf` along the
+covering pairs of the lattice. It is a fragment for the LADO core (PRIMER A9)
+and has no `owl:Ontology` header of its own.
 """
 
 from __future__ import annotations
@@ -63,6 +82,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 OUTPUT = HERE / "freksa_axioms.ttl"
+VOCABULARY = HERE / "semi_intervals.ttl"
 
 # ---------------------------------------------------------------------------
 # Typed from the paper
@@ -129,6 +149,20 @@ LABELS = {
 #: (Freksa, p. 28), so they carry no chain axioms.
 INPUT_ONLY = ("pr", "sd")
 
+#: The OWL property of each neighbourhood in the Alligator namespace (LADO).
+#: `?` has none -- nothing is said -- and neither have `pr` and `sd`, which are
+#: never the safe relation of a pair. Checked against `lado.ttl`, `TiGeR.ttl`
+#: and TiGeR's example data on 2026-12-07: none of the names occurs there.
+LADO_NAMES = {
+    "ol": "olderThan", "yo": "youngerThan", "hh": "headToHeadWith",
+    "tt": "tailToTailWith", "sv": "survives", "sb": "survivedBy",
+    "bd": "bornBeforeDeathOf", "db": "diedAfterBirthOf",
+    "ob": "olderAndSurvivedBy", "ys": "youngerAndSurvives",
+    "sc": "survivingContemporaryOf", "bc": "survivedByContemporaryOf",
+    "oc": "olderContemporaryOf", "yc": "youngerContemporaryOf",
+    "ct": "contemporaryOf",
+}  # fmt: skip
+
 #: Counts the paper and the work plan state; `derive` fails if they do not come
 #: out. They are the evidence that the computation reproduces the paper.
 EXPECTED = {
@@ -136,6 +170,7 @@ EXPECTED = {
     "subset pairs among the 29": 137,
     "covering pairs among the 29": 46,
     "roles that may be self-disjoint among the 29": 22,
+    "disjoint pairs among the 29": 227,
 }
 
 
@@ -242,6 +277,8 @@ class Model:
         self.self_disjoint: list[str] = []
         self.chains: list[tuple[str, str, str]] = []
         self.subsumptions: list[tuple[str, str]] = []
+        #: Unordered pairs of disjoint relations, fine-fine pairs left out.
+        self.disjoint: list[tuple[str, str]] = []
         self.subset_pairs: list[tuple[str, str]] = []
 
     @property
@@ -307,6 +344,18 @@ def derive() -> Model:
     model.counts["roles that may be self-disjoint among the 29"] = sum(
         1 for r in system if "e" not in model.sets[r]
     )
+
+    # 4b. Disjointness: no Allen relation in common. Of the 227 pairs, those
+    # between two fine relations stay with the Allen block (see the docstring).
+    disjoint = [
+        (one, two)
+        for one, two in itertools.combinations(system, 2)
+        if not model.sets[one] & model.sets[two]
+    ]
+    model.counts["disjoint pairs among the 29"] = len(disjoint)
+    model.disjoint = [
+        (one, two) for one, two in disjoint if not (one in FINE and two in FINE)
+    ]
 
     # 5. Subsumption: proper subsets, and of those the covering pairs.
     lattice = [r for r in ROLE_ORDER if r in system]
@@ -405,6 +454,12 @@ def render(model: Model) -> str:
         add(f"rgzm:FSDA{number:03d} rdf:type amt:SelfDisjointAxiom .")
         add(f"rgzm:FSDA{number:03d} amt:role rgzm:{role} .")
     add("")
+    add("# DisjointAxioms")
+    for number, (one, two) in enumerate(model.disjoint, start=1):
+        add(f"rgzm:FDA{number:03d} rdf:type amt:DisjointAxiom .")
+        add(f"rgzm:FDA{number:03d} amt:role1 rgzm:{one} .")
+        add(f"rgzm:FDA{number:03d} amt:role2 rgzm:{two} .")
+    add("")
     add("# SubsumptionAxioms")
     for number, (sub, sup) in enumerate(model.subsumptions, start=1):
         add(f"rgzm:FSUB{number:03d} rdf:type amt:SubsumptionAxiom .")
@@ -436,7 +491,9 @@ HEADER = """\
 # never the result of a composition. 31 inverse axioms, one per role. 24 self-
 # disjoint axioms: exactly the roles whose Allen set does not contain `=`.
 # 841 role chains: the full 29 x 29 composition, closed in the 29. Subsumption
-# axioms: only the covering pairs; AMT.engine >= 0.3 forms the closure.
+# axioms: only the covering pairs; AMT.engine >= 0.3 forms the closure. 149
+# disjoint axioms: the pairs of disjoint relations except those between two
+# fine relations (step S8b).
 #
 # Roles and IRIs are those of amt_allen_axioms.ttl, so the two can be loaded
 # together; axiom identifiers carry an F and never collide with its.
@@ -451,6 +508,68 @@ HEADER = """\
 
 
 # ---------------------------------------------------------------------------
+# The OWL vocabulary of the neighbourhoods
+# ---------------------------------------------------------------------------
+VOCABULARY_HEADER = """\
+# The 15 semi-interval neighbourhoods of Freksa (1992) as OWL properties.
+#
+# GENERATED by py/alligator/vocab/build_freksa.py -- do not edit (PRIMER S8c).
+# A fragment for the LADO core, in the namespace the Alligator vocabulary
+# already uses; it has no owl:Ontology header, so it can be loaded next to
+# alligator.ttl without adding a fourth ontology under one IRI (PRIMER A9).
+# Each property is one of Freksa's relations, written between two events whose
+# endpoints are known well enough to say it and no better: the relation holds
+# whatever the unknown endpoints turn out to be. `rdfs:comment` gives the set of
+# Allen relations and the constraints on the endpoints; `rdfs:subPropertyOf`
+# follows the covering pairs of the lattice among the 15.
+
+@prefix : <http://archaeology.link/ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix time: <http://www.w3.org/2006/time#> ."""
+
+
+def _sentence_case(text: str) -> str:
+    return text[0].upper() + text[1:]
+
+
+def render_vocabulary(model: Model) -> str:
+    """The 15 properties, in the order of `ROLE_ORDER`."""
+    named = [r for r in ROLE_ORDER if r in LADO_NAMES]
+    constraints = {
+        ("q" if mnemonic == "?" else mnemonic): text for mnemonic, _, text in FIGURE_7
+    }
+    covers_among_named = [
+        (sub, sup)
+        for sub, sup in model.subsumptions
+        if sub in LADO_NAMES and sup in LADO_NAMES
+    ]
+    out = [VOCABULARY_HEADER, ""]
+    for role in named:
+        name = LADO_NAMES[role]
+        inverse = model.inverse[role]
+        out.append(f"###  http://archaeology.link/ontology#{name}")
+        out.append(f":{name} rdf:type owl:ObjectProperty ;".replace("rdf:type", "a"))
+        if inverse == role:
+            out[-1] = f":{name} a owl:ObjectProperty , owl:SymmetricProperty ;"
+        else:
+            out.append(f"    owl:inverseOf :{LADO_NAMES[inverse]} ;")
+        for sub, sup in covers_among_named:
+            if sub == role:
+                out.append(f"    rdfs:subPropertyOf :{LADO_NAMES[sup]} ;")
+        out.append("    rdfs:domain time:TemporalEntity ;")
+        out.append("    rdfs:range time:TemporalEntity ;")
+        out.append(f"    rdfs:label {_quote(_sentence_case(LABELS[role]))}@en ;")
+        comment = (
+            f"Freksa (1992) semi-interval relation {role}: "
+            f"{constraints[role]}. Allen relations {_set_text(role, model)}."
+        )
+        out.append(f"    rdfs:comment {_quote(comment)}@en .")
+        out.append("")
+    return "\n".join(out)
+
+
+# ---------------------------------------------------------------------------
 # Command line
 # ---------------------------------------------------------------------------
 def main(argv: list[str] | None = None) -> int:
@@ -458,20 +577,25 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--check",
         action="store_true",
-        help="write nothing; exit 1 if freksa_axioms.ttl differs from what is derived",
+        help="write nothing; exit 1 if a generated file differs from what is derived",
     )
     args = parser.parse_args(argv)
 
-    text = render(derive())
+    model = derive()
+    outputs = {OUTPUT: render(model), VOCABULARY: render_vocabulary(model)}
     if args.check:
-        current = OUTPUT.read_bytes() if OUTPUT.is_file() else b""
-        if current != text.encode("utf-8"):
-            print(f"{OUTPUT.name} is stale; run python {Path(__file__).name}", file=sys.stderr)
-            return 1
-        return 0
+        stale = [
+            path
+            for path, text in outputs.items()
+            if (path.read_bytes() if path.is_file() else b"") != text.encode("utf-8")
+        ]
+        for path in stale:
+            print(f"{path.name} is stale; run python {Path(__file__).name}", file=sys.stderr)
+        return 1 if stale else 0
 
-    OUTPUT.write_bytes(text.encode("utf-8"))  # LF, UTF-8 without BOM (PRIMER A3)
-    print(f"wrote {OUTPUT}")
+    for path, text in outputs.items():
+        path.write_bytes(text.encode("utf-8"))  # LF, UTF-8 without BOM (PRIMER A3)
+        print(f"wrote {path}")
     return 0
 
 

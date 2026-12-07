@@ -9,6 +9,10 @@ the dated interval, which end was fixed, and where a floating end got its date
 from -- and then the Allen relations as OWL-Time properties. Both parts are in
 AGT file order, as every other output is.
 
+After the Allen relations come the safe semi-interval relations of step S8b,
+as properties of the Alligator namespace (`vocab/semi_intervals.ttl`); the
+reference file has none.
+
 Four things differ from the reference file, all four registered in PRIMER A8:
 
 * the class is `alligator:Alligator_Event`, the one the Triceratops Edition of
@@ -33,6 +37,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from alligator import allen as allen_module
+from alligator import freksa
 from alligator.model import Event, Result
 from alligator.outputs import files, turtle
 from rdflib import Literal, Namespace, URIRef
@@ -118,6 +123,15 @@ def document(result: Result) -> turtle.Document:
             if sign is not None:
                 doc.add(
                     iri(one.id), URIRef(allen_module.property_of(sign)), iri(other.id)
+                )
+    # The safe semi-interval relations, after the Allen ones and in the same
+    # file order (step S8c). They are declared in `vocab/semi_intervals.ttl`.
+    for one in result.events:
+        for other in result.events:
+            role = result.semi_relation(one.id, other.id)
+            if role is not None:
+                doc.add(
+                    iri(one.id), ALLIGATOR[freksa.PROPERTY_OF_ROLE[role]], iri(other.id)
                 )
     return doc
 

@@ -74,15 +74,17 @@ def test_a_missing_input_names_the_phase_that_writes_it(tmp_path):
         amt_phase.run(tmp_path / "romanempire_amt.ttl", tmp_path / "amt", options())
 
 
-def test_the_csv_exports_are_rewritten_to_lf(tmp_path):
-    csv = tmp_path / "x.nodes.csv"
-    csv.write_bytes(b"iri,label\r\nae:a,Galba\r\n")
-    keep = tmp_path / "x.reasoned.ttl"
+def test_the_four_data_files_are_rewritten_to_lf_and_the_rest_is_left_alone(tmp_path):
+    names = ("x.nodes.csv", "x.edges.csv", "x.reasoned.ttl", "x.cypher")
+    for name in names:
+        (tmp_path / name).write_bytes(b"a\r\nb\r\n")
+    keep = tmp_path / "x.report.md"
     keep.write_bytes(b"# left alone\r\n")
 
-    amt_phase.normalise_newlines([csv, keep])
+    amt_phase.normalise_newlines([tmp_path / name for name in (*names, "x.report.md")])
 
-    assert csv.read_bytes() == b"iri,label\nae:a,Galba\n"
+    for name in names:
+        assert (tmp_path / name).read_bytes() == b"a\nb\n", name
     assert keep.read_bytes() == b"# left alone\r\n"
 
 
@@ -204,9 +206,9 @@ def test_the_phase_no_longer_pins_a_hash_seed(captured, tmp_path):
     assert "env" not in kwargs, "the child inherits the environment unchanged"
 
 
-def test_minimal_is_passed_to_the_engine_only_when_asked(captured, tmp_path):
+def test_minimal_is_the_default_and_entailment_has_to_be_asked_for(captured, tmp_path):
     amt_phase.invoke(tmp_path / "x_amt.ttl", tmp_path, verbose=False)
-    amt_phase.invoke(tmp_path / "x_amt.ttl", tmp_path, verbose=False, minimal=True)
-    plain, minimal = captured[0][0], captured[1][0]
-    assert "--minimal" not in plain
-    assert minimal[-1] == "--minimal"
+    amt_phase.invoke(tmp_path / "x_amt.ttl", tmp_path, verbose=False, minimal=False)
+    default, entailment = captured[0][0], captured[1][0]
+    assert default[-1] == "--minimal"
+    assert "--minimal" not in entailment

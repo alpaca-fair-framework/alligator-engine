@@ -16,7 +16,8 @@ reasons over it.
 > against the reference outputs of the Java tool. The `amt` phase hands the
 > last of them to AMT.engine and closes the Alpaka chain (step S6), and the
 > `docs` phase assembles the static viewer for GitHub Pages (step S4). Freksa's
-> semi-interval relations are available as a second AMT vocabulary (step S8a).
+> semi-interval relations are the second AMT vocabulary (step S8a) and, where the
+> file leaves a date open, a second relation next to the Allen one (S8b, S8c).
 > Still missing is the correspondence analysis that writes an `*.agt` (S5);
 > that phase points at the step of the work plan that implements it. See
 > [`PRIMER.md`](PRIMER.md).
@@ -35,10 +36,31 @@ coordinates and a date range per event, the tool
 1. dates every event whose start or end is unknown from its nearest fixed
    neighbour in CA space,
 2. derives the Allen interval relation between every pair of events,
-3. writes the result as a vis.js timeline, a vis.js graph, two matrices, a
+3. derives, from the dates the file actually gives, the *safe* semi-interval
+   relation of Freksa (1992) between the same pairs,
+4. writes the result as a vis.js timeline, a vis.js graph, three matrices, a
    Neo4j Cypher script, RDF/Turtle and AMT Turtle,
-4. and draws the first four of those as figures, each as SVG and as a 300 dpi
+5. and draws the first four of those as figures, each as SVG and as a 300 dpi
    JPEG, for use outside a browser.
+
+### Two relations for one pair
+
+Step 1 fills in a missing start or end with the date of the nearest fixed
+neighbour in CA space. Step 2 then treats that estimate like a measurement.
+Step 3 does not use it: it compares only the ends both events really have,
+and what that leaves open is the set of Allen relations still possible. By
+Freksa's Figure 7 that set is always one of 29 relations, from `<` to `?` for
+"nothing known". The two are independent derivations from one input, which makes
+the second a check on the first: the estimated Allen relation has to lie inside
+the safe one, and a run warns when it does not. Of the two datasets, `potterlimes`
+gains eight edges (`NoordzeeKust`, dated from 120 to unknown, is *older* or
+*younger contemporary of* four events each); `romanempire` gains none.
+
+A pair appears in the output twice only where the safe relation is coarser than
+a single Allen relation. It is written as the OWL properties of
+`vocab/semi_intervals.ttl` in the Alligator Turtle, as roles of the Freksa
+vocabulary in the AMT Turtle, as edges with `"kind": "semi"` in the graph, as
+extra relationships in the Cypher file, and as its own matrix.
 
 ## Repository structure
 
@@ -56,6 +78,7 @@ alligator-py/
 │   │   ├── agt.py           AGT reader and writer
 │   │   ├── model.py         the event record
 │   │   ├── allen.py         Allen interval algebra
+│   │   ├── freksa.py        safe semi-interval relation of a pair
 │   │   ├── ids.py           deterministic identifiers
 │   │   ├── core.py          the transformation
 │   │   ├── outputs/         one module per output format
@@ -120,9 +143,10 @@ python py/main.py amt        --dataset romanempire
 `docs` copies what the page shows from `output/` to `docs/data/`; view the site
 locally with `python -m http.server -d docs` (opening `index.html` directly is
 blocked by the browser's `fetch` rules). Freksa's vocabulary is rebuilt with
-`python py/alligator/vocab/build_freksa.py`.
+`python py/alligator/vocab/build_freksa.py` (it writes `freksa_axioms.ttl` and
+`semi_intervals.ttl`).
 
-Useful flags: `--verbose`, `--strict`, `--dataset NAME`, `--out DIR`, `--docs-dir DIR`, `--minimal` (`amt`). The
+Useful flags: `--verbose`, `--strict`, `--dataset NAME`, `--out DIR`, `--docs-dir DIR`, `--entailment` (`amt`). The
 `alligator` phase additionally takes `--floating-value`, `--dimensions`,
 `--formats`, `--dpi`, `--max-neighbour-distance` and `--random-ids`. `all`
 takes `--with-amt`.
@@ -180,10 +204,10 @@ D-19 and D-20.
 they are byte-identical across runs and hash seeds -- the engine applies its
 axioms in sorted order, so the `amt:provenance` lists no longer follow string
 hashing. The run report (timestamp, absolute input path) and the finished
-pyvis page (`*.html`) are git-ignored. `--minimal` is passed through to the
-engine; it only has an effect once the input carries
-`amt:SubsumptionAxiom`, which the Freksa vocabulary of step S8a does. See
-`PRIMER.md`, D-18 and S6c.
+pyvis page (`*.html`) are git-ignored. The engine runs with `--minimal`: of the
+roles a finer one implies it keeps only the finest, which with the Freksa axioms
+is about a hundred edges per dataset instead of six hundred. `--entailment`
+gives the complete closure. See `PRIMER.md`, D-18, S6c and S8b.
 
 ## The AGT format
 

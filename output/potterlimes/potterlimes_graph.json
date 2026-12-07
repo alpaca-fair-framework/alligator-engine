@@ -313,6 +313,54 @@
       "from": "eZWCSP56Y",
       "to": "eFECDTHNZ",
       "label": "fi"
+    },
+    {
+      "from": "eQ2R6SEVH",
+      "to": "eFECDTHNZ",
+      "label": "oc",
+      "kind": "semi"
+    },
+    {
+      "from": "e5M7GWB3A",
+      "to": "eFECDTHNZ",
+      "label": "oc",
+      "kind": "semi"
+    },
+    {
+      "from": "eNICCMT3N",
+      "to": "eFECDTHNZ",
+      "label": "oc",
+      "kind": "semi"
+    },
+    {
+      "from": "eFECDTHNZ",
+      "to": "eQ2R6SEVH",
+      "label": "yc",
+      "kind": "semi"
+    },
+    {
+      "from": "eFECDTHNZ",
+      "to": "e5M7GWB3A",
+      "label": "yc",
+      "kind": "semi"
+    },
+    {
+      "from": "eFECDTHNZ",
+      "to": "eNICCMT3N",
+      "label": "yc",
+      "kind": "semi"
+    },
+    {
+      "from": "eFECDTHNZ",
+      "to": "eZWCSP56Y",
+      "label": "yc",
+      "kind": "semi"
+    },
+    {
+      "from": "eZWCSP56Y",
+      "to": "eFECDTHNZ",
+      "label": "oc",
+      "kind": "semi"
     }
   ]
 }

@@ -140,11 +140,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     amt_group = parser.add_argument_group("amt phase")
     amt_group.add_argument(
-        "--minimal",
+        "--entailment",
         action="store_true",
         help=(
-            "pass --minimal to AMT.engine: suppress inferred edges that a finer "
-            "role already implies; no effect without amt:SubsumptionAxiom"
+            "run AMT.engine with entailment instead of --minimal: keep every "
+            "coarser edge a finer one implies (about six times as many edges)"
         ),
     )
 

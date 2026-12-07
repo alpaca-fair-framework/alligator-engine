@@ -23,6 +23,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from alligator import freksa
 from alligator.model import Result
 from alligator.outputs import files
 
@@ -70,6 +71,13 @@ def statements(result: Result) -> list[str]:
             sign = result.relation(one.id, other.id)
             if sign is not None:
                 lines.append(f"MERGE ({one.id})-[:{RELATION_NAMES[sign]}]->({other.id})")
+    # The safe semi-interval relations, after the Allen ones (step S8c).
+    for one in result.events:
+        for other in result.events:
+            role = result.semi_relation(one.id, other.id)
+            if role is not None:
+                name = freksa.CYPHER_OF_ROLE[role]
+                lines.append(f"MERGE ({one.id})-[:{name}]->({other.id})")
     lines.append("RETURN " + ",".join(result.ids))
     return lines
 

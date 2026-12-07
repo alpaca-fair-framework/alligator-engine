@@ -3,10 +3,11 @@
 Port of de.rgzm.alligator.functions.Alligator.
 
 `calculate` takes a parsed AGT file and returns a `Result`; it touches no files
-and writes no output (PRIMER A3). The four steps are the ones the Java
+and writes no output (PRIMER A3). The first four steps are the ones the Java
 `calculate` runs in the same order: build the events, measure every pair, date
 the floating ends from their nearest fixed neighbour, then read the Allen sign
-off every pair of dated intervals.
+off every pair of dated intervals. The fifth is new (step S8b): the safe
+semi-interval relation of every pair, from the ends the file actually gives.
 
 Implemented in steps S1 to S3 of the work plan -- see PRIMER.md, part C.
 """
@@ -17,7 +18,7 @@ import logging
 from pathlib import Path
 
 from alligator import agt as agt_module
-from alligator import allen, ids
+from alligator import allen, freksa, ids
 from alligator.agt import AgtFile, AgtRow
 from alligator.model import Event, Result
 
@@ -229,6 +230,26 @@ def calculate(
                 row[other.id] = sign
         relations[one.id] = row
 
+    # 5. The safe semi-interval relations, from the ends the file gives and from
+    # nothing else (step S8b), and the check that the estimate lies inside them.
+    semi: dict[str, dict[str, str]] = {}
+    for one in events:
+        row = {}
+        for other in events:
+            if one.id == other.id:
+                continue
+            role = freksa.written_role(one, other)
+            if role is not None:
+                row[other.id] = role
+            sign = relations[one.id].get(other.id)
+            if sign is not None and freksa.contradicts(one, other, sign):
+                warnings.add(
+                    f"{one.name} {sign} {other.name}: the estimate lies outside the "
+                    f"safe relation {freksa.safe_role(one, other)!r} that the dates "
+                    "in the file give; dating has contradicted the data (PRIMER S8b)"
+                )
+        semi[one.id] = row
+
     return Result(
         events=tuple(events),
         distances=distances,
@@ -237,6 +258,7 @@ def calculate(
         weights_given=given,
         floating_value=marker,
         warnings=tuple(warnings.messages),
+        semi=semi,
     )
 
 

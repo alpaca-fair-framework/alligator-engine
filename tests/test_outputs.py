@@ -23,6 +23,7 @@ import re
 
 import pytest
 from alligator import allen as allen_module
+from alligator import freksa as freksa_module
 from alligator.core import AlligatorError, parse_formats, write
 from alligator.outputs import cypher as cypher_module
 from alligator.outputs import graph as graph_module
@@ -73,6 +74,12 @@ def read_cypher(text: str):
         else:
             raise AssertionError(f"unparsed Cypher line: {line!r}")
     return names, relations, returned
+
+
+def without_semi(text: str) -> str:
+    """A Cypher file minus the semi-interval relationships of step S8c."""
+    semi = tuple(f"[:{name}]" for name in freksa_module.CYPHER_OF_ROLE.values())
+    return "\n".join(line for line in text.split("\n") if not any(n in line for n in semi))
 
 
 def cells(matrix):
@@ -292,6 +299,8 @@ def test_potterlimes_writes_every_format(potterlimes, tmp_path):
         "potterlimes_matrix_allen.json",
         "potterlimes_matrix_dist.csv",
         "potterlimes_matrix_dist.json",
+        "potterlimes_matrix_semi.csv",
+        "potterlimes_matrix_semi.json",
         "potterlimes_timeline.json",
     ]
 
@@ -312,9 +321,9 @@ def test_the_potterlimes_reference_is_the_same_input(root, golden_potterlimes):
     """Same AGT as `data/potterlimes/`, bar the header names the parser ignores."""
     ours = (root / "data" / "potterlimes" / "potterlimes.agt").read_text(encoding="utf-8")
     theirs = golden_potterlimes["agt"]
-    strip = lambda text: [
-        line for line in text.replace("\r\n", "\n").strip().split("\n")
-    ]
+    def strip(text: str) -> list[str]:
+        return text.replace("\r\n", "\n").strip().split("\n")
+
     mine, other = strip(ours), strip(theirs)
     assert len(mine) == len(other)
     differing = [index for index, (a, b) in enumerate(zip(mine, other)) if a != b]
@@ -326,7 +335,7 @@ def test_the_potterlimes_reference_is_the_same_input(root, golden_potterlimes):
 def test_the_potterlimes_cypher_matches_the_reference(potterlimes, golden_potterlimes):
     """The same two exceptions, on a dataset with real CA weights."""
     _, expected, _ = read_cypher(golden_potterlimes["cypher"])
-    _, ours, _ = read_cypher(cypher_module.cypher(potterlimes))
+    _, ours, _ = read_cypher(without_semi(cypher_module.cypher(potterlimes)))
 
     for (one, other), java_name in expected.items():
         if one == other:

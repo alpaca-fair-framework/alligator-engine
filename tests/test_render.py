@@ -20,9 +20,9 @@ from alligator.core import parse_formats, write
 
 pytest.importorskip("matplotlib", reason="the figures need matplotlib")
 
-import wd_repro
-from alligator import allen as allen_module
-from alligator.outputs import render
+import wd_repro  # noqa: E402
+from alligator import allen as allen_module  # noqa: E402
+from alligator.outputs import render  # noqa: E402
 
 #: First bytes of a JFIF file, and the end-of-image marker.
 JPEG_MAGIC = b"\xff\xd8\xff"

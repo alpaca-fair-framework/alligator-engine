@@ -199,3 +199,9 @@ def test_every_vendored_file_is_accounted_for_in_the_licence_table():
             assert path.name in table, f"{path.name} has no row in vendor/LICENSES.md"
     assert (DOCS / "vendor" / "fonts" / "OFL.txt").is_file()
     assert (DOCS / ".nojekyll").is_file()
+
+
+def test_the_semi_interval_matrix_is_part_of_the_site_data():
+    """Step S8c: the page offers it, so the phase has to copy it."""
+    assert build_docs.FILES["matrix_semi"] == "{ds}_matrix_semi.json"
+    assert build_docs.FILES["matrix_semi_csv"] == "{ds}_matrix_semi.csv"

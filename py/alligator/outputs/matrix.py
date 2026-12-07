@@ -1,4 +1,4 @@
-"""The two matrix outputs.
+"""The matrix outputs: Allen, distance and, since step S8c, semi-interval.
 
 Port of de.rgzm.alligator.functions.MatrixAllen and MatrixDist -- see PRIMER.md,
 part C, step S2.
@@ -48,6 +48,24 @@ def allen(result: Result) -> list[list[str]]:
     return rows
 
 
+def semi(result: Result) -> list[list[str]]:
+    """The semi-interval matrix: the safe relation per ordered pair (step S8c).
+
+    A second matrix rather than a second value in each cell of the first: the
+    Allen matrix keeps the shape of the reference, and a cell holds one role
+    (`oc`, `sb`, ...) or nothing.
+    """
+    rows = [_header(result)]
+    for one in result.events:
+        rows.append(
+            [
+                one.name,
+                *(result.semi_relation(one.id, other.id) or EMPTY for other in result.events),
+            ]
+        )
+    return rows
+
+
 def dist(result: Result) -> list[list[str]]:
     """The distance matrix, formatted to four decimal places with a point."""
     rows = [_header(result)]
@@ -66,7 +84,11 @@ def dist(result: Result) -> list[list[str]]:
 
 def write(result: Result, out_dir: Path, dataset: str) -> list[Path]:
     written = []
-    for name, rows in (("allen", allen(result)), ("dist", dist(result))):
+    for name, rows in (
+        ("allen", allen(result)),
+        ("dist", dist(result)),
+        ("semi", semi(result)),
+    ):
         stem = out_dir / f"{dataset}_matrix_{name}"
         written.append(files.write_json(stem.with_suffix(".json"), rows))
         written.append(files.write_csv(stem.with_suffix(".csv"), rows))

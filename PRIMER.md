@@ -177,8 +177,14 @@ darauf läuft.
 | Der reasonierte Graph auf Pages | **ja**, die Seite rendert ihn selbst aus `nodes.csv` und `edges.csv`; die fertige Engine-`*.html` ist damit überflüssig und bleibt ignoriert | 2026-12-07 |
 | Aufbau von `docs/` | `index.html`, `assets/`, `vendor/` und `.nojekyll` sind **geschrieben und committed**; `docs/data/` ist das Einzige, was `build_docs.py` anfasst, und spiegelt `output/<ds>/` Datei für Datei unter gleichen Namen (nur, was die Seite zeigt oder zum Download anbietet; keine JPEGs). Die Seite ist ein Betrachter: kein Upload, kein Client-Modus, keine API | 2026-12-07 |
 | Vendor-Dateien | nur, was die Seite benutzt: vis.js 4.21.0, CodeMirror 5.3.1, Cairo. jQuery, `jquery.csv`, Bootstrap und Font Awesome aus `alligator-app` entfallen, weil die Seite ohne sie geschrieben ist. Nichts kommt von einem CDN | 2026-12-07 |
-| Freksa-Vokabular | **eigene, erzeugte Datei** `vocab/freksa_axioms.ttl` aus `vocab/build_freksa.py`. Figure 7 wird abgetippt (beide Spalten) und gegeneinander geprüft, alles andere gerechnet. 31 Rollen, 31 Inverse, 24 `SelfDisjointAxiom`, 841 Ketten, 52 `SubsumptionAxiom` (46 Überdeckungspaare der 29 plus je drei für `pr` und `sd`). Kein `DisjointAxiom` — Teil D | 2026-12-07 |
+| Freksa-Vokabular | **eigene, erzeugte Datei** `vocab/freksa_axioms.ttl` aus `vocab/build_freksa.py`. Figure 7 wird abgetippt (beide Spalten) und gegeneinander geprüft, alles andere gerechnet. 31 Rollen, 31 Inverse, 24 `SelfDisjointAxiom`, 841 Ketten, 52 `SubsumptionAxiom` (46 Überdeckungspaare der 29 plus je drei für `pr` und `sd`). Seit S8b auch 149 `DisjointAxiom` | 2026-12-07 |
 | Neubau nach geänderten Axiomen | `python py/main.py alligator --dataset <ds> --formats ttl,amt`, damit die vier SVGs, die zwischen Maschinen schwanken (Teil D), nicht mitwandern | 2026-12-07 |
+| AMT.engine | **0.7.0**, festgenagelt auf den Commit, auf den `v0.7.0` zeigt (`dd076da`). Gegenüber 0.3.0 neu: Typ und Methode einer Aussage (Hextupel, `fw:hasType`, `fw:hasMethod`), dadurch die Spalten `type` und `method` in `edges.csv` und Properties im Cypher. Das Repository liegt jetzt bei `alpaca-fair-framework`, GitHub leitet die alte Adresse um | 2026-12-07 |
+| AMT-Semantik der abgelegten Ergebnisse | **minimal** als Vorgabe (`--entailment` für die vollständige Hülle). Mit den Freksa-Axiomen sind es rund 100 statt rund 600 Kanten je Datensatz und rund 0,4 statt rund 1,4 MB je Datensatz an `output/<ds>/amt/` | 2026-12-07 |
+| Freksa-Axiome in der AMT-Datei | `<ds>_amt.ttl` trägt hinter dem Allen-Block, was ihm fehlt: 714 Ketten, 52 Subsumptionen, 149 `DisjointAxiom` (`outputs/amt.semi_layer`). Rollen, Inverse und Selbstdisjunktheit sind die des Blocks | 2026-12-07 |
+| Sichere Halbintervall-Relation | **neben** der Allen-Relation, nicht statt ihrer. Aus den Enden, die die Datei wirklich angibt; geschrieben nur, wenn sie gröber ist als eine einzelne Allen-Relation (also weder `?` noch eine feine) und beide Ereignisse echte Intervalle sind. Gewicht `0.99` | 2026-12-07 |
+| Die 15 Nachbarschaften als OWL-Properties | `vocab/semi_intervals.ttl`, erzeugt von `build_freksa.py`, im Alligator-Namensraum, **ohne** `owl:Ontology`-Kopf: ein Fragment für den LADO-Kern (A9, S9). Namen `:olderThan`, `:survivedBy` usw., gegen `lado.ttl`, `TiGeR.ttl` und TiGeRs Daten geprüft | 2026-12-07 |
+| Ausgabeformate mit Halbintervallen | Alligator-Turtle, AMT-Turtle und Cypher: eigene Kanten hinter den Allen-Kanten. Graph-JSON: Kanten mit `"kind": "semi"`, die Allen-Kanten behalten die Java-Form. Matrix: eigene Datei `_matrix_semi` statt eines zweiten Werts je Zelle | 2026-12-07 |
 
 ## A5. Wie der Stand in den Chat kommt
 
@@ -311,6 +317,9 @@ Jede beabsichtigte Abweichung steht hier. Alle Befunde sind an
 | D-20 | drei Zeilen der Kompositionstafel liefern die Inverse statt der Identität: `RCA0105` (`s ∘ e → si`), `RCA0119` (`d ∘ e → di`), `RCA0133` (`f ∘ e → fi`) | auf `s`, `d` und `f` korrigiert | Die Verknüpfung mit `e` muss die Identität sein, und in elf der vierzehn Zeilen ist sie es auch. Betroffen sind genau die drei Rollen, die ohne `i` geschrieben werden und deren Inverse sich nur durch das angehängte `i` unterscheidet — ein systematischer Tippfehler. Nachgewiesen gegen eine ausgerechnete Allen-Kompositionstafel: von den 169 Einträgen sind 97 eindeutig, davon stehen 96 richtig im Block und drei falsch; die beiden Einträge mit voller Disjunktion stehen als `q`, die übrigen 70 mehrdeutigen fehlen, was in einem Formalismus ohne Disjunktion die einzige ehrliche Möglichkeit ist. Wirkung: auf `potterlimes` fallen 22 falsch abgeleitete Kanten weg (144 → 122), auf `romanempire` keine, weil dort kein Ereignispaar ein Ende teilt |
 | D-21 | der Axiomblock erklärt `hh`, `tt`, `bd`, `db` und `ct` für selbstdisjunkt (`SDA017`, `SDA018`, `SDA023`, `SDA024`, `SDA031`) | alle fünf entfernt | Gefunden in S8a. Nach Freksas Figure 7 ist eine Rolle genau dann reflexiv, wenn `=` zu ihrer Allen-Menge gehört, und nur eine nicht reflexive darf selbstdisjunkt sein. `hh` = `si = s`, `tt` = `fi = f`, `ct` = `o fi di si = s d f oi` — die drei, die D-19 stehen ließ — und zusätzlich `bd` (`α < Ω`) und `db` (`ω > Α`), deren Labels es nicht verraten und die D-19 übersehen hatte. Die 22 Rollen unter den 29, die selbstdisjunkt sein dürfen, stehen in `freksa_axioms.ttl`, dazu `pr` und `sd`. Wirkung: keine, `output/*/amt/` bleibt Zeile für Zeile gleich (138 und 122 Kanten), weil keiner der Datensätze eine dieser Rollen ableitet |
 | D-22 | `IA015` und `IA016` erklären `hh` und `tt` zueinander invers | beide sind ihr eigenes Inverses: `IA015` → `hh`, `IA016` → `tt` | `hh` = `si = s` und `tt` = `fi = f` ändern sich nicht, wenn X und Y vertauscht werden (Freksa, Figure 2 führt die Inverse von `hh` als `hh` und die von `tt` als `tt`). Wirkung: keine, aus demselben Grund wie bei D-21 |
+| D-23 | Der Allen-Block hat von den 97 eindeutigen Einträgen der Kompositionstafel 96 | `RCA0197` ergänzt: `fi ∘ o → o` | Gefunden in S8a, entschieden in S8b. Wirkung: keine auf den beiden Datensätzen |
+| D-24 | Der Allen-Block hat zu 28 der 31 Rollen eine Inverse, `q`, `e` und `ct` fehlen | `IA029`, `IA030`, `IA031` ergänzt, je selbstinvers | Eine Kante `x ct y` erzwang vorher nicht `y ct x`. Wirkung: keine auf den beiden Datensätzen |
+| D-25 | Ein Punktereignis (`69–69`) hat nach Allens Algebra keine Relation, der Java-Alligator schreibt trotzdem `=` | Die Allen-Seite bleibt, wie sie ist. Für die **Halbintervall-Seite** gibt es zu einem Punktereignis keine Relation: sie verlangt `α < ω` | Freksas Mengen sind über echten Intervallen gerechnet; für einen Punkt wären die Aussagen teils leer, teils falsch. Auf `romanempire` betrifft das 76 der 132 geordneten Paare — dort entsteht deshalb keine einzige Halbintervall-Kante |
 
 **Folgen von D-13, gemessen an `romanempire`:** die Allen-Matrix behält ihre
 12×12-Form, aber die Hauptdiagonale wird leer statt `=`. Der Graph verliert 12
@@ -418,19 +427,21 @@ ist — im Zweifel gehört er in den Kern.
 | S6 | AMT-Anbindung: `amt-engine` als optionale Phase | S3 | **erledigt** 2026-08-28 |
 | S6b | Korrektur des Allen-Axiomblocks | S6 | **erledigt** 2026-08-28 |
 | S6c | Nachziehen auf AMT.engine 0.3 | S6b | **erledigt** 2026-12-07 |
-| S7 | Politur: README, CITATION.cff, Pins, Zenodo | alle | offen |
+| S7a | Politur, erster Teil: Engine-Pin 0.7.0, Lizenzfeld, Lint, Zeilenenden, Lücken im Allen-Block | — | **erledigt** 2026-12-07 |
+| S7 | Politur, Rest: CITATION.cff, Release, Zenodo | alle | offen |
 | S8a | Freksas Semi-Intervalle als AMT-Vokabular | — | **erledigt** 2026-12-07 |
-| S8b | Halbintervall-Relationen im Alligator | S8a, S1 | offen |
-| S8c | Ausgaben und Vokabular für die Semi-Intervalle | S8b | offen |
+| S8b | Halbintervall-Relationen im Alligator | S8a, S1 | **erledigt** 2026-12-07 |
+| S8c | Ausgaben und Vokabular für die Semi-Intervalle | S8b | **erledigt** 2026-12-07 |
 | S9 | LADO-Konsolidierung: Kern und zwei Module | A9 | offen |
 
 Die Spalte *Abhängigkeit* nennt, was zwingend vorher fertig sein muss, nicht
-was zuerst drankommen sollte. **S6c, S4 und S8a sind am 2026-12-07 in einem Zug
-erledigt worden**, als ein Patch. Vorgeschlagene Reihenfolge des Rests: S8b und
-S8c bauen jetzt auf der fertigen Freksa-Datei auf und sind der natürliche
-nächste Schritt; S5 ist der größte Brocken, hat mit dem fehlenden Abnahmefall
-ein echtes Hindernis, und nichts wartet darauf — einzusammeln ist davon aber
-der ADP-Lauf, sobald sich Gelegenheit bietet. S7 und S9 zuletzt.
+was zuerst drankommen sollte. **S6c, S4 und S8a** sind am 2026-12-07 in einem
+Patch erledigt worden, **S7a, S8b und S8c** am selben Tag in einem zweiten.
+Vorgeschlagene Reihenfolge des Rests: ein dritter Patch für die Überarbeitung
+der Visualisierungen (Timeline mit Unsicherheit und eine zweite Variante,
+Graph-Filter und -Layout, Matrizen als Heatmap, CA-Plot verknüpft) und den
+Datei-Upload im Browser (Pyodide); danach S5, das der größte Brocken bleibt und
+ein echtes Hindernis hat — den fehlenden Abnahmefall —, dann S7 und S9.
 
 S4 hängt nur an S2, nicht an S3 — die Seite liest JSON, kein RDF. S5 hängt an
 S1, weil die CA-Phase gegen den AGT-Schreiber prüft, nicht gegen den
@@ -1312,6 +1323,24 @@ Release.
 
 ---
 
+### Stand S7a — erledigt 2026-12-07
+
+Der erste Teil der Politur, zusammen mit S8b und S8c erledigt:
+
+- **Engine 0.7.0** festgenagelt (A4). Die Phase läuft unverändert; neu sind die
+  Spalten `type` und `method` in `edges.csv` und die Properties im Cypher.
+- **`license = "MIT"`** als SPDX-Zeichenkette mit `license-files`, und
+  `setuptools>=77` in `build-system`; die Tabellenform wird ab 2027-02-18 nicht
+  mehr gebaut.
+- **Zeilenenden:** `.gitattributes` mit `eol=lf` gab es schon; was fehlte, war,
+  dass die `amt`-Phase unter Windows nicht nur die CSVs, sondern auch
+  `*.reasoned.ttl` und `*.cypher` auf LF bringt. Jetzt tut sie es.
+- **`ruff`** meldet nichts mehr (die vier Befunde in den Tests sind behoben).
+- Der Allen-Block ist an zwei Stellen ergänzt (D-23, D-24).
+
+Offen für S7 bleiben `CITATION.cff` (Version, Verweis auf die Java-DOI),
+Release und die Zenodo-Frage.
+
 ## S8a — Das Freksa-Modell als AMT-Vokabular
 
 **Ziel:** Freksas Semi-Intervall-Relationen als zweites AMT-Vokabular, aus dem
@@ -1414,7 +1443,7 @@ Allen-Blocks.
 
 Inhalt der Datei: 31 Rollen, 31 Inverse, 24 `SelfDisjointAxiom`, 841
 `RoleChainAxiom`, 52 `SubsumptionAxiom` (46 Überdeckungen plus je drei für `pr`
-und `sd`, die Freksa als Vereinigungen führt). **Kein `DisjointAxiom`** — Teil D.
+und `sd`, die Freksa als Vereinigungen führt). Das `DisjointAxiom` kam in S8b dazu.
 
 Nebenbefunde, die in demselben Patch korrigiert sind: D-21 (fünf zu Unrecht
 selbstdisjunkte Rollen im Allen-Block) und D-22 (`hh`, `tt` sind selbstinvers).
@@ -1506,6 +1535,36 @@ liegt bei den halb datierten, und `NoordzeeKust` zeigt ihn.
   liefert `?`. Als Kante ist das Rauschen; als Aussage ist es genau die, die
   D-13 für Selbstrelationen trifft. Vorschlag: nicht schreiben.
 
+### Stand — erledigt 2026-12-07
+
+`py/alligator/freksa.py` rechnet die sichere Relation je geordnetem Paar aus
+den Enden, die die Datei wirklich angibt: höchstens vier Vergleiche, übrig
+bleibt die Menge der noch möglichen Allen-Relationen, und die ist **in jedem
+widerspruchsfreien Fall eine der 29** (nur die 160 widersprüchlichen
+Kombinationen ergeben keine Menge) (Test:
+`test_every_outcome_of_the_four_comparisons_is_one_of_the_29`). Die Mengen
+kommen aus `build_freksa.py`, nichts ist doppelt getippt. `core.calculate` hat
+einen fünften Schritt und `Result.semi`; die geschätzte Allen-Relation wird
+gegen die sichere geprüft, ein Widerspruch ist eine Warnung (unter `--strict`
+ein Fehler). Auf beiden Datensätzen: **0 Widersprüche**.
+
+Gemessen: `potterlimes` 14 × `?` und 8 Kanten (`NoordzeeKust` gegen vier
+Ereignisse, `oc`/`yc`); `romanempire` 14 × `?`, 76 Paare mit einem Punktereignis
+(D-25), sonst nur feine Relationen — keine Kante.
+
+Die vier Fragen aus „Zu entscheiden" sind beantwortet, wie vorgeschlagen:
+**neben** der Allen-Relation; Gewicht **0.99**; Punktereignisse **keine**
+Halbintervall-Relation (D-25); `?` **nicht** geschrieben. Dazu: eine feine
+sichere Relation wird auch nicht geschrieben, sie wäre die Allen-Relation.
+
+**Disjunktheit (Teil D, geklärt).** Zwei der 29 sind genau dann disjunkt, wenn
+ihre Allen-Mengen es sind: 227 Paare. Die Datei schreibt 149 davon als
+`DisjointAxiom` — jedes Paar mit mindestens einer Nachbarschaft. Die 78 Paare
+zweier feiner Relationen bleiben beim Allen-Block, der sechs davon deklariert.
+Damit fängt die Konsistenzprüfung der Engine einen Widerspruch zwischen
+geschätzter und sicherer Relation (feine gegen grobe Rolle), und zwar auch im
+Minimal-Modus, weil behauptete Kanten nie unterdrückt werden.
+
 ## S8c — Ausgaben und Vokabular
 
 **Ziel:** die Semi-Intervall-Relationen in die bestehenden Ausgaben bringen und
@@ -1540,6 +1599,25 @@ stimmen nicht überein, siehe A9.
   die Allen-Datei die veröffentlichte Triceratops Edition ist — und dass ein
   gemeinsamer LADO-Kern ohnehin ansteht, sobald A9 entschieden ist. Die beiden
   Fragen sollten zusammen beantwortet werden.
+
+### Stand — erledigt 2026-12-07
+
+Alle vier Ausgaben tragen die Halbintervall-Kanten, jeweils hinter den
+Allen-Kanten (A4): Alligator-Turtle, AMT-Turtle, Cypher (Relationship-Typen
+`OLDER_CONTEMPORARY_OF` usw.) und Graph-JSON mit `"kind": "semi"`. Die Matrix
+bekommt eine eigene Datei, `<ds>_matrix_semi.json` und `.csv`. Die Seite hat
+einen Tab dafür und zeichnet die Halbintervall-Kanten im Graphen gestrichelt.
+Die Referenzvergleiche der Tests laufen weiter gegen die Java-Ausgaben und
+nehmen die neuen Kanten und Axiome ausdrücklich heraus (Konstanten
+`SEMI_PREDICATES`, `LAYER_PREFIXES` in `test_rdf.py`).
+
+Die offene Frage nach der Ontologiedatei ist **für jetzt** beantwortet: ein
+eigenes Fragment, `vocab/semi_intervals.ttl`, erzeugt von `build_freksa.py`,
+ohne `owl:Ontology`-Kopf. In den LADO-Kern zieht es S9 um.
+
+**Laufzeit nach S8b.** `amt`-Phase mit Freksa-Schicht und `--minimal`:
+`romanempire` 8,5 s, `potterlimes` 8,3 s, vorher 2,5 und 1,9 s. Entailment
+dauert gleich lang, schreibt aber rund sechsmal so viele Kanten.
 
 ## S9 — LADO-Konsolidierung
 
@@ -1661,23 +1739,25 @@ Nicht einem Schritt zugeordnet, aber nicht zu vergessen:
   reflexiv, alle drei dürfen nicht selbstdisjunkt sein. Die Rechnung in S8a hat
   zwei weitere gefunden, `bd` und `db`; zusammen D-21. Dazu D-22 (`hh`, `tt`
   selbstinvers).
-- **Kein `DisjointAxiom` im Freksa-Vokabular — offen.** Der Allen-Block schreibt
-  paarweise Disjunktheit der dreizehn Basisrelationen. Bei Freksa überlappen die
-  29 per Konstruktion, paarweise Disjunktheit gilt nur für die 13 Allen-Rollen
-  untereinander und für die feinsten Halbintervall-Zellen. Ob und welche Paare
-  zu axiomatisieren sind, hängt davon ab, was S8b ableiten soll; bis dahin
-  bleibt es bei den Selbstdisjunktheiten.
-- **Lücken im Allen-Block, in S8a gefunden, nicht verändert.** (1) Von den 97
-  eindeutigen Kompositionen fehlt eine: `fi ∘ o → o`. Die Entscheidung, ob sie
-  nachgetragen wird, steht aus; `test_freksa.py` pinnt den jetzigen Stand
-  (99 Ketten über den 13 Basisrelationen, davon die drei `q`-Folgerungen
-  `a∘b`, `b∘a`, `d∘di`, die genau den drei Einträgen der Tafel mit voller
-  Menge entsprechen), eine Änderung ist also bewusst. (2) Selbstinverse Axiome
-  fehlen für `q`, `e` und `ct`; die Engine braucht sie nicht, ein
-  Vollständigkeitsargument wäre es.
-- **Laufzeit und S5.** Siehe S8a: das Reasoning mit 841 Ketten kostet ein
-  Vielfaches. S5 sollte, bevor ein grosser Datensatz durch die `amt`-Phase geht,
-  `--minimal` und die Zahl der Ereignisse gegen die Laufzeit messen.
+- **Disjunktheit zwischen feinen Relationen — offen.** Der Allen-Block deklariert
+  von den 78 Paaren zweier feiner Relationen nur sechs (`a`/`b`, `m`/`mi`,
+  `pr`/`sd`, je beide Richtungen; die Java-Fassung hat es so). Ein Paar mit `<`
+  und `o` zugleich fängt die Konsistenzprüfung also nicht. Die 74 fehlenden
+  gehörten in den Allen-Block, nicht in die Freksa-Datei; ob wir sie
+  nachtragen, ist eine Entscheidung über den Block (D-26, falls ja). Die
+  Paare mit einer Nachbarschaft sind seit S8b deklariert.
+- **Laufzeit und S5.** Siehe S8b: das Reasoning mit 1103 Axiomen kostet auf
+  acht bis zwölf Ereignissen rund acht Sekunden. S5 sollte, bevor ein grosser
+  Datensatz durch die `amt`-Phase geht, die Zahl der Ereignisse gegen die
+  Laufzeit messen; das Wachstum ist mindestens kubisch (Ketten über Tripel).
+- **Das Hextupel der Engine 0.7.0 ungenutzt.** Seit 0.6.0 kann jede Aussage
+  `fw:hasType` (`fw:Vagueness`, `fw:Uncertainty`, `fw:FuzzinessWobbliness`,
+  seit 0.7.0 `fw:Certainty`) und `fw:hasMethod` tragen. Wir schreiben beides
+  nicht. Naheliegend wäre: eine aus zwei bekannten Enden gerechnete Relation
+  als `fw:Certainty`, eine aus geschätzten Enden als `fw:Uncertainty`, mit der
+  Methode „nächster fixierter Nachbar". Das ersetzte die beiden Gewichte `0.99`
+  und `0.95`, die heute dasselbe ausdrücken müssen. Zu entscheiden, wenn die
+  Visualisierungen den Typ anzeigen sollen.
 - **Neubau mit `--formats ttl,amt`.** Wer nach geänderten Axiomen
   `python py/main.py alligator --dataset <ds>` ohne `--formats` laufen lässt,
   schreibt auch die SVGs neu und bekommt den `-0`-Diff (siehe oben, S7). Für den

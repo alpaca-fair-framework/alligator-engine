@@ -100,6 +100,10 @@ class Result:
     weights_given: tuple[float, float, float]
     floating_value: float
     warnings: tuple[str, ...] = field(default_factory=tuple)
+    #: The safe semi-interval relation per ordered pair, as an AMT role (`oc`,
+    #: `sb`, ...), only where it says more than `?` and less than a single Allen
+    #: relation (step S8b, `freksa.written_role`).
+    semi: dict[str, dict[str, str]] = field(default_factory=dict)
 
     def __len__(self) -> int:
         return len(self.events)
@@ -132,6 +136,10 @@ class Result:
     def relation(self, one: str, other: str) -> str | None:
         """Allen sign between two event ids, or None if there is none."""
         return self.relations.get(one, {}).get(other)
+
+    def semi_relation(self, one: str, other: str) -> str | None:
+        """Semi-interval role between two event ids, or None."""
+        return self.semi.get(one, {}).get(other)
 
     def relation_by_name(self, one: str, other: str) -> str | None:
         return self.relation(self.by_name(one).id, self.by_name(other).id)
